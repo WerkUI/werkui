@@ -27,6 +27,7 @@ import { GradientPanel } from "@/registry/werkui/gradient-panel";
 import { HeroSection } from "@/registry/werkui/hero-section";
 import { LogoCloud } from "@/registry/werkui/logo-cloud";
 import { SectionHeader } from "@/registry/werkui/section-header";
+import { SocialProof } from "@/registry/werkui/social-proof";
 import { StatsGrid } from "@/registry/werkui/stats-grid";
 import { TiltedShowcase } from "@/registry/werkui/tilted-showcase";
 import { WordRotate } from "@/registry/werkui/word-rotate";
@@ -77,7 +78,7 @@ export default function HomePage() {
       <div className="overflow-hidden border-b">
         <HeroSection
           layout="split"
-          className="max-w-(--page-width)"
+          className="max-w-(--page-width) [&_h1]:font-bold"
           announcement={
             <AnnouncementBanner href="/docs/components#group-AI" badge="New">
               Components for AI products
@@ -95,13 +96,19 @@ export default function HomePage() {
                   See templates
                 </Link>
               </div>
-              <p className="text-sm text-muted-foreground">
-                From the designer of free Figma files with{" "}
-                <Link href="/templates#figma" className="font-medium text-foreground underline underline-offset-4">
-                  {figmaUsers} users
-                </Link>
-                .
-              </p>
+              {/* Drawn people, not real users. The number is the sum of the Community files in figma-files.ts. */}
+              <SocialProof
+                avatars={[1, 2, 3, 4, 5].map((n) => `/avatars/${n}.svg`)}
+                title={`${figmaUsers} users`}
+                description={
+                  <>
+                    of our{" "}
+                    <Link href="/templates#figma" className="underline underline-offset-4 transition-colors hover:text-foreground">
+                      free Figma files
+                    </Link>
+                  </>
+                }
+              />
             </div>
           }
           media={

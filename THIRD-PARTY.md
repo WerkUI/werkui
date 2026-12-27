@@ -39,6 +39,8 @@ The dots of the World Map Card are made from [Natural Earth](https://www.natural
 
 The logos in Brand Logos come from Lobe Icons (MIT). They are trademarks of their owners and only label links to those products.
 
+The people in `public/avatars` were drawn for WerkUI and show nobody real.
+
 Fonts: Geist and Geist Mono (SIL Open Font License 1.1), loaded through `next/font`.
 
 ## Independence

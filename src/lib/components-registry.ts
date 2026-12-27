@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import ShimmerButtonDemo from "@/registry/werkui/examples/shimmer-button-demo";
+import SocialProofDemo from "@/registry/werkui/examples/social-proof-demo";
 import AnnouncementBannerDemo from "@/registry/werkui/examples/announcement-banner-demo";
 import MarqueeDemo from "@/registry/werkui/examples/marquee-demo";
 import GradientTextDemo from "@/registry/werkui/examples/gradient-text-demo";
@@ -396,6 +397,23 @@ export const components: RegistryComponent[] = [
     props: [
       { name: "badge", type: "string", default: '"New"', description: "Highlighted label." },
       { name: "href", type: "string", default: '"#"', description: "Link target." },
+    ],
+  },
+  {
+    slug: "social-proof",
+    title: "Social Proof",
+    description: "Overlapping round pictures next to a number of users, for the space under the buttons of a hero. Add a star rating when you have real reviews.",
+    category: "Sections",
+    file: f("social-proof"),
+    Demo: SocialProofDemo,
+    dependencies: ["lucide-react"],
+    uses: ["avatar"],
+    isNew: true,
+    props: [
+      { name: "avatars", type: "string[]", description: "Image URLs of the round pictures. They are decoration, so screen readers skip them." },
+      { name: "title", type: "ReactNode", description: 'The number or claim, e.g. "2,000+ teams".' },
+      { name: "description", type: "ReactNode", description: "What the number counts, or where it comes from." },
+      { name: "rating", type: "number", description: "Average rating out of 5, shown as stars before the title. Parts of a star work too, e.g. 4.5." },
     ],
   },
   {

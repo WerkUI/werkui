@@ -22,7 +22,7 @@ export const changelog: ChangelogEntry[] = [
       "Metric Card can be highlighted, and rows in Progress List can have their own colour.",
       "A shorter header menu with search, GitHub and the free Figma file as icons, this changelog, and a wider page.",
     ],
-    components: ["theme-menu", "theme-wall", "list-card", "world-map-card"],
+    components: ["theme-menu", "social-proof", "theme-wall", "list-card", "world-map-card"],
   },
   {
     date: "2026-12-26",

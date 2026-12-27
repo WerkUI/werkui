@@ -74,14 +74,14 @@ export function AvatarGroup({ max = 4, size = "md", className, children, ...prop
   return (
     <div className={cn("flex items-center -space-x-2", className)} {...props}>
       {shown.map((child, i) => (
-        <span key={i} className="inline-flex rounded-full ring-2 ring-card">
+        <span key={i} className="relative inline-flex rounded-full ring-2 ring-card">
           {child}
         </span>
       ))}
       {rest > 0 ? (
         <span
           className={cn(
-            "inline-flex shrink-0 items-center justify-center rounded-full bg-muted font-medium text-muted-foreground ring-2 ring-card",
+            "relative inline-flex shrink-0 items-center justify-center rounded-full bg-muted font-medium text-muted-foreground ring-2 ring-card",
             sizes[size],
           )}
         >
