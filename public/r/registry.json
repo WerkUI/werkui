@@ -420,6 +420,24 @@
       ]
     },
     {
+      "name": "social-proof",
+      "type": "registry:ui",
+      "title": "Social Proof",
+      "description": "Overlapping round pictures next to a number of users, with an optional star rating.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/avatar.json"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/social-proof.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "bar-chart-card",
       "type": "registry:ui",
       "title": "Bar Chart Card",
