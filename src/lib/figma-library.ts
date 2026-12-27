@@ -1,8 +1,8 @@
 /**
  * Address of the free WerkUI Figma file. Its node ids are the same as in the library.
- * If it is empty, the docs show no Figma button. Never put the private library here: it holds the paid screens.
+ * While it is empty, the docs show no Figma button. Never put the private library here: it holds the paid screens.
  */
-const file: string = "https://www.figma.com/design/N9WyqKrW3tWkKZWKrutSTd/WerkUI-Free";
+const file: string = "";
 
 /** Node of each component that has a Figma version. Add a line when a new one is drawn. */
 const nodes: Record<string, string> = {
