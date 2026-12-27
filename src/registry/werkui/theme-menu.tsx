@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
+import { flushSync } from "react-dom";
 import { Menu } from "@base-ui/react/menu";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown, Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type ThemeMenuScheme = {
@@ -25,8 +26,21 @@ export interface ThemeMenuProps extends Omit<React.ComponentProps<typeof Menu.Tr
   storageKey?: string;
   /** Accessible name of the button and the menu. */
   label?: string;
+  /** Icon for a small square button. Without it the button shows the colour and the name of the theme. */
+  icon?: React.ReactNode;
+  /** Active mode, e.g. resolvedTheme from next-themes. Used together with onModeChange. */
+  mode?: string;
+  /** Adds a light and dark switch to the menu and is called with the choice, e.g. setTheme from next-themes. */
+  onModeChange?: (mode: ThemeMenuMode) => void;
   className?: string;
 }
+
+export type ThemeMenuMode = "light" | "dark";
+
+const modes = [
+  { id: "light", name: "Light", Icon: Sun },
+  { id: "dark", name: "Dark", Icon: Moon },
+] as const;
 
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
@@ -86,9 +100,10 @@ const Dot = ({ color }: { color: string }) => (
 
 /**
  * A button that changes the theme of the whole site. It writes the theme tokens as CSS, sets data-scheme on the
- * html element, remembers the choice and restores it before the first paint. Works next to a light and dark toggle.
+ * html element, remembers the choice and restores it before the first paint. The menu stays open after a choice,
+ * so visitors can try a few themes, and can hold the light and dark switch too.
  */
-export function ThemeMenu({ schemes, storageKey = "color-scheme", label = "Theme", className, ...props }: ThemeMenuProps) {
+export function ThemeMenu({ schemes, storageKey = "color-scheme", label = "Theme", icon, mode, onModeChange, className, ...props }: ThemeMenuProps) {
   const trigger = React.useRef<HTMLButtonElement>(null);
   const picked = useScheme();
   const current = schemes.find((s) => s.id === picked) ?? schemes[0];
@@ -113,6 +128,9 @@ export function ThemeMenu({ schemes, storageKey = "color-scheme", label = "Theme
       }
     });
 
+  // flushSync, so the new mode is on the page when the browser takes its picture for the reveal.
+  const chooseMode = (next: ThemeMenuMode) => reveal(trigger.current, () => flushSync(() => onModeChange?.(next)));
+
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: css + revealCss }} />
@@ -122,27 +140,47 @@ export function ThemeMenu({ schemes, storageKey = "color-scheme", label = "Theme
           ref={trigger}
           aria-label={`${label}: ${current.name}`}
           className={cn(
-            "group inline-flex h-9 cursor-pointer items-center gap-2 rounded-[10px] border bg-card px-2.5 text-sm font-medium transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none data-popup-open:bg-muted",
+            "group inline-flex h-9 cursor-pointer items-center rounded-[10px] transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+            icon
+              ? "w-9 justify-center text-muted-foreground hover:bg-accent hover:text-foreground data-popup-open:bg-accent data-popup-open:text-foreground [&_svg]:size-4"
+              : "gap-2 border bg-card px-2.5 text-sm font-medium hover:bg-muted data-popup-open:bg-muted",
             className,
           )}
           {...props}
         >
-          <Dot color={current.color} />
-          <span data-slot="name">{current.name}</span>
-          <ChevronDown
-            className="size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 group-data-popup-open:rotate-180 motion-reduce:transition-none"
-            aria-hidden
-          />
+          {icon ?? (
+            <>
+              <Dot color={current.color} />
+              <span data-slot="name">{current.name}</span>
+              <ChevronDown
+                className="size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 group-data-popup-open:rotate-180 motion-reduce:transition-none"
+                aria-hidden
+              />
+            </>
+          )}
         </Menu.Trigger>
         <Menu.Portal>
           <Menu.Positioner align="end" sideOffset={8} collisionPadding={16} className="z-50 outline-none">
             <Menu.Popup className="w-60 max-w-(--available-width) origin-(--transform-origin) rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg transition-[opacity,scale,translate] duration-200 ease-out outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:-translate-y-1 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none">
+              {onModeChange ? (
+                <Menu.RadioGroup aria-label="Mode" value={mode} onValueChange={chooseMode} className="mb-1.5 grid grid-cols-2 gap-1 rounded-lg bg-muted p-1">
+                  {modes.map(({ id, name, Icon }) => (
+                    <Menu.RadioItem
+                      key={id}
+                      value={id}
+                      className="flex h-8 cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-medium text-muted-foreground transition-colors outline-none select-none data-checked:bg-card data-checked:text-foreground data-checked:shadow-xs data-highlighted:text-foreground data-highlighted:ring-1 data-highlighted:ring-foreground/20"
+                    >
+                      <Icon aria-hidden className="size-4" />
+                      {name}
+                    </Menu.RadioItem>
+                  ))}
+                </Menu.RadioGroup>
+              ) : null}
               <Menu.RadioGroup aria-label={label} value={current.id} onValueChange={choose} className="flex flex-col gap-0.5">
                 {schemes.map((s) => (
                   <Menu.RadioItem
                     key={s.id}
                     value={s.id}
-                    closeOnClick
                     className="group/item flex h-10 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-sm font-medium text-muted-foreground outline-none select-none data-checked:text-foreground data-highlighted:bg-muted data-highlighted:text-foreground"
                   >
                     <Dot color={s.color} />

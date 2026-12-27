@@ -902,7 +902,7 @@ export const components: RegistryComponent[] = [
   {
     slug: "theme-menu",
     title: "Theme Menu",
-    description: "A button that changes the colours of your whole site. The new theme opens in a circle, the choice is remembered, and it works next to a light and dark toggle.",
+    description: "A button that changes the colours of your whole site. The new theme opens in a circle, the choice is remembered, and the menu can hold the light and dark switch too.",
     category: "Buttons",
     file: f("theme-menu"),
     Demo: ThemeMenuDemo,
@@ -912,6 +912,9 @@ export const components: RegistryComponent[] = [
       { name: "schemes", type: "{ id, name, color, palette?, light?, dark? }[]", description: "Themes to choose from. light and dark hold the theme tokens to change, e.g. --primary. Leave them out for your own theme. The first one is active until the visitor picks another." },
       { name: "storageKey", type: "string", default: '"color-scheme"', description: "Key in localStorage that keeps the choice." },
       { name: "label", type: "string", default: '"Theme"', description: "Accessible name of the button and the menu." },
+      { name: "icon", type: "ReactNode", description: "Icon for a small square button. Without it the button shows the colour and the name of the theme." },
+      { name: "mode", type: "string", description: "Active mode, light or dark, e.g. resolvedTheme from next-themes. Used together with onModeChange." },
+      { name: "onModeChange", type: '(mode: "light" | "dark") => void', description: "Adds a light and dark switch to the menu. Pass e.g. setTheme from next-themes." },
       { name: "useScheme", type: "() => string", description: "Hook with the id of the chosen theme, for parts that need more than colours, such as screenshots." },
       { name: "suppressHydrationWarning", type: "on <html>", description: "Set it on your html element, because the choice is restored there before React starts." },
     ],

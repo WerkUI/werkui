@@ -23,18 +23,16 @@ import {
 import { buttonVariants } from "@/components/ui/button";
 import { components } from "@/lib/components-registry";
 import { changelog, formatDate } from "@/lib/changelog";
-import { siteSchemes } from "@/lib/color-schemes";
 import { site } from "@/lib/site";
 import { templates } from "@/lib/templates";
 import { cn } from "@/lib/utils";
 import { AntigravityLogo, ClaudeLogo, CodexLogo, FigmaLogo, GitHubLogo } from "@/registry/werkui/brand-logos";
 import { GradientPanel } from "@/registry/werkui/gradient-panel";
 import { Navbar, type NavbarLink } from "@/registry/werkui/navbar";
-import { ThemeMenu } from "@/registry/werkui/theme-menu";
 import { ClientLink } from "./client-link";
 import { SearchDialog } from "./search-dialog";
+import { SiteThemeMenu } from "./site-theme-menu";
 import { TemplateShot } from "./template-shot";
-import { ThemeToggle } from "./theme-toggle";
 
 const latest = changelog[0];
 
@@ -152,8 +150,8 @@ export function SiteHeader() {
               {name}
             </a>
           ))}
-          <Link href="/docs/installation" className={cn(buttonVariants(), "h-9 rounded-full px-4 font-semibold")}>
-            Get started
+          <Link href="/pricing" className={cn(buttonVariants(), "h-9 rounded-full px-4 font-semibold")}>
+            Get Pro
           </Link>
         </>
       }
@@ -173,8 +171,7 @@ export function SiteHeader() {
               <Logo className="size-4" />
             </a>
           ))}
-          <ThemeMenu schemes={siteSchemes} className="px-2 [&_[data-slot=name]]:hidden [&_svg]:max-sm:hidden" />
-          <ThemeToggle />
+          <SiteThemeMenu />
         </>
       }
     />
