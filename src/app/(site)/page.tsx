@@ -32,16 +32,17 @@ import { TiltedShowcase } from "@/registry/werkui/tilted-showcase";
 import { WordRotate } from "@/registry/werkui/word-rotate";
 
 const shot = (slug: string) => (
-  <div key={slug} className="h-72 overflow-hidden">
+  // Short dashboards end where the picture ends, so the card has no empty strip.
+  <div key={slug} className="max-h-72 overflow-hidden">
     <TemplateShot slug={slug} title="" sizes="480px" className="w-full" />
   </div>
 );
-const demo = (slug: string) => <ScaledDemo key={slug} slug={slug} className="h-52 bg-muted/30" />;
+const demo = (slug: string, height = "h-52") => <ScaledDemo key={slug} slug={slug} className={`${height} bg-muted/30`} />;
 
 // Dealt into three columns in this order, so each column alternates whole pages and single components.
 const showcase = [
   shot("saas-landing"),
-  demo("prompt-input"),
+  demo("prompt-input", "h-52 lg:h-40"),
   shot("admin-dashboard"),
   demo("pricing-cards"),
   shot("agency-landing"),
@@ -93,9 +94,6 @@ export default function HomePage() {
                 <Link href="/templates" className={outlineButton}>
                   See templates
                 </Link>
-              </div>
-              <div className="w-full max-w-lg">
-                <InstallCommand command={installCommand("stat-card")} />
               </div>
               <p className="text-sm text-muted-foreground">
                 From the designer of free Figma files with{" "}

@@ -33,16 +33,18 @@ export function TiltedShowcase({ items, columns = 3, duration = 60, className, s
       {...props}
     >
       <div
-        className="absolute left-1/2 top-1/2 grid w-[150%] gap-4 [transform-style:preserve-3d] [transform:translate(-50%,-50%)_rotateX(28deg)_rotateZ(-22deg)_skewX(8deg)]"
+        // Each column holds its content three times and moves by one copy, so the seam after the first copy sits in the
+        // centre. That leaves a full copy above and below it at every moment, and no part of the wall runs empty.
+        className="absolute left-1/2 top-1/2 grid w-[150%] items-start gap-4 [transform-origin:50%_33.333%] [transform-style:preserve-3d] [transform:translate(-50%,-33.333%)_rotateX(28deg)_rotateZ(-22deg)_skewX(8deg)]"
         style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
       >
         {cols.map((col, c) => (
           <Marquee
             key={c}
             vertical
-            repeat={2}
+            repeat={3}
             reverse={c % 2 === 1}
-            className="h-[140%] p-0 [--gap:1rem]"
+            className="p-0 [--gap:1rem]"
             style={{ "--duration": `${duration + c * 8}s` } as React.CSSProperties}
           >
             {col.map((item, i) => (

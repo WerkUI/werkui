@@ -16,7 +16,7 @@ await page.evaluate(() => {
   const logo = document.querySelector("header a").cloneNode(true);
   const main = document.querySelector("main");
   const hero = main.querySelector("section");
-  for (const el of document.querySelectorAll("body > header, body > footer, body > a, main > :not(:first-child)")) el.remove();
+  for (const el of document.querySelectorAll("body header:not(main *), body footer:not(main *), main > :not(:first-child)")) el.remove();
   main.firstElementChild.style.borderBottom = "0";
   const [text, media] = hero.children;
   hero.style.cssText = "max-width:none;height:630px;padding:0 0 0 64px;grid-template-columns:560px 1fr;gap:24px";
@@ -75,11 +75,13 @@ sizes.forEach((s, i) => {
 await writeFile("src/app/favicon.ico", Buffer.concat([head, ...pngs]));
 await browser.close();
 
-for (const file of (await readdir("public/templates")).filter((f) => f.endsWith("-light.webp"))) {
-  await sharp(`public/templates/${file}`)
+// Only the WerkUI brand. Screenshots of the other themes are named <slug>-<theme>-light.webp.
+const shots = (await readdir("public/templates")).filter((f) => f.endsWith("-light.webp")).map((f) => f.replace("-light.webp", ""));
+for (const slug of shots.filter((s) => !shots.some((other) => s.startsWith(`${other}-`)))) {
+  await sharp(`public/templates/${slug}-light.webp`)
     .resize({ width: 1200 })
     .extract({ left: 0, top: 0, width: 1200, height: 630 })
     .flatten({ background: "#fff" })
     .jpeg({ quality: 88 })
-    .toFile(`public/templates/${file.replace("-light.webp", "-share.jpg")}`);
+    .toFile(`public/templates/${slug}-share.jpg`);
 }
