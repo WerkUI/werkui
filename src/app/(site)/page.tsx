@@ -99,12 +99,12 @@ export default function HomePage() {
               {/* Drawn people, not real users. The number is the sum of the Community files in figma-files.ts. */}
               <SocialProof
                 avatars={[1, 2, 3, 4, 5].map((n) => `/avatars/${n}.svg`)}
-                title={`${figmaUsers} users`}
+                title={`${figmaUsers} designers`}
                 description={
                   <>
-                    of our{" "}
+                    use our{" "}
                     <Link href="/templates#figma" className="underline underline-offset-4 transition-colors hover:text-foreground">
-                      free Figma files
+                      Figma designs
                     </Link>
                   </>
                 }
