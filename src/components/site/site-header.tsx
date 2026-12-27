@@ -29,12 +29,14 @@ import {
 import { buttonVariants } from "@/components/ui/button";
 import { components } from "@/lib/components-registry";
 import { changelog, formatDate } from "@/lib/changelog";
+import { siteSchemes } from "@/lib/color-schemes";
 import { site } from "@/lib/site";
 import { templates } from "@/lib/templates";
 import { cn } from "@/lib/utils";
 import { AntigravityLogo, ClaudeLogo, CodexLogo } from "@/registry/werkui/brand-logos";
 import { GradientPanel } from "@/registry/werkui/gradient-panel";
 import { Navbar, type NavbarLink } from "@/registry/werkui/navbar";
+import { ThemeMenu } from "@/registry/werkui/theme-menu";
 import { ClientLink } from "./client-link";
 import { SearchDialog } from "./search-dialog";
 import { TemplateShot } from "./template-shot";
@@ -182,11 +184,15 @@ export async function SiteHeader() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub repository"
-            className="flex h-9 items-center gap-1.5 rounded-[10px] lg:max-xl:hidden border px-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground sm:px-3"
+            className="flex h-9 items-center gap-1.5 rounded-[10px] lg:max-xl:hidden border px-2.5 max-[22rem]:hidden text-sm text-muted-foreground transition-colors hover:text-foreground sm:px-3"
           >
             <Star className="size-3.5" />
             <span className="hidden sm:inline">{stars === null || stars < minStars ? "GitHub" : stars.toLocaleString("en")}</span>
           </a>
+          <ThemeMenu
+            schemes={siteSchemes}
+            className="px-2 [&_[data-slot=name]]:hidden min-[90rem]:px-2.5 min-[90rem]:[&_[data-slot=name]]:inline [&_svg]:max-sm:hidden"
+          />
           <ThemeToggle />
         </>
       }

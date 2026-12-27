@@ -1,7 +1,7 @@
 "use client";
 
 import { Bot, ChartColumn, Coins, House, KeyRound, Lightbulb, MessageSquare, PenLine, Users } from "lucide-react";
-import { colorSchemes } from "@/lib/color-schemes";
+import { fullSchemes } from "@/lib/color-schemes";
 import { AreaChartCard } from "@/registry/werkui/area-chart-card";
 import { Avatar } from "@/registry/werkui/avatar";
 import { DataTable, StatusBadge } from "@/registry/werkui/data-table";
@@ -16,9 +16,10 @@ import { PromptSuggestions } from "@/registry/werkui/prompt-suggestions";
 import { SidebarItem } from "@/registry/werkui/sidebar";
 import { SparklineCard } from "@/registry/werkui/sparkline-card";
 import { StatCard, StatCardGroup } from "@/registry/werkui/stat-card";
+import { useScheme } from "@/registry/werkui/theme-menu";
 import { ThemeWall, ThemeWallColumn } from "@/registry/werkui/theme-wall";
 
-const themes = colorSchemes.filter((s) => ["blueprint", "nebula", "magma", "black", "teal"].includes(s.id));
+const themes = fullSchemes.filter((s) => ["blueprint", "nebula", "magma", "black", "teal"].includes(s.id));
 
 const card = "rounded-xl border bg-card text-card-foreground shadow-sm";
 
@@ -31,8 +32,10 @@ const runs = [
 const tone = { Done: "success", Running: "warning", Failed: "destructive" } as const;
 
 export default function ThemeWallDemo() {
+  // Starts in the theme the visitor chose for the site.
+  const scheme = useScheme();
   return (
-    <ThemeWall schemes={themes} custom>
+    <ThemeWall key={scheme} schemes={themes} defaultScheme={scheme || undefined} custom>
       <ThemeWallColumn>
         <PromptInput
           defaultValue="Summarise this week's support tickets"

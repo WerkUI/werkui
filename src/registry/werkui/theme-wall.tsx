@@ -148,7 +148,11 @@ export function ThemeWall({
   const [picked, setPicked] = React.useState(defaultScheme ?? schemes[0]?.id);
   const [color, setColor] = React.useState<string>();
   const own = React.useMemo(() => (color ? schemeFromColor(color) : undefined), [color]);
-  const current = own ?? schemes.find((s) => s.id === picked) ?? schemes[0];
+  const base = schemes[0];
+  // The visitor's colour changes the brand tokens. The rest comes from the first scheme.
+  const current = own
+    ? { light: { ...base?.light, ...own.light }, dark: { ...base?.dark, ...own.dark } }
+    : (schemes.find((s) => s.id === picked) ?? base);
   const wall = `[data-theme-wall="${id}"]`;
 
   return (

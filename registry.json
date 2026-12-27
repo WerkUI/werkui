@@ -848,6 +848,22 @@
       ]
     },
     {
+      "name": "theme-menu",
+      "type": "registry:ui",
+      "title": "Theme Menu",
+      "description": "A button that changes the colours of a whole site, remembers the choice and restores it before the first paint.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/theme-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "preview-frame",
       "type": "registry:ui",
       "title": "Preview Frame",

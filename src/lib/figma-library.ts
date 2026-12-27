@@ -26,6 +26,7 @@ const nodes: Record<string, string> = {
   sidebar: "21:152",
   "sparkline-card": "27:50",
   "stat-card": "16:60",
+  "theme-menu": "176:187",
   "world-map-card": "232:19456",
 };
 

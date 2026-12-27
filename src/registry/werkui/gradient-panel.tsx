@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export type GradientTone = "brand" | "sky" | "dusk" | "sunset" | "mint" | "fade";
 
 export interface GradientPanelProps extends React.ComponentProps<"div"> {
-  /** Colour mix. "brand" and "fade" are dark enough at the top for white text, and "fade" runs out into the page background. The others are light backdrops for product UI. */
+  /** Colour mix. When the text on your primary colour is dark, set --gradient-shade to white, so "brand" and "fade" get lighter at the top instead of darker. "brand" and "fade" are dark enough at the top for white text, and "fade" runs out into the page background. The others are light backdrops for product UI. */
   tone?: GradientTone;
 }
 
@@ -17,14 +17,14 @@ const backgrounds: Record<GradientTone, string> = {
     glow("0% 110%", "var(--chart-3)", 42),
     glow("100% 90%", "var(--chart-4)", 45),
     glow("60% 128%", "var(--chart-2)", 40),
-    `linear-gradient(to bottom, ${mix("--primary", 72, "black")}, var(--primary) 65%, color-mix(in oklch, var(--primary) 70%, var(--chart-4)))`,
+    `linear-gradient(to bottom, ${mix("--primary", 72, "var(--gradient-shade, black)")}, var(--primary) 65%, color-mix(in oklch, var(--primary) 70%, var(--chart-4)))`,
   ].join(", "),
   fade: [
     "linear-gradient(to bottom, transparent 72%, var(--background))",
     glow("100% 45%", "color-mix(in oklch, var(--chart-4) 75%, transparent)", 50),
     glow("5% 95%", "color-mix(in oklch, var(--chart-3) 22%, transparent)", 40),
     glow("100% 85%", "color-mix(in oklch, var(--chart-3) 28%, transparent)", 45),
-    `linear-gradient(to bottom, ${mix("--primary", 72, "black")}, var(--primary) 38%, ${mix("--primary", 35, "var(--background)")} 70%, var(--background))`,
+    `linear-gradient(to bottom, ${mix("--primary", 72, "var(--gradient-shade, black)")}, var(--primary) 38%, ${mix("--primary", 35, "var(--background)")} 70%, var(--background))`,
   ].join(", "),
   sky: [
     glow("15% 25%", mix("--chart-1", 6), 45),

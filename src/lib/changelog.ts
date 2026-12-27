@@ -16,12 +16,13 @@ export const changelog: ChangelogEntry[] = [
     title: "Blueprint, Nebula and Magma",
     summary: "Three colour themes, and a wall to try them on.",
     changes: [
+      "A theme menu in the header that changes the colours of the whole site.",
       "Three named themes on the home page and in the preview of every component.",
       "A colour wall on the home page, where you can also try your own brand colour.",
       "Metric Card can be highlighted, and rows in Progress List can have their own colour.",
       "Menus for AI and Resources in the header, this changelog, and a wider page.",
     ],
-    components: ["theme-wall", "list-card", "world-map-card"],
+    components: ["theme-menu", "theme-wall", "list-card", "world-map-card"],
   },
   {
     date: "2026-12-26",
