@@ -82,8 +82,8 @@ export default function HomePage() {
               Components for AI products
             </AnnouncementBanner>
           }
-          title="The design system for SaaS and AI platforms"
-          description="Free, open-source React components and templates. One visual language, from your landing page to your dashboard."
+          title="Open source design system for SaaS and AI platforms"
+          description="Design in Figma, build with animated React components. Everything you need to take your product from first screen to launch."
           actions={
             <div className="flex w-full flex-col gap-6">
               <div className="flex flex-wrap gap-3">

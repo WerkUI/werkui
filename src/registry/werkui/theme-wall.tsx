@@ -207,9 +207,9 @@ export function ThemeWall({
       <div
         data-theme-wall={id}
         inert
-        className="@container mt-8 h-[42rem] overflow-hidden [mask-image:linear-gradient(#000_75%,transparent)] sm:mt-10 sm:h-[48rem]"
+        className="@container mt-8 h-[42rem] overflow-hidden rounded-2xl bg-background p-3 text-foreground transition-colors sm:p-4 [mask-image:linear-gradient(#000_75%,transparent)] sm:mt-10 sm:h-[48rem]"
       >
-        <div className="grid grid-cols-1 items-start gap-4 p-1 @2xl:grid-cols-2 @5xl:grid-cols-3 @7xl:grid-cols-4">{children}</div>
+        <div className="grid grid-cols-1 items-start gap-4 @2xl:grid-cols-2 @5xl:grid-cols-3 @7xl:grid-cols-4">{children}</div>
       </div>
     </div>
   );
