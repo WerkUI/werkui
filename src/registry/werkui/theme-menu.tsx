@@ -163,7 +163,7 @@ export function ThemeMenu({ schemes, storageKey = "color-scheme", label = "Theme
           <Menu.Positioner align="end" sideOffset={8} collisionPadding={16} className="z-50 outline-none">
             <Menu.Popup className="w-60 max-w-(--available-width) origin-(--transform-origin) rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg transition-[opacity,scale,translate] duration-200 ease-out outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:-translate-y-1 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none">
               {onModeChange ? (
-                <Menu.RadioGroup aria-label="Mode" value={mode} onValueChange={chooseMode} className="mb-1.5 grid grid-cols-2 gap-1 rounded-lg bg-muted p-1">
+                <Menu.RadioGroup aria-label="Mode" value={mode as ThemeMenuMode | undefined} onValueChange={chooseMode} className="mb-1.5 grid grid-cols-2 gap-1 rounded-lg bg-muted p-1">
                   {modes.map(({ id, name, Icon }) => (
                     <Menu.RadioItem
                       key={id}
