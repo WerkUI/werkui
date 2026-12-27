@@ -28,7 +28,7 @@ export function InsightCard({
 }: InsightCardProps) {
   return (
     <div
-      className={cn("flex min-w-0 flex-col justify-between gap-4 rounded-2xl bg-primary p-5 text-primary-foreground", className)}
+      className={cn("flex min-w-0 flex-col justify-between gap-4 rounded-2xl bg-primary bg-[image:var(--highlight-image,none)] p-5 text-primary-foreground", className)}
       {...props}
     >
       <div className="flex min-h-7 items-center justify-between gap-3">

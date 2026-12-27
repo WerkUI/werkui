@@ -18,6 +18,8 @@ import { SparklineCard } from "@/registry/werkui/sparkline-card";
 import { StatCard, StatCardGroup } from "@/registry/werkui/stat-card";
 import { ThemeWall, ThemeWallColumn } from "@/registry/werkui/theme-wall";
 
+const themes = colorSchemes.filter((s) => ["blueprint", "nebula", "magma", "black", "teal"].includes(s.id));
+
 const card = "rounded-xl border bg-card text-card-foreground shadow-sm";
 
 const runs = [
@@ -30,7 +32,7 @@ const tone = { Done: "success", Running: "warning", Failed: "destructive" } as c
 
 export default function ThemeWallDemo() {
   return (
-    <ThemeWall schemes={colorSchemes} custom>
+    <ThemeWall schemes={themes} custom>
       <ThemeWallColumn>
         <PromptInput
           defaultValue="Summarise this week's support tickets"
