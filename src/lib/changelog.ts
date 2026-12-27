@@ -20,7 +20,7 @@ export const changelog: ChangelogEntry[] = [
       "Three named themes on the home page and in the preview of every component.",
       "A colour wall on the home page, where you can also try your own brand colour.",
       "Metric Card can be highlighted, and rows in Progress List can have their own colour.",
-      "Menus for AI and Resources in the header, this changelog, and a wider page.",
+      "A shorter header menu with search, GitHub and the free Figma file as icons, this changelog, and a wider page.",
     ],
     components: ["theme-menu", "theme-wall", "list-card", "world-map-card"],
   },

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { cacheLife } from "next/cache";
 import {
   Blocks,
   BookOpen,
@@ -8,21 +7,16 @@ import {
   ChartLine,
   ChartNoAxesColumn,
   CircleHelp,
-  Cpu,
-  FileText,
   GalleryVerticalEnd,
   History,
   LayoutDashboard,
   LayoutTemplate,
   Lightbulb,
-  MessageSquareText,
   Palette,
   PenTool,
   Rocket,
-  Scale,
   Sparkles,
-  Star,
-  SwatchBook,
+  Tag,
   Terminal,
   Type,
 } from "lucide-react";
@@ -33,7 +27,7 @@ import { siteSchemes } from "@/lib/color-schemes";
 import { site } from "@/lib/site";
 import { templates } from "@/lib/templates";
 import { cn } from "@/lib/utils";
-import { AntigravityLogo, ClaudeLogo, CodexLogo, FigmaLogo } from "@/registry/werkui/brand-logos";
+import { AntigravityLogo, ClaudeLogo, CodexLogo, FigmaLogo, GitHubLogo } from "@/registry/werkui/brand-logos";
 import { GradientPanel } from "@/registry/werkui/gradient-panel";
 import { Navbar, type NavbarLink } from "@/registry/werkui/navbar";
 import { ThemeMenu } from "@/registry/werkui/theme-menu";
@@ -41,19 +35,6 @@ import { ClientLink } from "./client-link";
 import { SearchDialog } from "./search-dialog";
 import { TemplateShot } from "./template-shot";
 import { ThemeToggle } from "./theme-toggle";
-
-async function getStars(): Promise<number | null> {
-  "use cache";
-  cacheLife("hours");
-  try {
-    const res = await fetch(`https://api.github.com/repos/${site.githubRepo}`);
-    if (!res.ok) return null;
-    const data = (await res.json()) as { stargazers_count?: number };
-    return typeof data.stargazers_count === "number" ? data.stargazers_count : null;
-  } catch {
-    return null;
-  }
-}
 
 const latest = changelog[0];
 
@@ -63,19 +44,10 @@ const nav: NavbarLink[] = [
     items: [
       { label: "Sections", href: "/docs/components#group-Sections", description: "Heroes, pricing and FAQs", icon: <LayoutTemplate /> },
       { label: "Dashboard", href: "/docs/components#group-Dashboard", description: "Charts, tables and navigation", icon: <ChartNoAxesColumn /> },
+      { label: "AI", href: "/docs/components#group-AI", description: "Prompts, models and logos", icon: <Sparkles /> },
       { label: "Text and motion", href: "/docs/components#group-Text", description: "Headlines and numbers", icon: <Type /> },
+      { label: "Foundations", href: "/#foundations", description: "Colour, type, shape and icons", icon: <Palette /> },
       { label: "All components", href: "/docs/components", description: `Browse all ${components.length} with live previews`, icon: <Blocks /> },
-    ],
-  },
-  {
-    label: "AI",
-    items: [
-      { label: "Prompt input", href: "/docs/components/prompt-input", description: "The composer of an AI chat", icon: <MessageSquareText /> },
-      { label: "AI prompt hero", href: "/docs/components/ai-prompt-hero", description: "A hero visitors can try", icon: <Sparkles />, badge: "New" },
-      { label: "Model selector", href: "/docs/components/model-selector", description: "Switch models from a menu", icon: <Cpu /> },
-      { label: "All AI components", href: "/docs/components#group-AI", description: "Prompts, models and logos", icon: <Blocks /> },
-      { label: "Set up your agent", href: "/docs/agents", description: "MCP server and rules file", icon: <Bot /> },
-      { label: "llms.txt", href: "/llms.txt", description: "Every page, as plain text", icon: <FileText /> },
     ],
     featured: {
       eyebrow: "AI agents",
@@ -109,21 +81,14 @@ const nav: NavbarLink[] = [
     ],
   },
   {
-    label: "Docs",
-    items: [
-      { label: "Introduction", href: "/docs", description: "What WerkUI is", icon: <BookOpen /> },
-      { label: "Installation", href: "/docs/installation", description: "Next.js, Vite or Remix", icon: <Terminal /> },
-      { label: "AI agents", href: "/docs/agents", description: "Claude Code, Cursor and Codex", icon: <Bot /> },
-      { label: "Foundations", href: "/#foundations", description: "Colour, type, shape and icons", icon: <Palette /> },
-    ],
-  },
-  {
     label: "Resources",
     items: [
-      { label: "Changelog", href: "/docs/changelog", description: "What is new, by date", icon: <History />, badge: "New" },
-      { label: "Try your colour", href: "/#colors", description: "See WerkUI in your brand", icon: <SwatchBook /> },
-      { label: "Free Figma files", href: "/templates#figma", description: "Open and duplicate", icon: <PenTool /> },
-      { label: "Compare libraries", href: "/pricing#compare", description: "WerkUI next to four others", icon: <Scale /> },
+      { label: "Docs", href: "/docs", description: "What WerkUI is", icon: <BookOpen /> },
+      { label: "Pricing", href: "/pricing", description: "What is free, what comes later", icon: <Tag /> },
+      { label: "Installation", href: "/docs/installation", description: "Next.js, Vite or Remix", icon: <Terminal /> },
+      { label: "AI agents", href: "/docs/agents", description: "Claude Code, Cursor and Codex", icon: <Bot /> },
+      { label: "Changelog", href: "/docs/changelog", description: "What is new, by date", icon: <History /> },
+      { label: "Figma Community files", href: "/templates#figma", description: "Open and duplicate", icon: <PenTool /> },
       { label: "Questions", href: "/#faq", description: "License, setup and Figma", icon: <CircleHelp /> },
       { label: "Request a component", href: `${site.github}/issues`, description: "Open an issue on GitHub", icon: <Lightbulb /> },
     ],
@@ -139,11 +104,12 @@ const nav: NavbarLink[] = [
       ),
     },
   },
-  { label: "Pricing", href: "/pricing" },
 ];
 
-/** Below this the button says "GitHub" instead of a count. */
-const minStars = 25;
+const repoLinks = [
+  { name: "GitHub", label: "Open the GitHub repository", href: site.github, Logo: GitHubLogo },
+  { name: "Figma", label: "Open the free Figma file", href: site.figma, Logo: FigmaLogo },
+];
 
 const searchItems = [
   { title: "Introduction", description: "What WerkUI is and how to use it", href: "/docs" },
@@ -158,8 +124,7 @@ const searchItems = [
   ...components.map((c) => ({ title: c.title, description: c.description, href: `/docs/components/${c.slug}` })),
 ];
 
-export async function SiteHeader() {
-  const stars = await getStars();
+export function SiteHeader() {
   return (
     <Navbar
       className="z-50 border-border bg-background/80 backdrop-blur"
@@ -173,17 +138,20 @@ export async function SiteHeader() {
       }
       actions={
         <>
-          <a
-            href={site.figma}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Open the free Figma file"
-            title="Open the free Figma file"
-            className={cn(buttonVariants({ variant: "outline" }), "h-9 gap-2 rounded-full bg-card px-3 font-semibold")}
-          >
-            <FigmaLogo className="size-4" />
-            <span className="lg:hidden min-[90rem]:inline">Figma</span>
-          </a>
+          {/* Phones have no room for these icons in the bar, so they are buttons in the menu. */}
+          {repoLinks.map(({ name, label, href, Logo }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={label}
+              className={cn(buttonVariants({ variant: "outline" }), "h-9 gap-2 rounded-full bg-card font-semibold sm:hidden")}
+            >
+              <Logo className="size-4" />
+              {name}
+            </a>
+          ))}
           <Link href="/docs/installation" className={cn(buttonVariants(), "h-9 rounded-full px-4 font-semibold")}>
             Get started
           </Link>
@@ -192,20 +160,20 @@ export async function SiteHeader() {
       tools={
         <>
           <SearchDialog items={searchItems} />
-          <a
-            href={site.github}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub repository"
-            className="flex h-9 items-center gap-1.5 rounded-[10px] lg:max-xl:hidden border px-2.5 max-[22rem]:hidden text-sm text-muted-foreground transition-colors hover:text-foreground sm:px-3"
-          >
-            <Star className="size-3.5" />
-            <span className="hidden sm:inline">{stars === null || stars < minStars ? "GitHub" : stars.toLocaleString("en")}</span>
-          </a>
-          <ThemeMenu
-            schemes={siteSchemes}
-            className="px-2 [&_[data-slot=name]]:hidden min-[90rem]:px-2.5 min-[90rem]:[&_[data-slot=name]]:inline [&_svg]:max-sm:hidden"
-          />
+          {repoLinks.map(({ name, label, href, Logo }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={label}
+              title={label}
+              className="hidden size-9 place-items-center rounded-[10px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:grid"
+            >
+              <Logo className="size-4" />
+            </a>
+          ))}
+          <ThemeMenu schemes={siteSchemes} className="px-2 [&_[data-slot=name]]:hidden [&_svg]:max-sm:hidden" />
           <ThemeToggle />
         </>
       }

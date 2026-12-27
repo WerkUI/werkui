@@ -850,13 +850,13 @@ export const components: RegistryComponent[] = [
   {
     slug: "brand-logos",
     title: "Brand Logos",
-    description: "Logos of Claude, Codex, Antigravity, Grok and Figma in their own colours, for buttons and lists that link to them.",
+    description: "Logos of Claude, Codex, Antigravity, Grok, Figma and GitHub in their own colours, for buttons and lists that link to them.",
     category: "AI",
     file: f("brand-logos"),
     Demo: BrandLogosDemo,
     isNew: true,
     props: [
-      { name: "ClaudeLogo / CodexLogo / AntigravityLogo / GrokLogo / FigmaLogo", type: "component", description: "An svg that is as large as the text around it. Set another size with a class such as size-8." },
+      { name: "ClaudeLogo / CodexLogo / AntigravityLogo / GrokLogo / FigmaLogo / GitHubLogo", type: "component", description: "An svg that is as large as the text around it. Set another size with a class such as size-8." },
     ],
   },
   {
