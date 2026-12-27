@@ -49,7 +49,7 @@ export const compareRows: CompareRow[] = [
   },
   {
     feature: "Figma library",
-    werkui: no("Not public yet"),
+    werkui: yes("Free file, full library later"),
     untitled: yes("Free and PRO"),
     heroui: yes("Free and Pro"),
     magic: no("Not listed"),

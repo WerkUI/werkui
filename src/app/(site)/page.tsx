@@ -32,16 +32,17 @@ import { TiltedShowcase } from "@/registry/werkui/tilted-showcase";
 import { WordRotate } from "@/registry/werkui/word-rotate";
 
 const shot = (slug: string) => (
-  <div key={slug} className="h-72 overflow-hidden">
+  // Short dashboards end where the picture ends, so the card has no empty strip.
+  <div key={slug} className="max-h-72 overflow-hidden">
     <TemplateShot slug={slug} title="" sizes="480px" className="w-full" />
   </div>
 );
-const demo = (slug: string) => <ScaledDemo key={slug} slug={slug} className="h-52 bg-muted/30" />;
+const demo = (slug: string, height = "h-52") => <ScaledDemo key={slug} slug={slug} className={`${height} bg-muted/30`} />;
 
 // Dealt into three columns in this order, so each column alternates whole pages and single components.
 const showcase = [
   shot("saas-landing"),
-  demo("prompt-input"),
+  demo("prompt-input", "h-52 lg:h-40"),
   shot("admin-dashboard"),
   demo("pricing-cards"),
   shot("agency-landing"),
@@ -57,13 +58,13 @@ const showcase = [
 const tools = ["React", "Next.js", "Tailwind CSS", "TypeScript", "Motion", "shadcn CLI", "Vite"];
 
 const faqs = [
-  { question: "What is in the WerkUI design system?", answer: "Theme tokens for colour, type and radius, React components for landing pages and dashboards, and templates built only from those components. A Figma library with the same parts is in the works." },
+  { question: "What is in the WerkUI design system?", answer: "Theme tokens for colour, type and radius, React components for landing pages and dashboards, and templates built only from those components. A free Figma file has the first of the same components." },
   { question: "Is WerkUI free?", answer: "Yes. Every component here is free and MIT licensed, for personal and commercial projects. Paid templates come later, built from these same components." },
   { question: "Do I need shadcn/ui?", answer: "You need the shadcn CLI to install with one command, and the cn helper it creates. You can also copy any file by hand: see the Manual tab on each component." },
   { question: "Does it work outside Next.js?", answer: "The components are plain React with Tailwind CSS v4. They work in Next.js, Vite and Remix. A few use the use client directive, which other frameworks ignore." },
   { question: "Can my AI agent use it?", answer: "Yes. Claude Code, Cursor, Codex and other agents can search and install WerkUI through the shadcn MCP server, or read the component list at werkui.com/llms.txt." },
   { question: "Will it match my brand?", answer: "Components only use theme tokens such as primary, card and muted-foreground, so they pick up your colours and your dark mode automatically." },
-  { question: "Is there a Figma file?", answer: "The WerkUI library itself is still being built, with the same components, variables and light and dark modes. Until then there are four free Figma files on the Templates page." },
+  { question: "Is there a Figma file?", answer: "Yes. The Figma button in the menu opens the free WerkUI file, with components, variables and light and dark modes. The full library is still being built. There are also four older Figma files on the Templates page." },
 ];
 
 export default function HomePage() {
@@ -93,9 +94,6 @@ export default function HomePage() {
                 <Link href="/templates" className={outlineButton}>
                   See templates
                 </Link>
-              </div>
-              <div className="w-full max-w-lg">
-                <InstallCommand command={installCommand("stat-card")} />
               </div>
               <p className="text-sm text-muted-foreground">
                 From the designer of free Figma files with{" "}
