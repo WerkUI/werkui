@@ -49,6 +49,7 @@ import AiPromptHeroDemo from "@/registry/werkui/examples/ai-prompt-hero-demo";
 import BrandLogosDemo from "@/registry/werkui/examples/brand-logos-demo";
 import OpenInAiDemo from "@/registry/werkui/examples/open-in-ai-demo";
 import PreviewFrameDemo from "@/registry/werkui/examples/preview-frame-demo";
+import ThemeWallDemo from "@/registry/werkui/examples/theme-wall-demo";
 import InsightCardDemo from "@/registry/werkui/examples/insight-card-demo";
 
 export type PropDoc = { name: string; type: string; default?: string; description: string };
@@ -870,6 +871,26 @@ export const components: RegistryComponent[] = [
       { name: "onSchemeChange", type: "(id: string) => void", description: "Called with the id of the chosen scheme." },
       { name: "dark", type: "boolean", default: "false", description: "Whether the page is dark. The toolbar can change it." },
       { name: "minHeight", type: "number", default: "352", description: "Shortest the page gets, in pixels." },
+    ],
+  },
+  {
+    slug: "theme-wall",
+    title: "Theme Wall",
+    description: "A wall of your components with colour buttons above it. One click changes the theme tokens, the new colour opens in a circle, and every component follows. Visitors can also try their own brand colour.",
+    category: "Sections",
+    file: f("theme-wall"),
+    Demo: ThemeWallDemo,
+    dependencies: ["lucide-react"],
+    isNew: true,
+    props: [
+      { name: "schemes", type: "{ id, name, palette, light, dark }[]", description: "Colours to choose from. light and dark hold the theme tokens to change, e.g. --primary. Leave both empty for your own theme. palette is the strip on the button." },
+      { name: "defaultScheme", type: "string", description: "Id of the colour shown first. Defaults to the first scheme." },
+      { name: "custom", type: "boolean", default: "false", description: "Adds a colour picker that builds a full scheme from one colour." },
+      { name: "customLabel", type: "string", default: '"Your colour"', description: "Text on the colour picker." },
+      { name: "label", type: "string", default: '"Colour"', description: "Accessible name of the colour buttons." },
+      { name: "children", type: "ReactNode", description: "The columns. They show your components as a picture, so visitors cannot focus or click them." },
+      { name: "ThemeWallColumn", type: "component", description: "One column. The wall shows one to four next to each other, depending on its width." },
+      { name: "schemeFromColor", type: "(hex: string) => { palette, light, dark }", description: "Builds a scheme from a #rrggbb colour, with readable text on it." },
     ],
   },
 ];

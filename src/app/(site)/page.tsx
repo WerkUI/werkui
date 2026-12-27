@@ -20,6 +20,7 @@ import GaugeChartCardDemo from "@/registry/werkui/examples/gauge-chart-card-demo
 import PromptInputDemo from "@/registry/werkui/examples/prompt-input-demo";
 import ShimmerButtonDemo from "@/registry/werkui/examples/shimmer-button-demo";
 import SpotlightCarouselDemo from "@/registry/werkui/examples/spotlight-carousel-demo";
+import ThemeWallDemo from "@/registry/werkui/examples/theme-wall-demo";
 import { FaqAccordion } from "@/registry/werkui/faq-accordion";
 import { FeatureSteps } from "@/registry/werkui/feature-steps";
 import { GradientPanel } from "@/registry/werkui/gradient-panel";
@@ -157,6 +158,18 @@ export default function HomePage() {
           />
           <div className="mt-12 sm:mt-16">
             <FoundationGridDemo />
+          </div>
+        </div>
+      </section>
+
+      <section id="colors" className="scroll-mt-16 border-b bg-muted/60 dark:bg-background">
+        <div className="mx-auto max-w-[90rem] px-4 pt-24 sm:px-6 sm:pt-32">
+          <SectionHeader
+            title="See WerkUI in your colour"
+            description="Pick a colour, or bring your own. Every component below follows, in light and in dark."
+          />
+          <div className="mt-12 sm:mt-16">
+            <ThemeWallDemo />
           </div>
         </div>
       </section>
