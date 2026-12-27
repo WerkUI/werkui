@@ -77,7 +77,7 @@ const faqs = [
 export default function PricingPage() {
   return (
     <>
-      <section className="mx-auto max-w-6xl px-4 pb-24 pt-16 sm:px-6 sm:pb-32 sm:pt-24">
+      <section className="mx-auto max-w-(--page-width) px-4 pb-24 pt-16 sm:px-6 sm:pb-32 sm:pt-24">
         <SectionHeader
           as="h1"
           title="Free to build with today"
@@ -87,7 +87,7 @@ export default function PricingPage() {
       </section>
 
       <section className="border-y bg-muted/60 dark:bg-background">
-        <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+        <div className="mx-auto max-w-(--page-width) px-4 py-24 sm:px-6 sm:py-32">
           <SectionHeader
             title="Landing page, dashboard and AI in one free library"
             description="None of the libraries compared below covers all three for free. In WerkUI all three share the same tokens, so they look like one product."
@@ -122,7 +122,7 @@ export default function PricingPage() {
       </section>
 
       <section id="compare" className="scroll-mt-16">
-        <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+        <div className="mx-auto max-w-(--page-width) px-4 py-24 sm:px-6 sm:py-32">
           <SectionHeader
             title="How WerkUI compares"
             description="Including the places where the others are ahead of us."
@@ -146,7 +146,7 @@ export default function PricingPage() {
       </section>
 
       <section className="border-t">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 sm:py-32 lg:grid-cols-[1fr_2fr]">
+        <div className="mx-auto grid max-w-(--page-width) gap-12 px-6 py-24 sm:py-32 lg:grid-cols-[1fr_2fr]">
           <SectionHeader
             align="left"
             title="Pricing questions"

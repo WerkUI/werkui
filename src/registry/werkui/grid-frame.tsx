@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-const frame = "relative mx-auto w-[calc(100%-2rem)] max-w-6xl border-x";
+const frame = "relative mx-auto w-[calc(100%-2rem)] max-w-[var(--page-width,72rem)] border-x";
 
 /** The small square handles that sit on the corners where frame lines cross. */
 function Handles() {

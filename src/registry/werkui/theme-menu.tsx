@@ -1,0 +1,167 @@
+"use client";
+
+import * as React from "react";
+import { Menu } from "@base-ui/react/menu";
+import { Check, ChevronDown } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export type ThemeMenuScheme = {
+  id: string;
+  name: string;
+  /** Main colour, any CSS colour. */
+  color: string;
+  /** Colours of the strip in the menu, from light to strong. */
+  palette?: string[];
+  /** Theme tokens to change in light, e.g. { "--primary": "…" }. Leave empty for the theme in your globals.css. */
+  light?: Record<string, string>;
+  /** The same tokens in dark. */
+  dark?: Record<string, string>;
+};
+
+export interface ThemeMenuProps extends Omit<React.ComponentProps<typeof Menu.Trigger>, "children" | "className"> {
+  /** Themes to choose from. The first one is active until the visitor picks another. */
+  schemes: ThemeMenuScheme[];
+  /** Key in localStorage that keeps the choice. */
+  storageKey?: string;
+  /** Accessible name of the button and the menu. */
+  label?: string;
+  className?: string;
+}
+
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributeFilter: ["data-scheme"] });
+  return () => observer.disconnect();
+}
+
+/** Id of the chosen theme, for parts that need more than colours, such as screenshots. Empty until the visitor picks one. */
+export function useScheme() {
+  return React.useSyncExternalStore(
+    subscribe,
+    () => document.documentElement.dataset.scheme ?? "",
+    () => "",
+  );
+}
+
+const rule = (selector: string, tokens: Record<string, string> = {}) => {
+  const values = Object.entries(tokens).map(([name, value]) => `${name}:${value}`);
+  return values.length > 0 ? `${selector}{${values.join(";")}}` : "";
+};
+
+const revealCss =
+  "html[data-theme-reveal]::view-transition{pointer-events:none}html[data-theme-reveal]::view-transition-old(root),html[data-theme-reveal]::view-transition-new(root){animation:none;mix-blend-mode:normal}";
+
+/** Opens the new colours in a circle from the element. Without view transitions they just change. */
+function reveal(from: Element | null, update: () => void) {
+  const root = document.documentElement;
+  if (!from || !document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    update();
+    return;
+  }
+  const box = from.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  const run = String(performance.now());
+  root.dataset.themeReveal = run;
+  const transition = document.startViewTransition(update);
+  transition.ready
+    .then(() =>
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 700, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "both", pseudoElement: "::view-transition-new(root)" },
+      ),
+    )
+    // A faster second choice skips the first reveal.
+    .catch(() => {});
+  transition.finished.finally(() => {
+    if (root.dataset.themeReveal === run) delete root.dataset.themeReveal;
+  });
+}
+
+/** The line around it keeps a black colour visible in dark. */
+const Dot = ({ color }: { color: string }) => (
+  <span aria-hidden className="size-4 shrink-0 rounded-full dark:ring-1 dark:ring-foreground/25" style={{ background: color }} />
+);
+
+/**
+ * A button that changes the theme of the whole site. It writes the theme tokens as CSS, sets data-scheme on the
+ * html element, remembers the choice and restores it before the first paint. Works next to a light and dark toggle.
+ */
+export function ThemeMenu({ schemes, storageKey = "color-scheme", label = "Theme", className, ...props }: ThemeMenuProps) {
+  const trigger = React.useRef<HTMLButtonElement>(null);
+  const picked = useScheme();
+  const current = schemes.find((s) => s.id === picked) ?? schemes[0];
+  if (!current) return null;
+
+  const css = schemes
+    .map((s, i) => {
+      const light = [`:root[data-scheme="${s.id}"]`, ...(i === 0 ? [":root:not([data-scheme])"] : [])].join();
+      const dark = [`.dark[data-scheme="${s.id}"]`, ...(i === 0 ? [".dark:not([data-scheme])"] : [])].join();
+      return rule(light, s.light) + rule(dark, s.dark);
+    })
+    .join("");
+  const restore = `try{const s=localStorage.getItem(${JSON.stringify(storageKey)});if(${JSON.stringify(schemes.map((s) => s.id))}.includes(s))document.documentElement.dataset.scheme=s}catch{}`;
+
+  const choose = (id: string) =>
+    reveal(trigger.current, () => {
+      document.documentElement.dataset.scheme = id;
+      try {
+        localStorage.setItem(storageKey, id);
+      } catch {
+        // Storage can be blocked. The choice then lasts until the page is closed.
+      }
+    });
+
+  return (
+    <>
+      <style dangerouslySetInnerHTML={{ __html: css + revealCss }} />
+      <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: restore }} />
+      <Menu.Root modal={false}>
+        <Menu.Trigger
+          ref={trigger}
+          aria-label={`${label}: ${current.name}`}
+          className={cn(
+            "group inline-flex h-9 cursor-pointer items-center gap-2 rounded-[10px] border bg-card px-2.5 text-sm font-medium transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none data-popup-open:bg-muted",
+            className,
+          )}
+          {...props}
+        >
+          <Dot color={current.color} />
+          <span data-slot="name">{current.name}</span>
+          <ChevronDown
+            className="size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 group-data-popup-open:rotate-180 motion-reduce:transition-none"
+            aria-hidden
+          />
+        </Menu.Trigger>
+        <Menu.Portal>
+          <Menu.Positioner align="end" sideOffset={8} collisionPadding={16} className="z-50 outline-none">
+            <Menu.Popup className="w-60 max-w-(--available-width) origin-(--transform-origin) rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg transition-[opacity,scale,translate] duration-200 ease-out outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:-translate-y-1 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none">
+              <Menu.RadioGroup aria-label={label} value={current.id} onValueChange={choose} className="flex flex-col gap-0.5">
+                {schemes.map((s) => (
+                  <Menu.RadioItem
+                    key={s.id}
+                    value={s.id}
+                    closeOnClick
+                    className="group/item flex h-10 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-sm font-medium text-muted-foreground outline-none select-none data-checked:text-foreground data-highlighted:bg-muted data-highlighted:text-foreground"
+                  >
+                    <Dot color={s.color} />
+                    <span className="min-w-0 flex-1 truncate">{s.name}</span>
+                    {s.palette ? (
+                      <span aria-hidden className="flex h-4 w-16 shrink-0 overflow-hidden rounded-sm ring-1 ring-foreground/10">
+                        {s.palette.map((color, i) => (
+                          <span key={i} className="flex-1" style={{ background: color }} />
+                        ))}
+                      </span>
+                    ) : null}
+                    <Check aria-hidden className="size-4 shrink-0 text-primary-text opacity-0 group-data-checked/item:opacity-100" />
+                  </Menu.RadioItem>
+                ))}
+              </Menu.RadioGroup>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.Root>
+    </>
+  );
+}

@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/docs",
     "/docs/installation",
     "/docs/agents",
+    "/docs/changelog",
     "/docs/components",
     ...components.map((c) => `/docs/components/${c.slug}`),
   ].map((path) => ({ url: `${site.url}${path}` }));

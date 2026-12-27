@@ -1,12 +1,18 @@
+"use client";
+
 import Image from "next/image";
+import { siteSchemes } from "@/lib/color-schemes";
 import { cn } from "@/lib/utils";
+import { useScheme } from "@/registry/werkui/theme-menu";
 
 /** Screenshot of a template in the visitor's theme. Files are made by scripts/template-shots.mjs. */
 export function TemplateShot({ slug, title, sizes, className }: { slug: string; title: string; sizes: string; className?: string }) {
+  const scheme = useScheme();
+  const suffix = siteSchemes.slice(1).some((s) => s.id === scheme) ? `-${scheme}` : "";
   return (["light", "dark"] as const).map((theme) => (
     <Image
       key={theme}
-      src={`/templates/${slug}-${theme}.webp`}
+      src={`/templates/${slug}${suffix}-${theme}.webp`}
       alt={`${title} template`}
       width={1280}
       height={2400}

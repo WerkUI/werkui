@@ -180,6 +180,7 @@ export const colorSchemes: ColorScheme[] = [
       "--sidebar-border": "#eae5da",
       "--sidebar-ring": "#ff7d47",
       "--highlight-image": magmaGlow,
+      "--gradient-shade": "white",
     },
     dark: {
       "--background": "#231e1b",
@@ -214,6 +215,7 @@ export const colorSchemes: ColorScheme[] = [
       "--sidebar-border": "#38312c",
       "--sidebar-ring": "#ff7d47",
       "--highlight-image": magmaGlow,
+      "--gradient-shade": "white",
     },
   },
   {
@@ -222,7 +224,7 @@ export const colorSchemes: ColorScheme[] = [
     color: "oklch(0.2 0.01 265)",
     palette: palette(265, 0.006, "oklch(0.2 0.01 265)"),
     light: tokens({ primary: "oklch(0.2 0.01 265)", onPrimary: white, text: "oklch(0.2 0.01 265)", accent: "oklch(0.94 0.004 265)", onAccent: "oklch(0.2 0.01 265)", ring: "oklch(0.2 0.01 265 / 40%)" }),
-    dark: tokens({ primary: "oklch(0.95 0 0)", onPrimary: "oklch(0.18 0.01 265)", text: "oklch(0.95 0 0)", accent: "oklch(0.3 0.01 265)", onAccent: "oklch(0.97 0 0)", ring: "oklch(0.95 0 0 / 40%)" }),
+    dark: { ...tokens({ primary: "oklch(0.95 0 0)", onPrimary: "oklch(0.18 0.01 265)", text: "oklch(0.95 0 0)", accent: "oklch(0.3 0.01 265)", onAccent: "oklch(0.97 0 0)", ring: "oklch(0.95 0 0 / 40%)" }), "--gradient-shade": "white" },
   },
   {
     id: "teal",
@@ -249,6 +251,88 @@ export const colorSchemes: ColorScheme[] = [
     dark: tokens({ primary: "oklch(0.53 0.22 280)", onPrimary: white, text: "oklch(0.77 0.12 280)", accent: "oklch(0.29 0.072 280)", onAccent: "oklch(0.92 0.05 280)", ring: "oklch(0.66 0.192 280 / 50%)" }),
   },
 ];
+
+/** Every token a scheme can change, as set in globals.css. */
+const brand = {
+  light: {
+    "--background": "oklch(0.978 0.004 258)",
+    "--foreground": "oklch(0.16 0.01 265)",
+    "--card": "oklch(1 0 0)",
+    "--card-foreground": "oklch(0.16 0.01 265)",
+    "--popover": "oklch(1 0 0)",
+    "--popover-foreground": "oklch(0.16 0.01 265)",
+    "--primary": "oklch(0.55 0.23 264)",
+    "--primary-foreground": "oklch(0.99 0 0)",
+    "--primary-text": "oklch(0.55 0.23 264)",
+    "--secondary": "oklch(0.965 0.005 265)",
+    "--secondary-foreground": "oklch(0.2 0.01 265)",
+    "--muted": "oklch(0.965 0.005 265)",
+    "--muted-foreground": "oklch(0.5 0.015 265)",
+    "--accent": "oklch(0.955 0.02 264)",
+    "--accent-foreground": "oklch(0.45 0.2 264)",
+    "--border": "oklch(0.91 0.006 262)",
+    "--input": "oklch(0.91 0.006 262)",
+    "--ring": "oklch(0.55 0.23 264 / 50%)",
+    "--chart-1": "oklch(0.55 0.23 264)",
+    "--chart-2": "oklch(0.79 0.16 75)",
+    "--chart-3": "oklch(0.65 0.27 330)",
+    "--chart-4": "oklch(0.65 0.18 290)",
+    "--chart-5": "oklch(0.7 0.15 160)",
+    "--sidebar": "oklch(0.985 0 0)",
+    "--sidebar-foreground": "oklch(0.16 0.01 265)",
+    "--sidebar-primary": "oklch(0.55 0.23 264)",
+    "--sidebar-primary-foreground": "oklch(0.99 0 0)",
+    "--sidebar-accent": "oklch(0.955 0.02 264)",
+    "--sidebar-accent-foreground": "oklch(0.45 0.2 264)",
+    "--sidebar-border": "oklch(0.92 0.005 265)",
+    "--sidebar-ring": "oklch(0.55 0.23 264 / 50%)",
+    "--highlight-image": "none",
+    "--gradient-shade": "black",
+  },
+  dark: {
+    "--background": "oklch(0.135 0.016 268)",
+    "--foreground": "oklch(0.97 0 0)",
+    "--card": "oklch(0.18 0.018 268)",
+    "--card-foreground": "oklch(0.97 0 0)",
+    "--popover": "oklch(0.18 0.018 268)",
+    "--popover-foreground": "oklch(0.97 0 0)",
+    "--primary": "#2760f5",
+    "--primary-foreground": "oklch(0.99 0 0)",
+    "--primary-text": "#7ca3f5",
+    "--secondary": "oklch(0.24 0.015 265)",
+    "--secondary-foreground": "oklch(0.97 0 0)",
+    "--muted": "oklch(0.24 0.015 265)",
+    "--muted-foreground": "oklch(0.72 0.015 265)",
+    "--accent": "oklch(0.28 0.05 264)",
+    "--accent-foreground": "oklch(0.9 0.05 264)",
+    "--border": "oklch(1 0 0 / 10%)",
+    "--input": "oklch(1 0 0 / 15%)",
+    "--ring": "oklch(0.65 0.2 264 / 50%)",
+    "--chart-1": "oklch(0.65 0.2 264)",
+    "--chart-2": "oklch(0.8 0.16 75)",
+    "--chart-3": "oklch(0.7 0.25 330)",
+    "--chart-4": "oklch(0.7 0.16 290)",
+    "--chart-5": "oklch(0.75 0.15 160)",
+    "--sidebar": "oklch(0.18 0.012 265)",
+    "--sidebar-foreground": "oklch(0.97 0 0)",
+    "--sidebar-primary": "#2760f5",
+    "--sidebar-primary-foreground": "oklch(0.99 0 0)",
+    "--sidebar-accent": "oklch(0.28 0.05 264)",
+    "--sidebar-accent-foreground": "oklch(0.97 0 0)",
+    "--sidebar-border": "oklch(1 0 0 / 10%)",
+    "--sidebar-ring": "oklch(0.65 0.2 264 / 50%)",
+    "--highlight-image": "none",
+    "--gradient-shade": "black",
+  },
+};
+
+/** The schemes with all their tokens, for a part of a page that must not take over the theme of the site around it. */
+export const fullSchemes: ColorScheme[] = colorSchemes.map((s) => ({ ...s, light: { ...brand.light, ...s.light }, dark: { ...brand.dark, ...s.dark } }));
+
+/** Themes in the header menu. The first is the site as designed, with the tokens of globals.css. The others need screenshots: npm run templates:shots. */
+export const siteSchemes: ColorScheme[] = ["blueprint", "nebula", "magma", "black", "teal"]
+  .flatMap((id) => colorSchemes.filter((s) => s.id === id))
+  .map((s, i) => (i === 0 ? { ...s, light: {}, dark: {} } : s));
 
 const block = (selector: string, values: Tokens) =>
   `${selector} {\n${Object.entries(values).map(([name, value]) => `  ${name}: ${value};`).join("\n")}\n}`;

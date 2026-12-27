@@ -10,5 +10,5 @@ export const outlineButton = cn(
 export const lightButton = cn(primaryButton, "bg-primary-foreground text-primary hover:bg-primary-foreground/90");
 export const glassButton = cn(
   primaryButton,
-  "border-primary-foreground/40 bg-black/25 hover:bg-black/35",
+  "border-primary-foreground/40 bg-[color-mix(in_oklab,var(--gradient-shade,black)_25%,transparent)] hover:bg-[color-mix(in_oklab,var(--gradient-shade,black)_35%,transparent)]",
 );

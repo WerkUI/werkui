@@ -9,6 +9,7 @@ import { site } from "@/lib/site";
 import { FigmaLogo } from "@/registry/werkui/brand-logos";
 import { OpenInAi } from "@/registry/werkui/open-in-ai";
 import { PreviewFrame, previewDevices } from "@/registry/werkui/preview-frame";
+import { useScheme } from "@/registry/werkui/theme-menu";
 
 const fluidDevices = previewDevices.map((d, i) => (i === 0 ? { ...d, width: undefined } : d));
 
@@ -32,7 +33,10 @@ export function ComponentViewer({
   source: string;
 }) {
   const { resolvedTheme } = useTheme();
-  const [scheme, setScheme] = useState(colorSchemes[0].id);
+  const [picked, setScheme] = useState<string>();
+  // The preview follows the theme of the site until another one is picked in its toolbar.
+  const siteScheme = useScheme();
+  const scheme = picked ?? (siteScheme || colorSchemes[0].id);
 
   return (
     <Tabs defaultValue="preview" className="w-full">

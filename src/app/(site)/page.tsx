@@ -76,7 +76,7 @@ export default function HomePage() {
       <div className="overflow-hidden border-b">
         <HeroSection
           layout="split"
-          className="max-w-6xl"
+          className="max-w-(--page-width)"
           announcement={
             <AnnouncementBanner href="/docs/components#group-AI" badge="New">
               Components for AI products
@@ -108,12 +108,12 @@ export default function HomePage() {
           }
           media={
             // Runs past the page column to the right edge of the window.
-            <TiltedShowcase items={showcase} className="h-[26rem] sm:h-[34rem] lg:h-[48rem] lg:w-[calc(100%+max(0px,(100vw-72rem)/2)+1.5rem)]" />
+            <TiltedShowcase items={showcase} className="h-[26rem] sm:h-[34rem] lg:h-[48rem] lg:w-[calc(100%+max(0px,(100vw-var(--page-width))/2)+1.5rem)]" />
           }
         />
       </div>
 
-      <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+      <section className="mx-auto max-w-(--page-width) px-6 py-24 sm:py-32">
         <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">
           One design system for any{" "}
           <WordRotate className="text-primary-text" words={["SaaS site.", "AI platform.", "dashboard.", "startup.", "portfolio."]} />
@@ -142,7 +142,7 @@ export default function HomePage() {
       </section>
 
       <section className="border-t bg-muted/60 dark:bg-background">
-        <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32">
+        <div className="mx-auto max-w-(--page-width) px-4 py-24 sm:px-6 sm:py-32">
           <SectionHeader title="From tokens to a finished page" description="Four steps, and every one of them leaves you with code you own." />
           <div className="mt-12 sm:mt-16">
             <ConnectedCardsDemo />
@@ -151,7 +151,7 @@ export default function HomePage() {
       </section>
 
       <section id="foundations" className="scroll-mt-16 border-y">
-        <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+        <div className="mx-auto max-w-(--page-width) px-4 py-24 sm:px-6 sm:py-32">
           <SectionHeader
             title="Change one token. Every page follows."
             description="These are the foundations this site runs on, drawn from the live theme. Switch to dark mode and they change with it."
@@ -163,7 +163,7 @@ export default function HomePage() {
       </section>
 
       <section id="colors" className="scroll-mt-16 border-b bg-muted/60 dark:bg-background">
-        <div className="mx-auto max-w-[90rem] px-4 pt-24 sm:px-6 sm:pt-32">
+        <div className="mx-auto max-w-(--page-width) px-4 pt-24 sm:px-6 sm:pt-32">
           <SectionHeader
             title="See WerkUI in your colour"
             description="Pick a colour, or bring your own. Every component below follows, in light and in dark."
@@ -174,7 +174,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+      <section className="mx-auto max-w-(--page-width) px-6 py-24 sm:py-32">
         <SectionHeader
           title="Components for the whole product"
           description="From the hero to the data table, every component follows the same tokens. Each one has a live preview, the code and a one-line install."
@@ -202,7 +202,7 @@ export default function HomePage() {
       </section>
 
       <section id="ai" className="scroll-mt-16 border-t">
-        <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+        <div className="mx-auto max-w-(--page-width) px-4 py-24 sm:px-6 sm:py-32">
           <SectionHeader
             title="Start your AI product here"
             description="A prompt box, a model selector and prompt suggestions that work together. This one is live: type, pick a model or tap a suggestion."
@@ -224,7 +224,7 @@ export default function HomePage() {
           description="Landing pages and dashboards made only from WerkUI components, so any two of them fit together."
           className="[&_p]:text-primary-foreground/90"
         />
-        <div className="mx-auto mt-12 max-w-7xl text-foreground sm:mt-16">
+        <div className="mx-auto mt-12 max-w-(--page-width) text-foreground sm:mt-16">
           <SpotlightCarouselDemo />
         </div>
         <div className="mt-8 flex justify-center text-foreground">
@@ -235,7 +235,7 @@ export default function HomePage() {
       </GradientPanel>
 
       <section className="border-y bg-card">
-        <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+        <div className="mx-auto max-w-(--page-width) px-6 py-24 sm:py-32">
           <SectionHeader
             align="left"
             title="Built to be owned, not installed"
@@ -308,7 +308,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-12 px-6 py-24 sm:py-32 lg:grid-cols-[1fr_2fr]">
+      <section id="faq" className="mx-auto grid max-w-(--page-width) scroll-mt-16 gap-12 px-6 py-24 sm:py-32 lg:grid-cols-[1fr_2fr]">
         <SectionHeader align="left" title="Frequently asked questions" description="Everything you need to know about WerkUI." />
         <FaqAccordion items={faqs} defaultOpen={0} />
       </section>

@@ -49,6 +49,7 @@ import AiPromptHeroDemo from "@/registry/werkui/examples/ai-prompt-hero-demo";
 import BrandLogosDemo from "@/registry/werkui/examples/brand-logos-demo";
 import OpenInAiDemo from "@/registry/werkui/examples/open-in-ai-demo";
 import PreviewFrameDemo from "@/registry/werkui/examples/preview-frame-demo";
+import ThemeMenuDemo from "@/registry/werkui/examples/theme-menu-demo";
 import ThemeWallDemo from "@/registry/werkui/examples/theme-wall-demo";
 import InsightCardDemo from "@/registry/werkui/examples/insight-card-demo";
 import ListCardDemo from "@/registry/werkui/examples/list-card-demo";
@@ -279,15 +280,16 @@ export const components: RegistryComponent[] = [
   {
     slug: "navbar",
     title: "Navbar",
-    description: "A sticky navigation bar with dropdown menus, a blurred background on scroll and an accessible mobile menu.",
+    description: "A sticky navigation bar with dropdown menus, a featured card, a blurred background on scroll and an accessible mobile menu.",
     category: "Sections",
     file: f("navbar"),
     Demo: NavbarDemo,
     dependencies: ["lucide-react"],
     props: [
       { name: "logo", type: "ReactNode", description: "Logo or brand, usually a link to the home page." },
-      { name: "links", type: "{ label: string; href?: string; items?: NavbarItem[] }[]", description: "Navigation links. A link with items opens a menu. Each item has a label, href, description and icon." },
+      { name: "links", type: "{ label: string; href?: string; items?: NavbarItem[]; featured?: NavbarFeatured }[]", description: "Navigation links. A link with items opens a menu. Each item has a label, href, description, icon and badge. featured adds a card with a picture beside the items." },
       { name: "actions", type: "ReactNode", description: "Buttons shown on the right." },
+      { name: "--page-width", type: "CSS variable", default: "72rem", description: "Widest the content gets. Set it on a parent to share one width between Navbar, Footer and Grid Frame." },
       { name: "tools", type: "ReactNode", description: "Small controls that stay visible on phones next to the menu button, for example search." },
       { name: "linkAs", type: "ElementType", default: '"a"', description: "Element used for the links, for example Link from next/link. From a server component, pass a client component." },
     ],
@@ -544,6 +546,7 @@ export const components: RegistryComponent[] = [
     isNew: true,
     props: [
       { name: "tone", type: "\"brand\" | \"sky\" | \"dusk\" | \"sunset\" | \"mint\"", default: "\"brand\"", description: "Colour mix. brand is dark enough for white text, the others are backdrops for product UI." },
+      { name: "--gradient-shade", type: "CSS variable", default: "black", description: "Colour that shades the top of brand and fade. Set it to white when the text on your primary colour is dark." },
     ],
   },
   {
@@ -894,6 +897,23 @@ export const components: RegistryComponent[] = [
       { name: "children", type: "ReactNode", description: "The columns. They show your components as a picture, so visitors cannot focus or click them." },
       { name: "ThemeWallColumn", type: "component", description: "One column. The wall shows one to four next to each other, depending on its width." },
       { name: "schemeFromColor", type: "(hex: string) => { palette, light, dark }", description: "Builds a scheme from a #rrggbb colour, with readable text on it." },
+    ],
+  },
+  {
+    slug: "theme-menu",
+    title: "Theme Menu",
+    description: "A button that changes the colours of your whole site. The new theme opens in a circle, the choice is remembered, and it works next to a light and dark toggle.",
+    category: "Buttons",
+    file: f("theme-menu"),
+    Demo: ThemeMenuDemo,
+    dependencies: ["@base-ui/react", "lucide-react"],
+    isNew: true,
+    props: [
+      { name: "schemes", type: "{ id, name, color, palette?, light?, dark? }[]", description: "Themes to choose from. light and dark hold the theme tokens to change, e.g. --primary. Leave them out for your own theme. The first one is active until the visitor picks another." },
+      { name: "storageKey", type: "string", default: '"color-scheme"', description: "Key in localStorage that keeps the choice." },
+      { name: "label", type: "string", default: '"Theme"', description: "Accessible name of the button and the menu." },
+      { name: "useScheme", type: "() => string", description: "Hook with the id of the chosen theme, for parts that need more than colours, such as screenshots." },
+      { name: "suppressHydrationWarning", type: "on <html>", description: "Set it on your html element, because the choice is restored there before React starts." },
     ],
   },
   {

@@ -169,7 +169,7 @@
       "name": "navbar",
       "type": "registry:component",
       "title": "Navbar",
-      "description": "A sticky navigation bar with dropdown menus, a blurred background on scroll and an accessible mobile menu.",
+      "description": "A sticky navigation bar with dropdown menus, a featured card, a blurred background on scroll and an accessible mobile menu.",
       "dependencies": [
         "lucide-react"
       ],
@@ -843,6 +843,22 @@
       "files": [
         {
           "path": "src/registry/werkui/open-in-ai.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "theme-menu",
+      "type": "registry:ui",
+      "title": "Theme Menu",
+      "description": "A button that changes the colours of a whole site, remembers the choice and restores it before the first paint.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/theme-menu.tsx",
           "type": "registry:ui"
         }
       ]
