@@ -8,6 +8,7 @@ const sections: DocsNavSection[] = [
       { title: "Introduction", href: "/docs" },
       { title: "Installation", href: "/docs/installation" },
       { title: "AI agents", href: "/docs/agents" },
+      { title: "Changelog", href: "/docs/changelog" },
       { title: "All components", href: "/docs/components" },
     ],
   },
@@ -19,7 +20,7 @@ const sections: DocsNavSection[] = [
 
 export default function DocsLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
+    <div className="mx-auto grid max-w-(--page-width) gap-10 px-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
       <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] overflow-y-auto py-10 pr-2 lg:block">
         <DocsNav sections={sections} />
       </aside>

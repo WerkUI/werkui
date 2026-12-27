@@ -279,15 +279,16 @@ export const components: RegistryComponent[] = [
   {
     slug: "navbar",
     title: "Navbar",
-    description: "A sticky navigation bar with dropdown menus, a blurred background on scroll and an accessible mobile menu.",
+    description: "A sticky navigation bar with dropdown menus, a featured card, a blurred background on scroll and an accessible mobile menu.",
     category: "Sections",
     file: f("navbar"),
     Demo: NavbarDemo,
     dependencies: ["lucide-react"],
     props: [
       { name: "logo", type: "ReactNode", description: "Logo or brand, usually a link to the home page." },
-      { name: "links", type: "{ label: string; href?: string; items?: NavbarItem[] }[]", description: "Navigation links. A link with items opens a menu. Each item has a label, href, description and icon." },
+      { name: "links", type: "{ label: string; href?: string; items?: NavbarItem[]; featured?: NavbarFeatured }[]", description: "Navigation links. A link with items opens a menu. Each item has a label, href, description, icon and badge. featured adds a card with a picture beside the items." },
       { name: "actions", type: "ReactNode", description: "Buttons shown on the right." },
+      { name: "--page-width", type: "CSS variable", default: "72rem", description: "Widest the content gets. Set it on a parent to share one width between Navbar, Footer and Grid Frame." },
       { name: "tools", type: "ReactNode", description: "Small controls that stay visible on phones next to the menu button, for example search." },
       { name: "linkAs", type: "ElementType", default: '"a"', description: "Element used for the links, for example Link from next/link. From a server component, pass a client component." },
     ],

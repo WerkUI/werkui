@@ -23,7 +23,7 @@ export interface FooterProps extends React.ComponentProps<"footer"> {
 export function Footer({ logo, description, columns, actions, bottom, wordmark, className, ...props }: FooterProps) {
   return (
     <footer className={cn("@container w-full overflow-hidden border-t bg-card text-card-foreground", className)} {...props}>
-      <div className="mx-auto max-w-6xl px-6 pt-16">
+      <div className="mx-auto max-w-[var(--page-width,72rem)] px-6 pt-16">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div className="flex flex-col items-start gap-5">
             {logo}

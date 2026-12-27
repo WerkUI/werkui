@@ -1,4 +1,5 @@
 import { ChartNoAxesColumn, ShieldCheck, Workflow } from "lucide-react";
+import { GradientPanel } from "@/registry/werkui/gradient-panel";
 import { Navbar } from "@/registry/werkui/navbar";
 import { Button } from "@/components/ui/button";
 
@@ -13,9 +14,10 @@ export default function NavbarDemo() {
             label: "Product",
             items: [
               { label: "Analytics", href: "#analytics", description: "See what people do", icon: <ChartNoAxesColumn /> },
-              { label: "Automation", href: "#automation", description: "Let routine work run itself", icon: <Workflow /> },
+              { label: "Automation", href: "#automation", description: "Let routine work run itself", icon: <Workflow />, badge: "New" },
               { label: "Security", href: "#security", description: "Roles, logs and single sign-on", icon: <ShieldCheck /> },
             ],
+            featured: { eyebrow: "Latest release", title: "Reports that write themselves", description: "Pick a chart and get the summary.", href: "#release", media: <GradientPanel tone="sky" className="size-full rounded-none" /> },
           },
           { label: "Pricing", href: "#pricing" },
           { label: "Customers", href: "#customers" },

@@ -7,25 +7,37 @@ import {
   Briefcase,
   ChartLine,
   ChartNoAxesColumn,
+  CircleHelp,
+  Cpu,
+  FileText,
   GalleryVerticalEnd,
+  History,
   LayoutDashboard,
   LayoutTemplate,
+  Lightbulb,
+  MessageSquareText,
   Palette,
   PenTool,
   Rocket,
+  Scale,
   Sparkles,
   Star,
+  SwatchBook,
   Terminal,
   Type,
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { componentGroups, components } from "@/lib/components-registry";
+import { components } from "@/lib/components-registry";
+import { changelog, formatDate } from "@/lib/changelog";
 import { site } from "@/lib/site";
 import { templates } from "@/lib/templates";
 import { cn } from "@/lib/utils";
+import { AntigravityLogo, ClaudeLogo, CodexLogo } from "@/registry/werkui/brand-logos";
+import { GradientPanel } from "@/registry/werkui/gradient-panel";
 import { Navbar, type NavbarLink } from "@/registry/werkui/navbar";
 import { ClientLink } from "./client-link";
 import { SearchDialog } from "./search-dialog";
+import { TemplateShot } from "./template-shot";
 import { ThemeToggle } from "./theme-toggle";
 
 async function getStars(): Promise<number | null> {
@@ -41,13 +53,12 @@ async function getStars(): Promise<number | null> {
   }
 }
 
-const hasAi = componentGroups.some((g) => String(g.category) === "AI");
+const latest = changelog[0];
 
 const nav: NavbarLink[] = [
   {
     label: "Components",
     items: [
-      ...(hasAi ? [{ label: "AI", href: "/docs/components#group-AI", description: "Prompts, models and agents", icon: <Sparkles /> }] : []),
       { label: "Sections", href: "/docs/components#group-Sections", description: "Heroes, pricing and FAQs", icon: <LayoutTemplate /> },
       { label: "Dashboard", href: "/docs/components#group-Dashboard", description: "Charts, tables and navigation", icon: <ChartNoAxesColumn /> },
       { label: "Text and motion", href: "/docs/components#group-Text", description: "Headlines and numbers", icon: <Type /> },
@@ -55,14 +66,44 @@ const nav: NavbarLink[] = [
     ],
   },
   {
+    label: "AI",
+    items: [
+      { label: "Prompt input", href: "/docs/components/prompt-input", description: "The composer of an AI chat", icon: <MessageSquareText /> },
+      { label: "AI prompt hero", href: "/docs/components/ai-prompt-hero", description: "A hero visitors can try", icon: <Sparkles />, badge: "New" },
+      { label: "Model selector", href: "/docs/components/model-selector", description: "Switch models from a menu", icon: <Cpu /> },
+      { label: "All AI components", href: "/docs/components#group-AI", description: "Prompts, models and logos", icon: <Blocks /> },
+      { label: "Set up your agent", href: "/docs/agents", description: "MCP server and rules file", icon: <Bot /> },
+      { label: "llms.txt", href: "/llms.txt", description: "Every page, as plain text", icon: <FileText /> },
+    ],
+    featured: {
+      eyebrow: "AI agents",
+      title: "Build with your agent",
+      description: "One prompt finds and installs the right component.",
+      href: "/docs/agents",
+      media: (
+        <GradientPanel tone="sky" className="flex size-full items-center justify-center gap-3 rounded-none [&_svg]:size-8">
+          <ClaudeLogo />
+          <CodexLogo />
+          <AntigravityLogo />
+        </GradientPanel>
+      ),
+    },
+  },
+  {
     label: "Templates",
+    featured: {
+      eyebrow: "Dashboard template",
+      title: "Store dashboard",
+      description: "Orders, best sellers and sales by channel.",
+      href: "/templates/store-dashboard",
+      media: <TemplateShot slug="store-dashboard" title="" sizes="240px" className="absolute inset-x-0 top-0 w-full" />,
+    },
     items: [
       { label: "SaaS landing", href: "/templates/saas-landing", description: "A product page with pricing", icon: <Rocket /> },
       { label: "Agency landing", href: "/templates/agency-landing", description: "A studio page with case studies", icon: <Briefcase /> },
       { label: "Admin dashboard", href: "/templates/admin-dashboard", description: "Metrics, revenue and orders", icon: <LayoutDashboard /> },
       { label: "Analytics dashboard", href: "/templates/analytics-dashboard", description: "Traffic, goals and sources", icon: <ChartLine /> },
       { label: "All templates", href: "/templates", description: `See all ${templates.length} side by side`, icon: <GalleryVerticalEnd /> },
-      { label: "Free Figma files", href: "/templates#figma", description: "Open and duplicate", icon: <PenTool /> },
     ],
   },
   {
@@ -74,6 +115,28 @@ const nav: NavbarLink[] = [
       { label: "Foundations", href: "/#foundations", description: "Colour, type, shape and icons", icon: <Palette /> },
     ],
   },
+  {
+    label: "Resources",
+    items: [
+      { label: "Changelog", href: "/docs/changelog", description: "What is new, by date", icon: <History />, badge: "New" },
+      { label: "Try your colour", href: "/#colors", description: "See WerkUI in your brand", icon: <SwatchBook /> },
+      { label: "Free Figma files", href: "/templates#figma", description: "Open and duplicate", icon: <PenTool /> },
+      { label: "Compare libraries", href: "/pricing#compare", description: "WerkUI next to four others", icon: <Scale /> },
+      { label: "Questions", href: "/#faq", description: "License, setup and Figma", icon: <CircleHelp /> },
+      { label: "Request a component", href: `${site.github}/issues`, description: "Open an issue on GitHub", icon: <Lightbulb /> },
+    ],
+    featured: {
+      eyebrow: `Latest update, ${formatDate(latest.date)}`,
+      title: latest.title,
+      description: latest.summary,
+      href: "/docs/changelog",
+      media: (
+        <GradientPanel className="flex size-full items-center justify-center rounded-none text-2xl font-semibold tracking-tight">
+          What&apos;s new
+        </GradientPanel>
+      ),
+    },
+  },
   { label: "Pricing", href: "/pricing" },
 ];
 
@@ -84,6 +147,7 @@ const searchItems = [
   { title: "Introduction", description: "What WerkUI is and how to use it", href: "/docs" },
   { title: "Installation", description: "Set up WerkUI in your project", href: "/docs/installation" },
   { title: "AI agents", description: "Use WerkUI with Claude Code, Cursor and other coding agents", href: "/docs/agents" },
+  { title: "Changelog", description: "What is new in WerkUI", href: "/docs/changelog" },
   { title: "Foundations", description: "Colour, type, shape, icons and light and dark", href: "/#foundations" },
   { title: "Free Figma files", description: "Dashboard kits and an agency page on Figma Community", href: "/templates#figma" },
   { title: "Templates", description: "Landing pages and dashboards built from WerkUI", href: "/templates" },
@@ -118,7 +182,7 @@ export async function SiteHeader() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub repository"
-            className="flex h-9 items-center gap-1.5 rounded-[10px] md:max-lg:hidden border px-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground sm:px-3"
+            className="flex h-9 items-center gap-1.5 rounded-[10px] lg:max-xl:hidden border px-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground sm:px-3"
           >
             <Star className="size-3.5" />
             <span className="hidden sm:inline">{stars === null || stars < minStars ? "GitHub" : stars.toLocaleString("en")}</span>

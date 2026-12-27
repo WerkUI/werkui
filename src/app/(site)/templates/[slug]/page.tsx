@@ -56,11 +56,11 @@ async function TemplateDetail({ params }: Params) {
         </Link>
         <SectionHeader as="h1" align="left" className="mt-6" title={template.title} description={template.description} />
       </GridFrame>
-      <div className="mx-auto max-w-[84rem] px-4 pb-16">
+      <div className="mx-auto max-w-(--page-width) px-4 pb-16">
         {/* The transform keeps drawers and other fixed elements of the template inside this frame. */}
         <div
           id="preview"
-          className="scroll-mt-20 overflow-hidden rounded-2xl border bg-background shadow-xl shadow-foreground/5 [transform:translateZ(0)]"
+          className="[--page-width:72rem] scroll-mt-20 overflow-hidden rounded-2xl border bg-background shadow-xl shadow-foreground/5 [transform:translateZ(0)]"
         >
           <template.Page />
         </div>

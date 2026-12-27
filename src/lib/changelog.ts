@@ -1,0 +1,69 @@
+export type ChangelogEntry = {
+  /** ISO day the change went live. */
+  date: string;
+  title: string;
+  /** One line, also shown in the header menu for the newest entry. */
+  summary: string;
+  changes: string[];
+  /** Slugs of components that arrived with it. */
+  components?: string[];
+};
+
+// Newest first. The first entry is the featured card in the Resources menu.
+export const changelog: ChangelogEntry[] = [
+  {
+    date: "2026-12-27",
+    title: "Blueprint, Nebula and Magma",
+    summary: "Three colour themes, and a wall to try them on.",
+    changes: [
+      "Three named themes on the home page and in the preview of every component.",
+      "A colour wall on the home page, where you can also try your own brand colour.",
+      "Metric Card can be highlighted, and rows in Progress List can have their own colour.",
+      "Menus for AI and Resources in the header, this changelog, and a wider page.",
+    ],
+    components: ["theme-wall", "list-card", "world-map-card"],
+  },
+  {
+    date: "2026-12-26",
+    title: "Components for AI products",
+    summary: "A prompt box, a model selector and a hero visitors can try.",
+    changes: [
+      "The first AI components, in a category of their own.",
+      "A preview toolbar with colour schemes, screen sizes, light and dark, and full screen.",
+      "An Open with button that hands a component to Claude, Codex and other agents.",
+      "A setup guide for AI agents, llms.txt and a pricing page with a library comparison.",
+    ],
+    components: ["prompt-input", "model-selector", "prompt-suggestions", "ai-prompt-hero", "insight-card", "open-in-ai", "brand-logos", "preview-frame"],
+  },
+  {
+    date: "2026-12-25",
+    title: "Templates",
+    summary: "Six template previews built only from WerkUI components.",
+    changes: ["A templates page with landing pages and dashboards.", "A new home page that starts with the foundations."],
+    components: ["gradient-panel", "grid-frame", "selection-text", "template-gallery", "feature-tabs", "feature-steps", "comparison-table", "token-swatches", "footer", "foundation-grid", "card-bridge", "connected-cards", "spotlight-carousel"],
+  },
+  {
+    date: "2026-12-17",
+    title: "Landing page sections",
+    summary: "More sections for the page that sells your product.",
+    changes: ["Section components for landing pages.", "Number Ticker counts up and respects reduced motion."],
+    components: ["tilted-showcase", "word-rotate", "section-header", "stats-grid", "feature-cards", "logo-cloud", "faq-accordion", "cta-section", "number-ticker"],
+  },
+  {
+    date: "2026-12-11",
+    title: "Dashboard components",
+    summary: "The parts of a complete dashboard.",
+    changes: ["Charts, tables, navigation and page headers for dashboards.", "Every component reflows from desktop to phone."],
+    components: ["area-chart-card", "metric-card", "gauge-chart-card", "sparkline-card", "progress-list", "data-table", "sidebar", "page-header", "select", "avatar"],
+  },
+  {
+    date: "2026-11-27",
+    title: "WerkUI opens as a component library",
+    summary: "Free, open source and installed with one command.",
+    changes: ["The first components, installed with the shadcn CLI.", "Bar Chart Card and Stat Card, the first dashboard components."],
+    components: ["bar-chart-card", "stat-card"],
+  },
+];
+
+export const formatDate = (iso: string) =>
+  new Intl.DateTimeFormat("en", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));

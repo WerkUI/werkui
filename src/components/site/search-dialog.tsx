@@ -37,12 +37,12 @@ export function SearchDialog({ items }: { items: SearchItem[] }) {
       <button
         type="button"
         onClick={() => dialogRef.current?.showModal()}
-        className="flex h-9 items-center gap-2 rounded-[10px] border bg-card px-3 text-sm text-muted-foreground transition-colors hover:text-foreground sm:w-40 md:w-9 md:px-0 md:justify-center lg:w-56 lg:justify-start lg:px-3"
+        className="flex h-9 items-center gap-2 rounded-[10px] border bg-card px-3 text-sm text-muted-foreground transition-colors hover:text-foreground sm:w-40 lg:w-9 lg:justify-center lg:px-0 xl:w-56 xl:justify-start xl:px-3"
       >
         <Search className="size-4" aria-hidden />
-        <span className="hidden flex-1 text-left sm:block md:hidden lg:block">Search</span>
-        <kbd className="hidden rounded-[4px] border px-1.5 text-[11px] sm:block md:hidden lg:block">⌘K</kbd>
-        <span className="sr-only sm:hidden md:inline lg:hidden">Search docs</span>
+        <span className="hidden flex-1 text-left sm:block lg:hidden xl:block">Search</span>
+        <kbd className="hidden rounded-[4px] border px-1.5 text-[11px] sm:block lg:hidden xl:block">⌘K</kbd>
+        <span className="sr-only sm:hidden lg:inline xl:hidden">Search docs</span>
       </button>
       <dialog
         ref={dialogRef}
