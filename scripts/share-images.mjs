@@ -24,7 +24,7 @@ await page.evaluate(() => {
   text.firstElementChild.remove();
   rest.forEach((el) => el.remove());
   title.style.cssText += ";font-size:62px;line-height:1.04;margin-top:32px";
-  description.textContent = "Free React components for landing pages, dashboards and AI apps.";
+  description.textContent = "Design in Figma, build with animated React components.";
   description.style.cssText += ";font-size:26px;line-height:1.35;margin-top:24px";
   logo.style.cssText = "font-size:30px;gap:14px;font-weight:600";
   logo.firstElementChild.style.cssText = "width:52px;height:52px;font-size:28px;border-radius:13px";
