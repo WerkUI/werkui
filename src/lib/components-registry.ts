@@ -51,6 +51,8 @@ import OpenInAiDemo from "@/registry/werkui/examples/open-in-ai-demo";
 import PreviewFrameDemo from "@/registry/werkui/examples/preview-frame-demo";
 import ThemeWallDemo from "@/registry/werkui/examples/theme-wall-demo";
 import InsightCardDemo from "@/registry/werkui/examples/insight-card-demo";
+import ListCardDemo from "@/registry/werkui/examples/list-card-demo";
+import WorldMapCardDemo from "@/registry/werkui/examples/world-map-card-demo";
 
 export type PropDoc = { name: string; type: string; default?: string; description: string };
 
@@ -188,6 +190,7 @@ export const components: RegistryComponent[] = [
       { name: "description", type: "ReactNode", description: "Small line under the value." },
       { name: "action", type: "ReactNode", description: "Element at the top right, e.g. a menu button. Hidden in the compact variant and when the card is narrower than 13rem." },
       { name: "variant", type: "\"default\" | \"compact\"", default: "\"default\"", description: "compact stacks the badge under the value and hides the action. The default variant stacks the badge by itself when the card is narrower than 13rem." },
+      { name: "highlight", type: "boolean", default: "false", description: "Shows the card in the brand colour, for the one number that matters most. Set --highlight-image to give it a gradient." },
       { name: "MetricCardGrid", type: "component", description: "Two columns on phones, as many 14rem columns as fit from sm up." },
     ],
   },
@@ -250,7 +253,7 @@ export const components: RegistryComponent[] = [
     file: f("progress-list"),
     Demo: ProgressListDemo,
     props: [
-      { name: "items", type: "{ label: ReactNode; value: number; display?: ReactNode }[]", description: "Rows: label, 0 to 100, optional text on the right." },
+      { name: "items", type: "{ label: ReactNode; value: number; display?: ReactNode; color? }[]", description: "Rows: label, 0 to 100, optional text on the right, optional colour of that bar." },
       { name: "color", type: '"primary" | "chart-1" … "chart-5"', default: '"primary"', description: "Bar colour token." },
     ],
   },
@@ -891,6 +894,38 @@ export const components: RegistryComponent[] = [
       { name: "children", type: "ReactNode", description: "The columns. They show your components as a picture, so visitors cannot focus or click them." },
       { name: "ThemeWallColumn", type: "component", description: "One column. The wall shows one to four next to each other, depending on its width." },
       { name: "schemeFromColor", type: "(hex: string) => { palette, light, dark }", description: "Builds a scheme from a #rrggbb colour, with readable text on it." },
+    ],
+  },
+  {
+    slug: "list-card",
+    title: "List Card",
+    description: "A titled card with a short list, such as latest customers, best sellers or transactions. Plain, or in the brand colour for the one list that matters most.",
+    category: "Dashboard",
+    file: f("list-card"),
+    Demo: ListCardDemo,
+    isNew: true,
+    props: [
+      { name: "title", type: "ReactNode", description: "Card title." },
+      { name: "action", type: "ReactNode", description: "Top right slot, e.g. a See all link." },
+      { name: "highlight", type: "boolean", default: "false", description: "Shows the card in the brand colour. Set --highlight-image to give it a gradient." },
+      { name: "ListItem", type: "component", description: "One row. Props: title, subtitle, media (left), value (right), tone (default | positive | negative) for the value." },
+      { name: "ListItemMedia", type: "component", description: "Rounded square for an icon or a product image. For people, use Avatar." },
+    ],
+  },
+  {
+    slug: "world-map-card",
+    title: "World Map Card",
+    description: "A dotted world map in a card, for sessions, users or sales by country. Highlighted countries fade in one after another. Pure SVG, no map library.",
+    category: "Dashboard",
+    file: f("world-map-card"),
+    Demo: WorldMapCardDemo,
+    isNew: true,
+    props: [
+      { name: "title", type: "ReactNode", description: "Card title." },
+      { name: "countries", type: "{ code: string; label: string; value?: string }[]", description: "Countries to highlight. code is the two-letter ISO code, e.g. US. label and value show when you point at the country and are read by screen readers." },
+      { name: "caption", type: "ReactNode", description: "Small line under the map." },
+      { name: "action", type: "ReactNode", description: "Top right slot." },
+      { name: "WorldMap", type: "component", description: "The map without the card. Props: countries." },
     ],
   },
 ];

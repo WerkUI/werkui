@@ -13,6 +13,7 @@ const nodes: Record<string, string> = {
   "data-table": "28:269",
   "gauge-chart-card": "27:51",
   "insight-card": "109:311",
+  "list-card": "232:18493",
   "metric-card": "25:86",
   "model-selector": "137:45",
   "open-in-ai": "167:50",
@@ -25,6 +26,7 @@ const nodes: Record<string, string> = {
   sidebar: "21:152",
   "sparkline-card": "27:50",
   "stat-card": "16:60",
+  "world-map-card": "232:19456",
 };
 
 export const figmaUrl = (slug: string) => (file && nodes[slug] ? `${file}?node-id=${nodes[slug].replace(":", "-")}` : undefined);

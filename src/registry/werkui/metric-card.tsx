@@ -20,6 +20,8 @@ export type MetricCardProps = Omit<React.ComponentProps<"div">, "children"> & {
    * The default variant also stacks the badge by itself when the card is narrower than 13rem.
    */
   variant?: "default" | "compact";
+  /** Shows the card in the brand colour. Use it for the one number that matters most. */
+  highlight?: boolean;
 };
 
 /** A KPI card: label with icon, large value and a change badge. */
@@ -31,6 +33,7 @@ export function MetricCard({
   description,
   action,
   variant = "default",
+  highlight,
   className,
   ...props
 }: MetricCardProps) {
@@ -38,11 +41,15 @@ export function MetricCard({
   const up = delta !== undefined && delta >= 0;
   return (
     <div
-      className={cn("@container flex min-w-0 flex-col gap-3 rounded-xl border bg-card p-4 sm:p-5 text-card-foreground shadow-sm", className)}
+      className={cn(
+        "@container flex min-w-0 flex-col gap-3 rounded-xl border bg-card p-4 sm:p-5 text-card-foreground shadow-sm",
+        highlight && "border-transparent bg-primary bg-[image:var(--highlight-image,none)] text-primary-foreground",
+        className,
+      )}
       {...props}
     >
       <div className="flex min-w-0 items-center justify-between gap-3">
-        <p className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
+        <p className={cn("flex min-w-0 items-center gap-2 text-sm", !highlight && "text-muted-foreground")}>
           {icon ? <span className="flex size-4 shrink-0 items-center justify-center [&>svg]:size-4 [&>svg]:[stroke-width:1.5]">{icon}</span> : null}
           <span className="truncate">{label}</span>
         </p>
@@ -60,8 +67,8 @@ export function MetricCard({
         {delta !== undefined ? (
           <span
             className={cn(
-              "inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-medium tabular-nums",
-              up ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive",
+              "inline-flex items-center gap-1 rounded-md py-0.5 text-xs font-medium tabular-nums",
+              highlight ? "text-primary-foreground" : up ? "bg-success/10 px-1.5 text-success" : "bg-destructive/10 px-1.5 text-destructive",
             )}
           >
             {up ? <TrendingUp strokeWidth={1.5} className="size-3" aria-hidden="true" /> : <TrendingDown strokeWidth={1.5} className="size-3" aria-hidden="true" />}
@@ -70,7 +77,7 @@ export function MetricCard({
           </span>
         ) : null}
       </div>
-      {description ? <p className="text-xs text-muted-foreground">{description}</p> : null}
+      {description ? <p className={cn("text-xs", !highlight && "text-muted-foreground")}>{description}</p> : null}
     </div>
   );
 }

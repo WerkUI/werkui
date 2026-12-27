@@ -1,20 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-export type ProgressListItem = {
-  label: React.ReactNode;
-  /** 0 to 100. */
-  value: number;
-  /** Text on the right. Defaults to the value with a % sign. */
-  display?: React.ReactNode;
-};
-
-export type ProgressListProps = Omit<React.ComponentProps<"ul">, "children"> & {
-  items: ProgressListItem[];
-  /** Bar colour token. */
-  color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "chart-4" | "chart-5";
-};
-
 const barColor = {
   primary: "bg-primary",
   "chart-1": "bg-chart-1",
@@ -23,6 +9,22 @@ const barColor = {
   "chart-4": "bg-chart-4",
   "chart-5": "bg-chart-5",
 } as const;
+
+export type ProgressListItem = {
+  label: React.ReactNode;
+  /** 0 to 100. */
+  value: number;
+  /** Text on the right. Defaults to the value with a % sign. */
+  display?: React.ReactNode;
+  /** Colour of this bar. Defaults to the colour of the list. */
+  color?: keyof typeof barColor;
+};
+
+export type ProgressListProps = Omit<React.ComponentProps<"ul">, "children"> & {
+  items: ProgressListItem[];
+  /** Bar colour token. */
+  color?: keyof typeof barColor;
+};
 
 /** Labelled bars for shares, e.g. users by country or team progress. */
 export function ProgressList({ items, color = "primary", className, ...props }: ProgressListProps) {
@@ -44,7 +46,7 @@ export function ProgressList({ items, color = "primary", className, ...props }: 
               aria-label={typeof item.label === "string" ? item.label : undefined}
               className="h-1.5 overflow-hidden rounded-full bg-muted"
             >
-              <div className={cn("h-full rounded-full", barColor[color])} style={{ width: `${v}%` }} />
+              <div className={cn("h-full rounded-full", barColor[item.color ?? color])} style={{ width: `${v}%` }} />
             </div>
           </li>
         );

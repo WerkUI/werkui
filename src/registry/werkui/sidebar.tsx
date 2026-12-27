@@ -3,6 +3,7 @@
 import * as React from "react";
 import { ChevronDown, PanelLeft, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Avatar } from "@/components/ui/avatar";
 
 type SidebarContextValue = {
   open: boolean;
@@ -234,25 +235,9 @@ export type SidebarUserProps = Omit<React.ComponentProps<"a">, "children"> & {
 
 /** The signed-in user, linking to their account. */
 export function SidebarUser({ name, description, avatar, className, ...props }: SidebarUserProps) {
-  const initials = name
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
   return (
     <a className={cn(itemBase, "min-h-12 text-sidebar-foreground hover:bg-sidebar-accent/60", className)} {...props}>
-      {avatar ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={avatar} alt="" className="size-8 shrink-0 rounded-full object-cover" />
-      ) : (
-        <span
-          aria-hidden="true"
-          className="flex size-8 shrink-0 items-center justify-center rounded-full bg-sidebar-primary text-xs font-semibold text-sidebar-primary-foreground"
-        >
-          {initials}
-        </span>
-      )}
+      <Avatar name={name} src={avatar} aria-hidden="true" />
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="truncate">{name}</span>
         {description ? <span className="truncate text-xs font-normal text-sidebar-foreground/60">{description}</span> : null}

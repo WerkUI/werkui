@@ -361,7 +361,10 @@
         "dark": {
           "primary-text": "#7ca3f5"
         }
-      }
+      },
+      "registryDependencies": [
+        "https://www.werkui.com/r/avatar.json"
+      ]
     },
     {
       "name": "page-header",
@@ -884,6 +887,44 @@
         {
           "path": "src/registry/werkui/theme-wall.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "list-card",
+      "type": "registry:ui",
+      "title": "List Card",
+      "description": "A titled card with a short list, such as latest customers or best sellers, plain or in the brand colour.",
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-primary-text": "var(--primary-text)"
+        },
+        "light": {
+          "success": "#15803d",
+          "primary-text": "oklch(0.55 0.23 264)"
+        },
+        "dark": {
+          "success": "oklch(0.72 0.17 152)",
+          "primary-text": "#7ca3f5"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/list-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "world-map-card",
+      "type": "registry:ui",
+      "title": "World Map Card",
+      "description": "A dotted world map in a card with highlighted countries. Pure SVG, no map library.",
+      "files": [
+        {
+          "path": "src/registry/werkui/world-map-card.tsx",
+          "type": "registry:ui"
         }
       ]
     }

@@ -35,6 +35,8 @@ The CSS animations (shimmer, marquee, gradient) are plain keyframes shipped insi
 | typescript | 5.9.3 | Apache-2.0 | Type checking |
 | eslint, eslint-config-next | 9.39.5, 16.4.6 | MIT | Linting |
 
+The dots of the World Map Card are made from [Natural Earth](https://www.naturalearthdata.com/) data, which is in the public domain.
+
 The logos in Brand Logos come from Lobe Icons (MIT). They are trademarks of their owners and only label links to those products.
 
 Fonts: Geist and Geist Mono (SIL Open Font License 1.1), loaded through `next/font`.
