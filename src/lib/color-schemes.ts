@@ -38,7 +38,7 @@ const palette = (hue: number, chroma: number, color: string) => [
 
 const white = "oklch(0.99 0 0)";
 
-// Blueprint is the WerkUI brand of globals.css with its charts in blue only. In dark, the three themes have full black cards on a lighter page.
+// Blueprint is the WerkUI brand of globals.css with its charts in blue only.
 const blueCharts = (last: string): Tokens => ({
   "--chart-1": "#2760f5",
   "--chart-2": "#7ca3f5",
@@ -66,19 +66,7 @@ export const colorSchemes: ColorScheme[] = [
     color: "#2760f5",
     palette: ["#f2f3f7", "#ccdbf9", "#7ca3f5", "#2760f5"],
     light: blueCharts("#06080f"),
-    dark: {
-      "--background": "#1f222b",
-      "--card": "#000000",
-      "--popover": "#000000",
-      "--secondary": "#1f222b",
-      "--muted": "#1f222b",
-      "--muted-foreground": "#9aa0ab",
-      "--border": "#343741",
-      "--input": "#343741",
-      "--sidebar": "#1f222b",
-      "--sidebar-border": "#343741",
-      ...blueCharts("#9aa0ab"),
-    },
+    dark: blueCharts("#9aa0ab"),
   },
   {
     id: "nebula",
@@ -120,11 +108,11 @@ export const colorSchemes: ColorScheme[] = [
       "--highlight-image": nebulaGradient,
     },
     dark: {
-      "--background": "#16234a",
+      "--background": "#081028",
       "--foreground": "#ffffff",
-      "--card": "#000000",
+      "--card": "#0b1739",
       "--card-foreground": "#ffffff",
-      "--popover": "#000000",
+      "--popover": "#0b1739",
       "--popover-foreground": "#ffffff",
       "--primary": "#cb3cff",
       "--primary-foreground": "#ffffff",
@@ -143,7 +131,7 @@ export const colorSchemes: ColorScheme[] = [
       "--chart-3": "#0e43fb",
       "--chart-4": "#9a91fb",
       "--chart-5": "#05c168",
-      "--sidebar": "#16234a",
+      "--sidebar": "#081028",
       "--sidebar-foreground": "#aeb9e1",
       "--sidebar-primary": "#cb3cff",
       "--sidebar-primary-foreground": "#ffffff",
