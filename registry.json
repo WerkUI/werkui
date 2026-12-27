@@ -871,6 +871,21 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "theme-wall",
+      "type": "registry:component",
+      "title": "Theme Wall",
+      "description": "A wall of your components with colour buttons above it. One click changes the theme tokens and every component follows.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/theme-wall.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
