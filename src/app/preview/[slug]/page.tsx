@@ -28,7 +28,7 @@ export default function PreviewPage({ params }: Params) {
     <>
       <style dangerouslySetInnerHTML={{ __html: schemeCss }} />
       <script dangerouslySetInnerHTML={{ __html: setup }} />
-      <main className="grid min-h-svh grid-cols-[minmax(0,1fr)] items-center bg-card [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:20px_20px]">
+      <main className="grid min-h-svh grid-cols-[minmax(0,1fr)] items-center bg-background text-foreground [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:20px_20px]">
         <div data-preview className="flex justify-center px-4 py-8 sm:px-6 sm:py-10">
           <Suspense>
             <Preview params={params} />

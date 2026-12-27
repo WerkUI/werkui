@@ -82,8 +82,8 @@ export default function HomePage() {
               Components for AI products
             </AnnouncementBanner>
           }
-          title="The design system for SaaS and AI platforms"
-          description="Free, open-source React components and templates. One visual language, from your landing page to your dashboard."
+          title="Open source design system for SaaS and AI platforms"
+          description="Free React components for landing pages, dashboards and AI apps. Copy the code, change the colours, make it yours."
           actions={
             <div className="flex w-full flex-col gap-6">
               <div className="flex flex-wrap gap-3">

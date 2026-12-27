@@ -1,6 +1,6 @@
 # WerkUI
 
-The design system for SaaS and AI platforms: theme tokens, copy-paste React components and templates. Built with Tailwind CSS v4, Motion and shadcn/ui. Free and open source (MIT).
+Open source design system for SaaS and AI platforms: theme tokens, copy-paste React components and templates. Built with Tailwind CSS v4, Motion and shadcn/ui. Free, MIT license.
 
 Website: https://www.werkui.com
 

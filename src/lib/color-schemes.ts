@@ -38,7 +38,7 @@ const palette = (hue: number, chroma: number, color: string) => [
 
 const white = "oklch(0.99 0 0)";
 
-// Blueprint is the WerkUI brand of globals.css with its charts in blue only.
+// Blueprint is the WerkUI brand of globals.css with its charts in blue only. In dark, the three themes have full black cards on a lighter page.
 const blueCharts = (last: string): Tokens => ({
   "--chart-1": "#2760f5",
   "--chart-2": "#7ca3f5",
@@ -66,7 +66,19 @@ export const colorSchemes: ColorScheme[] = [
     color: "#2760f5",
     palette: ["#f2f3f7", "#ccdbf9", "#7ca3f5", "#2760f5"],
     light: blueCharts("#06080f"),
-    dark: blueCharts("#9aa0ab"),
+    dark: {
+      "--background": "#1f222b",
+      "--card": "#000000",
+      "--popover": "#000000",
+      "--secondary": "#1f222b",
+      "--muted": "#1f222b",
+      "--muted-foreground": "#9aa0ab",
+      "--border": "#343741",
+      "--input": "#343741",
+      "--sidebar": "#1f222b",
+      "--sidebar-border": "#343741",
+      ...blueCharts("#9aa0ab"),
+    },
   },
   {
     id: "nebula",
@@ -108,11 +120,11 @@ export const colorSchemes: ColorScheme[] = [
       "--highlight-image": nebulaGradient,
     },
     dark: {
-      "--background": "#081028",
+      "--background": "#16234a",
       "--foreground": "#ffffff",
-      "--card": "#0b1739",
+      "--card": "#000000",
       "--card-foreground": "#ffffff",
-      "--popover": "#0b1739",
+      "--popover": "#000000",
       "--popover-foreground": "#ffffff",
       "--primary": "#cb3cff",
       "--primary-foreground": "#ffffff",
@@ -131,7 +143,7 @@ export const colorSchemes: ColorScheme[] = [
       "--chart-3": "#0e43fb",
       "--chart-4": "#9a91fb",
       "--chart-5": "#05c168",
-      "--sidebar": "#081028",
+      "--sidebar": "#16234a",
       "--sidebar-foreground": "#aeb9e1",
       "--sidebar-primary": "#cb3cff",
       "--sidebar-primary-foreground": "#ffffff",
@@ -182,11 +194,11 @@ export const colorSchemes: ColorScheme[] = [
       "--highlight-image": magmaGlow,
     },
     dark: {
-      "--background": "#0b0908",
+      "--background": "#231e1b",
       "--foreground": "#fbf9f4",
-      "--card": "#151210",
+      "--card": "#000000",
       "--card-foreground": "#fbf9f4",
-      "--popover": "#151210",
+      "--popover": "#000000",
       "--popover-foreground": "#fbf9f4",
       "--primary": "#ff5a1f",
       "--primary-foreground": "#1a0800",
@@ -205,7 +217,7 @@ export const colorSchemes: ColorScheme[] = [
       "--chart-3": "#f4f1ea",
       "--chart-4": "#ffa27a",
       "--chart-5": "#8aa4ff",
-      "--sidebar": "#151210",
+      "--sidebar": "#231e1b",
       "--sidebar-foreground": "#fbf9f4",
       "--sidebar-primary": "#ff5a1f",
       "--sidebar-primary-foreground": "#1a0800",

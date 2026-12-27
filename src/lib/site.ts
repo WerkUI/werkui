@@ -1,6 +1,6 @@
 export const site = {
   name: "WerkUI",
-  tagline: "The design system for SaaS and AI platforms",
+  tagline: "Open source design system for SaaS and AI platforms",
   description:
     "A free, open-source design system: theme tokens, React components and templates for SaaS and AI landing pages and dashboards. Built with Tailwind CSS and installed with the shadcn CLI.",
   url: "https://www.werkui.com",
