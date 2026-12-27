@@ -57,13 +57,13 @@ const showcase = [
 const tools = ["React", "Next.js", "Tailwind CSS", "TypeScript", "Motion", "shadcn CLI", "Vite"];
 
 const faqs = [
-  { question: "What is in the WerkUI design system?", answer: "Theme tokens for colour, type and radius, React components for landing pages and dashboards, and templates built only from those components. A Figma library with the same parts is in the works." },
+  { question: "What is in the WerkUI design system?", answer: "Theme tokens for colour, type and radius, React components for landing pages and dashboards, and templates built only from those components. A free Figma file has the first of the same components." },
   { question: "Is WerkUI free?", answer: "Yes. Every component here is free and MIT licensed, for personal and commercial projects. Paid templates come later, built from these same components." },
   { question: "Do I need shadcn/ui?", answer: "You need the shadcn CLI to install with one command, and the cn helper it creates. You can also copy any file by hand: see the Manual tab on each component." },
   { question: "Does it work outside Next.js?", answer: "The components are plain React with Tailwind CSS v4. They work in Next.js, Vite and Remix. A few use the use client directive, which other frameworks ignore." },
   { question: "Can my AI agent use it?", answer: "Yes. Claude Code, Cursor, Codex and other agents can search and install WerkUI through the shadcn MCP server, or read the component list at werkui.com/llms.txt." },
   { question: "Will it match my brand?", answer: "Components only use theme tokens such as primary, card and muted-foreground, so they pick up your colours and your dark mode automatically." },
-  { question: "Is there a Figma file?", answer: "The WerkUI library itself is still being built, with the same components, variables and light and dark modes. Until then there are four free Figma files on the Templates page." },
+  { question: "Is there a Figma file?", answer: "Yes. The Figma button in the menu opens the free WerkUI file, with components, variables and light and dark modes. The full library is still being built. There are also four older Figma files on the Templates page." },
 ];
 
 export default function HomePage() {

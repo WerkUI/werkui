@@ -33,7 +33,7 @@ import { siteSchemes } from "@/lib/color-schemes";
 import { site } from "@/lib/site";
 import { templates } from "@/lib/templates";
 import { cn } from "@/lib/utils";
-import { AntigravityLogo, ClaudeLogo, CodexLogo } from "@/registry/werkui/brand-logos";
+import { AntigravityLogo, ClaudeLogo, CodexLogo, FigmaLogo } from "@/registry/werkui/brand-logos";
 import { GradientPanel } from "@/registry/werkui/gradient-panel";
 import { Navbar, type NavbarLink } from "@/registry/werkui/navbar";
 import { ThemeMenu } from "@/registry/werkui/theme-menu";
@@ -172,9 +172,22 @@ export async function SiteHeader() {
         </Link>
       }
       actions={
-        <Link href="/docs/installation" className={cn(buttonVariants(), "h-9 rounded-full px-4 font-semibold")}>
-          Get started
-        </Link>
+        <>
+          <a
+            href={site.figma}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open the free Figma file"
+            title="Open the free Figma file"
+            className={cn(buttonVariants({ variant: "outline" }), "h-9 gap-2 rounded-full bg-card px-3 font-semibold")}
+          >
+            <FigmaLogo className="size-4" />
+            <span className="lg:hidden min-[90rem]:inline">Figma</span>
+          </a>
+          <Link href="/docs/installation" className={cn(buttonVariants(), "h-9 rounded-full px-4 font-semibold")}>
+            Get started
+          </Link>
+        </>
       }
       tools={
         <>
