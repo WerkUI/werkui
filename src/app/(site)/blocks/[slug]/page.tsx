@@ -10,13 +10,15 @@ import { ComponentViewer } from "@/components/site/component-viewer";
 import { InstallCommand } from "@/components/site/install-command";
 import { ScrollToHash } from "@/components/site/scroll-to-hash";
 import { blockPrompt } from "@/lib/agents";
-import { blockGroups, blockPages, getBlockPage, type Block } from "@/lib/blocks";
+import { blockGroups, blockPages, getBlockPage, type Block, type BlockPage } from "@/lib/blocks";
 import { getComponent } from "@/lib/components-registry";
 import { highlight } from "@/lib/highlight";
 import { componentHref } from "@/lib/section-pages";
 import { installCommand } from "@/lib/site";
 import { FeatureCards } from "@/registry/werkui/feature-cards";
 import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
+import { PreviewMarquee } from "@/registry/werkui/preview-marquee";
+import { SectionHeader } from "@/registry/werkui/section-header";
 import { TabLinks } from "@/registry/werkui/tab-links";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -36,6 +38,15 @@ export default function BlockTypePage({ params }: Params) {
       <BlockType params={params} />
     </Suspense>
   );
+}
+
+/** The components of a page first. When there are only a few, components of related pages fill the row. */
+function partsFor(page: BlockPage) {
+  const slugs = (p: BlockPage) => [...p.sections.map((c) => c.slug), ...p.blocks.flatMap((block) => block.uses)];
+  const own = new Set(slugs(page));
+  const related = [...blockPages.filter((p) => p.group === page.group), ...blockPages].flatMap(slugs);
+  const all = [...new Set([...own, ...related])].slice(0, Math.max(own.size, 8));
+  return all.map(getComponent).filter((c) => c !== undefined);
 }
 
 async function BlockType({ params }: Params) {
@@ -63,25 +74,30 @@ async function BlockType({ params }: Params) {
         {page.blocks.map((block) => (
           <BlockSection key={block.slug} block={block} page={page.slug} />
         ))}
+        {/* A page without blocks shows its single sections. */}
+        {page.blocks.length === 0 && (
+          <FeatureCards
+            className="mt-10 grid-cols-[repeat(auto-fill,minmax(min(var(--card-min),100%),1fr))]"
+            items={page.sections.map((c) => ({
+              title: c.title,
+              description: <span className="line-clamp-2 text-sm">{c.description}</span>,
+              href: componentHref(c.slug),
+              badge: c.isNew ? "New" : undefined,
+              media: <CardPreview component={c} width={740} className="h-full" />,
+            }))}
+          />
+        )}
       </GridFrame>
-      {page.sections.length > 0 && (
+      {page.blocks.length > 0 && (
         <>
           <GridFrameDivider />
-          <GridFrame aria-labelledby="sections" className="px-4 py-16 sm:px-8">
-            <h2 id="sections" className="scroll-mt-36 text-3xl font-semibold tracking-tight">
-              {page.blocks.length > 0 ? "Single sections" : "Sections"}
-            </h2>
-            <p className="mt-3 max-w-2xl text-muted-foreground">Install one section and fill it with your own content. Each page lists its props.</p>
-            <FeatureCards
-              className="mt-8 grid-cols-[repeat(auto-fill,minmax(min(var(--card-min),100%),1fr))]"
-              items={page.sections.map((c) => ({
-                title: c.title,
-                description: <span className="line-clamp-2 text-sm">{c.description}</span>,
-                href: componentHref(c.slug),
-                badge: c.isNew ? "New" : undefined,
-                media: <CardPreview component={c} width={740} className="h-full" />,
-              }))}
+          <GridFrame id="components" aria-label="Components" className="scroll-mt-32 overflow-hidden py-16 sm:py-20">
+            <SectionHeader
+              title="Make your own version"
+              description="Blocks are put together from components like these. Open one for its code, its props and a one-line install."
+              className="px-4"
             />
+            <PreviewMarquee className="mt-12" items={partsFor(page).map((c) => ({ title: c.title, href: componentHref(c.slug), preview: <c.Demo /> }))} />
           </GridFrame>
         </>
       )}
