@@ -266,6 +266,16 @@ const CodeLink = ({ d, className }: { d: Data; className: string }) =>
     <a href="#components" className={className}><Component aria-hidden /> See the components</a>
   );
 
+/** A round icon button. Its name opens next to the icon on hover and focus. */
+const IconLink = ({ href, label, children }: { href: string; label: string; children: React.ReactNode }) => (
+  <a href={href} target="_blank" rel="noreferrer" className="group/icon inline-flex h-12 min-w-12 items-center justify-center rounded-full border bg-card px-3.5 text-sm font-semibold shadow-sm shadow-black/5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-[1.125rem]">
+    {children}
+    <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-out group-hover/icon:grid-cols-[1fr] group-focus-visible/icon:grid-cols-[1fr] motion-reduce:transition-none">
+      <span className="overflow-hidden whitespace-nowrap"><span className="pl-2">{label}</span></span>
+    </span>
+  </a>
+);
+
 function Mix({ d }: { d: Data }) {
   return (
     <>
@@ -277,7 +287,8 @@ function Mix({ d }: { d: Data }) {
             <p className="mt-5 max-w-md text-lg text-muted-foreground">{d.description}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3">
               <a href={d.live} target="_blank" className={solid}>Live preview <ArrowUpRight aria-hidden /></a>
-              <CodeLink d={d} className="inline-flex h-12 items-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4" />
+              {d.repo && <IconLink href={d.repo} label="Get the code"><GitHubLogo /></IconLink>}
+              {d.figma && <IconLink href={d.figma} label="Open in Figma"><FigmaLogo /></IconLink>}
             </div>
           </div>
           <div className="aspect-[4/3] min-w-0 self-end overflow-hidden rounded-t-2xl border border-b-0 shadow-2xl shadow-black/25 lg:aspect-auto lg:h-[31rem] lg:rounded-tr-none lg:border-r-0">
@@ -306,7 +317,7 @@ function Mix({ d }: { d: Data }) {
             {d.users && <div className="mt-2">{users(d)}</div>}
             <div className="mt-6 flex flex-col gap-3">
               {d.figma ? (
-                <><CodeLink d={d} className={solid} /><a href={d.figma} target="_blank" rel="noreferrer" className={line}><FigmaLogo /> Open in Figma</a></>
+                <><CodeLink d={d} className={solid} /><a href={d.figma} target="_blank" rel="noreferrer" className={line}><FigmaLogo /> Open in Figma</a><a href={d.live} target="_blank" className={line}>Live preview <ArrowUpRight aria-hidden /></a></>
               ) : (
                 <><a href={d.live} target="_blank" className={solid}>Live preview <ArrowUpRight aria-hidden /></a><CodeLink d={d} className={line} /></>
               )}
