@@ -24,10 +24,11 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: "2026-12-28",
-    title: "New components page",
-    summary: "Every component on one page, with search and a filter.",
+    title: "New component pages",
+    summary: "Every component on one page, and a wide preview for each.",
     changes: [
       "The components page shows a live preview of every component, grouped by AI, dashboard, text, buttons and layout.",
+      "The page of a component has a preview as wide as the site, tabs to its neighbours and a row of more components.",
       "Block Gallery and Preview Window can show single components without a window around them.",
     ],
   },
