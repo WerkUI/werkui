@@ -18,6 +18,7 @@ import { InstallCommand } from "../install-command";
 import { ScaledDemo } from "../scaled-demo";
 import { Gallery } from "./gallery";
 import { Live } from "./live";
+import { CleanCards, ListPreview, MovingRows } from "./parts";
 
 const solid = "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-foreground px-6 text-sm font-semibold text-background transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none [&_svg]:size-4";
 const line = "inline-flex h-12 items-center justify-center gap-2 rounded-full border bg-card px-6 text-sm font-semibold transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4";
@@ -143,7 +144,10 @@ function Code({ d, align }: { d: Data; align?: "left" }) {
   );
 }
 
-function Rest({ d }: { d: Data }) {
+const sections = { cards: CleanCards, list: ListPreview, rows: MovingRows };
+
+function Rest({ d, view }: { d: Data; view?: keyof typeof sections }) {
+  const Parts = view && sections[view];
   const parts = d.uses.map((s) => getComponent(s)).filter((c) => c !== undefined);
   const more = [...figmaFiles.filter((f) => f.template && f.template.slug !== d.slug).map((f) => toFigmaGalleryItem(f as never)), ...templates.filter((t) => t.slug !== d.slug).map(toGalleryItem)].slice(0, 3);
   return (
@@ -151,7 +155,11 @@ function Rest({ d }: { d: Data }) {
       <GridFrameDivider />
       <GridFrame id="components" className="scroll-mt-16 px-4 py-20 sm:px-10">
         <SectionHeader title={`Built from ${parts.length} components`} description="Each one is free, with a live preview, the props and a one-line install." />
-        <FeatureCards className="mt-12" items={parts.map((c) => ({ media: <ScaledDemo slug={c.slug} className="h-full" />, title: c.title, description: c.description, href: componentHref(c.slug) }))} />
+        {Parts ? (
+          <Parts parts={parts.map((c) => ({ slug: c.slug, title: c.title, description: c.description, href: componentHref(c.slug), demo: <c.Demo /> }))} />
+        ) : (
+          <FeatureCards className="mt-12" items={parts.map((c) => ({ media: <ScaledDemo slug={c.slug} className="h-full" />, title: c.title, description: c.description, href: componentHref(c.slug) }))} />
+        )}
       </GridFrame>
       <GridFrameDivider />
       <GridFrame aria-label="More templates">
@@ -286,7 +294,7 @@ function Mix({ d }: { d: Data }) {
             <h1 className={cn(h1, "mt-8")}>{d.title}</h1>
             <p className="mt-5 max-w-md text-lg text-muted-foreground">{d.description}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3">
-              <a href={d.live} target="_blank" className={solid}>Live preview <ArrowUpRight aria-hidden /></a>
+              <a href={d.live} target="_blank" className={cn(solid, "px-4 sm:px-6")}>Live preview <ArrowUpRight aria-hidden /></a>
               {d.repo && <IconLink href={d.repo} label="Get the code"><GitHubLogo /></IconLink>}
               {d.figma && <IconLink href={d.figma} label="Open in Figma"><FigmaLogo /></IconLink>}
             </div>
@@ -330,11 +338,11 @@ function Mix({ d }: { d: Data }) {
   );
 }
 
-const designs = { "1": SideCard, "2": Stage, "3": Split, mix: Mix };
+const designs = { "1": SideCard, "2": Stage, "3": Split, mix: Mix, cards: Mix, list: Mix, rows: Mix };
 
 export function DraftDetail({ design, slug }: { design: string; slug: string }) {
   const d = read(slug);
   const Design = designs[design as keyof typeof designs];
   if (!d || !Design) return null;
-  return <><Design d={d} /><Rest d={d} /></>;
+  return <><Design d={d} /><Rest d={d} view={design in sections ? (design as keyof typeof sections) : undefined} /></>;
 }
