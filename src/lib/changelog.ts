@@ -14,9 +14,9 @@ export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-28",
     title: "Dark Admin for Figma",
-    summary: "Three dark dashboards, free on Figma Community.",
+    summary: "15 screens in dark and light, free on Figma Community.",
     changes: [
-      "Dark Admin, a free Figma template with analytics, sales and online shop dashboards.",
+      "Dark Admin, a free Figma template: dashboards, sign up and sign in, in dark and light, for desktop, tablet and mobile.",
       "A page for each Figma template, with its screens and the matching React components.",
     ],
   },

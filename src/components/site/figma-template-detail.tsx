@@ -13,13 +13,13 @@ import { TemplateGallery } from "@/registry/werkui/template-gallery";
 import { outlineButton, primaryButton } from "./buttons";
 import { ScaledDemo } from "./scaled-demo";
 
-function Screen({ screen, sizes, priority }: { screen: FigmaScreen; sizes: string; priority?: boolean }) {
+function Screen({ title, screen, sizes, priority }: { title: string; screen: FigmaScreen; sizes: string; priority?: boolean }) {
   return (
     <figure className="min-w-0">
       <div className="overflow-hidden rounded-2xl border bg-background shadow-xl shadow-foreground/5">
         <Image
           src={screen.src}
-          alt={`${screen.title} dashboard screen`}
+          alt={`${title} template: ${screen.title}`}
           width={screen.width}
           height={screen.height}
           sizes={sizes}
@@ -36,7 +36,7 @@ function Screen({ screen, sizes, priority }: { screen: FigmaScreen; sizes: strin
 
 /** Page of a template that is a Figma file only: its screens, the button to Figma and the matching code components. */
 export function FigmaTemplateDetail({ file }: { file: FigmaTemplate }) {
-  const { title, screens, uses } = file.template;
+  const { title, count, screens, uses } = file.template;
   const [first, ...rest] = screens;
   const parts = uses.map((slug) => getComponent(slug)).filter((c) => c !== undefined);
 
@@ -46,7 +46,7 @@ export function FigmaTemplateDetail({ file }: { file: FigmaTemplate }) {
         <Link href="/templates" className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-4" aria-hidden /> All templates
         </Link>
-        <SectionHeader as="h1" align="left" className="mt-6" title={title} description={`${file.description} A free Figma file.`} />
+        <SectionHeader as="h1" align="left" className="mt-6" title={title} description={`${file.description} ${count} screens in a free Figma file.`} />
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <a href={file.href} target="_blank" rel="noreferrer" className={primaryButton}>
             <FigmaLogo className="size-4" /> Open in Figma
@@ -59,10 +59,10 @@ export function FigmaTemplateDetail({ file }: { file: FigmaTemplate }) {
       </GridFrame>
       <div className="mx-auto grid max-w-(--page-width) gap-x-6 gap-y-12 px-4 pb-20 md:grid-cols-2">
         <div className="min-w-0 md:col-span-2">
-          <Screen screen={first} sizes="(min-width: 1400px) 1368px, 100vw" priority />
+          <Screen title={title} screen={first} sizes="(min-width: 1400px) 1368px, 100vw" priority />
         </div>
         {rest.map((screen) => (
-          <Screen key={screen.title} screen={screen} sizes="(min-width: 768px) 50vw, 100vw" />
+          <Screen key={screen.title} title={title} screen={screen} sizes="(min-width: 768px) 50vw, 100vw" />
         ))}
       </div>
       <GridFrameDivider />
