@@ -12,6 +12,7 @@ export type Template = {
   title: string;
   description: string;
   category: "Landing page" | "Dashboard";
+  /** Backdrop of the gallery card: the gradient the template itself uses, or a free choice when it has none. */
   tone: GradientTone;
   Page: ComponentType;
   /** Slugs of the library components the page is built from. */
@@ -25,7 +26,7 @@ export const templates: Template[] = [
     title: "SaaS landing",
     description: "A product page with a gradient hero, a feature walkthrough, pricing and a closing call to action.",
     category: "Landing page",
-    tone: "sunset",
+    tone: "brand",
     Page: SaasLanding,
     uses: ["navbar", "gradient-panel", "hero-section", "area-chart-card", "section-header", "feature-steps", "metric-card", "stat-card", "bento-grid", "pricing-cards", "cta-section", "footer"],
   },
@@ -43,7 +44,7 @@ export const templates: Template[] = [
     title: "Agency landing",
     description: "A studio page on a lined grid with case studies, services, numbers and a comparison.",
     category: "Landing page",
-    tone: "dusk",
+    tone: "sunset",
     Page: AgencyLanding,
     uses: ["navbar", "grid-frame", "selection-text", "gradient-panel", "section-header", "feature-cards", "marquee", "stats-grid", "comparison-table", "faq-accordion", "footer"],
   },
@@ -70,7 +71,7 @@ export const templates: Template[] = [
     title: "Store dashboard",
     description: "Orders, stock movement and shipping for a small online shop.",
     category: "Dashboard",
-    tone: "sunset",
+    tone: "sky",
     Page: StoreDashboard,
     uses: ["sidebar", "page-header", "metric-card", "data-table", "avatar", "select"],
   },

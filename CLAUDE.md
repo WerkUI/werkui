@@ -50,7 +50,7 @@ src/templates/                            template pages shown at /templates/<sl
 src/lib/figma-files.ts                    free Figma Community files; one with a `template` field gets a gallery card and a page at /templates/<slug>
 src/templates/dark-admin/                 coded version of the Dark Admin Figma file (owner, 2026-12-28); its routes are in src/app/live/dark-admin and the `dark-admin` block in registry.json installs both, so import components from `@/components/ui/*` there and nothing from the site
 scripts/export-template.mjs               writes a coded template as a full Next.js project for its own public repo; see "Where code lives"
-src/app/live/                             full-page live previews of the coded templates, without the site header and footer
+src/app/live/                             full-page live previews of the coded templates, without the site header and footer; `[slug]` serves the templates of src/lib/templates.ts, a coded Figma template has its own folder
 src/components/site/werkui-logo.tsx       the WerkUI logo (owner, 2026-12-28); its shades come from the primary colour, so it follows the theme. SVG files are in public/brand
 scripts/share-images.mjs                  favicon, share image and template share images; run `npm run share:images` after the hero, logo or a template screenshot changes
 public/templates/                         their light and dark screenshots; rebuild with `npm run templates:shots` after a template changes

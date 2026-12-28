@@ -1,35 +1,47 @@
 "use client";
 
 import * as React from "react";
-import { Search } from "lucide-react";
-import { GradientPanel, type GradientTone } from "@/components/ui/gradient-panel";
+import { ArrowUpRight, Search } from "lucide-react";
+import { GradientPanel, softWash, type GradientTone } from "@/components/ui/gradient-panel";
 import { cn } from "@/lib/utils";
+
+export interface TemplatePlatform {
+  /** Read by screen readers and shown as a tooltip, e.g. "Figma". */
+  name: string;
+  icon: React.ReactNode;
+}
 
 export interface TemplateItem {
   title: string;
-  /** Used by the category filter and shown under the title. */
+  /** Used by the category filter and shown above the title. */
   category: string;
   href: string;
   /** Screenshot of the template, usually an image taller than the card. It pans to the far end on hover. */
   preview: React.ReactNode;
-  /** Highlighted word before the category, e.g. "Free" or "$49". */
+  /** Price next to the title, e.g. "Free" or "$49". */
   label?: React.ReactNode;
-  /** Small text on the right, e.g. the platform or the number of components. */
-  meta?: React.ReactNode;
-  /** Backdrop behind the screenshot. */
+  /** What the template is available for, shown as round icons. */
+  platforms?: TemplatePlatform[];
+  /** Address of the live template. Adds a round "Live preview" button that opens it in a new tab. */
+  liveHref?: string;
+  /** Backdrop behind the screenshot, shown as a soft version of the tone. */
   tone?: GradientTone;
+  /** Any CSS background to use instead of a tone, e.g. the gradient of the template itself. */
+  background?: string;
 }
 
 export interface TemplateGalleryProps extends React.ComponentProps<"div"> {
   items: TemplateItem[];
   /** Show the search field and the category filter. */
   filters?: boolean;
+  /** Put each template on a card of its own. By default the picture and the text sit straight on the grid. */
+  cards?: boolean;
   /** Heading element of the card titles. */
   titleAs?: "h2" | "h3";
 }
 
 /** Template cards on a lined grid, with search, a category filter and screenshots that scroll on hover. */
-export function TemplateGallery({ items, filters = true, titleAs: Title = "h3", className, ...props }: TemplateGalleryProps) {
+export function TemplateGallery({ items, filters = true, cards = false, titleAs: Title = "h3", className, ...props }: TemplateGalleryProps) {
   const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState<string | null>(null);
   const categories = [...new Set(items.map((item) => item.category))];
@@ -82,32 +94,75 @@ export function TemplateGallery({ items, filters = true, titleAs: Title = "h3", 
         <div className="overflow-hidden">
           <ul className="-mb-px -mr-px grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((item) => (
-              <li
-                key={item.href}
-                className="group relative flex min-w-0 flex-col border-b border-r p-4 transition-colors focus-within:bg-card hover:bg-card"
-              >
-                <GradientPanel tone={item.tone ?? "sky"} className="aspect-[4/5] rounded-2xl px-5 pt-5 sm:px-6 sm:pt-6">
-                  <div className="size-full overflow-hidden rounded-t-xl border border-b-0 bg-background shadow-2xl shadow-black/20 [&_img]:size-full [&_img]:object-cover [&_img]:object-[0%_0%] [&_img]:transition-[object-position] [&_img]:duration-[3s] [&_img]:ease-in-out group-focus-within:[&_img]:object-[100%_100%] group-hover:[&_img]:object-[100%_100%] motion-reduce:[&_img]:transition-none">
-                    {item.preview}
+              <li key={item.href} className="min-w-0 border-b border-r p-3 sm:p-4">
+                <article
+                  className={cn(
+                    "group relative flex h-full flex-col",
+                    cards &&
+                      "rounded-3xl border bg-card p-2 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-foreground/10 motion-reduce:transition-none",
+                  )}
+                >
+                  <GradientPanel soft tone={item.tone ?? "sky"} className="aspect-[4/5] rounded-2xl px-5 pt-5 sm:px-6 sm:pt-6">
+                    {item.background && <div aria-hidden className="absolute inset-0 -z-10" style={{ background: `${softWash}, ${item.background}` }} />}
+                    <div className="size-full overflow-hidden rounded-t-xl border border-b-0 bg-background shadow-2xl shadow-black/20 [&_img]:size-full [&_img]:object-cover [&_img]:object-[0%_0%] [&_img]:transition-[object-position] [&_img]:duration-[3s] [&_img]:ease-in-out group-focus-within:[&_img]:object-[100%_100%] group-hover:[&_img]:object-[100%_100%] motion-reduce:[&_img]:transition-none">
+                      {item.preview}
+                    </div>
+                  </GradientPanel>
+                  <div className={cn("flex flex-1 flex-col", cards ? "px-3 pb-2 pt-4" : "px-1 pt-5")}>
+                    <p className="text-sm font-medium text-muted-foreground">{item.category}</p>
+                    <div className="mt-1 flex items-baseline justify-between gap-4">
+                      <Title className="min-w-0 text-2xl font-semibold tracking-tight">
+                        <a
+                          href={item.href}
+                          className="outline-none after:absolute after:inset-0 after:rounded-3xl focus-visible:after:ring-2 focus-visible:after:ring-ring"
+                        >
+                          {item.title}
+                        </a>
+                      </Title>
+                      {item.label && <span className="shrink-0 text-xl font-semibold text-primary-text">{item.label}</span>}
+                    </div>
+                    {(item.platforms || item.liveHref) && (
+                      <div className="mt-4 flex items-center justify-between gap-4 border-t pt-3">
+                        {item.platforms && (
+                          <ul aria-label="Available for" className="flex gap-2">
+                            {item.platforms.map((platform) => (
+                              <li
+                                key={platform.name}
+                                title={platform.name}
+                                className="relative z-10 grid size-10 place-items-center rounded-full border bg-card shadow-sm [&_svg]:size-5"
+                              >
+                                {platform.icon}
+                                <span className="sr-only">{platform.name}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {item.liveHref && (
+                          <a
+                            href={item.liveHref}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`Live preview of ${item.title}, opens in a new tab`}
+                            className="group/live relative z-10 ml-auto inline-flex h-11 items-center rounded-full bg-foreground text-sm font-semibold text-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none"
+                          >
+                            {/* The text opens when the card is pointed at. Without a mouse it is always there. */}
+                            <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-out group-focus-within:grid-cols-[1fr] group-hover:grid-cols-[1fr] motion-reduce:transition-none [@media(hover:none)]:grid-cols-[1fr]">
+                              <span className="overflow-hidden whitespace-nowrap">
+                                <span className="pl-4">Live preview</span>
+                              </span>
+                            </span>
+                            <span className="grid size-11 place-items-center">
+                              <ArrowUpRight
+                                aria-hidden
+                                className="size-5 transition-transform group-hover/live:-translate-y-0.5 group-hover/live:translate-x-0.5 motion-reduce:transition-none"
+                              />
+                            </span>
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
-                </GradientPanel>
-                <div className="flex items-end justify-between gap-4 px-1 pb-1 pt-5">
-                  <div className="min-w-0">
-                    <Title className="text-xl font-semibold tracking-tight">
-                      <a
-                        href={item.href}
-                        className="outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
-                      >
-                        {item.title}
-                      </a>
-                    </Title>
-                    <p className="mt-1 flex flex-wrap gap-x-2 text-sm text-muted-foreground">
-                      {item.label && <span className="font-medium text-primary-text">{item.label}</span>}
-                      {item.category}
-                    </p>
-                  </div>
-                  {item.meta && <p className="shrink-0 text-sm text-muted-foreground">{item.meta}</p>}
-                </div>
+                </article>
               </li>
             ))}
           </ul>

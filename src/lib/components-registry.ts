@@ -725,6 +725,7 @@ export const components: RegistryComponent[] = [
     Demo: GradientPanelDemo,
     props: [
       { name: "tone", type: "\"brand\" | \"sky\" | \"dusk\" | \"sunset\" | \"mint\"", default: "\"brand\"", description: "Colour mix. brand is dark enough for white text, the others are backdrops for product UI." },
+      { name: "soft", type: "boolean", default: "false", description: "Fades the gradient into the card colour: pale in light, quiet in dark." },
       { name: "--gradient-shade", type: "CSS variable", default: "black", description: "Colour that shades the top of brand and fade. Set it to white when the text on your primary colour is dark." },
     ],
   },
@@ -817,8 +818,9 @@ export const components: RegistryComponent[] = [
     Demo: TemplateGalleryDemo,
     uses: ["gradient-panel"],
     props: [
-      { name: "items", type: "TemplateItem[]", description: "title, category, href, preview and optional label, meta and tone." },
+      { name: "items", type: "TemplateItem[]", description: "title, category, href, preview and optional label (the price), platforms ({ name, icon }[]), liveHref for the Live preview button, tone, or background for any CSS gradient." },
       { name: "filters", type: "boolean", default: "true", description: "Show the search field and the category filter." },
+      { name: "cards", type: "boolean", default: "false", description: "Put each template on a card of its own. By default the picture and the text sit straight on the grid." },
       { name: "titleAs", type: "\"h2\" | \"h3\"", default: "\"h3\"", description: "Heading element of the card titles." },
     ],
   },
@@ -1011,12 +1013,12 @@ export const components: RegistryComponent[] = [
   {
     slug: "brand-logos",
     title: "Brand Logos",
-    description: "Logos of Claude, Codex, Antigravity, Grok and Figma in their own colours, and GitHub, Google, Apple, X and Product Hunt in one colour, for buttons and lists that link to them.",
+    description: "Logos of Claude, Codex, Antigravity, Grok, Figma and React in their own colours, and GitHub, Google, Apple, X and Product Hunt in one colour, for buttons and lists that link to them.",
     category: "AI",
     file: f("brand-logos"),
     Demo: BrandLogosDemo,
     props: [
-      { name: "ClaudeLogo / CodexLogo / AntigravityLogo / GrokLogo / FigmaLogo / GitHubLogo / GoogleLogo / AppleLogo / XLogo / ProductHuntLogo", type: "component", description: "An svg that is as large as the text around it. Set another size with a class such as size-8." },
+      { name: "ClaudeLogo / CodexLogo / AntigravityLogo / GrokLogo / FigmaLogo / ReactLogo / GitHubLogo / GoogleLogo / AppleLogo / XLogo / ProductHuntLogo", type: "component", description: "An svg that is as large as the text around it. Set another size with a class such as size-8." },
     ],
   },
   {

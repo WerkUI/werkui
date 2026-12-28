@@ -1111,7 +1111,7 @@
       "name": "brand-logos",
       "type": "registry:ui",
       "title": "Brand Logos",
-      "description": "Logos of Claude, Codex, Antigravity, Grok, Figma and GitHub in their own colours.",
+      "description": "Logos of Claude, Codex, Antigravity, Grok, Figma, React and GitHub in their own colours.",
       "files": [
         {
           "path": "src/registry/werkui/brand-logos.tsx",
