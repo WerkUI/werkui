@@ -1127,7 +1127,8 @@ export const components: RegistryComponent[] = [
       { name: "children", type: "ReactNode", description: "A live section or page. Short ones sit in the middle, tall ones run off the bottom edge." },
       { name: "sheets", type: "number", default: "0", description: "Empty windows behind the first one, to show that there are more versions." },
       { name: "tone", type: "GradientTone", default: '"sky"', description: "Backdrop, shown as a soft version of the tone." },
-      { name: "pageWidth", type: "number", default: "1280", description: "Width in pixels that the content is laid out at on wide screens." },
+      { name: "pageWidth", type: "number", default: "1280", description: "Width in pixels that the content is laid out at on wide screens. 720 without a window." },
+      { name: "framed", type: "boolean", default: "true", description: "Turn it off for a single component. It then stands in the middle without a window and is made smaller only when it does not fit." },
     ],
   },
   {
@@ -1156,8 +1157,9 @@ export const components: RegistryComponent[] = [
     uses: ["grid-frame", "preview-window"],
     isNew: true,
     props: [
-      { name: "groups", type: "BlockGalleryGroup[]", description: "title, optional description and id, and items with title, label, href, preview and keywords for the search." },
+      { name: "groups", type: "BlockGalleryGroup[]", description: "title, optional description and id, and items with title, label, badge, href, preview and keywords for the search." },
       { name: "searchLabel", type: "string", default: '"Search blocks"', description: "Placeholder and name of the search field." },
+      { name: "framed", type: "boolean", default: "true", description: "Turn it off for single components: they stand on the gradient without a window." },
       { name: "linkAs", type: "ElementType", default: '"a"', description: "Element used for the links, e.g. next/link." },
     ],
   },
