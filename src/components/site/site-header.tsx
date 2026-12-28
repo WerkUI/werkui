@@ -12,6 +12,9 @@ import {
   LayoutDashboard,
   LayoutTemplate,
   Lightbulb,
+  LogIn,
+  MessageSquare,
+  MousePointerClick,
   Palette,
   PenTool,
   Rocket,
@@ -19,15 +22,17 @@ import {
   Tag,
   Terminal,
   Type,
+  UserPlus,
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { blockPages } from "@/lib/blocks";
-import { components } from "@/lib/components-registry";
+import { blockPages, blocks } from "@/lib/blocks";
+import { components, partCount } from "@/lib/components-registry";
 import { changelog, formatDate } from "@/lib/changelog";
 import { site } from "@/lib/site";
 import { figmaTemplates } from "@/lib/figma-files";
 import { templates } from "@/lib/templates";
 import { cn } from "@/lib/utils";
+import { componentHref } from "@/lib/section-pages";
 import { AntigravityLogo, ClaudeLogo, CodexLogo, FigmaLogo, GitHubLogo } from "@/registry/werkui/brand-logos";
 import { GradientPanel } from "@/registry/werkui/gradient-panel";
 import { Navbar, type NavbarLink } from "@/registry/werkui/navbar";
@@ -43,12 +48,12 @@ const nav: NavbarLink[] = [
   {
     label: "Components",
     items: [
-      { label: "Sections", href: "/docs/components#group-Sections", description: "Heroes, pricing and FAQs", icon: <LayoutTemplate /> },
       { label: "Dashboard", href: "/docs/components#group-Dashboard", description: "Charts, tables and navigation", icon: <ChartNoAxesColumn /> },
       { label: "AI", href: "/docs/components#group-AI", description: "Prompts, models and logos", icon: <Sparkles /> },
       { label: "Text and motion", href: "/docs/components#group-Text", description: "Headlines and numbers", icon: <Type /> },
+      { label: "Buttons", href: "/docs/components#group-Buttons", description: "Buttons, switches and banners", icon: <MousePointerClick /> },
       { label: "Foundations", href: "/#foundations", description: "Colour, type, shape and icons", icon: <Palette /> },
-      { label: "All components", href: "/docs/components", description: `Browse all ${components.length} with live previews`, icon: <Blocks /> },
+      { label: "All components", href: "/docs/components", description: `Browse all ${partCount} with live previews`, icon: <Blocks /> },
     ],
     featured: {
       eyebrow: "AI agents",
@@ -64,7 +69,28 @@ const nav: NavbarLink[] = [
       ),
     },
   },
-  { label: "Blocks", href: "/blocks" },
+  {
+    label: "Blocks",
+    items: [
+      { label: "Landing page", href: "/blocks#group-Website", description: "Heroes, pricing and FAQs", icon: <LayoutTemplate /> },
+      { label: "Sign in", href: "/blocks/sign-in", description: "Pages for returning users", icon: <LogIn /> },
+      { label: "Sign up", href: "/blocks/sign-up", description: "Pages for new users", icon: <UserPlus /> },
+      { label: "Dashboard", href: "/blocks/dashboard", description: "Overview, KPIs and orders", icon: <LayoutDashboard /> },
+      { label: "AI chat", href: "/blocks/ai-chat", description: "The first screen of an AI app", icon: <MessageSquare /> },
+      { label: "All blocks", href: "/blocks", description: `See all ${blocks.length} with live previews`, icon: <Blocks /> },
+    ],
+    featured: {
+      eyebrow: "Ready to copy",
+      title: "Start with a hero",
+      description: "Three first screens for your landing page.",
+      href: "/blocks/hero",
+      media: (
+        <GradientPanel tone="dusk" className="flex size-full items-center justify-center rounded-none text-2xl font-semibold tracking-tight text-foreground">
+          {blocks.length} blocks
+        </GradientPanel>
+      ),
+    },
+  },
   {
     label: "Templates",
     featured: {
@@ -127,7 +153,7 @@ const searchItems = [
   ...templates.map((t) => ({ title: `${t.title} template`, description: t.description, href: `/templates/${t.slug}` })),
   ...figmaTemplates.map((f) => ({ title: `${f.template.title} template`, description: `${f.description} Free Figma file.`, href: `/templates/${f.template.slug}` })),
   ...blockPages.map((page) => ({ title: `${page.title} blocks`, description: page.description, href: `/blocks/${page.slug}` })),
-  ...components.map((c) => ({ title: c.title, description: c.description, href: `/docs/components/${c.slug}` })),
+  ...components.map((c) => ({ title: c.title, description: c.description, href: componentHref(c.slug) })),
 ];
 
 export function SiteHeader() {

@@ -3,6 +3,7 @@ import { componentGroups } from "@/lib/components-registry";
 import { site } from "@/lib/site";
 import { figmaTemplates } from "@/lib/figma-files";
 import { templates } from "@/lib/templates";
+import { componentHref } from "@/lib/section-pages";
 
 /** The site as plain Markdown for AI agents. See https://llmstxt.org */
 export function GET() {
@@ -28,7 +29,7 @@ export function GET() {
       "",
       `## Components: ${group.category}`,
       "",
-      ...group.items.map((c) => `- [${c.title}](${site.url}/docs/components/${c.slug}) (\`${c.slug}\`): ${c.description}`),
+      ...group.items.map((c) => `- [${c.title}](${site.url}${componentHref(c.slug)}) (\`${c.slug}\`): ${c.description}`),
     ]),
     "",
     "## Blocks",

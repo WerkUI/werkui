@@ -6,6 +6,7 @@ import { formatUsers, type FigmaScreen, type FigmaTemplate } from "@/lib/figma-f
 import { installCommand } from "@/lib/site";
 import { toGalleryItem } from "@/lib/template-items";
 import { templates } from "@/lib/templates";
+import { componentHref } from "@/lib/section-pages";
 import { FigmaLogo, GitHubLogo } from "@/registry/werkui/brand-logos";
 import { FeatureCards } from "@/registry/werkui/feature-cards";
 import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
@@ -107,7 +108,7 @@ export function FigmaTemplateDetail({ file }: { file: FigmaTemplate }) {
             media: <ScaledDemo slug={c.slug} className="h-full" />,
             title: c.title,
             description: c.description,
-            href: `/docs/components/${c.slug}`,
+            href: componentHref(c.slug),
           }))}
         />
       </GridFrame>

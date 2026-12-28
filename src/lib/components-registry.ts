@@ -1111,9 +1111,14 @@ export const components: RegistryComponent[] = [
 export const getComponent = (slug: string) => components.find((c) => c.slug === slug);
 
 /** The components grouped by category, sorted by title inside each group. */
+/** Section components are shown under /blocks (see section-pages.ts), the rest in the docs. */
+export const partCount = components.filter((c) => c.category !== "Sections").length;
+
 export const componentGroups = [...new Set(components.map((c) => c.category))]
   .sort((a, b) => (categoryOrder.indexOf(a) + 1 || 99) - (categoryOrder.indexOf(b) + 1 || 99))
   .map((category) => ({
     category,
     items: components.filter((c) => c.category === category).sort((a, b) => a.title.localeCompare(b.title)),
   }));
+
+export const partGroups = componentGroups.filter((group) => group.category !== "Sections");

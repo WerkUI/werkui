@@ -29,7 +29,9 @@ import { StatsBand } from "@/registry/werkui/blocks/stats-band";
 import { TestimonialsQuote } from "@/registry/werkui/blocks/testimonials-quote";
 import { TestimonialsWall } from "@/registry/werkui/blocks/testimonials-wall";
 import type { ComponentType } from "react";
+import { components, getComponent, type RegistryComponent } from "@/lib/components-registry";
 import { getRegistryItem } from "@/lib/registry-css";
+import { sectionPage, sectionPages } from "@/lib/section-pages";
 
 export type Block = {
   slug: string;
@@ -46,6 +48,8 @@ export type BlockPage = {
   description: string;
   group: "Website" | "Authentication" | "Dashboard" | "AI";
   blocks: Block[];
+  /** Single section components for people who want to put a block together themselves. */
+  sections: RegistryComponent[];
 };
 
 /** Title, description and components come from the block's entry in registry.json. */
@@ -57,7 +61,7 @@ function block(slug: string, Demo: ComponentType): Block {
 }
 
 /** One page per kind of block at /blocks/<slug>, with all its versions under each other. */
-export const blockPages: BlockPage[] = [
+const pages: Omit<BlockPage, "sections">[] = [
   {
     slug: "hero",
     title: "Hero",
@@ -76,6 +80,13 @@ export const blockPages: BlockPage[] = [
       block("features-tabs", FeaturesTabs),
       block("features-bento", FeaturesBento),
     ],
+  },
+  {
+    slug: "showcase",
+    title: "Showcase",
+    description: "Walls, carousels and galleries that put screens and designs in front of visitors.",
+    group: "Website",
+    blocks: [],
   },
   {
     slug: "pricing",
@@ -162,6 +173,14 @@ export const blockPages: BlockPage[] = [
     blocks: [block("ai-chat-start", AiChatStart), block("ai-chat-sidebar", AiChatSidebar)],
   },
 ];
+
+export const blockPages: BlockPage[] = pages.map((page) => ({
+  ...page,
+  sections: (sectionPages[page.slug] ?? []).map(getComponent).filter((c) => c !== undefined),
+}));
+
+const lost = components.filter((c) => c.category === "Sections" && !pages.some((page) => page.slug === sectionPage(c.slug)));
+if (lost.length) throw new Error(`Give these sections a page in section-pages.ts: ${lost.map((c) => c.slug).join(", ")}`);
 
 export const blocks = blockPages.flatMap((page) => page.blocks);
 export const blockGroups = [...new Set(blockPages.map((page) => page.group))].map((group) => ({

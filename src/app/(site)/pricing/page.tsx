@@ -29,7 +29,7 @@ const plans: PricingPlan[] = [
     badge: "Available now",
     cta: { label: "Browse components", href: "/docs/components" },
     features: [
-      `All ${components.length} components, with source code`,
+      `All ${components.length} components and sections, with source code`,
       `${templates.length} template previews, source on GitHub`,
       "Light and dark theme tokens",
       "Setup for Claude Code, Cursor and Codex",
@@ -99,7 +99,7 @@ export default function PricingPage() {
                 media: <ScaledDemo slug="feature-cards" className="h-full" />,
                 title: "Landing page sections",
                 description: "Heroes, pricing, comparisons, FAQs and footers for the page that sells your product.",
-                href: "/docs/components#group-Sections",
+                href: "/blocks#group-Website",
                 linkLabel: "See sections",
               },
               {

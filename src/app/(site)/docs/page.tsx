@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { components } from "@/lib/components-registry";
+import { partCount } from "@/lib/components-registry";
 
 export const metadata: Metadata = {
   title: "Introduction",
@@ -43,7 +43,7 @@ export default function DocsIntroPage() {
           Installation <ArrowRight className="size-4" />
         </Link>
         <Link href="/docs/components" className="inline-flex h-10 items-center rounded-[10px] border px-5 text-sm font-medium transition-colors hover:bg-accent">
-          Browse {components.length} components
+          Browse {partCount} components
         </Link>
       </div>
     </div>

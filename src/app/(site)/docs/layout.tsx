@@ -1,5 +1,5 @@
 import { DocsNav, type DocsNavSection } from "@/components/site/docs-nav";
-import { componentGroups } from "@/lib/components-registry";
+import { partGroups } from "@/lib/components-registry";
 
 const sections: DocsNavSection[] = [
   {
@@ -12,7 +12,7 @@ const sections: DocsNavSection[] = [
       { title: "All components", href: "/docs/components" },
     ],
   },
-  ...componentGroups.map((group) => ({
+  ...partGroups.map((group) => ({
     title: group.category,
     items: group.items.map((c) => ({ title: c.title, href: `/docs/components/${c.slug}`, isNew: c.isNew })),
   })),
