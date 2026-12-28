@@ -19,7 +19,7 @@ export const toFigmaGalleryItem = ({ template }: FigmaTemplate): TemplateItem =>
   category: "Dashboard",
   href: `/templates/${template.slug}`,
   label: "Free",
-  meta: `Figma, ${template.count} screens`,
+  meta: `Figma${template.coded ? " and React" : ""}, ${template.count} screens`,
   tone: "dusk",
   preview: (
     <Image

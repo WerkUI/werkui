@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type BarChartDatum = {
@@ -21,6 +22,10 @@ export type BarChartCardProps = Omit<React.ComponentProps<"div">, "title"> & {
   belowLabel: string;
   /** Distance between grid lines and Y-axis labels. */
   step?: number;
+  /** Colour of the bars below zero: its own colour, or a softer shade of the bars above. */
+  belowTone?: "chart-2" | "soft";
+  /** One finding, shown under the chart. */
+  insight?: React.ReactNode;
   /** Format Y-axis labels. */
   formatTick?: (value: number) => string;
 };
@@ -35,6 +40,8 @@ export function BarChartCard({
   aboveLabel,
   belowLabel,
   step = 100,
+  belowTone = "chart-2",
+  insight,
   formatTick = defaultFormat,
   className,
   ...props
@@ -42,6 +49,7 @@ export function BarChartCard({
   const top = Math.max(step, Math.ceil(Math.max(0, ...data.map((d) => d.above)) / step) * step);
   const bottom = Math.max(step, Math.ceil(Math.max(0, ...data.map((d) => d.below)) / step) * step);
   const range = top + bottom;
+  const below = belowTone === "soft" ? "bg-chart-1/45" : "bg-chart-2";
   const pct = (value: number) => ((top - value) / range) * 100;
 
   const ticks: number[] = [];
@@ -56,12 +64,12 @@ export function BarChartCard({
 
       <ul className="mt-4 flex flex-wrap gap-x-7 gap-y-2 text-sm">
         <li className="flex items-center gap-2.5">
-          <span className="size-2 rounded-full bg-chart-2" aria-hidden="true" />
-          {belowLabel}
-        </li>
-        <li className="flex items-center gap-2.5">
           <span className="size-2 rounded-full bg-chart-1" aria-hidden="true" />
           {aboveLabel}
+        </li>
+        <li className="flex items-center gap-2.5">
+          <span className={cn("size-2 rounded-full", below)} aria-hidden="true" />
+          {belowLabel}
         </li>
       </ul>
 
@@ -110,7 +118,7 @@ export function BarChartCard({
                         style={{ top: `${pct(d.above)}%`, height: `${(total / range) * 100}%` }}
                       >
                         <div className="bg-chart-1" style={{ flexGrow: d.above }} />
-                        <div className="bg-chart-2" style={{ flexGrow: d.below }} />
+                        <div className={below} style={{ flexGrow: d.below }} />
                       </div>
                     ) : null}
                   </div>
@@ -128,6 +136,12 @@ export function BarChartCard({
         </div>
       </div>
       </div>
+      {insight ? (
+        <p className="mt-4 flex items-start gap-2 rounded-lg bg-muted px-3 py-2.5 text-sm">
+          <Star className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+          {insight}
+        </p>
+      ) : null}
     </div>
   );
 }

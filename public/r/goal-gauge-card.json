@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "goal-gauge-card",
+  "title": "Goal Gauge Card",
+  "description": "Progress towards a goal on a gauge of ticks, with the numbers behind it.",
+  "files": [
+    {
+      "path": "src/registry/werkui/goal-gauge-card.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type GoalDetail = {\n  label: string;\n  value: React.ReactNode;\n  /** Shows the value in the brand colour. */\n  highlight?: boolean;\n};\n\nexport type GoalGaugeCardProps = Omit<React.ComponentProps<\"div\">, \"title\"> & {\n  title: React.ReactNode;\n  /** Line under the title. */\n  description?: React.ReactNode;\n  /** Slot at the top right, e.g. a button. */\n  action?: React.ReactNode;\n  /** Where the number stands now. */\n  value: number;\n  /** The goal. */\n  max: number;\n  /** Line under the percentage. */\n  caption?: React.ReactNode;\n  /** Rows next to the gauge. */\n  details?: GoalDetail[];\n};\n\nconst TICKS = 25;\n\n/** Rounded, so the server and the browser write the same number. */\nconst point = (radius: number, i: number) => {\n  const angle = Math.PI - (i / (TICKS - 1)) * Math.PI;\n  return [(110 + radius * Math.cos(angle)).toFixed(2), (112 - radius * Math.sin(angle)).toFixed(2)];\n};\n\n/** Progress towards a goal on a gauge of ticks, with the numbers behind it. Pure SVG. */\nexport function GoalGaugeCard({ title, description, action, value, max, caption, details = [], className, ...props }: GoalGaugeCardProps) {\n  const percent = max > 0 ? Math.max(0, (value / max) * 100) : 0;\n  const filled = Math.min(TICKS, Math.round((percent / 100) * TICKS));\n\n  return (\n    <div className={cn(\"@container flex min-w-0 flex-col gap-5 rounded-xl border bg-card p-5 text-card-foreground shadow-sm\", className)} {...props}>\n      <div className=\"flex min-w-0 items-start justify-between gap-3\">\n        <div className=\"min-w-0\">\n          <h3 className=\"text-base font-medium\">{title}</h3>\n          {description ? <p className=\"mt-0.5 text-sm text-muted-foreground\">{description}</p> : null}\n        </div>\n        {action ? <div className=\"shrink-0\">{action}</div> : null}\n      </div>\n      <div className=\"flex flex-1 flex-col items-center gap-6 @md:flex-row\">\n        <div className=\"relative w-55 max-w-full shrink-0\">\n          <svg viewBox=\"0 0 220 120\" className=\"w-full\" role=\"img\" aria-label={`${Math.round(percent)}% of the goal`}>\n            {Array.from({ length: TICKS }, (_, i) => {\n              const [x1, y1] = point(84, i);\n              const [x2, y2] = point(102, i);\n              return (\n                <line\n                  key={i}\n                  x1={x1}\n                  y1={y1}\n                  x2={x2}\n                  y2={y2}\n                  strokeWidth={7}\n                  strokeLinecap=\"round\"\n                  className={cn(\"animate-tick-in motion-reduce:animate-none\", i < filled ? \"stroke-chart-1\" : \"stroke-muted-foreground/30\")}\n                  style={{ animationDelay: `${i * 25}ms` }}\n                />\n              );\n            })}\n          </svg>\n          <div className=\"absolute inset-x-0 bottom-0 flex flex-col items-center text-center\">\n            <p className=\"text-3xl leading-tight font-semibold tracking-tight tabular-nums\">{Math.round(percent)}%</p>\n            {caption ? <p className=\"text-xs text-muted-foreground\">{caption}</p> : null}\n          </div>\n        </div>\n        {details.length > 0 ? (\n          <dl className=\"w-full min-w-0 flex-1 divide-y text-sm\">\n            {details.map((d) => (\n              <div key={d.label} className=\"flex items-center justify-between gap-3 py-2.5\">\n                <dt className=\"text-muted-foreground\">{d.label}</dt>\n                <dd className={cn(\"text-right font-medium tabular-nums\", d.highlight && \"text-primary-text\")}>{d.value}</dd>\n              </div>\n            ))}\n          </dl>\n        ) : null}\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-primary-text": "var(--primary-text)",
+      "animate-tick-in": "tick-in 0.4s ease-out backwards"
+    },
+    "light": {
+      "primary-text": "oklch(0.55 0.23 264)"
+    },
+    "dark": {
+      "primary-text": "#7ca3f5"
+    }
+  },
+  "css": {
+    "@keyframes tick-in": {
+      "from": {
+        "opacity": "0"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

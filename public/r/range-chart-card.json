@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "range-chart-card",
+  "title": "Range Chart Card",
+  "description": "One range per label: a bar for the usual range and a line for the extremes.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/range-chart-card.tsx",
+      "content": "import * as React from \"react\";\nimport { Star } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type RangeChartDatum = {\n  /** X-axis label, e.g. \"Jan\". */\n  label: string;\n  /** Lowest and highest value, drawn as a thin line. */\n  min: number;\n  max: number;\n  /** The usual range, drawn as a bar. */\n  low: number;\n  high: number;\n};\n\nexport type RangeChartCardProps = Omit<React.ComponentProps<\"div\">, \"title\"> & {\n  title: React.ReactNode;\n  /** Slot on the right of the title, for example a period select. */\n  action?: React.ReactNode;\n  data: RangeChartDatum[];\n  /** Distance between grid lines and Y-axis labels. */\n  step?: number;\n  /** One finding, shown under the chart. */\n  insight?: React.ReactNode;\n  /** Format Y-axis labels. */\n  formatTick?: (value: number) => string;\n};\n\nconst compact = new Intl.NumberFormat(\"en\", { notation: \"compact\", maximumFractionDigits: 1 });\n\n/** A card with one range per label: a bar for the usual range and a line for the extremes. Pure CSS. */\nexport function RangeChartCard({\n  title,\n  action,\n  data,\n  step = 1000,\n  insight,\n  formatTick = (v) => compact.format(v),\n  className,\n  ...props\n}: RangeChartCardProps) {\n  const top = Math.max(step, Math.ceil(Math.max(0, ...data.map((d) => d.max)) / step) * step);\n  const ticks: number[] = [];\n  for (let v = top; v >= 0; v -= step) ticks.push(v);\n  const span = (from: number, to: number) => ({ top: `${(1 - to / top) * 100}%`, height: `${((to - from) / top) * 100}%` });\n\n  return (\n    <div className={cn(\"flex min-w-0 flex-col gap-4 rounded-xl border bg-card p-4 text-card-foreground shadow-sm\", className)} {...props}>\n      <div className=\"flex min-h-8 items-center justify-between gap-3\">\n        <h3 className=\"text-base font-medium\">{title}</h3>\n        {action}\n      </div>\n      <div className=\"flex min-w-0 flex-1 gap-3 pt-6 sm:gap-6\">\n        <div className=\"flex w-8 shrink-0 flex-col text-sm text-muted-foreground sm:w-10\" aria-hidden=\"true\">\n          <div className=\"relative min-h-44 flex-1\">\n            {ticks.map((v) => (\n              <span key={v} className=\"absolute right-0 -translate-y-1/2 leading-none tabular-nums\" style={{ top: `${(1 - v / top) * 100}%` }}>\n                {formatTick(v)}\n              </span>\n            ))}\n          </div>\n          {/* Same height as the x-axis row, so the labels line up with the grid lines when the card grows. */}\n          <span className=\"invisible mt-4\">0</span>\n        </div>\n        <div className=\"flex min-w-0 flex-1 flex-col\">\n          <div className=\"relative min-h-44 flex-1\">\n            {ticks.map((v) => (\n              <div key={v} className=\"absolute inset-x-0 border-t border-dashed border-border\" style={{ top: `${(1 - v / top) * 100}%` }} aria-hidden=\"true\" />\n            ))}\n            <div className=\"absolute inset-0 flex\">\n              {data.map((d, i) => {\n                const text = `${d.label}: ${formatTick(d.low)} to ${formatTick(d.high)}, lowest ${formatTick(d.min)}, highest ${formatTick(d.max)}`;\n                return (\n                  <div key={d.label} role=\"img\" aria-label={text} title={text} className=\"group relative flex-1\">\n                    <div\n                      className=\"absolute inset-0 origin-bottom animate-bar-grow transition-opacity group-hover:opacity-80 motion-reduce:animate-none\"\n                      style={{ animationDelay: `${i * 40}ms` }}\n                    >\n                      <span className=\"absolute left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-chart-1\" style={span(d.min, d.max)} />\n                      <span className=\"absolute left-1/2 w-2 -translate-x-1/2 rounded-[4px] bg-chart-1 sm:w-3\" style={span(d.low, d.high)} />\n                    </div>\n                  </div>\n                );\n              })}\n            </div>\n          </div>\n          <div className=\"mt-4 flex text-xs text-muted-foreground sm:text-sm\" aria-hidden=\"true\">\n            {data.map((d, i) => (\n              <span key={d.label} className={cn(\"flex min-w-0 flex-1 justify-center whitespace-nowrap\", data.length > 7 && i % 2 === 1 && \"max-sm:invisible\")}>\n                {d.label}\n              </span>\n            ))}\n          </div>\n        </div>\n      </div>\n      {insight ? (\n        <p className=\"flex items-start gap-2 rounded-lg bg-muted px-3 py-2.5 text-sm\">\n          <Star className=\"mt-0.5 size-4 shrink-0\" strokeWidth={1.5} aria-hidden=\"true\" />\n          {insight}\n        </p>\n      ) : null}\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-bar-grow": "bar-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards"
+    }
+  },
+  "css": {
+    "@keyframes bar-grow": {
+      "from": {
+        "transform": "scaleY(0)"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

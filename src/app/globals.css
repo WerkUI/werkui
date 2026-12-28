@@ -57,6 +57,9 @@
   --animate-marquee-vertical: marquee-vertical var(--duration, 40s) linear infinite;
   --animate-gradient: gradient 8s linear infinite;
   --animate-step-progress: step-progress 6s linear forwards;
+  --animate-bar-grow: bar-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  --animate-arc-draw: arc-draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  --animate-tick-in: tick-in 0.4s ease-out backwards;
 
   @keyframes shimmer {
     from { transform: translateX(-100%); }
@@ -73,6 +76,15 @@
   @keyframes step-progress {
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
+  }
+  @keyframes bar-grow {
+    from { transform: scaleY(0); }
+  }
+  @keyframes arc-draw {
+    from { stroke-dasharray: 0 540.35; }
+  }
+  @keyframes tick-in {
+    from { opacity: 0; }
   }
   @keyframes gradient {
     to { background-position: var(--bg-size, 300%) 0; }

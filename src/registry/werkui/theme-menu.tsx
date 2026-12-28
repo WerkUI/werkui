@@ -163,7 +163,7 @@ export function ThemeMenu({ schemes, storageKey = "color-scheme", label = "Theme
           <Menu.Positioner align="end" sideOffset={8} collisionPadding={16} className="z-50 outline-none">
             <Menu.Popup className="w-60 max-w-(--available-width) origin-(--transform-origin) rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg transition-[opacity,scale,translate] duration-200 ease-out outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:-translate-y-1 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none">
               {onModeChange ? (
-                <Menu.RadioGroup aria-label="Mode" value={mode as ThemeMenuMode | undefined} onValueChange={chooseMode} className="mb-1.5 grid grid-cols-2 gap-1 rounded-lg bg-muted p-1">
+                <Menu.RadioGroup aria-label="Mode" value={mode as ThemeMenuMode | undefined} onValueChange={chooseMode} className="grid grid-cols-2 gap-1 rounded-lg bg-muted p-1 not-last:mb-1.5">
                   {modes.map(({ id, name, Icon }) => (
                     <Menu.RadioItem
                       key={id}
@@ -176,26 +176,28 @@ export function ThemeMenu({ schemes, storageKey = "color-scheme", label = "Theme
                   ))}
                 </Menu.RadioGroup>
               ) : null}
-              <Menu.RadioGroup aria-label={label} value={current.id} onValueChange={choose} className="flex flex-col gap-0.5">
-                {schemes.map((s) => (
-                  <Menu.RadioItem
-                    key={s.id}
-                    value={s.id}
-                    className="group/item flex h-10 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-sm font-medium text-muted-foreground outline-none select-none data-checked:text-foreground data-highlighted:bg-muted data-highlighted:text-foreground"
-                  >
-                    <Dot color={s.color} />
-                    <span className="min-w-0 flex-1 truncate">{s.name}</span>
-                    {s.palette ? (
-                      <span aria-hidden className="flex h-4 w-16 shrink-0 overflow-hidden rounded-sm ring-1 ring-foreground/10">
-                        {s.palette.map((color, i) => (
-                          <span key={i} className="flex-1" style={{ background: color }} />
-                        ))}
-                      </span>
-                    ) : null}
-                    <Check aria-hidden className="size-4 shrink-0 text-primary-text opacity-0 group-data-checked/item:opacity-100" />
-                  </Menu.RadioItem>
-                ))}
-              </Menu.RadioGroup>
+              {schemes.length > 1 || !onModeChange ? (
+                <Menu.RadioGroup aria-label={label} value={current.id} onValueChange={choose} className="flex flex-col gap-0.5">
+                  {schemes.map((s) => (
+                    <Menu.RadioItem
+                      key={s.id}
+                      value={s.id}
+                      className="group/item flex h-10 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-sm font-medium text-muted-foreground outline-none select-none data-checked:text-foreground data-highlighted:bg-muted data-highlighted:text-foreground"
+                    >
+                      <Dot color={s.color} />
+                      <span className="min-w-0 flex-1 truncate">{s.name}</span>
+                      {s.palette ? (
+                        <span aria-hidden className="flex h-4 w-16 shrink-0 overflow-hidden rounded-sm ring-1 ring-foreground/10">
+                          {s.palette.map((color, i) => (
+                            <span key={i} className="flex-1" style={{ background: color }} />
+                          ))}
+                        </span>
+                      ) : null}
+                      <Check aria-hidden className="size-4 shrink-0 text-primary-text opacity-0 group-data-checked/item:opacity-100" />
+                    </Menu.RadioItem>
+                  ))}
+                </Menu.RadioGroup>
+              ) : null}
             </Menu.Popup>
           </Menu.Positioner>
         </Menu.Portal>

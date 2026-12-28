@@ -55,6 +55,14 @@ import ThemeWallDemo from "@/registry/werkui/examples/theme-wall-demo";
 import InsightCardDemo from "@/registry/werkui/examples/insight-card-demo";
 import ListCardDemo from "@/registry/werkui/examples/list-card-demo";
 import WorldMapCardDemo from "@/registry/werkui/examples/world-map-card-demo";
+import DonutChartCardDemo from "@/registry/werkui/examples/donut-chart-card-demo";
+import KpiCardDemo from "@/registry/werkui/examples/kpi-card-demo";
+import HighlightBarChartCardDemo from "@/registry/werkui/examples/highlight-bar-chart-card-demo";
+import RangeChartCardDemo from "@/registry/werkui/examples/range-chart-card-demo";
+import GoalGaugeCardDemo from "@/registry/werkui/examples/goal-gauge-card-demo";
+import BalanceCardDemo from "@/registry/werkui/examples/balance-card-demo";
+import SegmentedControlDemo from "@/registry/werkui/examples/segmented-control-demo";
+import AuthFormDemo from "@/registry/werkui/examples/auth-form-demo";
 
 export type PropDoc = { name: string; type: string; default?: string; description: string };
 
@@ -95,6 +103,8 @@ export const components: RegistryComponent[] = [
       { name: "aboveLabel", type: "string", description: "Legend and tooltip name of the series above zero." },
       { name: "belowLabel", type: "string", description: "Legend and tooltip name of the series below zero." },
       { name: "step", type: "number", default: "100", description: "Distance between grid lines and Y-axis labels." },
+      { name: "belowTone", type: '"chart-2" | "soft"', default: '"chart-2"', description: "Colour of the bars below zero: its own colour, or a softer shade of the bars above." },
+      { name: "insight", type: "ReactNode", description: "One finding, shown under the chart." },
       { name: "formatTick", type: "(value: number) => string", description: "Format Y-axis labels. Defaults to a signed number." },
     ],
   },
@@ -126,7 +136,7 @@ export const components: RegistryComponent[] = [
       { name: "Sidebar", type: "component", description: "The panel. Sticky from lg up, a drawer below lg (Escape or the backdrop closes it)." },
       { name: "SidebarTrigger", type: "component", description: "Menu button that opens the drawer. Hidden from lg up." },
       { name: "SidebarHeader / SidebarSearch / SidebarContent / SidebarFooter", type: "component", description: "Logo area, search field, scrollable nav and bottom area." },
-      { name: "SidebarItem", type: "component", description: "A link. Props: icon, active (accent background, left bar, aria-current), trailing." },
+      { name: "SidebarItem", type: "component", description: "A link. Props: icon, active (accent background, left bar, aria-current), trailing, as (the link component of your router)." },
       { name: "SidebarGroup", type: "component", description: "Collapsible group on a native details element. Props: label, icon, active, defaultOpen." },
       { name: "SidebarUser", type: "component", description: "Signed-in user card. Props: name, description, avatar (initials when missing)." },
       { name: "SidebarSeparator", type: "component", description: "Thin divider between sections." },
@@ -191,7 +201,7 @@ export const components: RegistryComponent[] = [
       { name: "delta", type: "number", description: "Change in percent. Positive: success badge, negative: destructive badge." },
       { name: "description", type: "ReactNode", description: "Small line under the value." },
       { name: "action", type: "ReactNode", description: "Element at the top right, e.g. a menu button. Hidden in the compact variant and when the card is narrower than 13rem." },
-      { name: "variant", type: "\"default\" | \"compact\"", default: "\"default\"", description: "compact stacks the badge under the value and hides the action. The default variant stacks the badge by itself when the card is narrower than 13rem." },
+      { name: "variant", type: "\"default\" | \"compact\" | \"tile\"", default: "\"default\"", description: "compact stacks the badge under the value and hides the action. tile puts a large icon on the left. The default variant stacks the badge by itself when the card is narrower than 13rem." },
       { name: "highlight", type: "boolean", default: "false", description: "Shows the card in the brand colour, for the one number that matters most. Set --highlight-image to give it a gradient." },
       { name: "MetricCardGrid", type: "component", description: "Two columns on phones, as many 14rem columns as fit from sm up." },
     ],
@@ -211,6 +221,8 @@ export const components: RegistryComponent[] = [
       { name: "labels", type: "string[]", description: "X-axis labels. Every second label hides on phones." },
       { name: "series", type: "{ name: string; values: number[] }[]", description: "One or two series: the first is filled (chart-1), the second a dashed line (chart-2)." },
       { name: "ticks", type: "number", default: "5", description: "Grid lines above zero." },
+      { name: "marker", type: "number", description: "Index of the label that shows its value until the visitor points at another one." },
+      { name: "insight", type: "ReactNode", description: "One finding, shown under the chart." },
       { name: "formatTick", type: "(value: number) => string", description: "Formats Y-axis labels and tooltips." },
     ],
   },
@@ -248,6 +260,156 @@ export const components: RegistryComponent[] = [
     ],
   },
   {
+    slug: "donut-chart-card",
+    title: "Donut Chart Card",
+    description: "A donut split into up to five parts of a whole (chart-1 to chart-5), with a number in the middle and a legend. The parts draw themselves when the card appears. Pure SVG.",
+    category: "Dashboard",
+    file: f("donut-chart-card"),
+    Demo: DonutChartCardDemo,
+    isNew: true,
+    props: [
+      { name: "segments", type: '{ label: string; value: number }[]', description: "Up to five parts of the whole." },
+      { name: "title", type: 'ReactNode', description: "Card title." },
+      { name: "action", type: 'ReactNode', description: "Top right slot." },
+      { name: "value", type: 'ReactNode', description: "Number in the middle. Defaults to the total." },
+      { name: "caption", type: 'ReactNode', description: "Line under the number." },
+      { name: "formatValue", type: '(value: number, share: number) => string', description: "Formats the legend values. Defaults to the share in percent." },
+    ],
+  },
+  {
+    slug: "kpi-card",
+    title: "KPI Card",
+    description: "One key number with an icon, its change and a small line, bars or a meter. Set lowerIsBetter when a drop is good news.",
+    category: "Dashboard",
+    file: f("kpi-card"),
+    Demo: KpiCardDemo,
+    dependencies: ["lucide-react"],
+    isNew: true,
+    props: [
+      { name: "label", type: 'string', description: "Name of the number." },
+      { name: "value", type: 'ReactNode', description: "The number." },
+      { name: "icon", type: 'ReactNode', description: "Icon in the circle before the name." },
+      { name: "href", type: 'string', description: "Shows a round arrow link at the top right." },
+      { name: "linkLabel", type: 'string', description: "Accessible name of the arrow link." },
+      { name: "delta", type: 'number', description: "Change in percent, green when it is good and red when it is not." },
+      { name: "lowerIsBetter", type: 'boolean', default: "false", description: "Counts a drop as good, e.g. for the bounce rate." },
+      { name: "comparison", type: 'ReactNode', description: "Text next to the change, e.g. vs last year." },
+      { name: "detail", type: 'ReactNode', description: "Small line under the change. Not shown with the meter." },
+      { name: "chart", type: '{ type: "line" | "bars"; data: number[] } | { type: "meter"; value: number }', description: "The small chart. The meter goes from 0 to 100." },
+    ],
+  },
+  {
+    slug: "highlight-bar-chart-card",
+    title: "Highlight Bar Chart Card",
+    description: "Bars with the highest one in full colour and a dashed line for the average, e.g. the busiest hours of a day. Point at a bar to see its value.",
+    category: "Dashboard",
+    file: f("highlight-bar-chart-card"),
+    Demo: HighlightBarChartCardDemo,
+    isNew: true,
+    props: [
+      { name: "title", type: 'ReactNode', description: "Card title." },
+      { name: "description", type: 'ReactNode', description: "Line under the title." },
+      { name: "stat", type: '{ label: string; value: ReactNode }', description: "Small pill at the top right, e.g. a total." },
+      { name: "data", type: '{ label: string; value: number }[]', description: "One entry per bar." },
+      { name: "peakLabel", type: 'string', default: '"Peak"', description: "Word before the highest bar." },
+      { name: "averageLabel", type: 'string', default: '"Avg"', description: "Word before the average. An empty string hides the line." },
+      { name: "formatValue", type: '(value: number) => string', description: "Formats the values in the labels." },
+    ],
+  },
+  {
+    slug: "range-chart-card",
+    title: "Range Chart Card",
+    description: "One range per label: a bar for the usual range and a thin line for the lowest and highest value. Pure CSS, no chart library.",
+    category: "Dashboard",
+    file: f("range-chart-card"),
+    Demo: RangeChartCardDemo,
+    dependencies: ["lucide-react"],
+    isNew: true,
+    props: [
+      { name: "title", type: 'ReactNode', description: "Card title." },
+      { name: "action", type: 'ReactNode', description: "Top right slot, e.g. a Select." },
+      { name: "data", type: '{ label, min, low, high, max }[]', description: "One entry per range. min and max draw the line, low and high the bar." },
+      { name: "step", type: 'number', default: "1000", description: "Distance between grid lines." },
+      { name: "insight", type: 'ReactNode', description: "One finding, shown under the chart." },
+      { name: "formatTick", type: '(value: number) => string', description: "Formats the Y-axis labels." },
+    ],
+  },
+  {
+    slug: "goal-gauge-card",
+    title: "Goal Gauge Card",
+    description: "Progress towards a goal on a gauge of ticks, with the numbers behind it. The rows move under the gauge when the card is narrow.",
+    category: "Dashboard",
+    file: f("goal-gauge-card"),
+    Demo: GoalGaugeCardDemo,
+    isNew: true,
+    props: [
+      { name: "value", type: 'number', description: "Where the number stands now." },
+      { name: "max", type: 'number', description: "The goal." },
+      { name: "title", type: 'ReactNode', description: "Card title." },
+      { name: "description", type: 'ReactNode', description: "Line under the title." },
+      { name: "action", type: 'ReactNode', description: "Top right slot, e.g. a button." },
+      { name: "caption", type: 'ReactNode', description: "Line under the percentage." },
+      { name: "details", type: '{ label: string; value: ReactNode; highlight?: boolean }[]', description: "Rows next to the gauge." },
+    ],
+  },
+  {
+    slug: "balance-card",
+    title: "Balance Card",
+    description: "An amount with its change and one full-width button, e.g. earnings that can be paid out.",
+    category: "Dashboard",
+    file: f("balance-card"),
+    Demo: BalanceCardDemo,
+    isNew: true,
+    props: [
+      { name: "title", type: 'ReactNode', description: "Card title." },
+      { name: "value", type: 'ReactNode', description: "The amount." },
+      { name: "icon", type: 'ReactNode', description: "Icon in the tile at the top right." },
+      { name: "delta", type: 'number', description: "Change in percent." },
+      { name: "caption", type: 'ReactNode', description: "Line under the change." },
+      { name: "action", type: 'ReactNode', description: "Button at the bottom." },
+    ],
+  },
+  {
+    slug: "segmented-control",
+    title: "Segmented Control",
+    description: "One choice out of a few, side by side in a pill, e.g. the period of a chart. Radio buttons underneath, so arrow keys work and a form can read it.",
+    category: "Buttons",
+    file: f("segmented-control"),
+    Demo: SegmentedControlDemo,
+    isNew: true,
+    props: [
+      { name: "label", type: 'string', description: "What the choice is about, for screen readers." },
+      { name: "options", type: '{ value: string; label: ReactNode }[]', description: "The choices." },
+      { name: "value", type: 'string', description: "Chosen value when you control it." },
+      { name: "defaultValue", type: 'string', description: "Value chosen at the start." },
+      { name: "onValueChange", type: '(value: string) => void', description: "Called with the new value." },
+      { name: "name", type: 'string', description: "Name of the field in a form." },
+    ],
+  },
+  {
+    slug: "auth-form",
+    title: "Auth Form",
+    description: "Sign in, sign up and forgot password in one component, with social sign-in buttons. The fields work with password managers.",
+    category: "Sections",
+    file: f("auth-form"),
+    Demo: AuthFormDemo,
+    isNew: true,
+    props: [
+      { name: "mode", type: '"sign-in" | "sign-up" | "forgot-password"', default: '"sign-in"', description: "Which fields and texts the form shows." },
+      { name: "title / description", type: 'ReactNode', description: "Heading and the line under it. Every mode has its own default." },
+      { name: "titleAs", type: '"h1" | "h2" | "h3"', default: '"h1"', description: "Heading level of the title." },
+      { name: "providers", type: '{ name: string; icon?: ReactNode; onClick?: () => void }[]', description: "Buttons for social sign-in." },
+      { name: "providerLayout", type: '"grid" | "stack"', default: '"grid"', description: "Two columns, or under each other with a longer label." },
+      { name: "action / onSubmit", type: 'form props', description: "Handle the form. The fields are called name, email and password." },
+      { name: "submitLabel", type: 'ReactNode', description: "Text of the main button." },
+      { name: "pending", type: 'boolean', description: "Blocks the main button while the form is being sent." },
+      { name: "error", type: 'ReactNode', description: "Message above the main button." },
+      { name: "forgotHref", type: 'string', description: "Link to the page that resets the password." },
+      { name: "switchHref", type: 'string', description: "Link to sign up, or back to sign in." },
+      { name: "legal", type: 'ReactNode', description: "Small print under the form." },
+    ],
+  },
+  {
     slug: "progress-list",
     title: "Progress List",
     description: "Labelled progress bars for shares, such as users by country or team progress. Each bar is an accessible progressbar.",
@@ -271,6 +433,7 @@ export const components: RegistryComponent[] = [
       { name: "rows", type: "T[]", description: "The data." },
       { name: "getRowId", type: "(row: T) => string", description: "Stable id of a row." },
       { name: "selectable", type: "boolean", description: "Adds checkboxes and a select-all checkbox." },
+      { name: "defaultSelected", type: "string[]", description: "Ids of the rows that are selected at the start." },
       { name: "onSelectionChange", type: "(ids: string[]) => void", description: "Called with the selected ids." },
       { name: "title / action / footer", type: "ReactNode", description: "Card title, top right slot, area under the table." },
       { name: "caption", type: "string", description: "Accessible name. Defaults to the title." },
@@ -408,7 +571,6 @@ export const components: RegistryComponent[] = [
     Demo: SocialProofDemo,
     dependencies: ["lucide-react"],
     uses: ["avatar"],
-    isNew: true,
     props: [
       { name: "avatars", type: "string[]", description: "Image URLs of the round pictures. They are decoration, so screen readers skip them." },
       { name: "title", type: "ReactNode", description: 'The number or claim, e.g. "2,000+ teams".' },
@@ -561,7 +723,6 @@ export const components: RegistryComponent[] = [
     category: "Layout",
     file: f("gradient-panel"),
     Demo: GradientPanelDemo,
-    isNew: true,
     props: [
       { name: "tone", type: "\"brand\" | \"sky\" | \"dusk\" | \"sunset\" | \"mint\"", default: "\"brand\"", description: "Colour mix. brand is dark enough for white text, the others are backdrops for product UI." },
       { name: "--gradient-shade", type: "CSS variable", default: "black", description: "Colour that shades the top of brand and fade. Set it to white when the text on your primary colour is dark." },
@@ -574,7 +735,6 @@ export const components: RegistryComponent[] = [
     category: "Layout",
     file: f("grid-frame"),
     Demo: GridFrameDemo,
-    isNew: true,
     props: [
       { name: "className", type: "string", description: "GridFrame wraps a section. Set the padding here." },
       { name: "GridFrameDivider", type: "component", description: "The hatched band. Place it between two GridFrame sections." },
@@ -587,7 +747,6 @@ export const components: RegistryComponent[] = [
     category: "Sections",
     file: f("foundation-grid"),
     Demo: FoundationGridDemo,
-    isNew: true,
     props: [
       { name: "FoundationCard title", type: "ReactNode", description: "Name of the foundation. The specimen goes in as children." },
       { name: "FoundationCard description", type: "ReactNode", description: "One line under the title." },
@@ -604,7 +763,6 @@ export const components: RegistryComponent[] = [
     category: "Layout",
     file: f("card-bridge"),
     Demo: CardBridgeDemo,
-    isNew: true,
     props: [
       { name: "orientation", type: "\"horizontal\" | \"vertical\"", default: "\"horizontal\"", description: "Joins cards side by side or in a stack." },
     ],
@@ -617,7 +775,6 @@ export const components: RegistryComponent[] = [
     file: f("connected-cards"),
     Demo: ConnectedCardsDemo,
     uses: ["card-bridge", "gradient-panel"],
-    isNew: true,
     props: [
       { name: "items", type: "ConnectedCard[]", description: "title, description and optional points, media and tone." },
       { name: "defaultOpen", type: "number", default: "0", description: "Index of the card that starts open." },
@@ -632,7 +789,6 @@ export const components: RegistryComponent[] = [
     Demo: SpotlightCarouselDemo,
     dependencies: ["motion"],
     uses: ["card-bridge"],
-    isNew: true,
     props: [
       { name: "items", type: "SpotlightItem[]", description: "title, description, media and optional tags and action. Five or more work best." },
       { name: "label", type: "string", description: "Name of the carousel for screen readers." },
@@ -647,7 +803,6 @@ export const components: RegistryComponent[] = [
     file: f("selection-text"),
     Demo: SelectionTextDemo,
     dependencies: ["motion"],
-    isNew: true,
     props: [
       { name: "cursorLabel", type: "string", description: "Name on the cursor flag." },
       { name: "delay", type: "number", default: "0.5", description: "Seconds before the selection starts to draw." },
@@ -661,7 +816,6 @@ export const components: RegistryComponent[] = [
     file: f("template-gallery"),
     Demo: TemplateGalleryDemo,
     uses: ["gradient-panel"],
-    isNew: true,
     props: [
       { name: "items", type: "TemplateItem[]", description: "title, category, href, preview and optional label, meta and tone." },
       { name: "filters", type: "boolean", default: "true", description: "Show the search field and the category filter." },
@@ -676,7 +830,6 @@ export const components: RegistryComponent[] = [
     file: f("feature-tabs"),
     Demo: FeatureTabsDemo,
     uses: ["gradient-panel"],
-    isNew: true,
     props: [
       { name: "tabs", type: "FeatureTab[]", description: "label, title, media and optional icon, description, points, action and tone." },
       { name: "label", type: "string", default: "\"Features\"", description: "Accessible name of the tab list." },
@@ -691,7 +844,6 @@ export const components: RegistryComponent[] = [
     Demo: FeatureStepsDemo,
     dependencies: ["motion"],
     uses: ["gradient-panel"],
-    isNew: true,
     props: [
       { name: "items", type: "FeatureStep[]", description: "title, description, media and optional icon and tone." },
       { name: "interval", type: "number", default: "6", description: "Seconds each row stays open. 0 turns off the automatic change." },
@@ -705,7 +857,6 @@ export const components: RegistryComponent[] = [
     category: "Sections",
     file: f("comparison-table"),
     Demo: ComparisonTableDemo,
-    isNew: true,
     props: [
       { name: "rows", type: "{ feature, other, ours }[]", description: "One entry per compared feature." },
       { name: "otherLabel", type: "ReactNode", description: "Column heading of the alternative." },
@@ -721,7 +872,6 @@ export const components: RegistryComponent[] = [
     category: "Layout",
     file: f("token-swatches"),
     Demo: TokenSwatchesDemo,
-    isNew: true,
     props: [
       { name: "swatches", type: "{ name: string; token: string }[]", description: "Label and CSS variable of each colour." },
     ],
@@ -733,7 +883,6 @@ export const components: RegistryComponent[] = [
     category: "Sections",
     file: f("footer"),
     Demo: FooterDemo,
-    isNew: true,
     props: [
       { name: "logo", type: "ReactNode", description: "Logo or brand." },
       { name: "description", type: "ReactNode", description: "Line under the logo." },
@@ -752,7 +901,6 @@ export const components: RegistryComponent[] = [
     Demo: AiPromptHeroDemo,
     dependencies: ["motion"],
     uses: ["prompt-input", "prompt-suggestions"],
-    isNew: true,
     props: [
       { name: "title", type: "ReactNode", description: "Main headline, rendered as an h1." },
       { name: "description", type: "ReactNode", description: "Text under the headline." },
@@ -774,7 +922,6 @@ export const components: RegistryComponent[] = [
     file: f("insight-card"),
     Demo: InsightCardDemo,
     dependencies: ["lucide-react"],
-    isNew: true,
     props: [
       { name: "children", type: "ReactNode", description: "The finding, in a sentence or two." },
       { name: "label", type: "string", default: "\"Insight\"", description: "Text of the pill at the top." },
@@ -792,7 +939,6 @@ export const components: RegistryComponent[] = [
     file: f("prompt-input"),
     Demo: PromptInputDemo,
     dependencies: ["lucide-react", "motion"],
-    isNew: true,
     props: [
       { name: "value / defaultValue", type: "string", description: "Text, controlled or uncontrolled." },
       { name: "onValueChange", type: "(value: string) => void", description: "Called on every change, and with an empty string after a prompt is sent." },
@@ -820,7 +966,6 @@ export const components: RegistryComponent[] = [
     file: f("model-selector"),
     Demo: ModelSelectorDemo,
     dependencies: ["@base-ui/react", "lucide-react", "motion"],
-    isNew: true,
     props: [
       { name: "models", type: "{ id, name, description?, badge?, disabled? }[]", description: "The models to choose from." },
       { name: "value / defaultValue", type: "string", description: "Id of the selected model, controlled or uncontrolled. Defaults to the first model." },
@@ -840,7 +985,6 @@ export const components: RegistryComponent[] = [
     file: f("prompt-suggestions"),
     Demo: PromptSuggestionsDemo,
     dependencies: ["motion"],
-    isNew: true,
     props: [
       { name: "suggestions", type: "{ label, prompt?, icon? }[]", description: "The starters. prompt is the text to send; it defaults to the label." },
       { name: "onSelect", type: "(prompt: string, suggestion) => void", description: "Called with the prompt of the chosen suggestion." },
@@ -856,7 +1000,6 @@ export const components: RegistryComponent[] = [
     Demo: OpenInAiDemo,
     uses: ["brand-logos"],
     dependencies: ["@base-ui/react", "lucide-react"],
-    isNew: true,
     props: [
       { name: "prompt", type: "string", description: "Text the visitor starts the chat with." },
       { name: "tools", type: "{ name, href, icon? }[]", default: "Claude, Codex, Antigravity, Grok Bot", description: "The first is the main button, all of them are in the menu. {prompt} in href is replaced by the encoded prompt." },
@@ -868,13 +1011,12 @@ export const components: RegistryComponent[] = [
   {
     slug: "brand-logos",
     title: "Brand Logos",
-    description: "Logos of Claude, Codex, Antigravity, Grok, Figma and GitHub in their own colours, for buttons and lists that link to them.",
+    description: "Logos of Claude, Codex, Antigravity, Grok and Figma in their own colours, and GitHub, Google, Apple, X and Product Hunt in one colour, for buttons and lists that link to them.",
     category: "AI",
     file: f("brand-logos"),
     Demo: BrandLogosDemo,
-    isNew: true,
     props: [
-      { name: "ClaudeLogo / CodexLogo / AntigravityLogo / GrokLogo / FigmaLogo / GitHubLogo", type: "component", description: "An svg that is as large as the text around it. Set another size with a class such as size-8." },
+      { name: "ClaudeLogo / CodexLogo / AntigravityLogo / GrokLogo / FigmaLogo / GitHubLogo / GoogleLogo / AppleLogo / XLogo / ProductHuntLogo", type: "component", description: "An svg that is as large as the text around it. Set another size with a class such as size-8." },
     ],
   },
   {
@@ -885,7 +1027,6 @@ export const components: RegistryComponent[] = [
     file: f("preview-frame"),
     Demo: PreviewFrameDemo,
     dependencies: ["@base-ui/react", "lucide-react"],
-    isNew: true,
     props: [
       { name: "src", type: "string", description: "Address of the page to show. It must be on your own site. Put data-preview on the element that sets the height." },
       { name: "title", type: "string", description: "Name of the page for screen readers." },
@@ -905,7 +1046,6 @@ export const components: RegistryComponent[] = [
     file: f("theme-wall"),
     Demo: ThemeWallDemo,
     dependencies: ["lucide-react"],
-    isNew: true,
     props: [
       { name: "schemes", type: "{ id, name, palette, light, dark }[]", description: "Colours to choose from. light and dark hold the theme tokens to change, e.g. --primary. Leave both empty for your own theme. palette is the strip on the button." },
       { name: "defaultScheme", type: "string", description: "Id of the colour shown first. Defaults to the first scheme." },
@@ -925,7 +1065,6 @@ export const components: RegistryComponent[] = [
     file: f("theme-menu"),
     Demo: ThemeMenuDemo,
     dependencies: ["@base-ui/react", "lucide-react"],
-    isNew: true,
     props: [
       { name: "schemes", type: "{ id, name, color, palette?, light?, dark? }[]", description: "Themes to choose from. light and dark hold the theme tokens to change, e.g. --primary. Leave them out for your own theme. The first one is active until the visitor picks another." },
       { name: "storageKey", type: "string", default: '"color-scheme"', description: "Key in localStorage that keeps the choice." },
@@ -944,7 +1083,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("list-card"),
     Demo: ListCardDemo,
-    isNew: true,
     props: [
       { name: "title", type: "ReactNode", description: "Card title." },
       { name: "action", type: "ReactNode", description: "Top right slot, e.g. a See all link." },
@@ -960,7 +1098,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("world-map-card"),
     Demo: WorldMapCardDemo,
-    isNew: true,
     props: [
       { name: "title", type: "ReactNode", description: "Card title." },
       { name: "countries", type: "{ code: string; label: string; value?: string }[]", description: "Countries to highlight. code is the two-letter ISO code, e.g. US. label and value show when you point at the country and are read by screen readers." },

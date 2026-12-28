@@ -154,15 +154,17 @@ export type SidebarItemProps = React.ComponentProps<"a"> & {
   active?: boolean;
   /** Small element on the right, e.g. a count or a chevron. */
   trailing?: React.ReactNode;
+  /** Link component of your router, e.g. Link from next/link. */
+  as?: React.ElementType;
 };
 
 /** A navigation link. Closes the drawer on phones when clicked. */
-export function SidebarItem({ icon, active, trailing, className, children, onClick, ...props }: SidebarItemProps) {
+export function SidebarItem({ as: Comp = "a", icon, active, trailing, className, children, onClick, ...props }: SidebarItemProps) {
   const ctx = useSidebarContext();
   return (
-    <a
+    <Comp
       aria-current={active ? "page" : undefined}
-      onClick={(e) => {
+      onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
         ctx?.setOpen(false);
         onClick?.(e);
       }}
@@ -178,7 +180,7 @@ export function SidebarItem({ icon, active, trailing, className, children, onCli
       {icon ? <span className="flex size-4 shrink-0 items-center justify-center [&>svg]:size-4 [&>svg]:[stroke-width:1.5]">{icon}</span> : null}
       <span className="min-w-0 flex-1 truncate">{children}</span>
       {trailing ? <span className="shrink-0 text-xs text-sidebar-foreground/60">{trailing}</span> : null}
-    </a>
+    </Comp>
   );
 }
 

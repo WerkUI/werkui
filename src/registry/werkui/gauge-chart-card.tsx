@@ -58,7 +58,7 @@ export function GaugeChartCard({
           role="img"
           aria-label={parts.map((s) => `${s.label} ${formatValue(s.value)}`).join(", ")}
         >
-          <path d="M20,100 A80,80 0 0 1 180,100" fill="none" strokeWidth={16} strokeLinecap="round" className="stroke-muted" />
+          <path d="M20,100 A80,80 0 0 1 180,100" fill="none" strokeWidth={16} className="stroke-muted" />
           {parts.map((s, i) => {
             const dash = `0 ${offsets[i]} ${lengths[i]} ${HALF * 2}`;
             return (

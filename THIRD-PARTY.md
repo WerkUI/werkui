@@ -39,9 +39,11 @@ The CSS animations (shimmer, marquee, gradient) are plain keyframes shipped insi
 
 The dots of the World Map Card are made from [Natural Earth](https://www.naturalearthdata.com/) data, which is in the public domain.
 
-The logos in Brand Logos come from Lobe Icons (MIT). They are trademarks of their owners and only label links to those products.
+The logos in Brand Logos come from Lobe Icons (MIT), and those of Google, Apple, X and Product Hunt from Simple Icons (CC0). They are trademarks of their owners and only label links to those products.
 
 The people in `public/avatars` were drawn for WerkUI and show nobody real.
+
+The flags in `public/flags`, used by the Dark Admin template, come from [circle-flags](https://github.com/HatScripts/circle-flags) (MIT).
 
 Fonts: Geist and Geist Mono (SIL Open Font License 1.1), loaded through `next/font`.
 

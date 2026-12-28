@@ -1,4 +1,4 @@
-import { AntigravityLogo, ClaudeLogo, CodexLogo, FigmaLogo, GitHubLogo, GrokLogo } from "@/registry/werkui/brand-logos";
+import { AntigravityLogo, AppleLogo, ClaudeLogo, CodexLogo, FigmaLogo, GitHubLogo, GoogleLogo, GrokLogo, ProductHuntLogo, XLogo } from "@/registry/werkui/brand-logos";
 
 const logos = [
   { name: "Claude", Logo: ClaudeLogo },
@@ -7,6 +7,10 @@ const logos = [
   { name: "Grok", Logo: GrokLogo },
   { name: "Figma", Logo: FigmaLogo },
   { name: "GitHub", Logo: GitHubLogo },
+  { name: "Google", Logo: GoogleLogo },
+  { name: "Apple", Logo: AppleLogo },
+  { name: "X", Logo: XLogo },
+  { name: "Product Hunt", Logo: ProductHuntLogo },
 ];
 
 export default function BrandLogosDemo() {
