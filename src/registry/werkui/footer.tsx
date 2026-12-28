@@ -15,8 +15,8 @@ export interface FooterProps extends React.ComponentProps<"footer"> {
   actions?: React.ReactNode;
   /** Copyright line and legal links. */
   bottom?: React.ReactNode;
-  /** Brand name set very large and cut off at the bottom edge. Decorative. */
-  wordmark?: string;
+  /** Brand name set very large and cut off at the bottom edge, or a logo drawn in its place. Decorative. */
+  wordmark?: React.ReactNode;
 }
 
 /** A site footer with a brand block, link columns, a bottom line and an optional oversized wordmark. */
@@ -56,7 +56,7 @@ export function Footer({ logo, description, columns, actions, bottom, wordmark, 
           </div>
         )}
       </div>
-      {wordmark && (
+      {typeof wordmark === "string" && wordmark && (
         <p
           aria-hidden
           style={{ fontSize: `${(140 / wordmark.length).toFixed(1)}cqw` }}
@@ -64,6 +64,11 @@ export function Footer({ logo, description, columns, actions, bottom, wordmark, 
         >
           {wordmark}
         </p>
+      )}
+      {wordmark && typeof wordmark !== "string" && (
+        <div aria-hidden className="mx-auto -mb-[3cqw] mt-6 w-[88cqw] select-none opacity-35 [mask-image:linear-gradient(black,transparent)]">
+          {wordmark}
+        </div>
       )}
     </footer>
   );

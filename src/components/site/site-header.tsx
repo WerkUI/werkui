@@ -30,6 +30,7 @@ import { AntigravityLogo, ClaudeLogo, CodexLogo, FigmaLogo, GitHubLogo } from "@
 import { GradientPanel } from "@/registry/werkui/gradient-panel";
 import { Navbar, type NavbarLink } from "@/registry/werkui/navbar";
 import { ClientLink } from "./client-link";
+import { WerkuiLogo } from "@/components/site/werkui-logo";
 import { SearchDialog } from "./search-dialog";
 import { SiteThemeMenu } from "./site-theme-menu";
 import { TemplateShot } from "./template-shot";
@@ -129,9 +130,8 @@ export function SiteHeader() {
       linkAs={ClientLink}
       links={nav}
       logo={
-        <Link href="/" className="flex items-center gap-2 font-medium tracking-tight">
-          <span aria-hidden="true" className="grid size-7 place-items-center rounded-md bg-primary text-sm font-medium text-primary-foreground">W</span>
-          WerkUI
+        <Link href="/" className="flex items-center rounded-sm">
+          <WerkuiLogo />
         </Link>
       }
       actions={

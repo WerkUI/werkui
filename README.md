@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/brand/werkui-logo-dark.svg">
+  <img src="public/brand/werkui-logo.svg" alt="WerkUI" height="48">
+</picture>
+
 # WerkUI
 
 Open source design system for SaaS and AI platforms: theme tokens, copy-paste React components and templates. Built with Tailwind CSS v4, Motion and shadcn/ui. Free, MIT license.
