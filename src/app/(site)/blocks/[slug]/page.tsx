@@ -5,15 +5,18 @@ import { Fragment, Suspense } from "react";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { CardPreview } from "@/components/site/card-preview";
+import { ClientLink } from "@/components/site/client-link";
 import { ComponentViewer } from "@/components/site/component-viewer";
 import { InstallCommand } from "@/components/site/install-command";
 import { blockPrompt } from "@/lib/agents";
-import { blockPages, getBlockPage, type Block } from "@/lib/blocks";
+import { blockGroups, blockPages, getBlockPage, type Block } from "@/lib/blocks";
 import { getComponent } from "@/lib/components-registry";
 import { highlight } from "@/lib/highlight";
+import { componentHref } from "@/lib/section-pages";
 import { installCommand } from "@/lib/site";
 import { FeatureCards } from "@/registry/werkui/feature-cards";
-import { componentHref } from "@/lib/section-pages";
+import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
+import { TabLinks } from "@/registry/werkui/tab-links";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -38,32 +41,47 @@ async function BlockType({ params }: Params) {
   const page = getBlockPage((await params).slug);
   if (!page) notFound();
   return (
-    <article className="py-10">
-      <p className="text-sm text-muted-foreground">
-        <Link href="/blocks" className="hover:text-foreground">Blocks</Link> / <span className="text-foreground">{page.title}</span>
-      </p>
-      <h1 className="mt-4 text-4xl font-medium tracking-tight">{page.title}</h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{page.description}</p>
-      {page.blocks.map((block) => (
-        <BlockSection key={block.slug} block={block} page={page.slug} />
-      ))}
-      {page.sections.length > 0 && (
-        <section aria-labelledby="sections" className="mt-16">
-          <h2 id="sections" className="scroll-mt-20 text-2xl font-medium tracking-tight">
-            {page.blocks.length > 0 ? "Single sections" : "Sections"}
-          </h2>
-          <p className="mt-2 max-w-2xl text-muted-foreground">Install one section and fill it with your own content. Each page lists its props.</p>
-          <FeatureCards
-            className="mt-5 grid-cols-[repeat(auto-fill,minmax(min(var(--card-min),100%),1fr))]"
-            items={page.sections.map((c) => ({
-              title: c.title,
-              description: <span className="line-clamp-2 text-sm">{c.description}</span>,
-              href: componentHref(c.slug),
-              badge: c.isNew ? "New" : undefined,
-              media: <CardPreview component={c} width={740} className="h-full" />,
-            }))}
+    <article>
+      <div className="sticky top-16 z-30 border-b bg-background/90 backdrop-blur">
+        <div className="mx-auto w-[calc(100%-2rem)] max-w-(--page-width) border-x px-2 sm:px-6">
+          <TabLinks
+            label="Kinds of blocks"
+            linkAs={ClientLink}
+            current={`/blocks/${page.slug}`}
+            groups={blockGroups.map((group) => group.pages.map((p) => ({ label: p.title, href: `/blocks/${p.slug}` })))}
           />
-        </section>
+        </div>
+      </div>
+      <GridFrame className="px-4 pt-10 pb-16 sm:px-8">
+        <p className="text-sm text-muted-foreground">
+          <Link href="/blocks" className="rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">Blocks</Link> / <span className="text-foreground">{page.title}</span>
+        </p>
+        <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">{page.title}</h1>
+        <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{page.description}</p>
+        {page.blocks.map((block) => (
+          <BlockSection key={block.slug} block={block} page={page.slug} />
+        ))}
+      </GridFrame>
+      {page.sections.length > 0 && (
+        <>
+          <GridFrameDivider />
+          <GridFrame aria-labelledby="sections" className="px-4 py-16 sm:px-8">
+            <h2 id="sections" className="scroll-mt-36 text-3xl font-semibold tracking-tight">
+              {page.blocks.length > 0 ? "Single sections" : "Sections"}
+            </h2>
+            <p className="mt-3 max-w-2xl text-muted-foreground">Install one section and fill it with your own content. Each page lists its props.</p>
+            <FeatureCards
+              className="mt-8 grid-cols-[repeat(auto-fill,minmax(min(var(--card-min),100%),1fr))]"
+              items={page.sections.map((c) => ({
+                title: c.title,
+                description: <span className="line-clamp-2 text-sm">{c.description}</span>,
+                href: componentHref(c.slug),
+                badge: c.isNew ? "New" : undefined,
+                media: <CardPreview component={c} width={740} className="h-full" />,
+              }))}
+            />
+          </GridFrame>
+        </>
       )}
     </article>
   );
@@ -73,18 +91,22 @@ async function BlockSection({ block, page }: { block: Block; page: string }) {
   const source = await readFile(path.join(process.cwd(), "src", "registry", "werkui", "blocks", `${block.slug}.tsx`), "utf8");
   const uses = block.uses.map(getComponent).filter((c) => c !== undefined);
   return (
-    <section aria-labelledby={block.slug} className="mt-14">
-      <h2 id={block.slug} className="scroll-mt-20 text-2xl font-medium tracking-tight">
-        <a href={`#${block.slug}`} className="rounded-sm hover:underline hover:underline-offset-4">
-          {block.title}
-        </a>
-      </h2>
-      <p className="mt-2 max-w-2xl text-muted-foreground">{block.description}</p>
-      <div className="mt-5">
-        <ComponentViewer block slug={block.slug} title={block.title} prompt={blockPrompt(block, page)} codeHtml={await highlight(source)} source={source} />
+    <section aria-labelledby={block.slug} className="mt-12 first-of-type:mt-10">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <div className="min-w-0">
+          <h2 id={block.slug} className="scroll-mt-36 text-2xl font-semibold tracking-tight">
+            <a href={`#${block.slug}`} className="rounded-sm hover:underline hover:underline-offset-4">
+              {block.title}
+            </a>
+          </h2>
+          <p className="mt-1 max-w-2xl text-muted-foreground">{block.description}</p>
+        </div>
+        <div className="w-full min-w-0 sm:w-auto sm:max-w-md">
+          <InstallCommand command={installCommand(block.slug)} />
+        </div>
       </div>
-      <div className="mt-3">
-        <InstallCommand command={installCommand(block.slug)} />
+      <div className="mt-4">
+        <ComponentViewer block slug={block.slug} title={block.title} prompt={blockPrompt(block, page)} codeHtml={await highlight(source)} source={source} />
       </div>
       <p className="mt-3 text-sm text-muted-foreground">
         Built from{" "}

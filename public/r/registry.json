@@ -1945,6 +1945,51 @@
           }
         }
       }
+    },
+    {
+      "name": "preview-window",
+      "type": "registry:ui",
+      "title": "Preview Window",
+      "description": "A live section or page as a small window on a soft gradient. It makes itself smaller to fit and cannot be clicked.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/gradient-panel.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/preview-window.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tab-links",
+      "type": "registry:ui",
+      "title": "Tab Links",
+      "description": "Tabs that are links to pages, in one row that scrolls sideways on small screens.",
+      "files": [
+        {
+          "path": "src/registry/werkui/tab-links.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "block-gallery",
+      "type": "registry:component",
+      "title": "Block Gallery",
+      "description": "Live preview cards in named groups, with a search field and a category filter.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/preview-window.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/block-gallery.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
