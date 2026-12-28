@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "preview-marquee",
+  "title": "Preview Marquee",
+  "description": "Rows of live preview cards that move on their own and stop while you point at them.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/preview-marquee.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { ArrowUpRight } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface PreviewMarqueeItem {\n  title: string;\n  href: string;\n  /** A live component or an image. It is made smaller until it fits and cannot be clicked. */\n  preview: React.ReactNode;\n}\n\nexport interface PreviewMarqueeProps extends Omit<React.ComponentProps<\"div\">, \"children\"> {\n  items: PreviewMarqueeItem[];\n  /** Number of rows. Every second one moves the other way. Without it there are two rows from ten items on. */\n  rows?: number;\n  /** Seconds a card needs to move by its own width. */\n  secondsPerCard?: number;\n  /** Width in pixels that a preview is laid out at before it is made smaller. */\n  previewWidth?: number;\n}\n\n/** Shows the preview in the middle, small enough to fit. A very tall one is cut off at the bottom. */\nfunction Fit({ width, children }: { width: number; children: React.ReactNode }) {\n  const box = React.useRef<HTMLDivElement>(null);\n  const page = React.useRef<HTMLDivElement>(null);\n  const [view, setView] = React.useState<{ scale: number; y: number }>();\n\n  React.useEffect(() => {\n    const outer = box.current;\n    const inner = page.current;\n    if (!outer || !inner) return;\n    const measure = () => {\n      const content = inner.firstElementChild as HTMLElement | null;\n      if (!content?.offsetWidth) return;\n      const scale = Math.max(0.4, Math.min(1, outer.clientWidth / content.offsetWidth, outer.clientHeight / inner.offsetHeight));\n      setView({ scale, y: Math.max(0, (outer.clientHeight - inner.offsetHeight * scale) / 2) });\n    };\n    const observer = new ResizeObserver(measure);\n    observer.observe(outer);\n    observer.observe(inner);\n    return () => observer.disconnect();\n  }, []);\n\n  return (\n    <div ref={box} inert aria-hidden className=\"relative size-full\">\n      <div\n        ref={page}\n        className={cn(\"absolute top-0 left-1/2 flex origin-top justify-center *:max-w-full\", !view && \"opacity-0\")}\n        style={{ width, transform: `translate(-50%, ${view?.y ?? 0}px) scale(${view?.scale ?? 0.4})` }}\n      >\n        {children}\n      </div>\n    </div>\n  );\n}\n\nfunction PreviewCard({ item, width, copy }: { item: PreviewMarqueeItem; width: number; copy: boolean }) {\n  return (\n    <li className=\"group/card relative flex w-72 shrink-0 flex-col rounded-2xl border bg-card p-1.5 text-card-foreground shadow-xs transition-shadow hover:shadow-lg hover:shadow-black/5 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring motion-reduce:transition-none\">\n      <div className=\"aspect-[4/3] overflow-hidden rounded-xl bg-muted/60 p-5\">\n        <Fit width={width}>{item.preview}</Fit>\n      </div>\n      <div className=\"flex items-center justify-between gap-3 py-2.5 pr-2 pl-3.5\">\n        {/* The link covers the card. Copies stay clickable but are left out of the tab order. */}\n        <a href={item.href} tabIndex={copy ? -1 : undefined} className=\"min-w-0 truncate font-semibold outline-none after:absolute after:inset-0 after:z-10 after:rounded-2xl\">\n          {item.title}\n        </a>\n        <span aria-hidden className=\"grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors group-hover/card:bg-foreground group-hover/card:text-background motion-reduce:transition-none\">\n          <ArrowUpRight className=\"size-4\" />\n        </span>\n      </div>\n    </li>\n  );\n}\n\n/** Rows of live preview cards that move on their own and stop while you point at them. With reduced motion they stand still and scroll by hand. */\nexport function PreviewMarquee({ items, rows, secondsPerCard = 6, previewWidth = 640, className, ...props }: PreviewMarqueeProps) {\n  const count = rows ?? (items.length >= 10 ? 2 : 1);\n  const size = Math.ceil(items.length / count);\n  const lines = Array.from({ length: count }, (_, i) => items.slice(i * size, (i + 1) * size)).filter((line) => line.length > 0);\n  return (\n    <div\n      className={cn(\"flex w-full min-w-0 flex-col gap-2 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]\", className)}\n      {...props}\n    >\n      {lines.map((line, i) => (\n        <div\n          key={i}\n          className=\"group flex gap-(--gap) overflow-hidden py-2 [--gap:1rem] motion-reduce:overflow-x-auto\"\n          style={{ \"--duration\": `${line.length * secondsPerCard}s` } as React.CSSProperties}\n        >\n          {/* Enough copies to fill a wide screen. */}\n          {Array.from({ length: Math.max(2, Math.ceil(6 / line.length) + 1) }, (_, copy) => (\n            <ul\n              key={copy}\n              aria-hidden={copy > 0}\n              className={cn(\n                \"flex shrink-0 animate-marquee gap-(--gap) group-hover:[animation-play-state:paused] group-has-[:focus-visible]:[animation-play-state:paused] motion-reduce:animate-none\",\n                copy > 0 && \"motion-reduce:hidden\",\n                i % 2 === 1 && \"[animation-direction:reverse]\",\n              )}\n            >\n              {line.map((item) => (\n                <PreviewCard key={item.href} item={item} width={previewWidth} copy={copy > 0} />\n              ))}\n            </ul>\n          ))}\n        </div>\n      ))}\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-marquee": "marquee var(--duration, 40s) linear infinite"
+    }
+  },
+  "css": {
+    "@keyframes marquee": {
+      "from": {
+        "transform": "translateX(0)"
+      },
+      "to": {
+        "transform": "translateX(calc(-100% - var(--gap, 1rem)))"
+      }
+    }
+  },
+  "type": "registry:component"
+}

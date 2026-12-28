@@ -45,6 +45,8 @@ export interface PreviewFrameProps extends Omit<React.ComponentProps<"div">, "ti
   dark?: boolean;
   /** Shortest the page gets, in pixels. */
   minHeight?: number;
+  /** Tallest the page gets on a phone before a screen size is picked, in pixels. Without it the page is shown in full. */
+  maxHeight?: number;
 }
 
 const iconButton =
@@ -68,6 +70,7 @@ export function PreviewFrame({
   onSchemeChange,
   dark: initialDark = false,
   minHeight = 352,
+  maxHeight,
   className,
   ...props
 }: PreviewFrameProps) {
@@ -102,7 +105,7 @@ export function PreviewFrame({
   const device = picked === undefined && available < 640 ? undefined : devices[picked ?? 0];
   const width = device?.width ?? available;
   const scale = available && width > available ? available / width : 1;
-  const height = Math.min(Math.max(content, minHeight / scale), device?.maxHeight ?? Infinity);
+  const height = Math.min(Math.max(content, minHeight / scale), (device ? device.maxHeight : maxHeight) ?? Infinity);
 
   const paint = React.useCallback(() => {
     const root = frame.current?.contentDocument?.documentElement;

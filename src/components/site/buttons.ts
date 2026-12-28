@@ -6,6 +6,8 @@ export const outlineButton = cn(
   buttonVariants({ variant: "outline", size: "lg" }),
   "h-12 rounded-full bg-card px-6 text-sm font-semibold shadow-xs",
 );
+/** The main button where brand blue would compete with the colours of a template. */
+export const neutralButton = cn(primaryButton, "bg-foreground text-background hover:bg-foreground/85");
 /** Buttons on the brand gradient. */
 export const lightButton = cn(primaryButton, "bg-primary-foreground text-primary hover:bg-primary-foreground/90");
 export const glassButton = cn(

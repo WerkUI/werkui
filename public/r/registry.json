@@ -1858,6 +1858,93 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "icon-link",
+      "type": "registry:ui",
+      "title": "Icon Link",
+      "description": "A round icon link that opens to show its name on hover and focus.",
+      "files": [
+        {
+          "path": "src/registry/werkui/icon-link.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-gallery",
+      "type": "registry:ui",
+      "title": "Image Gallery",
+      "description": "One large picture with arrows, and a row of thumbnails to choose from.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/image-gallery.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "product-hero",
+      "type": "registry:component",
+      "title": "Product Hero",
+      "description": "Opens the page of one product: name, text and buttons on a soft gradient, with a screenshot that runs off the edge.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/gradient-panel.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/product-hero.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "offer-card",
+      "type": "registry:component",
+      "title": "Offer Card",
+      "description": "Price, buttons and what is included, in one card beside the pictures of a product.",
+      "files": [
+        {
+          "path": "src/registry/werkui/offer-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "preview-marquee",
+      "type": "registry:component",
+      "title": "Preview Marquee",
+      "description": "Rows of live preview cards that move on their own and stop while you point at them.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/preview-marquee.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "animate-marquee": "marquee var(--duration, 40s) linear infinite"
+        }
+      },
+      "css": {
+        "@keyframes marquee": {
+          "from": {
+            "transform": "translateX(0)"
+          },
+          "to": {
+            "transform": "translateX(calc(-100% - var(--gap, 1rem)))"
+          }
+        }
+      }
     }
   ]
 }

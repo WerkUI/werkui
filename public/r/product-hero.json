@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "product-hero",
+  "title": "Product Hero",
+  "description": "Opens the page of one product: name, text and buttons on a soft gradient, with a screenshot that runs off the edge.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://www.werkui.com/r/gradient-panel.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/product-hero.tsx",
+      "content": "import * as React from \"react\";\nimport { ChevronRight } from \"lucide-react\";\nimport { GradientPanel, softWash, type GradientTone } from \"@/components/ui/gradient-panel\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface ProductHeroProps extends Omit<React.ComponentProps<\"div\">, \"title\"> {\n  title: React.ReactNode;\n  description?: React.ReactNode;\n  /** Path to this page. The last one is the page itself and needs no href. */\n  breadcrumb?: { label: string; href?: string }[];\n  /** Buttons and links under the text. One main button works best. */\n  actions?: React.ReactNode;\n  /** Screenshot of the product. It fills the frame from its top left corner. */\n  media: React.ReactNode;\n  /** Gradient behind it all, shown as a soft version of the tone. */\n  tone?: GradientTone;\n  /** Any CSS background to use instead of a tone, e.g. a gradient in the colours of the product. */\n  background?: string;\n}\n\n/** Opens the page of one product: name, text and buttons on a soft gradient, with a screenshot that runs off the edge. */\nexport function ProductHero({ title, description, breadcrumb, actions, media, tone = \"sky\", background, className, ...props }: ProductHeroProps) {\n  return (\n    <GradientPanel\n      soft\n      tone={tone}\n      className={cn(\n        \"grid items-center gap-10 px-6 pt-8 text-foreground sm:px-12 lg:min-h-[36rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-0 lg:pr-0\",\n        className,\n      )}\n      {...props}\n    >\n      {background && <div aria-hidden className=\"absolute inset-0 -z-10\" style={{ background: `${softWash}, ${background}` }} />}\n      <div className=\"min-w-0 lg:py-14\">\n        {breadcrumb && (\n          <nav aria-label=\"Breadcrumb\" className=\"mb-8\">\n            <ol className=\"flex flex-wrap items-center gap-1.5 text-sm\">\n              {breadcrumb.map((item, i) => (\n                <li key={i} className=\"flex items-center gap-1.5\">\n                  {i > 0 && <ChevronRight className=\"size-4 text-muted-foreground\" aria-hidden />}\n                  {item.href ? (\n                    <a href={item.href} className=\"rounded-sm font-medium text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none\">\n                      {item.label}\n                    </a>\n                  ) : (\n                    <span aria-current=\"page\">{item.label}</span>\n                  )}\n                </li>\n              ))}\n            </ol>\n          </nav>\n        )}\n        <h1 className=\"text-4xl font-semibold tracking-tight text-balance sm:text-6xl\">{title}</h1>\n        {description && <p className=\"mt-5 max-w-md text-lg text-muted-foreground\">{description}</p>}\n        {actions && <div className=\"mt-8 flex flex-wrap items-center gap-x-2 gap-y-3\">{actions}</div>}\n      </div>\n      <div className=\"aspect-[4/3] min-w-0 self-end overflow-hidden rounded-t-2xl border border-b-0 bg-background shadow-2xl shadow-black/25 lg:aspect-auto lg:h-[31rem] lg:rounded-tr-none lg:border-r-0 [&_img]:size-full [&_img]:object-cover [&_img]:object-left-top\">\n        {media}\n      </div>\n    </GradientPanel>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}
