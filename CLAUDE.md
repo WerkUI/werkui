@@ -43,6 +43,7 @@ src/app/preview/[slug]/                   one demo on an empty page, shown in th
 src/lib/figma-library.ts                  Figma node of each component; add a line when its Figma version is drawn
 src/components/site/                      site-only chrome (never imported by registry components)
 src/templates/                            template pages shown at /templates/<slug>, built only from registry components (metadata: src/lib/templates.ts)
+src/lib/figma-files.ts                    free Figma Community files; one with a `template` field gets a gallery card and a page at /templates/<slug>
 src/components/site/werkui-logo.tsx       the WerkUI logo (owner, 2026-12-28); its shades come from the primary colour, so it follows the theme. SVG files are in public/brand
 scripts/share-images.mjs                  favicon, share image and template share images; run `npm run share:images` after the hero, logo or a template screenshot changes
 public/templates/                         their light and dark screenshots; rebuild with `npm run templates:shots` after a template changes
