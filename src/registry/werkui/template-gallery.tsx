@@ -34,12 +34,14 @@ export interface TemplateGalleryProps extends React.ComponentProps<"div"> {
   items: TemplateItem[];
   /** Show the search field and the category filter. */
   filters?: boolean;
+  /** Put each template on a card. Without it the picture and the text sit straight on the grid. */
+  cards?: boolean;
   /** Heading element of the card titles. */
   titleAs?: "h2" | "h3";
 }
 
 /** Template cards on a lined grid, with search, a category filter and screenshots that scroll on hover. */
-export function TemplateGallery({ items, filters = true, titleAs: Title = "h3", className, ...props }: TemplateGalleryProps) {
+export function TemplateGallery({ items, filters = true, cards = true, titleAs: Title = "h3", className, ...props }: TemplateGalleryProps) {
   const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState<string | null>(null);
   const categories = [...new Set(items.map((item) => item.category))];
@@ -93,14 +95,20 @@ export function TemplateGallery({ items, filters = true, titleAs: Title = "h3", 
           <ul className="-mb-px -mr-px grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((item) => (
               <li key={item.href} className="min-w-0 border-b border-r p-3 sm:p-4">
-                <article className="group relative flex h-full flex-col rounded-3xl border bg-card p-2 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-foreground/10 motion-reduce:transition-none">
+                <article
+                  className={cn(
+                    "group relative flex h-full flex-col",
+                    cards &&
+                      "rounded-3xl border bg-card p-2 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-foreground/10 motion-reduce:transition-none",
+                  )}
+                >
                   <GradientPanel soft tone={item.tone ?? "sky"} className="aspect-[4/5] rounded-2xl px-5 pt-5 sm:px-6 sm:pt-6">
                     {item.background && <div aria-hidden className="absolute inset-0 -z-10" style={{ background: `${softWash}, ${item.background}` }} />}
                     <div className="size-full overflow-hidden rounded-t-xl border border-b-0 bg-background shadow-2xl shadow-black/20 [&_img]:size-full [&_img]:object-cover [&_img]:object-[0%_0%] [&_img]:transition-[object-position] [&_img]:duration-[3s] [&_img]:ease-in-out group-focus-within:[&_img]:object-[100%_100%] group-hover:[&_img]:object-[100%_100%] motion-reduce:[&_img]:transition-none">
                       {item.preview}
                     </div>
                   </GradientPanel>
-                  <div className="flex flex-1 flex-col px-3 pb-2 pt-4">
+                  <div className={cn("flex flex-1 flex-col", cards ? "px-3 pb-2 pt-4" : "px-1 pt-5")}>
                     <p className="text-sm font-medium text-muted-foreground">{item.category}</p>
                     <div className="mt-1 flex items-baseline justify-between gap-4">
                       <Title className="min-w-0 text-2xl font-semibold tracking-tight">
