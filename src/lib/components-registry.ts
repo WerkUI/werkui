@@ -67,6 +67,9 @@ import IconLinkDemo from "@/registry/werkui/examples/icon-link-demo";
 import ImageGalleryDemo from "@/registry/werkui/examples/image-gallery-demo";
 import ProductHeroDemo from "@/registry/werkui/examples/product-hero-demo";
 import OfferCardDemo from "@/registry/werkui/examples/offer-card-demo";
+import BlockGalleryDemo from "@/registry/werkui/examples/block-gallery-demo";
+import PreviewWindowDemo from "@/registry/werkui/examples/preview-window-demo";
+import TabLinksDemo from "@/registry/werkui/examples/tab-links-demo";
 import PreviewMarqueeDemo from "@/registry/werkui/examples/preview-marquee-demo";
 
 export type PropDoc = { name: string; type: string; default?: string; description: string };
@@ -1045,7 +1048,6 @@ export const components: RegistryComponent[] = [
     category: "Buttons",
     file: f("icon-link"),
     Demo: IconLinkDemo,
-    isNew: true,
     props: [
       { name: "label", type: "string", description: "Name of the link. It opens next to the icon and is always read by screen readers." },
       { name: "icon", type: "ReactNode", description: "An SVG icon or logo." },
@@ -1059,7 +1061,6 @@ export const components: RegistryComponent[] = [
     file: f("image-gallery"),
     Demo: ImageGalleryDemo,
     dependencies: ["lucide-react"],
-    isNew: true,
     props: [
       { name: "items", type: "{ title, content }[]", description: "content is an image or anything else that fills the frame. title names its thumbnail for screen readers." },
     ],
@@ -1073,7 +1074,6 @@ export const components: RegistryComponent[] = [
     Demo: ProductHeroDemo,
     dependencies: ["lucide-react"],
     uses: ["gradient-panel"],
-    isNew: true,
     props: [
       { name: "title", type: "ReactNode", description: "Name of the product, as the h1 of the page." },
       { name: "description", type: "ReactNode", description: "Text under the title." },
@@ -1091,7 +1091,6 @@ export const components: RegistryComponent[] = [
     category: "Sections",
     file: f("offer-card"),
     Demo: OfferCardDemo,
-    isNew: true,
     props: [
       { name: "title", type: "ReactNode", description: "The price, or a word like Free." },
       { name: "note", type: "ReactNode", description: "One line under the price." },
@@ -1108,12 +1107,58 @@ export const components: RegistryComponent[] = [
     file: f("preview-marquee"),
     Demo: PreviewMarqueeDemo,
     dependencies: ["lucide-react"],
-    isNew: true,
     props: [
       { name: "items", type: "{ title, href, preview }[]", description: "preview is a live component or an image. It is made smaller until it fits." },
       { name: "rows", type: "number", default: "2 from ten items on", description: "Number of rows. Every second one moves the other way." },
       { name: "secondsPerCard", type: "number", default: "6", description: "Seconds a card needs to move by its own width." },
       { name: "previewWidth", type: "number", default: "640", description: "Width in pixels that a preview is laid out at before it is made smaller." },
+    ],
+  },
+  {
+    slug: "preview-window",
+    title: "Preview Window",
+    description: "A live section or page as a small window on a soft gradient. It makes itself smaller to fit and cannot be clicked.",
+    category: "Layout",
+    file: f("preview-window"),
+    Demo: PreviewWindowDemo,
+    uses: ["gradient-panel"],
+    isNew: true,
+    props: [
+      { name: "children", type: "ReactNode", description: "A live section or page. Short ones sit in the middle, tall ones run off the bottom edge." },
+      { name: "sheets", type: "number", default: "0", description: "Empty windows behind the first one, to show that there are more versions." },
+      { name: "tone", type: "GradientTone", default: '"sky"', description: "Backdrop, shown as a soft version of the tone." },
+      { name: "pageWidth", type: "number", default: "1280", description: "Width in pixels that the content is laid out at on wide screens." },
+    ],
+  },
+  {
+    slug: "tab-links",
+    title: "Tab Links",
+    description: "Tabs that are links to pages, in one row that scrolls sideways on small screens.",
+    category: "Buttons",
+    file: f("tab-links"),
+    Demo: TabLinksDemo,
+    isNew: true,
+    props: [
+      { name: "label", type: "string", description: "Name of the navigation, for screen readers." },
+      { name: "groups", type: "{ label, href }[][]", description: "Links in groups. A thin line stands between two groups." },
+      { name: "current", type: "string", description: "Address of the page that is open. Its tab is underlined and scrolled into view." },
+      { name: "linkAs", type: "ElementType", default: '"a"', description: "Element used for the links, e.g. next/link." },
+    ],
+  },
+  {
+    slug: "block-gallery",
+    title: "Block Gallery",
+    description: "Live preview cards in named groups, with a search field and a category filter.",
+    category: "Sections",
+    file: f("block-gallery"),
+    Demo: BlockGalleryDemo,
+    dependencies: ["lucide-react"],
+    uses: ["preview-window"],
+    isNew: true,
+    props: [
+      { name: "groups", type: "BlockGalleryGroup[]", description: "title, optional description, note and id, and items with title, description, href, preview, count (designs behind the card) and keywords for the search." },
+      { name: "searchLabel", type: "string", default: '"Search blocks"', description: "Placeholder and name of the search field." },
+      { name: "linkAs", type: "ElementType", default: '"a"', description: "Element used for the links, e.g. next/link." },
     ],
   },
   {

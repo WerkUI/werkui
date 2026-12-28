@@ -13,6 +13,17 @@ export type ChangelogEntry = {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-28",
+    title: "New blocks page",
+    summary: "Search the blocks, open a kind and see every design in full size.",
+    changes: [
+      "The blocks page groups its live previews by landing page, sign in, dashboard and AI chat, with search and a filter.",
+      "Every kind of block has a page with large previews and tabs to move to the next kind.",
+      "Three new components: Block Gallery, Preview Window and Tab Links.",
+    ],
+    components: ["block-gallery", "preview-window", "tab-links"],
+  },
+  {
+    date: "2026-12-28",
     title: "New template pages",
     summary: "Try a template, see its screens and take the code.",
     changes: [

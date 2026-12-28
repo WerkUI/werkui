@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tab-links",
+  "title": "Tab Links",
+  "description": "Tabs that are links to pages, in one row that scrolls sideways on small screens.",
+  "files": [
+    {
+      "path": "src/registry/werkui/tab-links.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface TabLink {\n  label: string;\n  href: string;\n}\n\nexport interface TabLinksProps extends Omit<React.ComponentProps<\"nav\">, \"children\"> {\n  /** Name of the navigation, for screen readers. */\n  label: string;\n  /** Links in groups. A thin line stands between two groups. */\n  groups: TabLink[][];\n  /** Address of the page that is open. Its tab is underlined and scrolled into view. */\n  current: string;\n  /** Element used for the links, e.g. next/link. */\n  linkAs?: React.ElementType;\n}\n\n/** Tabs that are links to pages, in one row. On small screens the row scrolls sideways and starts at the open page. */\nexport function TabLinks({ label, groups, current, linkAs: LinkTag = \"a\", className, ...props }: TabLinksProps) {\n  const row = React.useRef<HTMLElement>(null);\n\n  React.useEffect(() => {\n    const el = row.current;\n    const active = el?.querySelector<HTMLElement>(\"[aria-current]\");\n    if (el && active) el.scrollLeft = active.offsetLeft - el.clientWidth / 2 + active.offsetWidth / 2;\n  }, [current]);\n\n  return (\n    <nav ref={row} aria-label={label} className={cn(\"relative flex w-full min-w-0 items-center gap-1 overflow-x-auto [scrollbar-width:none]\", className)} {...props}>\n      {groups.map((links, i) => (\n        <React.Fragment key={i}>\n          {i > 0 && <span aria-hidden className=\"mx-2 h-5 w-px shrink-0 bg-border\" />}\n          {links.map((link) => (\n            <LinkTag\n              key={link.href}\n              href={link.href}\n              aria-current={link.href === current ? \"page\" : undefined}\n              className=\"relative flex h-14 shrink-0 items-center rounded-sm px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:rounded-full hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset aria-[current]:text-foreground aria-[current]:after:bg-foreground\"\n            >\n              {link.label}\n            </LinkTag>\n          ))}\n        </React.Fragment>\n      ))}\n    </nav>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
