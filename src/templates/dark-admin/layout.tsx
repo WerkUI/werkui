@@ -21,7 +21,7 @@ import { AuthShell } from "./auth-shell";
 import { nebula } from "./theme";
 import { buttonStyle, Logo } from "./ui";
 
-/** Folder of the pages inside app. Change it when you move them. */
+/** Folder of the pages inside app. Change it when you move them, or leave it empty when they sit at the top of app. */
 const root = "/dark-admin";
 const modeKey = "dark-admin-mode";
 
@@ -105,7 +105,7 @@ export function DarkAdminLayout({ children }: { children: React.ReactNode }) {
           <div className="flex min-h-svh w-full bg-background text-foreground">
             <Sidebar className="lg:w-72">
               <SidebarHeader className="justify-between">
-                <Logo href={base} />
+                <Logo href={base || "/"} />
                 <ModeMenu />
               </SidebarHeader>
               <SidebarSearch placeholder="Find a page..." aria-label="Find a page" value={query} onChange={(e) => setQuery(e.target.value)} />
@@ -113,7 +113,7 @@ export function DarkAdminLayout({ children }: { children: React.ReactNode }) {
                 {found.dashboards.length > 0 ? (
                   <SidebarGroup label="Dashboard" icon={<House />} active defaultOpen>
                     {found.dashboards.map((item) => (
-                      <SidebarItem key={item.href} as={Link} href={`${base}${item.href}`} active={page === item.href}>
+                      <SidebarItem key={item.href} as={Link} href={`${base}${item.href}` || "/"} active={page === item.href}>
                         {item.label}
                       </SidebarItem>
                     ))}
@@ -136,7 +136,7 @@ export function DarkAdminLayout({ children }: { children: React.ReactNode }) {
             <div className="flex min-w-0 flex-1 flex-col">
               <div className="flex items-center gap-3 border-b px-4 py-3 md:px-6 lg:hidden">
                 <SidebarTrigger />
-                <Logo href={base} />
+                <Logo href={base || "/"} />
               </div>
               <main className="flex min-w-0 flex-1 flex-col gap-6 px-4 py-6 md:px-6 lg:p-8">{children}</main>
             </div>

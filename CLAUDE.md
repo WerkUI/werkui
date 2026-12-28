@@ -46,11 +46,20 @@ src/components/site/                      site-only chrome (never imported by re
 src/templates/                            template pages shown at /templates/<slug>, built only from registry components (metadata: src/lib/templates.ts)
 src/lib/figma-files.ts                    free Figma Community files; one with a `template` field gets a gallery card and a page at /templates/<slug>
 src/templates/dark-admin/                 coded version of the Dark Admin Figma file (owner, 2026-12-28); its routes are in src/app/live/dark-admin and the `dark-admin` block in registry.json installs both, so import components from `@/components/ui/*` there and nothing from the site
+scripts/export-template.mjs               writes a coded template as a full Next.js project for its own public repo; see "Where code lives"
 src/app/live/                             full-page live previews of the coded templates, without the site header and footer
 src/components/site/werkui-logo.tsx       the WerkUI logo (owner, 2026-12-28); its shades come from the primary colour, so it follows the theme. SVG files are in public/brand
 scripts/share-images.mjs                  favicon, share image and template share images; run `npm run share:images` after the hero, logo or a template screenshot changes
 public/templates/                         their light and dark screenshots; rebuild with `npm run templates:shots` after a template changes
 ```
+
+## Where code lives (decided 2026-12-28)
+
+- **This repo is the only place where free code is written:** the components, the coded templates and the site with their live previews.
+- **Each free coded template also has its own public repo**, `WerkUI/<slug>`, for people who want a ready project. It is generated: `npm run template:export -- <slug> <folder>`, then `npm install`, lint, typecheck and build there, commit as Malik Ali and push. Export again after a change to the template or one of its components. Never edit a template repo by hand.
+- To add one: `src/templates/<slug>/README.md` (copied to the repo), `coded.repo` in `src/lib/figma-files.ts`, and a registry block with the slug as its name.
+- **Pro code never comes into this repo or a public template repo.** It lives in a private repo, and the site shows only a preview.
+- The site has no database, login or secret. Keep it that way: accounts and payments for Pro belong in a separate app. Security headers are in `next.config.ts`.
 
 ## Component rules
 

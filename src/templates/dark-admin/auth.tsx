@@ -58,7 +58,7 @@ function useOpenDashboard() {
   const router = useRouter();
   return (e?: React.FormEvent) => {
     e?.preventDefault();
-    router.push(base);
+    router.push(base || "/");
   };
 }
 
