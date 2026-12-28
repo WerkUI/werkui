@@ -12,6 +12,7 @@ import { OpenInAi } from "@/registry/werkui/open-in-ai";
 import { PreviewFrame, previewDevices } from "@/registry/werkui/preview-frame";
 import { useScheme } from "@/registry/werkui/theme-menu";
 
+// Components are shown at their real size, on a page as wide as the frame.
 const fluidDevices = previewDevices.map((d, i) => (i === 0 ? { ...d, width: undefined } : d));
 // Blocks are whole sections and screens, so they get the width of a laptop.
 const blockDevices = [{ name: "Desktop", width: 1280, icon: <Monitor /> }, ...previewDevices.slice(1)];
@@ -23,7 +24,6 @@ export function ComponentViewer({
   title,
   prompt,
   figma,
-  fluid,
   block,
   codeHtml,
   source,
@@ -33,8 +33,6 @@ export function ComponentViewer({
   prompt: string;
   /** Address of the component in the Figma library. */
   figma?: string;
-  /** Small components keep their real size on desktop instead of being scaled down with a wide page. */
-  fluid?: boolean;
   /** A block: shown at laptop width and at least as tall as a small screen allows. */
   block?: boolean;
   codeHtml: string;
@@ -74,7 +72,7 @@ export function ComponentViewer({
         <PreviewFrame
           src={`/preview/${slug}`}
           title={`${title} preview`}
-          devices={block ? blockDevices : fluid ? fluidDevices : previewDevices}
+          devices={block ? blockDevices : fluidDevices}
           schemes={colorSchemes}
           scheme={scheme}
           onSchemeChange={setScheme}

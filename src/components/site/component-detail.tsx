@@ -7,23 +7,25 @@ import { CodeBlock } from "./code-block";
 import { ComponentViewer } from "./component-viewer";
 import { InstallCommand } from "./install-command";
 import { InstallTabs } from "./install-tabs";
+import { ScrollToHash } from "./scroll-to-hash";
+import { StickyTabs } from "./sticky-tabs";
 import { Toc } from "./toc";
 import { componentPrompt } from "@/lib/agents";
 import { blockPages, getBlockPage } from "@/lib/blocks";
-import { components, getComponent, type RegistryComponent } from "@/lib/components-registry";
+import { componentGroups, components, getComponent, type RegistryComponent } from "@/lib/components-registry";
 import { figmaUrl } from "@/lib/figma-library";
 import { highlight } from "@/lib/highlight";
 import { getRegistryItem, installTarget, registryCss } from "@/lib/registry-css";
 import { componentHref, sectionPage } from "@/lib/section-pages";
 import { installCommand } from "@/lib/site";
+import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
+import { PreviewMarquee } from "@/registry/werkui/preview-marquee";
+import { SectionHeader } from "@/registry/werkui/section-header";
 
 const registryDir = (...parts: string[]) => path.join(process.cwd(), "src", "registry", "werkui", ...parts);
 
-const smallOnes = ["select", "avatar", "insight-card", "progress-list", "gauge-chart-card"];
-/** Small components are shown at their real size, the rest as part of a wide page. */
-const isSmall = (c: RegistryComponent) =>
-  ["Buttons", "Text"].includes(c.category) || (c.category === "AI" && c.slug !== "ai-prompt-hero") || smallOnes.includes(c.slug);
-
+const stepButton =
+  "grid size-9 place-items-center rounded-full border bg-card text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none";
 const inline = "rounded bg-muted px-1.5 py-0.5 text-xs";
 
 /** Everything on the page of one component. Sections use it under /blocks, the rest in the docs. */
@@ -36,10 +38,17 @@ export async function ComponentDetail({ component: c }: { component: RegistryCom
   ]);
   const codeHtml = await highlight(source);
 
-  const siblings = page ? blockPages.flatMap((p) => p.sections) : components.filter((x) => !sectionPage(x.slug));
-  const index = siblings.findIndex((x) => x.slug === c.slug);
-  const prev = siblings[(index - 1 + siblings.length) % siblings.length];
-  const next = siblings[(index + 1) % siblings.length];
+  // Sections share a page of blocks, the rest a group of the components page.
+  const group = page?.title ?? c.category;
+  const siblings = page ? page.sections : (componentGroups.find((g) => g.category === c.category)?.items ?? []);
+  const tabs = page ? blockPages.map((p) => p.sections).filter((sections) => sections.length > 0) : [siblings];
+  const row = tabs.flat();
+  const index = row.findIndex((x) => x.slug === c.slug);
+  const prev = row[(index - 1 + row.length) % row.length];
+  const next = row[(index + 1) % row.length];
+  const others = siblings.filter((x) => x.slug !== c.slug);
+  // A small group is filled up with its neighbours.
+  const more = [...new Set([...others, ...components.filter((x) => Boolean(sectionPage(x.slug)) === Boolean(page) && x.slug !== c.slug)])].slice(0, Math.min(Math.max(others.length, 8), 12));
 
   const css = registryCss(c.slug);
   const deps = [...new Set(getRegistryItem(c.slug)?.dependencies ?? [])];
@@ -56,43 +65,45 @@ export async function ComponentDetail({ component: c }: { component: RegistryCom
   const n = () => ++step;
 
   return (
-    <div className="grid gap-10 py-10 xl:grid-cols-[minmax(0,1fr)_13rem]">
-      <article className="min-w-0 max-w-3xl">
-        <div className="flex items-start justify-between gap-4">
+    <article>
+      <ScrollToHash />
+      <StickyTabs
+        label={page ? "Sections" : `${group} components`}
+        current={componentHref(c.slug)}
+        groups={tabs.map((items) => items.map((x) => ({ label: x.title, href: componentHref(x.slug) })))}
+      />
+      <GridFrame className="px-4 pt-10 pb-16 sm:px-8">
+        <div className="flex items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            {(page ? [["Blocks", "/blocks"], [page.title, `/blocks/${page.slug}`]] : [["Docs", "/docs"], ["Components", "/docs/components"]]).map(([label, href]) => (
+            {(page ? [["Blocks", "/blocks"], [page.title, `/blocks/${page.slug}`]] : [["Components", "/docs/components"], [group, `/docs/components#group-${group}`]]).map(([label, href]) => (
               <Fragment key={href}>
-                <Link href={href} className="hover:text-foreground">{label}</Link> /{" "}
+                <Link href={href} className="rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">{label}</Link> /{" "}
               </Fragment>
             ))}
             <span className="text-foreground">{c.title}</span>
           </p>
-          <div className="flex gap-1.5">
-            <Link href={componentHref(prev.slug)} aria-label={`Previous: ${prev.title}`} className="grid size-8 place-items-center rounded-md border text-muted-foreground transition-colors hover:text-foreground">
+          <div className="flex shrink-0 gap-1.5">
+            <Link href={componentHref(prev.slug)} aria-label={`Previous: ${prev.title}`} className={stepButton}>
               <ArrowLeft className="size-4" />
             </Link>
-            <Link href={componentHref(next.slug)} aria-label={`Next: ${next.title}`} className="grid size-8 place-items-center rounded-md border text-muted-foreground transition-colors hover:text-foreground">
+            <Link href={componentHref(next.slug)} aria-label={`Next: ${next.title}`} className={stepButton}>
               <ArrowRight className="size-4" />
             </Link>
           </div>
         </div>
-
-        <h1 className="mt-4 text-4xl font-medium tracking-tight">{c.title}</h1>
-        <p className="mt-3 text-lg text-muted-foreground">{c.description}</p>
-
+        <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">{c.title}</h1>
+        <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{c.description}</p>
         <div className="mt-8">
-          <ComponentViewer
-            slug={c.slug}
-            title={c.title}
-            prompt={componentPrompt(c)}
-            figma={figmaUrl(c.slug)}
-            fluid={isSmall(c)}
-            codeHtml={codeHtml}
-            source={source}
-          />
+          <ComponentViewer slug={c.slug} title={c.title} prompt={componentPrompt(c)} figma={figmaUrl(c.slug)} codeHtml={codeHtml} source={source} />
         </div>
-
-        <h2 id="installation" className="mt-14 scroll-mt-20 text-2xl font-medium tracking-tight">Installation</h2>
+      </GridFrame>
+      <GridFrameDivider />
+      <GridFrame className="grid gap-10 px-4 py-14 sm:px-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-14">
+        <aside className="sticky top-40 hidden h-fit lg:block">
+          <Toc items={toc} />
+        </aside>
+        <div className="min-w-0 max-w-4xl">
+        <h2 id="installation" className="scroll-mt-36 text-2xl font-semibold tracking-tight">Installation</h2>
         <div className="mt-4">
           <InstallTabs
             cli={<InstallCommand command={installCommand(c.slug)} />}
@@ -136,10 +147,10 @@ export async function ComponentDetail({ component: c }: { component: RegistryCom
           />
         </div>
 
-        <h2 id="usage" className="mt-14 scroll-mt-20 text-2xl font-medium tracking-tight">Usage</h2>
+        <h2 id="usage" className="mt-14 scroll-mt-36 text-2xl font-semibold tracking-tight">Usage</h2>
         <div className="mt-4"><CodeBlock code={demoSource} /></div>
 
-        <h2 id="props" className="mt-14 scroll-mt-20 text-2xl font-medium tracking-tight">Props</h2>
+        <h2 id="props" className="mt-14 scroll-mt-36 text-2xl font-semibold tracking-tight">Props</h2>
         <div className="mt-4 overflow-x-auto rounded-xl border">
           <table className="w-full text-left text-sm">
             <thead className="bg-muted/50 text-muted-foreground">
@@ -159,21 +170,13 @@ export async function ComponentDetail({ component: c }: { component: RegistryCom
         </div>
         <p className="mt-3 text-sm text-muted-foreground">All components also accept the standard props of their root element.</p>
 
-        <div className="mt-16 grid gap-4 border-t pt-8 sm:grid-cols-2">
-          <Link href={componentHref(prev.slug)} className="rounded-xl border p-4 transition-colors hover:bg-accent">
-            <span className="text-xs text-muted-foreground">Previous</span>
-            <span className="mt-0.5 block font-medium">{prev.title}</span>
-          </Link>
-          <Link href={componentHref(next.slug)} className="rounded-xl border p-4 text-right transition-colors hover:bg-accent">
-            <span className="text-xs text-muted-foreground">Next</span>
-            <span className="mt-0.5 block font-medium">{next.title}</span>
-          </Link>
         </div>
-      </article>
-
-      <aside className="sticky top-20 hidden h-fit xl:block">
-        <Toc items={toc} />
-      </aside>
-    </div>
+      </GridFrame>
+      <GridFrameDivider />
+      <GridFrame aria-label="More components" className="overflow-hidden py-16 sm:py-20">
+        <SectionHeader title={page ? "More sections" : "More components"} description="Each one is free, with a live preview, the props and a one-line install." className="px-4" />
+        <PreviewMarquee className="mt-12" items={more.map((x) => ({ title: x.title, href: componentHref(x.slug), preview: <x.Demo /> }))} />
+      </GridFrame>
+    </article>
   );
 }

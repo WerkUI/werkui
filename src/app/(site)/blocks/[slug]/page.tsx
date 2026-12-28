@@ -5,10 +5,10 @@ import { Fragment, Suspense } from "react";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { CardPreview } from "@/components/site/card-preview";
-import { ClientLink } from "@/components/site/client-link";
 import { ComponentViewer } from "@/components/site/component-viewer";
 import { InstallCommand } from "@/components/site/install-command";
 import { ScrollToHash } from "@/components/site/scroll-to-hash";
+import { StickyTabs } from "@/components/site/sticky-tabs";
 import { blockPrompt } from "@/lib/agents";
 import { blockGroups, blockPages, getBlockPage, type Block, type BlockPage } from "@/lib/blocks";
 import { getComponent } from "@/lib/components-registry";
@@ -19,7 +19,6 @@ import { FeatureCards } from "@/registry/werkui/feature-cards";
 import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
 import { PreviewMarquee } from "@/registry/werkui/preview-marquee";
 import { SectionHeader } from "@/registry/werkui/section-header";
-import { TabLinks } from "@/registry/werkui/tab-links";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -55,16 +54,11 @@ async function BlockType({ params }: Params) {
   return (
     <article>
       <ScrollToHash />
-      <div className="sticky top-16 z-30 border-b bg-background/90 backdrop-blur">
-        <div className="mx-auto w-[calc(100%-2rem)] max-w-(--page-width) border-x px-2 sm:px-6">
-          <TabLinks
-            label="Kinds of blocks"
-            linkAs={ClientLink}
-            current={`/blocks/${page.slug}`}
-            groups={blockGroups.map((group) => group.pages.map((p) => ({ label: p.title, href: `/blocks/${p.slug}` })))}
-          />
-        </div>
-      </div>
+      <StickyTabs
+        label="Kinds of blocks"
+        current={`/blocks/${page.slug}`}
+        groups={blockGroups.map((group) => group.pages.map((p) => ({ label: p.title, href: `/blocks/${p.slug}` })))}
+      />
       <GridFrame className="px-4 pt-10 pb-16 sm:px-8">
         <p className="text-sm text-muted-foreground">
           <Link href="/blocks" className="rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">Blocks</Link> / <span className="text-foreground">{page.title}</span>
