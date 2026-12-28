@@ -65,7 +65,7 @@ const faqs = [
   { question: "Does it work outside Next.js?", answer: "The components are plain React with Tailwind CSS v4. They work in Next.js, Vite and Remix. A few use the use client directive, which other frameworks ignore." },
   { question: "Can my AI agent use it?", answer: "Yes. Claude Code, Cursor, Codex and other agents can search and install WerkUI through the shadcn MCP server, or read the component list at werkui.com/llms.txt." },
   { question: "Will it match my brand?", answer: "Components only use theme tokens such as primary, card and muted-foreground, so they pick up your colours and your dark mode automatically." },
-  { question: "Is there a Figma file?", answer: "Yes. The Figma button in the menu opens the free WerkUI file, with components, variables and light and dark modes. The full library is still being built. There are also four older Figma files on the Templates page." },
+  { question: "Is there a Figma file?", answer: "Yes. The Figma button in the menu opens the free WerkUI file, with components, variables and light and dark modes. The full library is still being built. There are also four free Figma templates on the Templates page." },
 ];
 
 export default function HomePage() {

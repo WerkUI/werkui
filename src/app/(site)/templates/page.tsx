@@ -4,8 +4,8 @@ import { ArrowRight, PenTool } from "lucide-react";
 import { glassButton, lightButton, outlineButton, primaryButton } from "@/components/site/buttons";
 import { ScaledDemo } from "@/components/site/scaled-demo";
 import { components, getComponent } from "@/lib/components-registry";
-import { figmaFiles, figmaUsers } from "@/lib/figma-files";
-import { toGalleryItem } from "@/lib/template-items";
+import { figmaFiles, figmaTemplates, figmaUsers, formatUsers } from "@/lib/figma-files";
+import { toFigmaGalleryItem, toGalleryItem } from "@/lib/template-items";
 import { templates } from "@/lib/templates";
 import { ComparisonTable } from "@/registry/werkui/comparison-table";
 import { CtaSection } from "@/registry/werkui/cta-section";
@@ -37,7 +37,7 @@ export default function TemplatesPage() {
           one design <SelectionText cursorLabel="WerkUI">system</SelectionText>
         </h1>
         <p className="mt-14 max-w-2xl text-balance text-lg text-muted-foreground">
-          Landing pages and dashboards built only from WerkUI components. Open one, click around, then take the parts you need.
+          Landing pages and dashboards built from WerkUI components, in React and Figma. Open one, look around, then take the parts you need.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a href="#gallery" className={primaryButton}>
@@ -50,13 +50,13 @@ export default function TemplatesPage() {
       </GridFrame>
       <GridFrameDivider />
       <GridFrame id="gallery" aria-label="Templates" className="scroll-mt-16">
-        <TemplateGallery titleAs="h2" items={templates.map(toGalleryItem)} />
+        <TemplateGallery titleAs="h2" items={[...figmaTemplates.map(toFigmaGalleryItem), ...templates.map(toGalleryItem)]} />
       </GridFrame>
       <GridFrameDivider />
       <GridFrame id="figma" className="scroll-mt-16 px-4 py-20 sm:px-10 sm:py-28">
         <SectionHeader
           title="Free Figma files"
-          description={`Earlier files by the designer of WerkUI, with ${figmaUsers} users on Figma Community. They come from before this library, so they have their own look.`}
+          description={`Earlier files by the designer of WerkUI, with ${figmaUsers} users on Figma Community. Most come from before this library, so they have their own look.`}
         />
         <FeatureCards
           className="mt-12"
@@ -64,9 +64,9 @@ export default function TemplatesPage() {
           items={figmaFiles.map((file) => ({
             icon: <PenTool />,
             title: file.title,
-            description: `${file.description} ${(file.users / 1000).toFixed(1)}k users.`,
-            href: file.href,
-            linkLabel: "Open in Figma",
+            description: `${file.description} ${formatUsers(file.users)} users.`,
+            href: file.template ? `/templates/${file.template.slug}` : file.href,
+            linkLabel: file.template ? "See the screens" : "Open in Figma",
           }))}
         />
       </GridFrame>

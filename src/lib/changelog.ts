@@ -12,6 +12,15 @@ export type ChangelogEntry = {
 // Newest first. The first entry is the featured card in the Resources menu.
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-28",
+    title: "Dark Admin for Figma",
+    summary: "Three dark dashboards, free on Figma Community.",
+    changes: [
+      "Dark Admin, a free Figma template with analytics, sales and online shop dashboards.",
+      "A page for each Figma template, with its screens and the matching React components.",
+    ],
+  },
+  {
     date: "2026-12-27",
     title: "Blueprint, Nebula and Magma",
     summary: "Three colour themes, and a wall to try them on.",

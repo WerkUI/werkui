@@ -24,6 +24,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { components } from "@/lib/components-registry";
 import { changelog, formatDate } from "@/lib/changelog";
 import { site } from "@/lib/site";
+import { figmaTemplates } from "@/lib/figma-files";
 import { templates } from "@/lib/templates";
 import { cn } from "@/lib/utils";
 import { AntigravityLogo, ClaudeLogo, CodexLogo, FigmaLogo, GitHubLogo } from "@/registry/werkui/brand-logos";
@@ -76,7 +77,8 @@ const nav: NavbarLink[] = [
       { label: "Agency landing", href: "/templates/agency-landing", description: "A studio page with case studies", icon: <Briefcase /> },
       { label: "Admin dashboard", href: "/templates/admin-dashboard", description: "Metrics, revenue and orders", icon: <LayoutDashboard /> },
       { label: "Analytics dashboard", href: "/templates/analytics-dashboard", description: "Traffic, goals and sources", icon: <ChartLine /> },
-      { label: "All templates", href: "/templates", description: `See all ${templates.length} side by side`, icon: <GalleryVerticalEnd /> },
+      { label: "Dark Admin", href: "/templates/dark-admin", description: "Free dashboards for Figma", icon: <PenTool /> },
+      { label: "All templates", href: "/templates", description: `See all ${templates.length + figmaTemplates.length} side by side`, icon: <GalleryVerticalEnd /> },
     ],
   },
   {
@@ -120,6 +122,7 @@ const searchItems = [
   { title: "Templates", description: "Landing pages and dashboards built from WerkUI", href: "/templates" },
   { title: "Pricing", description: "What is free, what comes later, and how WerkUI compares", href: "/pricing" },
   ...templates.map((t) => ({ title: `${t.title} template`, description: t.description, href: `/templates/${t.slug}` })),
+  ...figmaTemplates.map((f) => ({ title: `${f.template.title} template`, description: `${f.description} Free Figma file.`, href: `/templates/${f.template.slug}` })),
   ...components.map((c) => ({ title: c.title, description: c.description, href: `/docs/components/${c.slug}` })),
 ];
 

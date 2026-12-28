@@ -1,5 +1,6 @@
 import { componentGroups } from "@/lib/components-registry";
 import { site } from "@/lib/site";
+import { figmaTemplates } from "@/lib/figma-files";
 import { templates } from "@/lib/templates";
 
 /** The site as plain Markdown for AI agents. See https://llmstxt.org */
@@ -32,6 +33,7 @@ export function GET() {
     "## Templates",
     "",
     ...templates.map((t) => `- [${t.title}](${site.url}/templates/${t.slug}): ${t.description} Built from ${t.uses.map((u) => `\`${u}\``).join(", ")}.`),
+    ...figmaTemplates.map((f) => `- [${f.template.title}](${site.url}/templates/${f.template.slug}): ${f.description} Free Figma file, no code.`),
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { WerkuiLogo } from "@/components/site/werkui-logo";
 import { site } from "@/lib/site";
+import { figmaTemplates } from "@/lib/figma-files";
 import { templates } from "@/lib/templates";
 import { Footer } from "@/registry/werkui/footer";
 
@@ -26,7 +27,7 @@ export function SiteFooter() {
             { label: "AI agents", href: "/docs/agents" },
           ],
         },
-        { title: "Templates", links: templates.map((t) => ({ label: t.title, href: `/templates/${t.slug}` })) },
+        { title: "Templates", links: [...templates, ...figmaTemplates.map((f) => f.template)].map((t) => ({ label: t.title, href: `/templates/${t.slug}` })) },
         {
           title: "Project",
           links: [
