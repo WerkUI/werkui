@@ -26,6 +26,10 @@ export type DataTableProps<T> = Omit<React.ComponentProps<"div">, "title"> & {
   defaultSelected?: string[];
   /** Called with the selected row ids. */
   onSelectionChange?: (ids: string[]) => void;
+  /** Tints the header row. */
+  tintedHeader?: boolean;
+  /** Id of the row that is open next to the table, e.g. in a detail card. */
+  activeRowId?: string;
   /** Card title above the table. */
   title?: React.ReactNode;
   /** Slot at the top right, e.g. a filter. */
@@ -76,6 +80,8 @@ export function DataTable<T>({
   selectable,
   defaultSelected,
   onSelectionChange,
+  tintedHeader,
+  activeRowId,
   title,
   action,
   caption,
@@ -106,9 +112,9 @@ export function DataTable<T>({
         <table className="w-full min-w-max text-sm">
           <caption className="sr-only">{caption ?? (typeof title === "string" ? title : "Table")}</caption>
           <thead>
-            <tr className="border-b text-xs text-muted-foreground">
+            <tr className={cn("border-b text-xs text-muted-foreground", tintedHeader && "border-t bg-muted")}>
               {selectable ? (
-                <th scope="col" className="w-10 py-3 pl-5">
+                <th scope="col" className="w-10 py-3 pl-5 text-left">
                   <Checkbox
                     aria-label="Select all rows"
                     checked={all}
@@ -150,7 +156,8 @@ export function DataTable<T>({
                   <tr
                     key={id}
                     data-state={isSelected ? "selected" : undefined}
-                    className="border-b transition-colors last:border-0 hover:bg-muted/40 data-[state=selected]:bg-muted/60"
+                    aria-current={id === activeRowId || undefined}
+                    className="border-b transition-colors last:border-0 hover:bg-muted/40 aria-[current]:bg-muted data-[state=selected]:bg-muted/60"
                   >
                     {selectable ? (
                       <td className="py-3 pl-5">
@@ -194,15 +201,37 @@ export function DataTable<T>({
 }
 
 export type StatusBadgeProps = React.ComponentProps<"span"> & {
-  tone?: "success" | "warning" | "destructive" | "neutral";
+  tone?: "success" | "warning" | "destructive" | "info" | "neutral";
 };
 
 const tones = {
   success: "border-success/30 bg-success/10 text-success",
   warning: "border-warning/30 bg-warning/10 text-warning",
   destructive: "border-destructive/30 bg-destructive/10 text-destructive",
+  info: "border-info/30 bg-info/10 text-info",
   neutral: "border-border bg-muted text-muted-foreground",
 } as const;
+
+export type EntityCellProps = Omit<React.ComponentProps<"div">, "title"> & {
+  /** Avatar, product picture or icon. */
+  media?: React.ReactNode;
+  title: React.ReactNode;
+  /** Second line, e.g. an email address or an article number. */
+  subtitle?: React.ReactNode;
+};
+
+/** A cell for a person or a product: a picture with two lines of text. Long text is cut, so phones keep the other columns. */
+export function EntityCell({ media, title, subtitle, className, ...props }: EntityCellProps) {
+  return (
+    <div className={cn("flex max-w-47 min-w-0 items-center gap-3 sm:max-w-60", className)} {...props}>
+      {media}
+      <div className="flex min-w-0 flex-col">
+        <span className="truncate font-medium">{title}</span>
+        {subtitle ? <span className="truncate text-xs text-muted-foreground">{subtitle}</span> : null}
+      </div>
+    </div>
+  );
+}
 
 /** Small coloured label for a row status, e.g. Paid, Pending, Cancelled. */
 export function StatusBadge({ tone = "neutral", className, ...props }: StatusBadgeProps) {

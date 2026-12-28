@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-panel",
+  "title": "Auth Panel",
+  "description": "The picture side of a sign-in page: soft circles, a card of your product and one promise.",
+  "files": [
+    {
+      "path": "src/registry/werkui/auth-panel.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type AuthPanelProps = Omit<React.ComponentProps<\"div\">, \"title\"> & {\n  title: React.ReactNode;\n  /** Line under the title. */\n  description?: React.ReactNode;\n  /** Heading level of the title. The form next to it usually has the h1. */\n  titleAs?: \"h2\" | \"h3\";\n};\n\n/** The picture side of a sign-in page: soft circles on the brand colour, a card of your product and one promise. */\nexport function AuthPanel({ title, description, titleAs: Title = \"h2\", className, children, ...props }: AuthPanelProps) {\n  return (\n    <div\n      className={cn(\n        \"relative isolate flex min-h-80 min-w-0 flex-col justify-between gap-10 overflow-hidden rounded-xl bg-primary bg-[image:var(--highlight-image,none)] p-6 text-primary-foreground sm:p-10\",\n        className,\n      )}\n      {...props}\n    >\n      <span aria-hidden className=\"absolute -top-1/10 -right-1/5 -z-10 aspect-square w-7/10 animate-drift rounded-full bg-white/20 motion-reduce:animate-none\" />\n      <span aria-hidden className=\"absolute top-1/4 -left-1/6 -z-10 aspect-square w-11/20 animate-drift rounded-full bg-white/20 [animation-direction:reverse] motion-reduce:animate-none\" />\n      {/* A picture of the product, so nothing in it can be reached or read out. */}\n      <div aria-hidden inert className=\"flex min-w-0 flex-1 items-center justify-center text-left *:w-full *:max-w-72\">\n        {children}\n      </div>\n      <div className=\"min-w-0\">\n        <Title className=\"text-2xl leading-tight font-semibold tracking-tight text-balance xl:text-3xl\">{title}</Title>\n        {description ? <p className=\"mt-3 text-base text-pretty\">{description}</p> : null}\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-drift": "drift 14s ease-in-out infinite alternate"
+    }
+  },
+  "css": {
+    "@keyframes drift": {
+      "to": {
+        "transform": "translate(6%, 8%)"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

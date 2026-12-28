@@ -37,8 +37,8 @@ type Detail = {
   repo?: string;
   /** Name of the registry block that installs the template. */
   block?: string;
-  /** It keeps its own colours and does not follow the theme of the site. */
-  ownColors?: boolean;
+  /** Set when it keeps its own colours and does not follow the theme of the site. */
+  look?: { scheme: string; dark: boolean };
   uses: string[];
 };
 
@@ -74,7 +74,7 @@ function figmaDetail({ template: t, description, href, users }: FigmaTemplate): 
     figma: href,
     repo: t.coded?.repo,
     block: t.coded?.block,
-    ownColors: true,
+    look: t.coded?.look,
     uses: t.uses,
   };
 }
@@ -156,7 +156,7 @@ export function TemplateDetail({ template }: { template: Template | FigmaTemplat
             <SectionHeader title="Try it here" description="Switch the screen size, the colours and dark mode." className="mb-10 sm:mb-12" />
             <GradientPanel soft tone={d.backdrop.tone} className="p-3 sm:p-10">
               {d.backdrop.background && <div aria-hidden className="absolute inset-0 -z-10" style={{ background: `${softWash}, ${d.backdrop.background}` }} />}
-              <LivePreview src={d.live} title={d.title} ownColors={d.ownColors} />
+              <LivePreview src={d.live} title={d.title} look={d.look} />
             </GradientPanel>
           </GridFrame>
         </>

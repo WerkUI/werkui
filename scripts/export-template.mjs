@@ -91,7 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 const pkg = JSON.parse(read("package.json"));
 const pick = (from, names) => Object.fromEntries(names.sort().map((name) => [name, from[name] ?? fail(name)]));
 function fail(name) {
-  throw new Error(`${name} is not in package.json`);
+  throw new Error(`${name} was not found`);
 }
 const needed = new Set([...parts.values()].flatMap((item) => item.dependencies ?? []));
 json("package.json", {
@@ -127,5 +127,7 @@ export default nextConfig;
 for (const file of ["components.json", "eslint.config.mjs", ".gitignore", "LICENSE"]) write(file, read(file));
 write("README.md", read(`src/templates/${slug}/README.md`));
 mkdirSync(path.join(out, ".github"), { recursive: true });
-cpSync(path.join(root, `public/templates/${slug}-analytics.webp`), path.join(out, ".github/preview.webp"));
+// The screenshot of its gallery card.
+const card = read("src/lib/figma-files.ts").match(new RegExp(`src: "(/templates/${slug}-[^"]+)"`))?.[1] ?? fail(`A card picture for ${slug}`);
+cpSync(path.join(root, "public", card), path.join(out, ".github/preview.webp"));
 console.log(`Wrote ${slug} with ${parts.size - 1} components to ${out}. Run npm install there, then lint, typecheck and build.`);

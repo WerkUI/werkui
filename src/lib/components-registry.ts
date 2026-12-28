@@ -71,6 +71,12 @@ import BlockGalleryDemo from "@/registry/werkui/examples/block-gallery-demo";
 import PreviewWindowDemo from "@/registry/werkui/examples/preview-window-demo";
 import TabLinksDemo from "@/registry/werkui/examples/tab-links-demo";
 import PreviewMarqueeDemo from "@/registry/werkui/examples/preview-marquee-demo";
+import TopbarDemo from "@/registry/werkui/examples/topbar-demo";
+import PaginationDemo from "@/registry/werkui/examples/pagination-demo";
+import ProfileCardDemo from "@/registry/werkui/examples/profile-card-demo";
+import AuthPanelDemo from "@/registry/werkui/examples/auth-panel-demo";
+import ModalDemo from "@/registry/werkui/examples/modal-demo";
+import InputDemo from "@/registry/werkui/examples/input-demo";
 
 export type PropDoc = { name: string; type: string; default?: string; description: string };
 
@@ -142,6 +148,7 @@ export const components: RegistryComponent[] = [
     props: [
       { name: "SidebarProvider", type: "component", description: "Holds the drawer's open state so a SidebarTrigger can open it. Prop: defaultOpen." },
       { name: "Sidebar", type: "component", description: "The panel. Sticky from lg up, a drawer below lg (Escape or the backdrop closes it)." },
+      { name: "variant", type: '"default" | "floating"', default: '"default"', description: "On Sidebar. floating shows the panel as a rounded card with space around it from lg up." },
       { name: "SidebarTrigger", type: "component", description: "Menu button that opens the drawer. Hidden from lg up." },
       { name: "SidebarHeader / SidebarSearch / SidebarContent / SidebarFooter", type: "component", description: "Logo area, search field, scrollable nav and bottom area." },
       { name: "SidebarItem", type: "component", description: "A link. Props: icon, active (accent background, left bar, aria-current), trailing, as (the link component of your router)." },
@@ -189,7 +196,8 @@ export const components: RegistryComponent[] = [
     props: [
       { name: "name", type: "string", description: "Full name: alt text and initials." },
       { name: "src", type: "string", description: "Image URL. Initials are shown when missing." },
-      { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "24, 32 or 40px." },
+      { name: "size", type: '"sm" | "md" | "lg" | "xl"', default: '"md"', description: "24, 32, 40 or 64px." },
+      { name: "tone", type: '"brand" | "neutral"', default: '"brand"', description: "Colours of the initials. neutral keeps long lists calm." },
       { name: "status", type: '"online" | "away" | "offline"', description: "Dot at the bottom right (success, warning or muted token)." },
       { name: "AvatarGroup", type: "component", description: "Overlapping avatars. Props: max (default 4), size of the +N chip." },
     ],
@@ -433,6 +441,9 @@ export const components: RegistryComponent[] = [
       { name: "rows", type: "T[]", description: "The data." },
       { name: "getRowId", type: "(row: T) => string", description: "Stable id of a row." },
       { name: "selectable", type: "boolean", description: "Adds checkboxes and a select-all checkbox." },
+      { name: "tintedHeader", type: "boolean", description: "Tints the header row." },
+      { name: "activeRowId", type: "string", description: "Id of the row that is open next to the table, e.g. in a Profile Card." },
+      { name: "EntityCell", type: "component", description: "A cell with a picture and two lines. Props: media, title, subtitle." },
       { name: "defaultSelected", type: "string[]", description: "Ids of the rows that are selected at the start." },
       { name: "onSelectionChange", type: "(ids: string[]) => void", description: "Called with the selected ids." },
       { name: "title / action / footer", type: "ReactNode", description: "Card title, top right slot, area under the table." },
@@ -1039,6 +1050,108 @@ export const components: RegistryComponent[] = [
       { name: "dark", type: "boolean", default: "false", description: "Whether the page is dark. The toolbar can change it." },
       { name: "minHeight", type: "number", default: "352", description: "Shortest the page gets, in pixels." },
       { name: "maxHeight", type: "number", description: "Tallest the page gets on a phone before a screen size is picked, in pixels. Without it the page is shown in full." },
+    ],
+  },
+  {
+    slug: "topbar",
+    title: "Topbar",
+    description: "The top row of an app: the page title on the left, search, notifications and the account on the right. Below lg the search turns into an icon that opens into a field.",
+    category: "Dashboard",
+    file: f("topbar"),
+    Demo: TopbarDemo,
+    isNew: true,
+    dependencies: ["@base-ui/react", "lucide-react"],
+    uses: ["avatar"],
+    props: [
+      { name: "title", type: "ReactNode", description: "Name of the page." },
+      { name: "titleAs", type: "\"h1\" | \"h2\"", default: "\"h1\"", description: "Heading level of the title." },
+      { name: "leading", type: "ReactNode", description: "Element before the title, e.g. a SidebarTrigger." },
+      { name: "TopbarSearch", type: "component", description: "Search field. Takes every input prop." },
+      { name: "TopbarMenu", type: "component", description: "Icon button that opens a panel. Props: label, icon, dot, children." },
+      { name: "TopbarUser", type: "component", description: "The signed-in user with a panel. Props: name, avatar, children." },
+    ],
+  },
+  {
+    slug: "pagination",
+    title: "Pagination",
+    description: "Page numbers with arrows for a table or a list. Long ranges get gaps, and on phones the numbers turn into 2 / 8. Fits the footer of a Data Table.",
+    category: "Dashboard",
+    file: f("pagination"),
+    Demo: PaginationDemo,
+    isNew: true,
+    dependencies: ["lucide-react"],
+    props: [
+      { name: "page", type: "number", description: "Current page, starting at 1." },
+      { name: "pageCount", type: "number", description: "How many pages there are." },
+      { name: "onPageChange", type: "(page: number) => void", description: "Called with the new page." },
+      { name: "summary", type: "ReactNode", description: "Text on the left, e.g. 1 to 9 of 48." },
+    ],
+  },
+  {
+    slug: "profile-card",
+    title: "Profile Card",
+    description: "A person at a glance: picture or initials, name, quick links, a list of facts and one button. Made for the side of a customer table.",
+    category: "Dashboard",
+    file: f("profile-card"),
+    Demo: ProfileCardDemo,
+    isNew: true,
+    uses: ["avatar"],
+    props: [
+      { name: "name", type: "string", description: "Name, also used for the initials." },
+      { name: "description", type: "ReactNode", description: "Line under the name." },
+      { name: "avatar", type: "string", description: "Image URL. Initials are shown when missing." },
+      { name: "titleAs", type: "\"h2\" | \"h3\"", default: "\"h3\"", description: "Heading level of the name." },
+      { name: "links", type: "ReactNode", description: "Quick links under the name. Use ProfileCardLink." },
+      { name: "details", type: "{ label: string; value: ReactNode }[]", description: "Facts, one per line." },
+      { name: "action", type: "ReactNode", description: "Button at the bottom, full width." },
+    ],
+  },
+  {
+    slug: "modal",
+    title: "Modal",
+    description: "A dialog in the middle of the page with a title, a text and its own buttons. Keeps the focus inside and closes with Escape or a click outside.",
+    category: "Dashboard",
+    file: f("modal"),
+    Demo: ModalDemo,
+    isNew: true,
+    dependencies: ["@base-ui/react", "lucide-react"],
+    props: [
+      { name: "open", type: "boolean", description: "Whether the dialog is open." },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when the visitor closes it." },
+      { name: "title", type: "ReactNode", description: "Heading, read when it opens." },
+      { name: "description", type: "ReactNode", description: "Line under the heading." },
+      { name: "children", type: "ReactNode", description: "Content." },
+      { name: "footer", type: "ReactNode", description: "Buttons at the bottom. They stack on phones." },
+    ],
+  },
+  {
+    slug: "input",
+    title: "Input",
+    description: "A text field with a label, a hint and an error message that screen readers link to the field.",
+    category: "Dashboard",
+    file: f("input"),
+    Demo: InputDemo,
+    isNew: true,
+    props: [
+      { name: "label", type: "string", description: "Label above the field." },
+      { name: "hint", type: "ReactNode", description: "Help under the field." },
+      { name: "error", type: "ReactNode", description: "Error under the field. Marks the field as invalid." },
+      { name: "...props", type: "input props", description: "Every prop of an input, e.g. type, name and required." },
+    ],
+  },
+  {
+    slug: "auth-panel",
+    title: "Auth Panel",
+    description: "The picture side of a sign-in page: soft circles that drift on the brand colour, a card of your product and one promise. Put it next to an Auth Form.",
+    category: "Sections",
+    file: f("auth-panel"),
+    Demo: AuthPanelDemo,
+    isNew: true,
+    props: [
+      { name: "title", type: "ReactNode", description: "The promise at the bottom." },
+      { name: "description", type: "ReactNode", description: "Line under it." },
+      { name: "titleAs", type: "\"h2\" | \"h3\"", default: "\"h2\"", description: "Heading level of the title." },
+      { name: "children", type: "ReactNode", description: "A card of your product. It is a picture only, so visitors cannot reach it." },
     ],
   },
   {

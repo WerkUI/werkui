@@ -5,6 +5,7 @@ const sizes = {
   sm: "size-6 text-[10px]",
   md: "size-8 text-xs",
   lg: "size-10 text-sm",
+  xl: "size-16 text-xl",
 } as const;
 
 export type AvatarProps = Omit<React.ComponentProps<"span">, "children"> & {
@@ -13,6 +14,8 @@ export type AvatarProps = Omit<React.ComponentProps<"span">, "children"> & {
   /** Image URL. Initials are shown when missing. */
   src?: string;
   size?: keyof typeof sizes;
+  /** Colours of the initials. "neutral" keeps long lists calm. */
+  tone?: "brand" | "neutral";
   /** Small dot at the bottom right. */
   status?: "online" | "away" | "offline";
 };
@@ -33,8 +36,8 @@ const statusColor = {
   offline: "bg-muted-foreground",
 } as const;
 
-/** A round user picture, or initials on the primary colour. */
-export function Avatar({ name, src, size = "md", status, className, ...props }: AvatarProps) {
+/** A round user picture, or initials. */
+export function Avatar({ name, src, size = "md", tone = "brand", status, className, ...props }: AvatarProps) {
   return (
     <span className={cn("relative inline-flex shrink-0", sizes[size], className)} {...props}>
       {src ? (
@@ -44,7 +47,10 @@ export function Avatar({ name, src, size = "md", status, className, ...props }: 
         <span
           role="img"
           aria-label={name}
-          className="flex size-full items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground"
+          className={cn(
+            "flex size-full items-center justify-center rounded-full font-semibold",
+            tone === "neutral" ? "border bg-muted text-foreground" : "bg-primary text-primary-foreground",
+          )}
         >
           {initials(name)}
         </span>
