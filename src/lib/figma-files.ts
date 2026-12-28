@@ -15,8 +15,8 @@ export type FigmaFile = {
     card: { src: string; width: number; height: number };
     /** Pictures on the page. The first one is large. */
     screens: FigmaScreen[];
-    /** Set when the coded version exists: address of the live preview and name of the registry block. */
-    coded?: { live: string; block: string };
+    /** Set when the coded version exists: address of the live preview, name of the registry block and the public repository with the full project. */
+    coded?: { live: string; block: string; repo?: string };
     /** Slugs of the library components that also exist in code. */
     uses: string[];
   };
@@ -43,7 +43,7 @@ export const figmaFiles: FigmaFile[] = [
         { title: "Light mode", description: "Every screen also comes in light, switched by one variable mode.", src: "/templates/dark-admin-mockup-light.webp", width: 1920, height: 1080 },
         { title: "Dark and light", description: "The same components and layout in both modes.", src: "/templates/dark-admin-mockup-dark-light.webp", width: 1920, height: 1080 },
       ],
-      coded: { live: "/live/dark-admin", block: "dark-admin" },
+      coded: { live: "/live/dark-admin", block: "dark-admin", repo: "https://github.com/WerkUI/dark-admin" },
       uses: ["sidebar", "page-header", "segmented-control", "kpi-card", "insight-card", "area-chart-card", "donut-chart-card", "highlight-bar-chart-card", "goal-gauge-card", "progress-list", "list-card", "metric-card", "range-chart-card", "data-table", "gauge-chart-card", "balance-card", "stat-card", "bar-chart-card", "auth-form"],
     },
   },

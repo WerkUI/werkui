@@ -18,7 +18,7 @@ export function AuthShell({ page, base, menu, children }: { page: string; base: 
     <div className="grid min-h-svh w-full bg-background text-foreground lg:grid-cols-2 lg:gap-4 lg:p-4">
       <div className="flex min-w-0 flex-col gap-10 px-4 py-6 sm:px-10">
         <div className="flex items-center justify-between gap-3">
-          <Logo href={base} />
+          <Logo href={base || "/"} />
           {menu}
         </div>
         <main className="flex flex-1 items-center justify-center">{children}</main>

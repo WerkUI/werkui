@@ -6,7 +6,7 @@ import { formatUsers, type FigmaScreen, type FigmaTemplate } from "@/lib/figma-f
 import { installCommand } from "@/lib/site";
 import { toGalleryItem } from "@/lib/template-items";
 import { templates } from "@/lib/templates";
-import { FigmaLogo } from "@/registry/werkui/brand-logos";
+import { FigmaLogo, GitHubLogo } from "@/registry/werkui/brand-logos";
 import { FeatureCards } from "@/registry/werkui/feature-cards";
 import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
 import { SectionHeader } from "@/registry/werkui/section-header";
@@ -76,6 +76,14 @@ export function FigmaTemplateDetail({ file }: { file: FigmaTemplate }) {
             <div className="mt-8">
               <InstallCommand command={installCommand(coded.block)} />
             </div>
+            {coded.repo ? (
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 text-sm text-muted-foreground">
+                <p>Starting from zero? Take the full project.</p>
+                <a href={coded.repo} target="_blank" rel="noreferrer" className={outlineButton}>
+                  <GitHubLogo className="size-4" /> Open on GitHub
+                </a>
+              </div>
+            ) : null}
           </div>
         </div>
       ) : null}
