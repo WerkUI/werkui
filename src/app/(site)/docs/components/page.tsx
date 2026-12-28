@@ -1,44 +1,64 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CardPreview } from "@/components/site/card-preview";
+import { outlineButton, primaryButton } from "@/components/site/buttons";
+import { ClientLink } from "@/components/site/client-link";
 import { partCount, partGroups } from "@/lib/components-registry";
-import { FeatureCards } from "@/registry/werkui/feature-cards";
+import { BlockGallery } from "@/registry/werkui/block-gallery";
+import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
+import { SelectionText } from "@/registry/werkui/selection-text";
 
 export const metadata: Metadata = {
   title: "Components",
   description: "Every component in the WerkUI design system for SaaS and AI platforms.",
 };
 
+const groupText: Record<string, { title: string; description: string }> = {
+  AI: { title: "AI", description: "Prompts, models and logos for AI products." },
+  Dashboard: { title: "Dashboard", description: "Charts, tables and navigation for the app itself." },
+  Text: { title: "Text and motion", description: "Headlines and numbers that move." },
+  Buttons: { title: "Buttons", description: "Buttons, switches and links." },
+  Layout: { title: "Layout", description: "Frames, panels and grids that hold a page together." },
+};
+
 export default function ComponentsIndexPage() {
   return (
-    <div className="py-10">
-      <p className="text-sm text-muted-foreground">Docs / Components</p>
-      <h1 className="mt-2 text-4xl font-medium tracking-tight">Components</h1>
-      <p className="mt-3 max-w-2xl text-muted-foreground">
-        {partCount} components for landing pages and dashboards. Each one is free, copy-paste and yours to edit. Heroes, pricing and other sections are with the{" "}
-        <Link href="/blocks" className="text-foreground underline underline-offset-4">
-          blocks
-        </Link>
-        .
-      </p>
-      {partGroups.map((group) => (
-        <section key={group.category} aria-labelledby={`group-${group.category}`} className="mt-12">
-          <h2 id={`group-${group.category}`} className="scroll-mt-20 text-2xl font-medium tracking-tight">
-            {group.category}
-          </h2>
-          {/* Previews are live, so cards outside the screen are not laid out or painted. */}
-          <FeatureCards
-            className="mt-5 grid-cols-[repeat(auto-fill,minmax(min(var(--card-min),100%),1fr))] [&>*]:[contain-intrinsic-size:auto_20rem] [&>*]:[content-visibility:auto]"
-            items={group.items.map((c) => ({
-              title: c.title,
-              description: <span className="line-clamp-2 text-sm">{c.description}</span>,
-              href: `/docs/components/${c.slug}`,
-              badge: c.isNew ? "New" : undefined,
-              media: <CardPreview component={c} width={740} className="h-full" />,
-            }))}
-          />
-        </section>
-      ))}
-    </div>
+    <>
+      <GridFrame className="flex flex-col items-center px-6 py-16 text-center sm:py-20">
+        <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-6xl">
+          Small parts, <br className="hidden sm:block" />
+          one design <SelectionText cursorLabel="WerkUI">system</SelectionText>
+        </h1>
+        <p className="mt-12 max-w-xl text-lg text-balance text-muted-foreground">
+          {partCount} free components for SaaS and AI products. Copy the code or install one with a command.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <a href="#gallery" className={primaryButton}>
+            Browse components
+          </a>
+          <Link href="/blocks" className={outlineButton}>
+            See the blocks
+          </Link>
+        </div>
+      </GridFrame>
+      <GridFrameDivider />
+      <BlockGallery
+        id="gallery"
+        className="scroll-mt-16"
+        searchLabel="Search components"
+        framed={false}
+        linkAs={ClientLink}
+        groups={partGroups.map(({ category, items }) => ({
+          ...(groupText[category] ?? { title: category }),
+          id: `group-${category}`,
+          items: items.map((c) => ({
+            title: c.title,
+            href: `/docs/components/${c.slug}`,
+            badge: c.isNew ? "New" : undefined,
+            keywords: [c.description],
+            preview: <c.Demo />,
+          })),
+        }))}
+      />
+    </>
   );
 }

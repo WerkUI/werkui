@@ -10,6 +10,8 @@ export interface BlockGalleryItem {
   title: string;
   /** Small line above the title, e.g. the kind of block. */
   label?: string;
+  /** Small mark next to the title, e.g. "New". */
+  badge?: string;
   href: string;
   /** A live section or an image. */
   preview: React.ReactNode;
@@ -29,12 +31,14 @@ export interface BlockGalleryProps extends React.ComponentProps<"div"> {
   groups: BlockGalleryGroup[];
   /** Placeholder and name of the search field. */
   searchLabel?: string;
+  /** Turn it off for single components: they stand on the gradient without a window. */
+  framed?: boolean;
   /** Element used for the links, e.g. next/link. */
   linkAs?: React.ElementType;
 }
 
 /** Live preview cards on a lined grid, with a search field and a filter. A hatched band separates one group from the next. */
-export function BlockGallery({ groups, searchLabel = "Search blocks", linkAs: LinkTag = "a", className, ...props }: BlockGalleryProps) {
+export function BlockGallery({ groups, searchLabel = "Search blocks", framed = true, linkAs: LinkTag = "a", className, ...props }: BlockGalleryProps) {
   const [query, setQuery] = React.useState("");
   const [picked, setPicked] = React.useState<string | null>(null);
   const needle = query.trim().toLowerCase();
@@ -95,17 +99,18 @@ export function BlockGallery({ groups, searchLabel = "Search blocks", linkAs: Li
                   // Previews are live, so cards outside the screen are not laid out or painted.
                   <li key={item.href} className="min-w-0 border-r border-b p-3 [contain-intrinsic-size:auto_26rem] [content-visibility:auto] sm:p-4">
                     <article className="group relative">
-                      <PreviewWindow>{item.preview}</PreviewWindow>
+                      <PreviewWindow framed={framed}>{item.preview}</PreviewWindow>
                       <div className="flex items-center justify-between gap-4 px-1 pt-4 pb-1">
                         <div className="min-w-0">
                           {item.label && <p className="truncate text-sm text-muted-foreground">{item.label}</p>}
-                          <h3 className="truncate text-lg font-semibold tracking-tight">
+                          <h3 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
                             <LinkTag
                               href={item.href}
-                              className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
+                              className="truncate outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
                             >
                               {item.title}
                             </LinkTag>
+                            {item.badge && <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium tracking-normal text-primary-text">{item.badge}</span>}
                           </h3>
                         </div>
                         <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-foreground text-background">
