@@ -2,7 +2,7 @@
 // Start the site first, then: npm run share:images [base URL]
 // Template images are cropped from public/templates, so run templates:shots before this when a template changed.
 import { createRequire } from "node:module";
-import { readdir, writeFile } from "node:fs/promises";
+import { readFile, readdir, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -26,8 +26,7 @@ await page.evaluate(() => {
   title.style.cssText += ";font-size:62px;line-height:1.04;margin-top:32px";
   description.textContent = "Design in Figma, build with animated React components.";
   description.style.cssText += ";font-size:26px;line-height:1.35;margin-top:24px";
-  logo.style.cssText = "font-size:30px;gap:14px;font-weight:600";
-  logo.firstElementChild.style.cssText = "width:52px;height:52px;font-size:28px;border-radius:13px";
+  logo.firstElementChild.style.cssText = "height:56px;width:auto";
   text.prepend(logo);
   media.style.height = "630px";
   media.firstElementChild.style.height = "630px";
@@ -35,28 +34,12 @@ await page.evaluate(() => {
 await page.waitForTimeout(500);
 await page.screenshot({ path: "src/app/opengraph-image.png" });
 
-// Icons: the W tile from the header.
-const icon = async (size, radius) => {
-  const p = await browser.newPage({ viewport: { width: size, height: size }, colorScheme: "light" });
-  await p.goto(`${base}/docs`, { waitUntil: "networkidle" });
-  await p.evaluate(
-    ([s, r]) => {
-      const tile = document.querySelector("header a span").cloneNode(true);
-      tile.style.cssText = `position:fixed;inset:0;width:${s}px;height:${s}px;border-radius:${r}px;font-size:${s * 0.62}px;font-weight:700;line-height:1`;
-      document.documentElement.style.background = "transparent";
-      document.body.style.background = "transparent";
-      document.body.replaceChildren(tile);
-    },
-    [size, radius],
-  );
-  const png = await p.screenshot({ omitBackground: true });
-  await p.close();
-  return png;
-};
-await writeFile("src/app/apple-icon.png", await icon(180, 0));
-const large = await icon(192, 44);
+// Icons: the w tile. iOS rounds the corners itself, so its icon is a full square.
+const tile = await readFile("public/brand/werkui-icon.svg", "utf8");
+const icon = (svg, size) => sharp(Buffer.from(svg), { density: 72 * (size / 192) * 4 }).resize(size).png().toBuffer();
+await writeFile("src/app/apple-icon.png", await icon(tile.replace('rx="44"', ""), 180));
 const sizes = [16, 32, 48];
-const pngs = await Promise.all(sizes.map((s) => sharp(large).resize(s).png().toBuffer()));
+const pngs = await Promise.all(sizes.map((s) => icon(tile, s)));
 // An .ico file is a short table of contents followed by the PNG files.
 const head = Buffer.alloc(6 + 16 * sizes.length);
 head.writeUInt16LE(1, 2);

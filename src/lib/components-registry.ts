@@ -740,7 +740,7 @@ export const components: RegistryComponent[] = [
       { name: "columns", type: "{ title, links }[]", description: "Link columns." },
       { name: "actions", type: "ReactNode", description: "Icon links or buttons." },
       { name: "bottom", type: "ReactNode", description: "Copyright and legal links." },
-      { name: "wordmark", type: "string", description: "Brand name set very large at the bottom edge." },
+      { name: "wordmark", type: "ReactNode", description: "Brand name set very large at the bottom edge. Pass a logo to draw it instead of text." },
     ],
   },
   {

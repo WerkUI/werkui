@@ -14,6 +14,8 @@ Components are copied into your code with the shadcn CLI. They depend on very li
 | Hero Section, Prompt Input, Model Selector, Prompt Suggestions | `motion` | MIT |
 | Model Selector, Open in AI | `@base-ui/react`: menu positioning, focus and keyboard behaviour (the default primitives of the shadcn CLI) | MIT |
 
+The letters "erk" in the WerkUI logo are outlines of EB Garamond (SIL Open Font License 1.1). The font itself is not shipped.
+
 The CSS animations (shimmer, marquee, gradient) are plain keyframes shipped inside each registry item. There is no WerkUI runtime package to install.
 
 ## Dependencies of this repository (docs site and tooling)

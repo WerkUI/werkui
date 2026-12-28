@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WerkuiLogo } from "@/components/site/werkui-logo";
 import { site } from "@/lib/site";
 import { templates } from "@/lib/templates";
 import { Footer } from "@/registry/werkui/footer";
@@ -9,9 +10,8 @@ export function SiteFooter() {
   return (
     <Footer
       logo={
-        <Link href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-          <span aria-hidden className="grid size-8 place-items-center rounded-lg bg-primary text-sm text-primary-foreground">W</span>
-          WerkUI
+        <Link href="/" className="flex items-center rounded-sm">
+          <WerkuiLogo className="h-8" />
         </Link>
       }
       description="The free, open-source design system for SaaS and AI landing pages and dashboards."
@@ -44,7 +44,7 @@ export function SiteFooter() {
           <a href="https://rayvens.com" className={link}>Rayvens</a>. Open source under the MIT license.
         </p>
       }
-      wordmark="WerkUI"
+      wordmark={<WerkuiLogo aria-hidden className="h-auto w-full" />}
     />
   );
 }
