@@ -17,8 +17,8 @@ export const changelog: ChangelogEntry[] = [
     summary: "Open any template as a full page.",
     changes: [
       "Every card on the templates page has a Live preview button that opens the template as a full page.",
-      "The backdrop of a card shows the gradient of its template, and icons show if it comes for Figma or React.",
-      "Template Gallery has new options for platforms, a live link and your own background. Brand Logos has React.",
+      "Cards have a new layout with a soft gradient in the colours of the template, and icons show if it comes for Figma or React.",
+      "Template Gallery has new options for platforms, a live link and your own background. Gradient Panel has a soft version, and Brand Logos has React.",
     ],
   },
   {

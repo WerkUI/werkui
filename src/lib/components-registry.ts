@@ -725,6 +725,7 @@ export const components: RegistryComponent[] = [
     Demo: GradientPanelDemo,
     props: [
       { name: "tone", type: "\"brand\" | \"sky\" | \"dusk\" | \"sunset\" | \"mint\"", default: "\"brand\"", description: "Colour mix. brand is dark enough for white text, the others are backdrops for product UI." },
+      { name: "soft", type: "boolean", default: "false", description: "Fades the gradient into the card colour: pale in light, quiet in dark." },
       { name: "--gradient-shade", type: "CSS variable", default: "black", description: "Colour that shades the top of brand and fade. Set it to white when the text on your primary colour is dark." },
     ],
   },
@@ -817,7 +818,7 @@ export const components: RegistryComponent[] = [
     Demo: TemplateGalleryDemo,
     uses: ["gradient-panel"],
     props: [
-      { name: "items", type: "TemplateItem[]", description: "title, category, href, preview and optional label, meta, platforms ({ name, icon }[]), liveHref for the Live preview button, tone, or background for any CSS gradient." },
+      { name: "items", type: "TemplateItem[]", description: "title, category, href, preview and optional label (the price), platforms ({ name, icon }[]), liveHref for the Live preview button, tone, or background for any CSS gradient." },
       { name: "filters", type: "boolean", default: "true", description: "Show the search field and the category filter." },
       { name: "titleAs", type: "\"h2\" | \"h3\"", default: "\"h3\"", description: "Heading element of the card titles." },
     ],

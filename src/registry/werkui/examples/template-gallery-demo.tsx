@@ -22,9 +22,9 @@ export default function TemplateGalleryDemo() {
     <div className="w-full max-w-5xl border bg-background">
       <TemplateGallery
         items={[
-          { title: "Northwind", category: "Landing page", label: "Free", href: "#northwind", liveHref: "#northwind", tone: "brand", platforms: [figma, react], meta: "8 sections", preview: <Screen /> },
-          { title: "Ledger", category: "Dashboard", label: "$49", href: "#ledger", liveHref: "#ledger", tone: "sky", platforms: [figma, react], meta: "12 screens", preview: <Screen /> },
-          { title: "Fable", category: "Portfolio", label: "Free", href: "#fable", liveHref: "#fable", tone: "sunset", platforms: [react], meta: "5 sections", preview: <Screen /> },
+          { title: "Northwind", category: "Landing page", label: "Free", href: "#northwind", liveHref: "#northwind", tone: "brand", platforms: [figma, react], preview: <Screen /> },
+          { title: "Ledger", category: "Dashboard", label: "$49", href: "#ledger", liveHref: "#ledger", tone: "sky", platforms: [figma, react], preview: <Screen /> },
+          { title: "Fable", category: "Portfolio", label: "Free", href: "#fable", liveHref: "#fable", tone: "sunset", platforms: [react], preview: <Screen /> },
         ]}
       />
     </div>

@@ -1,5 +1,8 @@
 import { nebula } from "@/templates/dark-admin/theme";
 
+const { "--chart-1": purple, "--chart-2": cyan, "--chart-4": violet } = nebula.dark;
+const nebulaMesh = `radial-gradient(ellipse at 0% 100%, ${cyan}, transparent 62%), radial-gradient(ellipse at 100% 0%, ${purple}, transparent 60%), linear-gradient(color-mix(in oklab, ${violet} 55%, var(--card)), ${violet})`;
+
 export type FigmaScreen = { title: string; description: string; src: string; width: number; height: number };
 
 export type FigmaFile = {
@@ -15,7 +18,7 @@ export type FigmaFile = {
     count: number;
     /** The tall screenshot on the gallery card. */
     card: { src: string; width: number; height: number };
-    /** CSS gradient of the design itself, behind that screenshot. */
+    /** CSS gradient in the colours of the design, behind that screenshot. */
     background: string;
     /** Pictures on the page. The first one is large. */
     screens: FigmaScreen[];
@@ -38,7 +41,7 @@ export const figmaFiles: FigmaFile[] = [
       title: "Dark Admin",
       count: 15,
       card: { src: "/templates/dark-admin-analytics.webp", width: 1920, height: 2113 },
-      background: nebula.dark["--highlight-image"],
+      background: nebulaMesh,
       screens: [
         { title: "Analytics", description: "Visitors, traffic sources, busiest hours and a monthly goal.", src: "/templates/dark-admin-mockup-analytics.webp", width: 1920, height: 1080 },
         { title: "Sales", description: "Bookings, transactions, recent orders and earnings.", src: "/templates/dark-admin-mockup-sales.webp", width: 1920, height: 1080 },

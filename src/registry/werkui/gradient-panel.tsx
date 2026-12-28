@@ -6,7 +6,12 @@ export type GradientTone = "brand" | "sky" | "dusk" | "sunset" | "mint" | "fade"
 export interface GradientPanelProps extends React.ComponentProps<"div"> {
   /** Colour mix. When the text on your primary colour is dark, set --gradient-shade to white, so "brand" and "fade" get lighter at the top instead of darker. "brand" and "fade" are dark enough at the top for white text, and "fade" runs out into the page background. The others are light backdrops for product UI. */
   tone?: GradientTone;
+  /** Fades the gradient into the card colour: pale in light, quiet in dark. Not for white text on top. */
+  soft?: boolean;
 }
+
+/** Laid over a gradient to make it soft. */
+export const softWash = "linear-gradient(color-mix(in oklab, var(--card) 72%, transparent) 0 0)";
 
 const mix = (token: string, amount: number, base = "var(--card)") =>
   `color-mix(in oklch, var(${token}) ${amount}%, ${base})`;
@@ -49,17 +54,17 @@ const backgrounds: Record<GradientTone, string> = {
 };
 
 /** A rounded surface with a soft mesh gradient mixed from your theme's chart and primary colours. */
-export function GradientPanel({ tone = "brand", className, children, ...props }: GradientPanelProps) {
+export function GradientPanel({ tone = "brand", soft = false, className, children, ...props }: GradientPanelProps) {
   return (
     <div
       className={cn(
         "relative isolate overflow-hidden rounded-3xl",
-        (tone === "brand" || tone === "fade") && "text-primary-foreground",
+        !soft && (tone === "brand" || tone === "fade") && "text-primary-foreground",
         className,
       )}
       {...props}
     >
-      <div aria-hidden className="absolute inset-0 -z-10" style={{ background: backgrounds[tone] }} />
+      <div aria-hidden className={cn("absolute inset-0 -z-10", soft && "[--gradient-shade:var(--card)]")} style={{ background: soft ? `${softWash}, ${backgrounds[tone]}` : backgrounds[tone] }} />
       {children}
     </div>
   );

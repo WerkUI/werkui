@@ -17,7 +17,6 @@ export const toGalleryItem = (t: Template): TemplateItem => ({
   href: `/templates/${t.slug}`,
   liveHref: `/live/${t.slug}`,
   platforms: [react],
-  meta: `${t.uses.length} components`,
   tone: t.tone,
   preview: <TemplateShot slug={t.slug} title={t.title} sizes={sizes} />,
 });
@@ -27,7 +26,6 @@ export const toFigmaGalleryItem = ({ template }: FigmaTemplate): TemplateItem =>
   category: "Dashboard",
   href: `/templates/${template.slug}`,
   label: "Free",
-  meta: `${template.count} screens`,
   liveHref: template.coded?.live,
   platforms: template.coded ? [figma, react] : [figma],
   background: template.background,
