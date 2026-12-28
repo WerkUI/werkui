@@ -34,14 +34,14 @@ export interface TemplateGalleryProps extends React.ComponentProps<"div"> {
   items: TemplateItem[];
   /** Show the search field and the category filter. */
   filters?: boolean;
-  /** Put each template on a card. Without it the picture and the text sit straight on the grid. */
+  /** Put each template on a card of its own. By default the picture and the text sit straight on the grid. */
   cards?: boolean;
   /** Heading element of the card titles. */
   titleAs?: "h2" | "h3";
 }
 
 /** Template cards on a lined grid, with search, a category filter and screenshots that scroll on hover. */
-export function TemplateGallery({ items, filters = true, cards = true, titleAs: Title = "h3", className, ...props }: TemplateGalleryProps) {
+export function TemplateGallery({ items, filters = true, cards = false, titleAs: Title = "h3", className, ...props }: TemplateGalleryProps) {
   const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState<string | null>(null);
   const categories = [...new Set(items.map((item) => item.category))];
