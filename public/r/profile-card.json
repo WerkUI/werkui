@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "profile-card",
+  "title": "Profile Card",
+  "description": "A person at a glance: picture, name, quick links and a list of facts.",
+  "registryDependencies": [
+    "https://www.werkui.com/r/avatar.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/profile-card.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { Avatar } from \"@/components/ui/avatar\";\n\nexport type ProfileCardProps = Omit<React.ComponentProps<\"div\">, \"children\" | \"role\"> & {\n  name: string;\n  /** Line under the name, e.g. the job or the city. */\n  description?: React.ReactNode;\n  /** Image URL. Initials are shown when missing. */\n  avatar?: string;\n  /** Heading level of the name. */\n  titleAs?: \"h2\" | \"h3\";\n  /** Round links or buttons under the name. Use ProfileCardLink. */\n  links?: React.ReactNode;\n  /** Facts about the person, one per line. */\n  details?: { label: string; value: React.ReactNode }[];\n  /** Button at the bottom. It gets the full width. */\n  action?: React.ReactNode;\n};\n\n/** A person at a glance: picture, name, quick links and a list of facts. */\nexport function ProfileCard({ name, description, avatar, titleAs: Title = \"h3\", links, details = [], action, className, ...props }: ProfileCardProps) {\n  return (\n    <div className={cn(\"flex min-w-0 flex-col gap-5 rounded-xl border bg-card p-5 text-card-foreground shadow-sm\", className)} {...props}>\n      <div className=\"flex min-w-0 flex-col items-center gap-3 pt-1 text-center\">\n        <Avatar name={name} src={avatar} size=\"xl\" tone=\"neutral\" aria-hidden />\n        <div className=\"min-w-0\">\n          <Title className=\"text-xl font-semibold tracking-tight text-balance\">{name}</Title>\n          {description ? <p className=\"mt-1 text-sm text-pretty text-muted-foreground\">{description}</p> : null}\n        </div>\n        {links ? <div className=\"flex flex-wrap justify-center gap-2 pt-1\">{links}</div> : null}\n      </div>\n      {details.length > 0 ? (\n        <dl className=\"border-t text-sm\">\n          {details.map((d) => (\n            <div key={d.label} className=\"flex min-w-0 items-center justify-between gap-4 border-b py-3 last:border-b-0\">\n              <dt className=\"shrink-0 text-muted-foreground\">{d.label}</dt>\n              <dd className=\"min-w-0 truncate font-medium tabular-nums\">{d.value}</dd>\n            </div>\n          ))}\n        </dl>\n      ) : null}\n      {action ? <div className=\"*:w-full\">{action}</div> : null}\n    </div>\n  );\n}\n\n/** Small square link with an icon. Give it an aria-label. */\nexport function ProfileCardLink({ className, ...props }: React.ComponentProps<\"a\">) {\n  return (\n    <a\n      className={cn(\n        \"grid size-9 place-items-center rounded-lg border bg-card transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&>svg]:size-4 [&>svg]:[stroke-width:1.5]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

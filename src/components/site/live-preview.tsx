@@ -13,21 +13,20 @@ const devices = [
   { name: "Tablet", width: 768, maxHeight: 900, icon: <Tablet /> },
   { name: "Phone", width: 375, maxHeight: 720, icon: <Smartphone /> },
 ];
-const nebulaFirst = [...siteSchemes].sort((a, b) => Number(b.id === "nebula") - Number(a.id === "nebula"));
 // An id without rules of its own keeps the tokens of the site, so the first theme looks like the template itself.
 const siteFirst = siteSchemes.map((s, i) => (i === 0 ? { ...s, id: "site" } : s));
 
 const noSubscription = () => () => {};
 
-/** A template in the preview frame. One with colours of its own starts in them and in dark, the others follow the theme of the site. */
-export function LivePreview({ src, title, ownColors }: { src: string; title: string; ownColors?: boolean }) {
+/** A template in the preview frame. One with a look of its own starts in that, the others follow the theme of the site. */
+export function LivePreview({ src, title, look }: { src: string; title: string; look?: { scheme: string; dark: boolean } }) {
   const { resolvedTheme } = useTheme();
   // The first render must match the HTML of the server, which does not know the theme.
   const hydrated = useSyncExternalStore(noSubscription, () => true, () => false);
   const siteScheme = useScheme();
   const [picked, setPicked] = useState<string>();
-  const schemes = ownColors ? nebulaFirst : siteFirst;
-  const followed = ownColors ? undefined : schemes.find((s) => s.id === siteScheme)?.id;
+  const schemes = look ? [...siteSchemes].sort((a, b) => Number(b.id === look.scheme) - Number(a.id === look.scheme)) : siteFirst;
+  const followed = look ? undefined : schemes.find((s) => s.id === siteScheme)?.id;
 
   return (
     <PreviewFrame
@@ -38,7 +37,7 @@ export function LivePreview({ src, title, ownColors }: { src: string; title: str
       schemes={schemes}
       scheme={picked ?? followed ?? schemes[0].id}
       onSchemeChange={setPicked}
-      dark={ownColors || (hydrated && resolvedTheme === "dark")}
+      dark={look ? look.dark : hydrated && resolvedTheme === "dark"}
       className="shadow-2xl shadow-black/15"
     />
   );

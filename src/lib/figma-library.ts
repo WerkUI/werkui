@@ -9,6 +9,7 @@ const nodes: Record<string, string> = {
   "ai-prompt-hero": "164:791",
   "area-chart-card": "26:133",
   "auth-form": "126:298",
+  "auth-panel": "275:3942",
   avatar: "24:178",
   "balance-card": "65:419",
   "bar-chart-card": "65:902",
@@ -25,6 +26,7 @@ const nodes: Record<string, string> = {
   "open-in-ai": "167:50",
   "page-header": "23:20",
   "preview-frame": "167:120",
+  "profile-card": "273:4117",
   "progress-list": "27:80",
   "prompt-input": "138:132",
   "prompt-suggestions": "137:103",
@@ -34,6 +36,7 @@ const nodes: Record<string, string> = {
   "sparkline-card": "27:50",
   "stat-card": "16:60",
   "theme-menu": "176:187",
+  topbar: "271:22734",
   "world-map-card": "232:19456",
 };
 

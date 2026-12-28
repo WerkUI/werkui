@@ -58,13 +58,16 @@ export function SidebarTrigger({ className, onClick, children, ...props }: React
   );
 }
 
-export type SidebarProps = React.ComponentProps<"aside">;
+export type SidebarProps = React.ComponentProps<"aside"> & {
+  /** "floating" shows the panel as a rounded card with space around it from lg up. */
+  variant?: "default" | "floating";
+};
 
 /**
  * App navigation panel. Sticky beside the content from lg up; an off-canvas drawer
  * with a backdrop below lg (open it with SidebarTrigger, close with Escape or the backdrop).
  */
-export function Sidebar({ className, children, onKeyDown, ...props }: SidebarProps) {
+export function Sidebar({ variant = "default", className, children, onKeyDown, ...props }: SidebarProps) {
   const ctx = useSidebarContext();
   const open = ctx?.open ?? false;
 
@@ -89,6 +92,7 @@ export function Sidebar({ className, children, onKeyDown, ...props }: SidebarPro
           "fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[translate,visibility] duration-300 motion-reduce:transition-none",
           open ? "visible translate-x-0" : "invisible -translate-x-full",
           "lg:visible lg:sticky lg:top-0 lg:z-auto lg:h-svh lg:max-w-none lg:shrink-0 lg:translate-x-0",
+          variant === "floating" && "lg:top-6 lg:my-6 lg:ml-6 lg:h-[calc(100svh-3rem)] lg:rounded-2xl lg:border",
           className,
         )}
         {...props}

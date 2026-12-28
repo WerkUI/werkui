@@ -29,6 +29,7 @@
   --color-destructive: var(--destructive);
   --color-success: var(--success);
   --color-warning: var(--warning);
+  --color-info: var(--info);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -60,6 +61,7 @@
   --animate-bar-grow: bar-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   --animate-arc-draw: arc-draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) backwards;
   --animate-tick-in: tick-in 0.4s ease-out backwards;
+  --animate-drift: drift 14s ease-in-out infinite alternate;
 
   @keyframes shimmer {
     from { transform: translateX(-100%); }
@@ -86,6 +88,9 @@
   @keyframes tick-in {
     from { opacity: 0; }
   }
+  @keyframes drift {
+    to { transform: translate(6%, 8%); }
+  }
   @keyframes gradient {
     to { background-position: var(--bg-size, 300%) 0; }
   }
@@ -110,6 +115,7 @@
   --destructive: #b91c1c;
   --success: #15803d;
   --warning: #b45309;
+  --info: #0369a1;
   --border: oklch(0.91 0.006 262);
   --input: oklch(0.91 0.006 262);
   --ring: oklch(0.55 0.23 264 / 50%);
@@ -148,6 +154,7 @@
   --destructive: oklch(0.704 0.191 22.216);
   --success: oklch(0.72 0.17 152);
   --warning: oklch(0.8 0.15 75);
+  --info: oklch(0.76 0.13 235);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.65 0.2 264 / 50%);

@@ -522,19 +522,22 @@
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data Table",
-      "description": "A table in a card with row selection, status badges and columns that hide on small screens.",
+      "description": "A table in a card with row selection, picture cells, status badges and columns that hide on small screens.",
       "cssVars": {
         "theme": {
           "color-success": "var(--success)",
-          "color-warning": "var(--warning)"
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)"
         },
         "light": {
           "success": "#15803d",
-          "warning": "#b45309"
+          "warning": "#b45309",
+          "info": "#0369a1"
         },
         "dark": {
           "success": "oklch(0.72 0.17 152)",
-          "warning": "oklch(0.8 0.15 75)"
+          "warning": "oklch(0.8 0.15 75)",
+          "info": "oklch(0.76 0.13 235)"
         }
       },
       "files": [
@@ -1173,6 +1176,107 @@
       ]
     },
     {
+      "name": "topbar",
+      "type": "registry:ui",
+      "title": "Topbar",
+      "description": "Top row of an app: page title, search, notifications and the account.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/topbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Page numbers with arrows for tables and lists. Short on phones.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "profile-card",
+      "type": "registry:ui",
+      "title": "Profile Card",
+      "description": "A person at a glance: picture, name, quick links and a list of facts.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/profile-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "auth-panel",
+      "type": "registry:ui",
+      "title": "Auth Panel",
+      "description": "The picture side of a sign-in page: soft circles, a card of your product and one promise.",
+      "files": [
+        {
+          "path": "src/registry/werkui/auth-panel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "animate-drift": "drift 14s ease-in-out infinite alternate"
+        }
+      },
+      "css": {
+        "@keyframes drift": {
+          "to": {
+            "transform": "translate(6%, 8%)"
+          }
+        }
+      }
+    },
+    {
+      "name": "modal",
+      "type": "registry:ui",
+      "title": "Modal",
+      "description": "A dialog in the middle of the page with a title, a text and its own buttons.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/modal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A text field with a label, a hint and an error message.",
+      "files": [
+        {
+          "path": "src/registry/werkui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dark-admin",
       "type": "registry:block",
       "title": "Dark Admin",
@@ -1310,6 +1414,123 @@
           "path": "public/flags/es.svg",
           "type": "registry:file",
           "target": "public/flags/es.svg"
+        }
+      ]
+    },
+    {
+      "name": "elegant",
+      "type": "registry:block",
+      "title": "Elegant",
+      "description": "A shop dashboard template for Next.js: dashboard, sales, customers, sign in, sign up and reset password, in light and dark.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/area-chart-card.json",
+        "https://www.werkui.com/r/auth-form.json",
+        "https://www.werkui.com/r/auth-panel.json",
+        "https://www.werkui.com/r/avatar.json",
+        "https://www.werkui.com/r/balance-card.json",
+        "https://www.werkui.com/r/brand-logos.json",
+        "https://www.werkui.com/r/data-table.json",
+        "https://www.werkui.com/r/donut-chart-card.json",
+        "https://www.werkui.com/r/goal-gauge-card.json",
+        "https://www.werkui.com/r/input.json",
+        "https://www.werkui.com/r/insight-card.json",
+        "https://www.werkui.com/r/list-card.json",
+        "https://www.werkui.com/r/metric-card.json",
+        "https://www.werkui.com/r/modal.json",
+        "https://www.werkui.com/r/pagination.json",
+        "https://www.werkui.com/r/profile-card.json",
+        "https://www.werkui.com/r/progress-list.json",
+        "https://www.werkui.com/r/range-chart-card.json",
+        "https://www.werkui.com/r/segmented-control.json",
+        "https://www.werkui.com/r/select.json",
+        "https://www.werkui.com/r/sidebar.json",
+        "https://www.werkui.com/r/theme-menu.json",
+        "https://www.werkui.com/r/topbar.json",
+        "https://www.werkui.com/r/world-map-card.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/elegant/layout.tsx",
+          "type": "registry:component",
+          "target": "components/elegant/layout.tsx"
+        },
+        {
+          "path": "src/templates/elegant/auth-shell.tsx",
+          "type": "registry:component",
+          "target": "components/elegant/auth-shell.tsx"
+        },
+        {
+          "path": "src/templates/elegant/dashboard.tsx",
+          "type": "registry:component",
+          "target": "components/elegant/dashboard.tsx"
+        },
+        {
+          "path": "src/templates/elegant/sales.tsx",
+          "type": "registry:component",
+          "target": "components/elegant/sales.tsx"
+        },
+        {
+          "path": "src/templates/elegant/customers.tsx",
+          "type": "registry:component",
+          "target": "components/elegant/customers.tsx"
+        },
+        {
+          "path": "src/templates/elegant/auth.tsx",
+          "type": "registry:component",
+          "target": "components/elegant/auth.tsx"
+        },
+        {
+          "path": "src/templates/elegant/ui.tsx",
+          "type": "registry:component",
+          "target": "components/elegant/ui.tsx"
+        },
+        {
+          "path": "src/templates/elegant/data.ts",
+          "type": "registry:component",
+          "target": "components/elegant/data.ts"
+        },
+        {
+          "path": "src/templates/elegant/theme.ts",
+          "type": "registry:component",
+          "target": "components/elegant/theme.ts"
+        },
+        {
+          "path": "src/app/live/elegant/layout.tsx",
+          "type": "registry:page",
+          "target": "app/elegant/layout.tsx"
+        },
+        {
+          "path": "src/app/live/elegant/page.tsx",
+          "type": "registry:page",
+          "target": "app/elegant/page.tsx"
+        },
+        {
+          "path": "src/app/live/elegant/sales/page.tsx",
+          "type": "registry:page",
+          "target": "app/elegant/sales/page.tsx"
+        },
+        {
+          "path": "src/app/live/elegant/customers/page.tsx",
+          "type": "registry:page",
+          "target": "app/elegant/customers/page.tsx"
+        },
+        {
+          "path": "src/app/live/elegant/sign-in/page.tsx",
+          "type": "registry:page",
+          "target": "app/elegant/sign-in/page.tsx"
+        },
+        {
+          "path": "src/app/live/elegant/sign-up/page.tsx",
+          "type": "registry:page",
+          "target": "app/elegant/sign-up/page.tsx"
+        },
+        {
+          "path": "src/app/live/elegant/forgot-password/page.tsx",
+          "type": "registry:page",
+          "target": "app/elegant/forgot-password/page.tsx"
         }
       ]
     },

@@ -23,6 +23,7 @@ import {
   Terminal,
   Type,
   UserPlus,
+  ShoppingBag,
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { blockPages, blocks } from "@/lib/blocks";
@@ -106,6 +107,7 @@ const nav: NavbarLink[] = [
       { label: "Admin dashboard", href: "/templates/admin-dashboard", description: "Metrics, revenue and orders", icon: <LayoutDashboard /> },
       { label: "Analytics dashboard", href: "/templates/analytics-dashboard", description: "Traffic, goals and sources", icon: <ChartLine /> },
       { label: "Dark Admin", href: "/templates/dark-admin", description: "Free dashboards for Figma", icon: <PenTool /> },
+      { label: "Elegant", href: "/templates/elegant", description: "Free shop dashboard, Figma and React", icon: <ShoppingBag /> },
       { label: "All templates", href: "/templates", description: `See all ${templates.length + figmaTemplates.length} side by side`, icon: <GalleryVerticalEnd /> },
     ],
   },
