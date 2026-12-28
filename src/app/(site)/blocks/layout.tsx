@@ -5,7 +5,7 @@ const sections: DocsNavSection[] = [
   { title: "Blocks", items: [{ title: "All blocks", href: "/blocks" }] },
   ...blockGroups.map(({ group, pages }) => ({
     title: group,
-    items: pages.map((page) => ({ title: page.title, href: `/blocks/${page.slug}` })),
+    items: pages.map((page) => ({ title: page.title, href: `/blocks/${page.slug}`, nested: true })),
   })),
 ];
 

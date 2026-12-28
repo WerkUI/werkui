@@ -10,6 +10,7 @@ import { figmaTemplates, getFigmaTemplate } from "@/lib/figma-files";
 import { toGalleryItem } from "@/lib/template-items";
 import { site } from "@/lib/site";
 import { getTemplate, templates } from "@/lib/templates";
+import { componentHref } from "@/lib/section-pages";
 import { FeatureCards } from "@/registry/werkui/feature-cards";
 import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
 import { SectionHeader } from "@/registry/werkui/section-header";
@@ -83,7 +84,7 @@ async function TemplateDetail({ params }: Params) {
             media: <ScaledDemo slug={c.slug} className="h-full" />,
             title: c.title,
             description: c.description,
-            href: `/docs/components/${c.slug}`,
+            href: componentHref(c.slug),
           }))}
         />
       </GridFrame>

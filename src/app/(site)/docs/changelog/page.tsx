@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { changelog, formatDate } from "@/lib/changelog";
 import { getComponent } from "@/lib/components-registry";
+import { componentHref } from "@/lib/section-pages";
 
 export const metadata: Metadata = {
   title: "Changelog",
@@ -31,7 +32,7 @@ export default function ChangelogPage() {
                 {added.map((c, i) => (
                   <span key={c.slug}>
                     {i > 0 && ", "}
-                    <Link href={`/docs/components/${c.slug}`} className="text-primary-text underline underline-offset-4">{c.title}</Link>
+                    <Link href={componentHref(c.slug)} className="text-primary-text underline underline-offset-4">{c.title}</Link>
                   </span>
                 ))}
               </p>

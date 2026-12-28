@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Fragment, Suspense } from "react";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { CardPreview } from "@/components/site/card-preview";
 import { ComponentViewer } from "@/components/site/component-viewer";
 import { InstallCommand } from "@/components/site/install-command";
 import { blockPrompt } from "@/lib/agents";
@@ -11,6 +12,8 @@ import { blockPages, getBlockPage, type Block } from "@/lib/blocks";
 import { getComponent } from "@/lib/components-registry";
 import { highlight } from "@/lib/highlight";
 import { installCommand } from "@/lib/site";
+import { FeatureCards } from "@/registry/werkui/feature-cards";
+import { componentHref } from "@/lib/section-pages";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -44,6 +47,24 @@ async function BlockType({ params }: Params) {
       {page.blocks.map((block) => (
         <BlockSection key={block.slug} block={block} page={page.slug} />
       ))}
+      {page.sections.length > 0 && (
+        <section aria-labelledby="sections" className="mt-16">
+          <h2 id="sections" className="scroll-mt-20 text-2xl font-medium tracking-tight">
+            {page.blocks.length > 0 ? "Single sections" : "Sections"}
+          </h2>
+          <p className="mt-2 max-w-2xl text-muted-foreground">Install one section and fill it with your own content. Each page lists its props.</p>
+          <FeatureCards
+            className="mt-5 grid-cols-[repeat(auto-fill,minmax(min(var(--card-min),100%),1fr))]"
+            items={page.sections.map((c) => ({
+              title: c.title,
+              description: <span className="line-clamp-2 text-sm">{c.description}</span>,
+              href: componentHref(c.slug),
+              badge: c.isNew ? "New" : undefined,
+              media: <CardPreview component={c} width={740} className="h-full" />,
+            }))}
+          />
+        </section>
+      )}
     </article>
   );
 }
@@ -70,7 +91,7 @@ async function BlockSection({ block, page }: { block: Block; page: string }) {
         {uses.map((c, i) => (
           <Fragment key={c.slug}>
             {i > 0 && ", "}
-            <Link href={`/docs/components/${c.slug}`} className="underline underline-offset-4 hover:text-foreground">
+            <Link href={componentHref(c.slug)} className="underline underline-offset-4 hover:text-foreground">
               {c.title}
             </Link>
           </Fragment>

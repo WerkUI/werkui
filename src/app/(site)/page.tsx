@@ -6,11 +6,12 @@ import { CardPreview } from "@/components/site/card-preview";
 import { InstallCommand } from "@/components/site/install-command";
 import { ScaledDemo } from "@/components/site/scaled-demo";
 import { TemplateShot } from "@/components/site/template-shot";
-import { components, getComponent } from "@/lib/components-registry";
+import { components, getComponent, partCount } from "@/lib/components-registry";
 import { figmaUsers } from "@/lib/figma-files";
 import { agentPrompt } from "@/lib/agents";
 import { installCommand } from "@/lib/site";
 import { templates } from "@/lib/templates";
+import { componentHref } from "@/lib/section-pages";
 import { AnnouncementBanner } from "@/registry/werkui/announcement-banner";
 import { CtaSection } from "@/registry/werkui/cta-section";
 import BarChartCardDemo from "@/registry/werkui/examples/bar-chart-card-demo";
@@ -130,7 +131,7 @@ export default function HomePage() {
           className="mt-14 sm:mt-16"
           items={[
             { value: 34, title: "Colour tokens", description: "Named by role, each with a light and a dark value." },
-            { value: components.length, title: "Components", description: "From navbars and heroes to charts and data tables." },
+            { value: components.length, title: "Components and sections", description: "From navbars and heroes to charts and data tables." },
             { value: templates.length, title: "Template previews", description: "Landing pages and dashboards made from the components." },
             { value: 100, suffix: "%", title: "Free and open source", description: "MIT licensed for personal and commercial projects." },
           ]}
@@ -190,7 +191,7 @@ export default function HomePage() {
               <CardPreview component={c} className="rounded-2xl" />
               <div className="p-4">
                 <h3 className="font-semibold">
-                  <Link href={`/docs/components/${c.slug}`} className="after:absolute after:inset-0">
+                  <Link href={componentHref(c.slug)} className="after:absolute after:inset-0">
                     {c.title}
                   </Link>
                 </h3>
@@ -201,7 +202,7 @@ export default function HomePage() {
         </div>
         <div className="mt-12 flex justify-center">
           <Link href="/docs/components" className={outlineButton}>
-            See all {components.length} components <ArrowRight />
+            See all {partCount} components <ArrowRight />
           </Link>
         </div>
       </section>

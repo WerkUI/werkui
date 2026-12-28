@@ -18,6 +18,7 @@ export const changelog: ChangelogEntry[] = [
     changes: [
       "A blocks page with ready sections and screens for websites, sign in, dashboards and AI products.",
       "Every block has a live preview, its code and one install command that also brings its components.",
+      "Section components such as Hero Section and Pricing Cards moved from Components to Blocks. Old links still work.",
       "Bento Grid links no longer cover the text on phones.",
     ],
   },

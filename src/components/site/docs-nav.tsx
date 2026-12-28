@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 export type DocsNavSection = {
   title: string;
-  items: { title: string; href: string; isNew?: boolean }[];
+  items: { title: string; href: string; isNew?: boolean; /** Stays highlighted on the pages below it. */ nested?: boolean }[];
 };
 
 export function DocsNav({ sections, label = "Documentation" }: { sections: DocsNavSection[]; label?: string }) {
@@ -18,7 +18,7 @@ export function DocsNav({ sections, label = "Documentation" }: { sections: DocsN
           <p className="mb-2 px-2 text-xs font-medium text-muted-foreground">{section.title}</p>
           <ul className="flex flex-col gap-0.5">
             {section.items.map((item) => {
-              const active = pathname === item.href;
+              const active = pathname === item.href || (item.nested && pathname.startsWith(`${item.href}/`));
               return (
                 <li key={item.href}>
                   <Link

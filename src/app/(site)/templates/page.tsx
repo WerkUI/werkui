@@ -3,10 +3,11 @@ import Link from "next/link";
 import { ArrowRight, PenTool } from "lucide-react";
 import { glassButton, lightButton, outlineButton, primaryButton } from "@/components/site/buttons";
 import { ScaledDemo } from "@/components/site/scaled-demo";
-import { components, getComponent } from "@/lib/components-registry";
+import { getComponent, partCount } from "@/lib/components-registry";
 import { figmaFiles, figmaTemplates, figmaUsers, formatUsers } from "@/lib/figma-files";
 import { toFigmaGalleryItem, toGalleryItem } from "@/lib/template-items";
 import { templates } from "@/lib/templates";
+import { componentHref } from "@/lib/section-pages";
 import { ComparisonTable } from "@/registry/werkui/comparison-table";
 import { CtaSection } from "@/registry/werkui/cta-section";
 import { FeatureCards } from "@/registry/werkui/feature-cards";
@@ -101,12 +102,12 @@ export default function TemplatesPage() {
             media: <ScaledDemo slug={slug} className="h-full" />,
             title: getComponent(slug)?.title,
             description: usedIn(slug),
-            href: `/docs/components/${slug}`,
+            href: componentHref(slug),
           }))}
         />
         <div className="mt-10 flex justify-center">
           <Link href="/docs/components" className={outlineButton}>
-            See all {components.length} components <ArrowRight />
+            See all {partCount} components <ArrowRight />
           </Link>
         </div>
       </GridFrame>

@@ -4,6 +4,7 @@ import { components } from "@/lib/components-registry";
 import { figmaTemplates } from "@/lib/figma-files";
 import { site } from "@/lib/site";
 import { templates } from "@/lib/templates";
+import { componentHref } from "@/lib/section-pages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -19,6 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/docs/agents",
     "/docs/changelog",
     "/docs/components",
-    ...components.map((c) => `/docs/components/${c.slug}`),
+    ...components.map((c) => componentHref(c.slug)),
   ].map((path) => ({ url: `${site.url}${path}` }));
 }
