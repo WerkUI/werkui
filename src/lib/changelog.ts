@@ -13,6 +13,17 @@ export type ChangelogEntry = {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-28",
+    title: "Elegant, a free shop dashboard",
+    summary: "Six pages in light and dark, for Figma and React.",
+    changes: [
+      "Elegant has a dashboard, sales, customers and three account pages. Take the Figma file, the full Next.js project or one install command.",
+      "Six new components: Topbar, Pagination, Profile Card, Modal, Input and Auth Panel.",
+      "Sidebar has a floating version. Data Table has a tinted header and can mark the open row. Avatar has a larger size and a neutral tone.",
+    ],
+    components: ["topbar", "pagination", "profile-card", "modal", "input", "auth-panel"],
+  },
+  {
+    date: "2026-12-28",
     title: "New components page",
     summary: "Every component on one page, with search and a filter.",
     changes: [

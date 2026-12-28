@@ -63,7 +63,7 @@ export function MetricCard({
             {icon}
           </span>
         ) : null}
-        <div className="flex min-w-0 flex-col gap-1">
+        <div className="flex max-w-full min-w-0 flex-col gap-1">
           <p className={cn("truncate text-sm", !highlight && "text-muted-foreground")}>{label}</p>
           <p className="text-2xl leading-none font-semibold tracking-tight tabular-nums">{value}</p>
           {delta !== undefined ? (

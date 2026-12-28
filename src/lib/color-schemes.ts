@@ -1,4 +1,5 @@
 import { nebula } from "@/components/dark-admin/theme";
+import { magma } from "@/components/elegant/theme";
 type Tokens = Record<string, string>;
 
 export type ColorScheme = {
@@ -48,16 +49,6 @@ const blueCharts = (last: string): Tokens => ({
   "--chart-5": "#5284f5",
 });
 
-// Backgrounds of highlighted cards, the same in light and dark as in the Figma library.
-const glow = (size: string, at: string) => `radial-gradient(${size} at ${at}, rgb(255 138 87 / 72%), rgb(255 138 87 / 0%))`;
-const magmaGlow = [
-  glow("55% 70%", "95% 5%"),
-  glow("40% 70%", "5% 35%"),
-  glow("75% 80%", "30% 110%"),
-  glow("50% 60%", "85% 105%"),
-  "linear-gradient(#fffcfa, #ffe4d6)",
-].join(", ");
-
 /** Colour schemes of the component previews. To add one, add an entry. The first three are the themes of the Figma library. */
 export const colorSchemes: ColorScheme[] = [
   {
@@ -69,82 +60,7 @@ export const colorSchemes: ColorScheme[] = [
     dark: blueCharts("#9aa0ab"),
   },
   nebula,
-  {
-    id: "magma",
-    name: "Magma",
-    color: "#ff5a1f",
-    palette: ["#f4f1ea", "#2f5bff", "#151210", "#ff5a1f"],
-    light: {
-      "--background": "#fbf9f4",
-      "--foreground": "#0b0908",
-      "--card": "#ffffff",
-      "--card-foreground": "#0b0908",
-      "--popover": "#ffffff",
-      "--popover-foreground": "#0b0908",
-      "--primary": "#ff5a1f",
-      "--primary-foreground": "#1a0800",
-      "--primary-text": "#c2410c",
-      "--secondary": "#f4f1ea",
-      "--secondary-foreground": "#151210",
-      "--muted": "#f4f1ea",
-      "--muted-foreground": "#6b635c",
-      "--accent": "#fff1ea",
-      "--accent-foreground": "#c2410c",
-      "--border": "#eae5da",
-      "--input": "#eae5da",
-      "--ring": "#ff7d47",
-      "--chart-1": "#ff5a1f",
-      "--chart-2": "#2f5bff",
-      "--chart-3": "#151210",
-      "--chart-4": "#ffa27a",
-      "--chart-5": "#8aa4ff",
-      "--sidebar": "#ffffff",
-      "--sidebar-foreground": "#0b0908",
-      "--sidebar-primary": "#ff5a1f",
-      "--sidebar-primary-foreground": "#1a0800",
-      "--sidebar-accent": "#fff1ea",
-      "--sidebar-accent-foreground": "#c2410c",
-      "--sidebar-border": "#eae5da",
-      "--sidebar-ring": "#ff7d47",
-      "--highlight-image": magmaGlow,
-      "--gradient-shade": "white",
-    },
-    dark: {
-      "--background": "#231e1b",
-      "--foreground": "#fbf9f4",
-      "--card": "#000000",
-      "--card-foreground": "#fbf9f4",
-      "--popover": "#000000",
-      "--popover-foreground": "#fbf9f4",
-      "--primary": "#ff5a1f",
-      "--primary-foreground": "#1a0800",
-      "--primary-text": "#ff8f5e",
-      "--secondary": "#231e1b",
-      "--secondary-foreground": "#fbf9f4",
-      "--muted": "#231e1b",
-      "--muted-foreground": "#a8a099",
-      "--accent": "#3a1608",
-      "--accent-foreground": "#ffd6c2",
-      "--border": "#38312c",
-      "--input": "#38312c",
-      "--ring": "#ff7d47",
-      "--chart-1": "#ff5a1f",
-      "--chart-2": "#2f5bff",
-      "--chart-3": "#f4f1ea",
-      "--chart-4": "#ffa27a",
-      "--chart-5": "#8aa4ff",
-      "--sidebar": "#231e1b",
-      "--sidebar-foreground": "#fbf9f4",
-      "--sidebar-primary": "#ff5a1f",
-      "--sidebar-primary-foreground": "#1a0800",
-      "--sidebar-accent": "#5c1f08",
-      "--sidebar-accent-foreground": "#ffc8ae",
-      "--sidebar-border": "#38312c",
-      "--sidebar-ring": "#ff7d47",
-      "--highlight-image": magmaGlow,
-      "--gradient-shade": "white",
-    },
-  },
+  magma,
   {
     id: "black",
     name: "Black",

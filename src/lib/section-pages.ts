@@ -13,7 +13,7 @@ export const sectionPages: Record<string, string[]> = {
   cta: ["cta-section"],
   navigation: ["navbar"],
   footer: ["footer"],
-  "sign-in": ["auth-form"],
+  "sign-in": ["auth-form", "auth-panel"],
 };
 
 export const sectionPage = (slug: string) => Object.keys(sectionPages).find((page) => sectionPages[page].includes(slug));

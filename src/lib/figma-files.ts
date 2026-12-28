@@ -1,7 +1,11 @@
 import { nebula } from "@/templates/dark-admin/theme";
+import { magma } from "@/templates/elegant/theme";
 
 const { "--chart-1": purple, "--chart-2": cyan, "--chart-4": violet } = nebula.dark;
 const nebulaMesh = `radial-gradient(ellipse at 0% 100%, ${cyan}, transparent 62%), radial-gradient(ellipse at 100% 0%, ${purple}, transparent 60%), linear-gradient(color-mix(in oklab, ${violet} 55%, var(--card)), ${violet})`;
+
+const { "--chart-1": orange, "--chart-4": peach } = magma.light;
+const magmaMesh = `radial-gradient(ellipse at 0% 100%, ${orange}, transparent 62%), radial-gradient(ellipse at 100% 0%, ${peach}, transparent 60%), linear-gradient(color-mix(in oklab, ${peach} 55%, var(--card)), ${peach})`;
 
 export type FigmaScreen = { title: string; description: string; src: string; width: number; height: number };
 
@@ -22,8 +26,8 @@ export type FigmaFile = {
     background: string;
     /** Pictures on the page. The first one is large. */
     screens: FigmaScreen[];
-    /** Set when the coded version exists: address of the live preview, name of the registry block and the public repository with the full project. */
-    coded?: { live: string; block: string; repo?: string };
+    /** Set when the coded version exists: address of the live preview, name of the registry block, colours and mode the preview starts in, and the public repository with the full project. */
+    coded?: { live: string; block: string; look: { scheme: string; dark: boolean }; repo?: string };
     /** Slugs of the library components that also exist in code. */
     uses: string[];
   };
@@ -51,7 +55,7 @@ export const figmaFiles: FigmaFile[] = [
         { title: "Light mode", description: "Every screen also comes in light, switched by one variable mode.", src: "/templates/dark-admin-mockup-light.webp", width: 1920, height: 1080 },
         { title: "Dark and light", description: "The same components and layout in both modes.", src: "/templates/dark-admin-mockup-dark-light.webp", width: 1920, height: 1080 },
       ],
-      coded: { live: "/live/dark-admin", block: "dark-admin", repo: "https://github.com/WerkUI/dark-admin" },
+      coded: { live: "/live/dark-admin", block: "dark-admin", look: { scheme: "nebula", dark: true }, repo: "https://github.com/WerkUI/dark-admin" },
       uses: ["sidebar", "page-header", "segmented-control", "kpi-card", "insight-card", "area-chart-card", "donut-chart-card", "highlight-bar-chart-card", "goal-gauge-card", "progress-list", "list-card", "metric-card", "range-chart-card", "data-table", "gauge-chart-card", "balance-card", "stat-card", "bar-chart-card", "auth-form"],
     },
   },
@@ -63,9 +67,27 @@ export const figmaFiles: FigmaFile[] = [
   },
   {
     title: "Free Admin Dashboard",
-    description: "A light admin dashboard with three sign-in pages.",
+    description: "Shop dashboard and sign-in screens in light and dark, for desktop, tablet and mobile.",
     href: "https://www.figma.com/community/file/1338165781528249556/free-admin-dashboard",
     users: 4700,
+    template: {
+      slug: "elegant",
+      title: "Elegant",
+      count: 18,
+      card: { src: "/templates/elegant-dashboard.webp", width: 1920, height: 1528 },
+      background: magmaMesh,
+      screens: [
+        { title: "Dashboard", description: "Sales, orders, revenue, visitors and best sellers.", src: "/templates/elegant-mockup-dashboard.webp", width: 1920, height: 1080 },
+        { title: "Sales", description: "Order values, earnings, a yearly goal and sales by country.", src: "/templates/elegant-mockup-sales.webp", width: 1920, height: 1080 },
+        { title: "Customers", description: "A customer list with a profile beside it.", src: "/templates/elegant-mockup-customers.webp", width: 1920, height: 1080 },
+        { title: "Sign in, sign up and reset", description: "A form next to a panel in the brand colour.", src: "/templates/elegant-mockup-sign-in.webp", width: 1920, height: 1080 },
+        { title: "Desktop, tablet and mobile", description: "Every screen has its own layout for 1440, 768 and 375 px.", src: "/templates/elegant-mockup-responsive.webp", width: 1920, height: 1080 },
+        { title: "Dark mode", description: "Every screen also comes in dark, switched by one variable mode.", src: "/templates/elegant-mockup-dark.webp", width: 1920, height: 1080 },
+        { title: "Light and dark", description: "The same components and layout in both modes.", src: "/templates/elegant-mockup-dark-light.webp", width: 1920, height: 1080 },
+      ],
+      coded: { live: "/live/elegant", block: "elegant", look: { scheme: "magma", dark: false }, repo: "https://github.com/WerkUI/elegant" },
+      uses: ["area-chart-card", "auth-form", "auth-panel", "avatar", "balance-card", "brand-logos", "data-table", "donut-chart-card", "goal-gauge-card", "input", "insight-card", "list-card", "metric-card", "modal", "pagination", "profile-card", "progress-list", "range-chart-card", "segmented-control", "select", "sidebar", "theme-menu", "topbar", "world-map-card"],
+    },
   },
   {
     title: "Free Agency Template",
