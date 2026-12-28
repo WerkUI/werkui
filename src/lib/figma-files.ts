@@ -11,7 +11,9 @@ export type FigmaFile = {
     title: string;
     /** How many different screens the file has, counting each screen size but not the light copies. */
     count: number;
-    /** The first screen is the card and the large picture on the page. */
+    /** The tall screenshot on the gallery card. */
+    card: { src: string; width: number; height: number };
+    /** Pictures on the page. The first one is large. */
     screens: FigmaScreen[];
     /** Slugs of the library components that also exist in code. */
     uses: string[];
@@ -29,14 +31,15 @@ export const figmaFiles: FigmaFile[] = [
       slug: "dark-admin",
       title: "Dark Admin",
       count: 15,
+      card: { src: "/templates/dark-admin-analytics.webp", width: 1920, height: 2113 },
       screens: [
-        { title: "Analytics", description: "Visitors, traffic sources, busiest hours and a monthly goal.", src: "/templates/dark-admin-analytics.webp", width: 1920, height: 2113 },
-        { title: "Sales", description: "Bookings, transactions, recent orders and earnings.", src: "/templates/dark-admin-sales.webp", width: 1920, height: 1692 },
-        { title: "E-commerce", description: "Revenue, customers, stock and best sellers.", src: "/templates/dark-admin-ecommerce.webp", width: 1920, height: 1823 },
-        { title: "Sign up", description: "A form with social sign-in next to a preview of the product.", src: "/templates/dark-admin-sign-up.webp", width: 1920, height: 1365 },
-        { title: "Sign in", description: "The same layout for people who come back.", src: "/templates/dark-admin-sign-in.webp", width: 1920, height: 1365 },
-        { title: "Light mode", description: "Every screen also comes in light, switched by one variable mode.", src: "/templates/dark-admin-light.webp", width: 1920, height: 2113 },
-        { title: "Tablet and mobile", description: "Every screen has its own layout for 768 and 375 px.", src: "/templates/dark-admin-tablet-mobile.webp", width: 1920, height: 2113 },
+        { title: "Analytics", description: "Visitors, traffic sources, busiest hours and a monthly goal.", src: "/templates/dark-admin-mockup-analytics.webp", width: 1920, height: 1080 },
+        { title: "Sales", description: "Bookings, transactions, recent orders and earnings.", src: "/templates/dark-admin-mockup-sales.webp", width: 1920, height: 1080 },
+        { title: "E-commerce", description: "Revenue, customers, stock and best sellers.", src: "/templates/dark-admin-mockup-ecommerce.webp", width: 1920, height: 1080 },
+        { title: "Sign up and sign in", description: "A form with social sign-in next to a preview of the product.", src: "/templates/dark-admin-mockup-sign-up.webp", width: 1920, height: 1080 },
+        { title: "Desktop, tablet and mobile", description: "Every screen has its own layout for 1440, 768 and 375 px.", src: "/templates/dark-admin-mockup-responsive.webp", width: 1920, height: 1080 },
+        { title: "Light mode", description: "Every screen also comes in light, switched by one variable mode.", src: "/templates/dark-admin-mockup-light.webp", width: 1920, height: 1080 },
+        { title: "Dark and light", description: "The same components and layout in both modes.", src: "/templates/dark-admin-mockup-dark-light.webp", width: 1920, height: 1080 },
       ],
       uses: ["sidebar", "page-header", "area-chart-card", "bar-chart-card", "gauge-chart-card", "data-table", "list-card", "progress-list", "insight-card"],
     },

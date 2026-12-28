@@ -23,10 +23,10 @@ export const toFigmaGalleryItem = ({ template }: FigmaTemplate): TemplateItem =>
   tone: "dusk",
   preview: (
     <Image
-      src={template.screens[0].src}
-      alt={`${template.title} template, ${template.screens[0].title} screen`}
-      width={template.screens[0].width}
-      height={template.screens[0].height}
+      src={template.card.src}
+      alt={`${template.title} template`}
+      width={template.card.width}
+      height={template.card.height}
       sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 90vw"
     />
   ),
