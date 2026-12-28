@@ -817,7 +817,7 @@ export const components: RegistryComponent[] = [
     Demo: TemplateGalleryDemo,
     uses: ["gradient-panel"],
     props: [
-      { name: "items", type: "TemplateItem[]", description: "title, category, href, preview and optional label, meta and tone." },
+      { name: "items", type: "TemplateItem[]", description: "title, category, href, preview and optional label, meta, platforms ({ name, icon }[]), liveHref for the Live preview button, tone, or background for any CSS gradient." },
       { name: "filters", type: "boolean", default: "true", description: "Show the search field and the category filter." },
       { name: "titleAs", type: "\"h2\" | \"h3\"", default: "\"h3\"", description: "Heading element of the card titles." },
     ],
@@ -1011,12 +1011,12 @@ export const components: RegistryComponent[] = [
   {
     slug: "brand-logos",
     title: "Brand Logos",
-    description: "Logos of Claude, Codex, Antigravity, Grok and Figma in their own colours, and GitHub, Google, Apple, X and Product Hunt in one colour, for buttons and lists that link to them.",
+    description: "Logos of Claude, Codex, Antigravity, Grok, Figma and React in their own colours, and GitHub, Google, Apple, X and Product Hunt in one colour, for buttons and lists that link to them.",
     category: "AI",
     file: f("brand-logos"),
     Demo: BrandLogosDemo,
     props: [
-      { name: "ClaudeLogo / CodexLogo / AntigravityLogo / GrokLogo / FigmaLogo / GitHubLogo / GoogleLogo / AppleLogo / XLogo / ProductHuntLogo", type: "component", description: "An svg that is as large as the text around it. Set another size with a class such as size-8." },
+      { name: "ClaudeLogo / CodexLogo / AntigravityLogo / GrokLogo / FigmaLogo / ReactLogo / GitHubLogo / GoogleLogo / AppleLogo / XLogo / ProductHuntLogo", type: "component", description: "An svg that is as large as the text around it. Set another size with a class such as size-8." },
     ],
   },
   {

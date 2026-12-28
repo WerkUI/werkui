@@ -1,3 +1,5 @@
+import { nebula } from "@/templates/dark-admin/theme";
+
 export type FigmaScreen = { title: string; description: string; src: string; width: number; height: number };
 
 export type FigmaFile = {
@@ -13,6 +15,8 @@ export type FigmaFile = {
     count: number;
     /** The tall screenshot on the gallery card. */
     card: { src: string; width: number; height: number };
+    /** CSS gradient of the design itself, behind that screenshot. */
+    background: string;
     /** Pictures on the page. The first one is large. */
     screens: FigmaScreen[];
     /** Set when the coded version exists: address of the live preview, name of the registry block and the public repository with the full project. */
@@ -34,6 +38,7 @@ export const figmaFiles: FigmaFile[] = [
       title: "Dark Admin",
       count: 15,
       card: { src: "/templates/dark-admin-analytics.webp", width: 1920, height: 2113 },
+      background: nebula.dark["--highlight-image"],
       screens: [
         { title: "Analytics", description: "Visitors, traffic sources, busiest hours and a monthly goal.", src: "/templates/dark-admin-mockup-analytics.webp", width: 1920, height: 1080 },
         { title: "Sales", description: "Bookings, transactions, recent orders and earnings.", src: "/templates/dark-admin-mockup-sales.webp", width: 1920, height: 1080 },

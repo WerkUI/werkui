@@ -1,7 +1,7 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Monitor } from "lucide-react";
 import { CodeFrame } from "./code-frame";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -15,6 +15,8 @@ import { useScheme } from "@/registry/werkui/theme-menu";
 const fluidDevices = previewDevices.map((d, i) => (i === 0 ? { ...d, width: undefined } : d));
 // Blocks are whole sections and screens, so they get the width of a laptop.
 const blockDevices = [{ name: "Desktop", width: 1280, icon: <Monitor /> }, ...previewDevices.slice(1)];
+
+const noSubscription = () => () => {};
 
 export function ComponentViewer({
   slug,
@@ -39,6 +41,8 @@ export function ComponentViewer({
   source: string;
 }) {
   const { resolvedTheme } = useTheme();
+  // This part hydrates late, when the theme is already known. The first render must still match the HTML of the server.
+  const hydrated = useSyncExternalStore(noSubscription, () => true, () => false);
   const [picked, setScheme] = useState<string>();
   // The preview follows the theme of the site until another one is picked in its toolbar.
   const siteScheme = useScheme();
@@ -74,7 +78,7 @@ export function ComponentViewer({
           schemes={colorSchemes}
           scheme={scheme}
           onSchemeChange={setScheme}
-          dark={resolvedTheme === "dark"}
+          dark={hydrated && resolvedTheme === "dark"}
         />
       </TabsContent>
       <TabsContent value="code">

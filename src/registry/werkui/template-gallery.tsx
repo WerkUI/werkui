@@ -1,9 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { Search } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import { GradientPanel, type GradientTone } from "@/components/ui/gradient-panel";
 import { cn } from "@/lib/utils";
+
+export interface TemplatePlatform {
+  /** Read by screen readers and shown as a tooltip, e.g. "Figma". */
+  name: string;
+  icon: React.ReactNode;
+}
 
 export interface TemplateItem {
   title: string;
@@ -14,10 +20,16 @@ export interface TemplateItem {
   preview: React.ReactNode;
   /** Highlighted word before the category, e.g. "Free" or "$49". */
   label?: React.ReactNode;
-  /** Small text on the right, e.g. the platform or the number of components. */
+  /** Small text on the right, e.g. the number of screens or components. */
   meta?: React.ReactNode;
+  /** What the template is available for, shown as round icons. */
+  platforms?: TemplatePlatform[];
+  /** Address of the live template. Adds a "Live preview" button that opens it in a new tab. */
+  liveHref?: string;
   /** Backdrop behind the screenshot. */
   tone?: GradientTone;
+  /** Any CSS background to use instead of a tone, e.g. the gradient of the template itself. */
+  background?: string;
 }
 
 export interface TemplateGalleryProps extends React.ComponentProps<"div"> {
@@ -87,6 +99,7 @@ export function TemplateGallery({ items, filters = true, titleAs: Title = "h3", 
                 className="group relative flex min-w-0 flex-col border-b border-r p-4 transition-colors focus-within:bg-card hover:bg-card"
               >
                 <GradientPanel tone={item.tone ?? "sky"} className="aspect-[4/5] rounded-2xl px-5 pt-5 sm:px-6 sm:pt-6">
+                  {item.background && <div aria-hidden className="absolute inset-0 -z-10" style={{ background: item.background }} />}
                   <div className="size-full overflow-hidden rounded-t-xl border border-b-0 bg-background shadow-2xl shadow-black/20 [&_img]:size-full [&_img]:object-cover [&_img]:object-[0%_0%] [&_img]:transition-[object-position] [&_img]:duration-[3s] [&_img]:ease-in-out group-focus-within:[&_img]:object-[100%_100%] group-hover:[&_img]:object-[100%_100%] motion-reduce:[&_img]:transition-none">
                     {item.preview}
                   </div>
@@ -106,8 +119,39 @@ export function TemplateGallery({ items, filters = true, titleAs: Title = "h3", 
                       {item.category}
                     </p>
                   </div>
-                  {item.meta && <p className="shrink-0 text-sm text-muted-foreground">{item.meta}</p>}
+                  {item.platforms && (
+                    <ul aria-label="Available for" className="flex shrink-0 gap-1.5">
+                      {item.platforms.map((platform) => (
+                        <li
+                          key={platform.name}
+                          title={platform.name}
+                          className="relative z-10 grid size-9 place-items-center rounded-full border bg-card shadow-xs [&_svg]:size-4.5"
+                        >
+                          {platform.icon}
+                          <span className="sr-only">{platform.name}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
+                {(item.liveHref || item.meta) && (
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-1 pb-1 pt-4">
+                    {item.liveHref && (
+                      <a
+                        href={item.liveHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="relative z-10 inline-flex h-11 items-center gap-2 rounded-full border bg-card px-5 text-sm font-medium shadow-xs transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                      >
+                        <span>
+                          Live preview<span className="sr-only"> of {item.title}, opens in a new tab</span>
+                        </span>
+                        <ArrowUpRight aria-hidden className="size-4" />
+                      </a>
+                    )}
+                    {item.meta && <p className="text-sm text-muted-foreground">{item.meta}</p>}
+                  </div>
+                )}
               </li>
             ))}
           </ul>

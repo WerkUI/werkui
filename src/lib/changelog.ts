@@ -13,6 +13,16 @@ export type ChangelogEntry = {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-28",
+    title: "Live previews for every template",
+    summary: "Open any template as a full page.",
+    changes: [
+      "Every card on the templates page has a Live preview button that opens the template as a full page.",
+      "The backdrop of a card shows the gradient of its template, and icons show if it comes for Figma or React.",
+      "Template Gallery has new options for platforms, a live link and your own background. Brand Logos has React.",
+    ],
+  },
+  {
+    date: "2026-12-28",
     title: "Blocks",
     summary: "30 ready sections and screens to copy.",
     changes: [

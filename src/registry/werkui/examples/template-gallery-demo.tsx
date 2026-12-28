@@ -1,3 +1,4 @@
+import { FigmaLogo, ReactLogo } from "@/registry/werkui/brand-logos";
 import { TemplateGallery } from "@/registry/werkui/template-gallery";
 
 function Screen() {
@@ -13,14 +14,17 @@ function Screen() {
   );
 }
 
+const figma = { name: "Figma", icon: <FigmaLogo /> };
+const react = { name: "React", icon: <ReactLogo /> };
+
 export default function TemplateGalleryDemo() {
   return (
     <div className="w-full max-w-5xl border bg-background">
       <TemplateGallery
         items={[
-          { title: "Northwind", category: "Landing page", label: "Free", href: "#northwind", tone: "dusk", meta: "React", preview: <Screen /> },
-          { title: "Ledger", category: "Dashboard", label: "$49", href: "#ledger", tone: "sky", meta: "React", preview: <Screen /> },
-          { title: "Fable", category: "Portfolio", label: "Free", href: "#fable", tone: "sunset", meta: "React", preview: <Screen /> },
+          { title: "Northwind", category: "Landing page", label: "Free", href: "#northwind", liveHref: "#northwind", tone: "brand", platforms: [figma, react], meta: "8 sections", preview: <Screen /> },
+          { title: "Ledger", category: "Dashboard", label: "$49", href: "#ledger", liveHref: "#ledger", tone: "sky", platforms: [figma, react], meta: "12 screens", preview: <Screen /> },
+          { title: "Fable", category: "Portfolio", label: "Free", href: "#fable", liveHref: "#fable", tone: "sunset", platforms: [react], meta: "5 sections", preview: <Screen /> },
         ]}
       />
     </div>
