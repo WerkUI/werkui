@@ -1977,7 +1977,7 @@
       "name": "block-gallery",
       "type": "registry:component",
       "title": "Block Gallery",
-      "description": "Live preview cards on a lined grid in named groups, with a search field, a category filter and a button that copies the install command.",
+      "description": "Live preview cards on a lined grid in named groups, with a search field and a category filter.",
       "dependencies": [
         "lucide-react"
       ],

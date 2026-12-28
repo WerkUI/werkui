@@ -3,7 +3,6 @@ import Link from "next/link";
 import { outlineButton, primaryButton } from "@/components/site/buttons";
 import { ClientLink } from "@/components/site/client-link";
 import { blockGroups, type BlockPage } from "@/lib/blocks";
-import { installCommand } from "@/lib/site";
 import { BlockGallery, type BlockGalleryItem } from "@/registry/werkui/block-gallery";
 import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
 import { SelectionText } from "@/registry/werkui/selection-text";
@@ -53,7 +52,6 @@ export default function BlocksPage() {
               title: block.title,
               label: page.title,
               href: `/blocks/${page.slug}#${block.slug}`,
-              command: installCommand(block.slug),
               preview: <block.Demo />,
             }));
             if (cards.length > 0) return cards;

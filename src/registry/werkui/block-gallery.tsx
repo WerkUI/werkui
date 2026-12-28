@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowUpRight, Check, Search, Terminal } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import { GridFrame, GridFrameDivider } from "@/components/ui/grid-frame";
 import { PreviewWindow } from "@/components/ui/preview-window";
 import { cn } from "@/lib/utils";
@@ -13,8 +13,6 @@ export interface BlockGalleryItem {
   href: string;
   /** A live section or an image. */
   preview: React.ReactNode;
-  /** Install command. Adds a round button that copies it. */
-  command?: string;
   /** More words the search finds this card by. */
   keywords?: string[];
 }
@@ -33,29 +31,6 @@ export interface BlockGalleryProps extends React.ComponentProps<"div"> {
   searchLabel?: string;
   /** Element used for the links, e.g. next/link. */
   linkAs?: React.ElementType;
-}
-
-function CopyCommand({ title, command }: { title: string; command: string }) {
-  const [copied, setCopied] = React.useState(false);
-  return (
-    <button
-      type="button"
-      title="Copy install command"
-      aria-label={copied ? "Copied" : `Copy the install command of ${title}`}
-      onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(command);
-          setCopied(true);
-          setTimeout(() => setCopied(false), 1500);
-        } catch {
-          /* clipboard unavailable */
-        }
-      }}
-      className="relative z-10 grid size-11 cursor-pointer place-items-center rounded-full border bg-card shadow-sm transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-[1.125rem]"
-    >
-      {copied ? <Check className="text-primary-text" /> : <Terminal />}
-    </button>
-  );
 }
 
 /** Live preview cards on a lined grid, with a search field and a filter. A hatched band separates one group from the next. */
@@ -133,12 +108,9 @@ export function BlockGallery({ groups, searchLabel = "Search blocks", linkAs: Li
                             </LinkTag>
                           </h3>
                         </div>
-                        <div className="flex shrink-0 gap-2">
-                          {item.command && <CopyCommand title={item.title} command={item.command} />}
-                          <span aria-hidden className="grid size-11 place-items-center rounded-full bg-foreground text-background">
-                            <ArrowUpRight className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
-                          </span>
-                        </div>
+                        <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-foreground text-background">
+                          <ArrowUpRight className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
+                        </span>
                       </div>
                     </article>
                   </li>

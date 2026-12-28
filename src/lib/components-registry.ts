@@ -1148,7 +1148,7 @@ export const components: RegistryComponent[] = [
   {
     slug: "block-gallery",
     title: "Block Gallery",
-    description: "Live preview cards on a lined grid in named groups, with a search field, a category filter and a button that copies the install command.",
+    description: "Live preview cards on a lined grid in named groups, with a search field and a category filter.",
     category: "Sections",
     file: f("block-gallery"),
     Demo: BlockGalleryDemo,
@@ -1156,7 +1156,7 @@ export const components: RegistryComponent[] = [
     uses: ["grid-frame", "preview-window"],
     isNew: true,
     props: [
-      { name: "groups", type: "BlockGalleryGroup[]", description: "title, optional description and id, and items with title, label, href, preview, command (adds a copy button) and keywords for the search." },
+      { name: "groups", type: "BlockGalleryGroup[]", description: "title, optional description and id, and items with title, label, href, preview and keywords for the search." },
       { name: "searchLabel", type: "string", default: '"Search blocks"', description: "Placeholder and name of the search field." },
       { name: "linkAs", type: "ElementType", default: '"a"', description: "Element used for the links, e.g. next/link." },
     ],

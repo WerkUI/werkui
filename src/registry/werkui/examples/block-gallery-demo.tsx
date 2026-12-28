@@ -14,17 +14,17 @@ export default function BlockGalleryDemo() {
             title: "Landing page",
             description: "Sections of a marketing site.",
             items: [
-              { title: "Hero Split", label: "Hero", href: "/blocks/hero", command: "npx shadcn@latest add https://www.werkui.com/r/hero-split.json", preview: <HeroSplit /> },
-              { title: "Pricing Plans", label: "Pricing", href: "/blocks/pricing", command: "npx shadcn@latest add https://www.werkui.com/r/pricing-plans.json", preview: <PricingPlans /> },
-              { title: "FAQ Split", label: "FAQ", href: "/blocks/faq", command: "npx shadcn@latest add https://www.werkui.com/r/faq-split.json", preview: <FaqSplit /> },
+              { title: "Hero Split", label: "Hero", href: "/blocks/hero", preview: <HeroSplit /> },
+              { title: "Pricing Plans", label: "Pricing", href: "/blocks/pricing", preview: <PricingPlans /> },
+              { title: "FAQ Split", label: "FAQ", href: "/blocks/faq", preview: <FaqSplit /> },
             ],
           },
           {
             title: "Sign in",
             description: "Full pages for new and returning users.",
             items: [
-              { title: "Sign In Split", label: "Sign in", href: "/blocks/sign-in", command: "npx shadcn@latest add https://www.werkui.com/r/sign-in-split.json", preview: <SignInSplit /> },
-              { title: "Sign Up with Benefits", label: "Sign up", href: "/blocks/sign-up", command: "npx shadcn@latest add https://www.werkui.com/r/sign-up-benefits.json", preview: <SignUpBenefits /> },
+              { title: "Sign In Split", label: "Sign in", href: "/blocks/sign-in", preview: <SignInSplit /> },
+              { title: "Sign Up with Benefits", label: "Sign up", href: "/blocks/sign-up", preview: <SignUpBenefits /> },
             ],
           },
         ]}
