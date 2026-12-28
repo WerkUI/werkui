@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navigation-menu",
+  "title": "Navigation with Menu",
+  "description": "A sticky header with a dropdown, a featured card and a phone menu.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://www.werkui.com/r/gradient-panel.json",
+    "https://www.werkui.com/r/navbar.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/navigation-menu.tsx",
+      "content": "import { ChartNoAxesColumn, ShieldCheck, Workflow } from \"lucide-react\";\nimport { GradientPanel } from \"@/components/ui/gradient-panel\";\nimport { Navbar } from \"@/components/navbar\";\n\nconst button =\n  \"inline-flex h-9 items-center justify-center rounded-full px-4 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none\";\n\nexport function NavigationMenu() {\n  return (\n    <Navbar\n      logo={\n        <a href=\"#\" className=\"flex items-center gap-2 text-lg font-semibold tracking-tight\">\n          <span aria-hidden className=\"size-6 rounded-md bg-primary\" />\n          Acme\n        </a>\n      }\n      links={[\n        {\n          label: \"Product\",\n          items: [\n            { label: \"Analytics\", href: \"#analytics\", description: \"See what people do\", icon: <ChartNoAxesColumn /> },\n            { label: \"Automation\", href: \"#automation\", description: \"Let routine work run itself\", icon: <Workflow />, badge: \"New\" },\n            { label: \"Security\", href: \"#security\", description: \"Roles, logs and single sign-on\", icon: <ShieldCheck /> },\n          ],\n          featured: {\n            eyebrow: \"Latest release\",\n            title: \"Reports that write themselves\",\n            description: \"Pick a chart and get the summary.\",\n            href: \"#release\",\n            media: <GradientPanel tone=\"sky\" className=\"size-full rounded-none\" />,\n          },\n        },\n        { label: \"Pricing\", href: \"#pricing\" },\n        { label: \"Customers\", href: \"#customers\" },\n        { label: \"Docs\", href: \"#docs\" },\n      ]}\n      actions={\n        <>\n          <a href=\"#\" className={`${button} hover:bg-accent hover:text-accent-foreground`}>\n            Sign in\n          </a>\n          <a href=\"#\" className={`${button} bg-primary text-primary-foreground hover:bg-primary/90`}>\n            Get started\n          </a>\n        </>\n      }\n    />\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

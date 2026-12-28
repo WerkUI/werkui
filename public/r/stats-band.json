@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stats-band",
+  "title": "Stats Band",
+  "description": "Three numbers that count up when they come into view.",
+  "registryDependencies": [
+    "https://www.werkui.com/r/section-header.json",
+    "https://www.werkui.com/r/stats-grid.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/stats-band.tsx",
+      "content": "import { SectionHeader } from \"@/components/ui/section-header\";\nimport { StatsGrid } from \"@/components/stats-grid\";\n\n// Sample numbers. Replace them with your own.\nexport function StatsBand() {\n  return (\n    <section className=\"border-y bg-muted/40 px-6 py-20 sm:py-24\">\n      <div className=\"mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-14\">\n        <SectionHeader align=\"left\" title=\"A year of planning in numbers\" />\n        <StatsGrid\n          items={[\n            { value: 48, suffix: \"K\", title: \"Projects planned\", description: \"From one-day jobs to year-long builds.\" },\n            { value: 94, suffix: \"%\", title: \"Finished on time\", description: \"Measured against the first planned date.\" },\n            { value: 6, suffix: \" h\", title: \"Saved each week\", description: \"Per person, mostly from shorter meetings.\" },\n          ]}\n        />\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

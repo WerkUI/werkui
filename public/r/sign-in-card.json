@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sign-in-card",
+  "title": "Sign In Card",
+  "description": "A bordered card in the middle of a quiet page, with social sign-in.",
+  "registryDependencies": [
+    "https://www.werkui.com/r/auth-form.json",
+    "https://www.werkui.com/r/brand-logos.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/sign-in-card.tsx",
+      "content": "import { AuthForm } from \"@/components/ui/auth-form\";\nimport { GitHubLogo, GoogleLogo } from \"@/components/ui/brand-logos\";\n\nconst logo = (\n  <a href=\"#\" className=\"flex w-fit items-center gap-2 rounded-sm text-lg font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none\">\n    <span aria-hidden className=\"size-6 rounded-md bg-primary\" />\n    Acme\n  </a>\n);\n\nconst providers = [\n  { name: \"Google\", icon: <GoogleLogo /> },\n  { name: \"GitHub\", icon: <GitHubLogo /> },\n];\n\nexport function SignInCard() {\n  return (\n    <main className=\"flex min-h-svh flex-col items-center justify-center gap-8 bg-muted/40 px-4 py-12\">\n      {logo}\n      <div className=\"flex w-full max-w-md justify-center rounded-2xl border bg-card p-6 shadow-sm sm:p-8\">\n        <AuthForm mode=\"sign-in\" providers={providers} forgotHref=\"#\" switchHref=\"#\" />\n      </div>\n    </main>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

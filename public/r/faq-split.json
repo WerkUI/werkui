@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq-split",
+  "title": "FAQ Split",
+  "description": "The heading and a contact button on the left, the questions on the right.",
+  "registryDependencies": [
+    "https://www.werkui.com/r/faq-accordion.json",
+    "https://www.werkui.com/r/section-header.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/faq-split.tsx",
+      "content": "import { SectionHeader } from \"@/components/ui/section-header\";\nimport { FaqAccordion } from \"@/components/faq-accordion\";\n\nconst outlineButton =\n  \"inline-flex h-11 items-center justify-center rounded-full border bg-card px-5 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none\";\n\nconst questions = [\n  { question: \"Can I change plans later?\", answer: \"Yes, at any time. The difference is worked out by the day.\" },\n  { question: \"What happens when I cancel?\", answer: \"You keep access until the end of the period and can export everything.\" },\n  { question: \"Do you offer invoices?\", answer: \"Every payment comes with a PDF invoice.\" },\n  { question: \"Is there a free plan?\", answer: \"Yes. It covers one project and never runs out.\" },\n];\n\nexport function FaqSplit() {\n  return (\n    <section className=\"bg-background px-6 py-20 sm:py-28\">\n      <div className=\"mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16\">\n        <div>\n          <SectionHeader align=\"left\" title=\"Questions about billing\" description=\"Can't find yours? We answer every email within a day.\" />\n          <a href=\"#\" className={`mt-8 ${outlineButton}`}>\n            Contact us\n          </a>\n        </div>\n        <FaqAccordion defaultOpen={0} items={questions} />\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

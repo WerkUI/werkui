@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cta-card",
+  "title": "CTA Card",
+  "description": "A quiet panel with text on the left and two buttons on the right.",
+  "registryDependencies": [
+    "https://www.werkui.com/r/cta-section.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/cta-card.tsx",
+      "content": "import { CtaSection } from \"@/components/cta-section\";\n\nconst primaryButton =\n  \"inline-flex h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none\";\nconst outlineButton =\n  \"inline-flex h-11 items-center justify-center rounded-full border bg-card px-5 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none\";\n\nexport function CtaCard() {\n  return (\n    <div className=\"bg-background px-3 py-16 sm:px-6 sm:py-24\">\n      <CtaSection\n        variant=\"card\"\n        align=\"left\"\n        className=\"mx-auto max-w-6xl\"\n        title=\"Send your first invoice today\"\n        description=\"It takes about five minutes, and the first ten are free.\"\n        actions={\n          <>\n            <a href=\"#\" className={primaryButton}>\n              Try it free\n            </a>\n            <a href=\"#\" className={outlineButton}>\n              Talk to us\n            </a>\n          </>\n        }\n      />\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

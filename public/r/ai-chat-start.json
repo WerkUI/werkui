@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-chat-start",
+  "title": "AI Chat Start",
+  "description": "The empty state of a chat: a question, a prompt field and suggestions.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://www.werkui.com/r/model-selector.json",
+    "https://www.werkui.com/r/prompt-input.json",
+    "https://www.werkui.com/r/prompt-suggestions.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/ai-chat-start.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { ChartColumn, Lightbulb, PenLine, SquareCode } from \"lucide-react\";\nimport { ModelSelector } from \"@/components/ui/model-selector\";\nimport { PromptInput } from \"@/components/ui/prompt-input\";\nimport { PromptSuggestions } from \"@/components/ui/prompt-suggestions\";\n\nconst models = [\n  { id: \"fast\", name: \"Acme Fast\", description: \"Quick answers for everyday tasks\" },\n  { id: \"pro\", name: \"Acme Pro\", description: \"Best for writing, code and analysis\" },\n];\n\nconst suggestions = [\n  { label: \"Write an email\", prompt: \"Write a launch email for our new pricing page\", icon: <PenLine /> },\n  { label: \"Analyze a CSV\", prompt: \"Find the three biggest changes in this CSV\", icon: <ChartColumn /> },\n  { label: \"Fix a bug\", prompt: \"Help me fix a flaky checkout test\", icon: <SquareCode /> },\n  { label: \"Brainstorm names\", prompt: \"Brainstorm ten names for an analytics tool\", icon: <Lightbulb /> },\n];\n\nexport function AiChatStart({ onSubmit }: { onSubmit?: (prompt: string) => void }) {\n  const input = React.useRef<HTMLTextAreaElement>(null);\n  const [value, setValue] = React.useState(\"\");\n\n  return (\n    <main className=\"flex min-h-svh flex-col items-center justify-center gap-8 bg-background px-4 py-16\">\n      <div className=\"text-center\">\n        <h1 className=\"text-3xl font-semibold tracking-tight text-balance sm:text-5xl\">What are we working on?</h1>\n        <p className=\"mt-3 text-muted-foreground\">Ask a question, or start from one of these.</p>\n      </div>\n      <PromptInput\n        className=\"w-full max-w-2xl\"\n        inputRef={input}\n        value={value}\n        onValueChange={setValue}\n        onSubmit={onSubmit}\n        placeholder={[\"Ask anything…\", \"Draft a launch plan with owners…\", \"Turn this CSV into a chart…\"]}\n        model={<ModelSelector models={models} defaultValue=\"pro\" />}\n      />\n      <PromptSuggestions\n        className=\"max-w-2xl\"\n        suggestions={suggestions}\n        onSelect={(prompt) => {\n          setValue(prompt);\n          input.current?.focus();\n        }}\n      />\n    </main>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

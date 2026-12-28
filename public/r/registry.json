@@ -1312,6 +1312,552 @@
           "target": "public/flags/es.svg"
         }
       ]
+    },
+    {
+      "name": "sign-in-card",
+      "type": "registry:block",
+      "title": "Sign In Card",
+      "description": "A bordered card in the middle of a quiet page, with social sign-in.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/auth-form.json",
+        "https://www.werkui.com/r/brand-logos.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/sign-in-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-split",
+      "type": "registry:block",
+      "title": "Sign In Split",
+      "description": "The form on the left and a product chart on a brand gradient on the right.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/area-chart-card.json",
+        "https://www.werkui.com/r/auth-form.json",
+        "https://www.werkui.com/r/brand-logos.json",
+        "https://www.werkui.com/r/gradient-panel.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/sign-in-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-gradient",
+      "type": "registry:block",
+      "title": "Sign In on a Gradient",
+      "description": "A card on a full-page gradient, with wide social buttons.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/auth-form.json",
+        "https://www.werkui.com/r/brand-logos.json",
+        "https://www.werkui.com/r/gradient-panel.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/sign-in-gradient.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-up-benefits",
+      "type": "registry:block",
+      "title": "Sign Up with Benefits",
+      "description": "Three reasons to join next to the form. Fits a free trial.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/auth-form.json",
+        "https://www.werkui.com/r/brand-logos.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/sign-up-benefits.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-up-split",
+      "type": "registry:block",
+      "title": "Sign Up Split",
+      "description": "Live-looking product cards on the left and the form on the right.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/auth-form.json",
+        "https://www.werkui.com/r/brand-logos.json",
+        "https://www.werkui.com/r/gradient-panel.json",
+        "https://www.werkui.com/r/metric-card.json",
+        "https://www.werkui.com/r/sparkline-card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/sign-up-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "reset-password-card",
+      "type": "registry:block",
+      "title": "Reset Password Card",
+      "description": "One email field in a card, with a header that leads back to the website.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/auth-form.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/reset-password-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-centered",
+      "type": "registry:block",
+      "title": "Hero Centered",
+      "description": "Announcement, headline and two buttons in the middle, with a row of people below.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/announcement-banner.json",
+        "https://www.werkui.com/r/avatar.json",
+        "https://www.werkui.com/r/gradient-text.json",
+        "https://www.werkui.com/r/hero-section.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/hero-centered.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-product",
+      "type": "registry:block",
+      "title": "Hero with Product",
+      "description": "A brand gradient with a product chart that rises from the bottom edge.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/area-chart-card.json",
+        "https://www.werkui.com/r/gradient-panel.json",
+        "https://www.werkui.com/r/hero-section.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/hero-product.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-split",
+      "type": "registry:block",
+      "title": "Hero Split",
+      "description": "Text on the left and product cards on a light gradient on the right.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/announcement-banner.json",
+        "https://www.werkui.com/r/gradient-panel.json",
+        "https://www.werkui.com/r/hero-section.json",
+        "https://www.werkui.com/r/metric-card.json",
+        "https://www.werkui.com/r/sparkline-card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/hero-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-cards",
+      "type": "registry:block",
+      "title": "Features Cards",
+      "description": "Six features with icons in a grid that fits any width.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/feature-cards.json",
+        "https://www.werkui.com/r/section-header.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/features-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-steps",
+      "type": "registry:block",
+      "title": "Features Steps",
+      "description": "Three steps that open on their own next to one large visual.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/feature-steps.json",
+        "https://www.werkui.com/r/metric-card.json",
+        "https://www.werkui.com/r/section-header.json",
+        "https://www.werkui.com/r/stat-card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/features-steps.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-tabs",
+      "type": "registry:block",
+      "title": "Features Tabs",
+      "description": "One tab per job, each with a short list and a piece of the product.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/feature-tabs.json",
+        "https://www.werkui.com/r/progress-list.json",
+        "https://www.werkui.com/r/section-header.json",
+        "https://www.werkui.com/r/sparkline-card.json",
+        "https://www.werkui.com/r/stat-card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/features-tabs.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-bento",
+      "type": "registry:block",
+      "title": "Features Bento",
+      "description": "Wide and narrow cards mixed in one grid.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/bento-grid.json",
+        "https://www.werkui.com/r/section-header.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/features-bento.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-plans",
+      "type": "registry:block",
+      "title": "Pricing Plans",
+      "description": "Three plans with a monthly and yearly switch.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/pricing-cards.json",
+        "https://www.werkui.com/r/section-header.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/pricing-plans.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-comparison",
+      "type": "registry:block",
+      "title": "Pricing with Comparison",
+      "description": "Two plans and a table that shows why to pay at all.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/comparison-table.json",
+        "https://www.werkui.com/r/pricing-cards.json",
+        "https://www.werkui.com/r/section-header.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/pricing-comparison.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonials-wall",
+      "type": "registry:block",
+      "title": "Testimonials Wall",
+      "description": "Two rows of quotes that scroll in opposite directions.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/section-header.json",
+        "https://www.werkui.com/r/testimonials-marquee.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/testimonials-wall.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonials-quote",
+      "type": "registry:block",
+      "title": "Testimonials Quote",
+      "description": "One large quote on a warm gradient.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/avatar.json",
+        "https://www.werkui.com/r/gradient-panel.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/testimonials-quote.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stats-band",
+      "type": "registry:block",
+      "title": "Stats Band",
+      "description": "Three numbers that count up when they come into view.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/section-header.json",
+        "https://www.werkui.com/r/stats-grid.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/stats-band.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "faq-split",
+      "type": "registry:block",
+      "title": "FAQ Split",
+      "description": "The heading and a contact button on the left, the questions on the right.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/faq-accordion.json",
+        "https://www.werkui.com/r/section-header.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/faq-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "faq-centered",
+      "type": "registry:block",
+      "title": "FAQ Centered",
+      "description": "All questions in one card under a centered heading.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/faq-accordion.json",
+        "https://www.werkui.com/r/section-header.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/faq-centered.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cta-gradient",
+      "type": "registry:block",
+      "title": "CTA Gradient",
+      "description": "A closing call to action on the brand gradient.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/cta-section.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/cta-gradient.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cta-card",
+      "type": "registry:block",
+      "title": "CTA Card",
+      "description": "A quiet panel with text on the left and two buttons on the right.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/cta-section.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/cta-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:block",
+      "title": "Navigation with Menu",
+      "description": "A sticky header with a dropdown, a featured card and a phone menu.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/gradient-panel.json",
+        "https://www.werkui.com/r/navbar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/navigation-menu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "footer-columns",
+      "type": "registry:block",
+      "title": "Footer Columns",
+      "description": "Logo, link columns and a bottom line.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/footer.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/footer-columns.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "footer-cta",
+      "type": "registry:block",
+      "title": "Footer with CTA",
+      "description": "A last call to action on top, link columns and a large wordmark.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/cta-section.json",
+        "https://www.werkui.com/r/footer.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/footer-cta.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-overview",
+      "type": "registry:block",
+      "title": "Dashboard Overview",
+      "description": "A full screen with a sidebar, four metrics, a revenue chart and a device gauge.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/area-chart-card.json",
+        "https://www.werkui.com/r/gauge-chart-card.json",
+        "https://www.werkui.com/r/metric-card.json",
+        "https://www.werkui.com/r/page-header.json",
+        "https://www.werkui.com/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/dashboard-overview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-kpis",
+      "type": "registry:block",
+      "title": "Dashboard KPIs",
+      "description": "Three key numbers with small charts, busiest hours and traffic sources.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/donut-chart-card.json",
+        "https://www.werkui.com/r/highlight-bar-chart-card.json",
+        "https://www.werkui.com/r/kpi-card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/dashboard-kpis.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-orders",
+      "type": "registry:block",
+      "title": "Dashboard Orders",
+      "description": "Order metrics and a table with statuses and row selection.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/data-table.json",
+        "https://www.werkui.com/r/metric-card.json",
+        "https://www.werkui.com/r/page-header.json",
+        "https://www.werkui.com/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/dashboard-orders.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-chat-start",
+      "type": "registry:block",
+      "title": "AI Chat Start",
+      "description": "The empty state of a chat: a question, a prompt field and suggestions.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/model-selector.json",
+        "https://www.werkui.com/r/prompt-input.json",
+        "https://www.werkui.com/r/prompt-suggestions.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/ai-chat-start.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-chat-sidebar",
+      "type": "registry:block",
+      "title": "AI Chat with Sidebar",
+      "description": "A chat app with recent chats on the left and suggestions as rows.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/model-selector.json",
+        "https://www.werkui.com/r/page-header.json",
+        "https://www.werkui.com/r/prompt-input.json",
+        "https://www.werkui.com/r/prompt-suggestions.json",
+        "https://www.werkui.com/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/blocks/ai-chat-sidebar.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

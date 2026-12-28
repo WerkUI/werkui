@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing-comparison",
+  "title": "Pricing with Comparison",
+  "description": "Two plans and a table that shows why to pay at all.",
+  "registryDependencies": [
+    "https://www.werkui.com/r/comparison-table.json",
+    "https://www.werkui.com/r/pricing-cards.json",
+    "https://www.werkui.com/r/section-header.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/pricing-comparison.tsx",
+      "content": "import { SectionHeader } from \"@/components/ui/section-header\";\nimport { ComparisonTable } from \"@/components/comparison-table\";\nimport { PricingCards } from \"@/components/pricing-cards\";\n\nexport function PricingComparison() {\n  return (\n    <section className=\"bg-background px-6 py-20 sm:py-28\">\n      <div className=\"mx-auto max-w-5xl\">\n        <SectionHeader title=\"Two plans, no surprises\" description=\"Both include every feature. The only difference is how many people you bring.\" />\n        <PricingCards\n          className=\"mx-auto mt-12 max-w-3xl\"\n          yearlyLabel=\"2 months free\"\n          plans={[\n            {\n              name: \"Solo\",\n              description: \"For one person and their clients.\",\n              price: { monthly: 12, yearly: 10 },\n              features: [\"1 member\", \"Unlimited invoices\", \"PDF export\"],\n              cta: { label: \"Start with Solo\", href: \"#\" },\n            },\n            {\n              name: \"Team\",\n              description: \"For studios that invoice together.\",\n              price: { monthly: 36, yearly: 30 },\n              features: [\"10 members\", \"Unlimited invoices\", \"Approval flow\"],\n              cta: { label: \"Start with Team\", href: \"#\" },\n              featured: true,\n            },\n          ]}\n        />\n        <ComparisonTable\n          className=\"mt-16\"\n          caption=\"A spreadsheet compared with Acme\"\n          otherLabel=\"Spreadsheet\"\n          oursLabel=\"Acme\"\n          rows={[\n            { feature: \"Setup\", other: \"Build your own formulas\", ours: \"Ready in five minutes\" },\n            { feature: \"Late invoices\", other: \"Remember to check\", ours: \"Reminders go out for you\" },\n            { feature: \"Tax season\", other: \"A long weekend\", ours: \"One export\" },\n            { feature: \"Teamwork\", other: \"One editor at a time\", ours: \"Everyone, live\" },\n          ]}\n        />\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

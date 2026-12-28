@@ -82,15 +82,16 @@ export function PromptInput({
   React.useImperativeHandle(inputRef, () => textarea.current!, []);
 
   const prompts = Array.isArray(placeholder) ? placeholder : [placeholder];
-  const rotates = prompts.length > 1 && !reduce;
+  // With reduced motion the CSS shows the plain placeholder instead, so the server and the browser render the same.
+  const rotates = prompts.length > 1;
   const [turn, setTurn] = React.useState(0);
   const empty = value.length === 0;
 
   React.useEffect(() => {
-    if (!rotates || !empty) return;
+    if (!rotates || !empty || reduce) return;
     const id = window.setInterval(() => setTurn((t) => t + 1), 3000);
     return () => window.clearInterval(id);
-  }, [rotates, empty]);
+  }, [rotates, empty, reduce]);
 
   // Grow with the text, and again when the width changes the wrapping.
   useIsomorphicLayoutEffect(() => {
@@ -173,11 +174,11 @@ export function PromptInput({
             }}
             className={cn(
               "block min-h-12 w-full resize-none bg-transparent text-base leading-normal text-foreground outline-none placeholder:text-muted-foreground",
-              rotates && "placeholder:text-transparent",
+              rotates && "motion-safe:placeholder:text-transparent",
             )}
           />
           {rotates && empty ? (
-            <div aria-hidden className="pointer-events-none absolute inset-x-2 top-0 h-6 overflow-hidden">
+            <div aria-hidden className="pointer-events-none absolute inset-x-2 top-0 h-6 overflow-hidden motion-reduce:hidden">
               <AnimatePresence initial={false}>
                 <motion.span
                   key={turn}

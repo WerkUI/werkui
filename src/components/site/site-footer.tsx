@@ -22,6 +22,7 @@ export function SiteFooter() {
           links: [
             { label: "Foundations", href: "/#foundations" },
             { label: "Components", href: "/docs/components" },
+            { label: "Blocks", href: "/blocks" },
             { label: "Introduction", href: "/docs" },
             { label: "Installation", href: "/docs/installation" },
             { label: "AI agents", href: "/docs/agents" },

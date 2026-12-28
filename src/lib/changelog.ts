@@ -13,6 +13,16 @@ export type ChangelogEntry = {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-28",
+    title: "Blocks",
+    summary: "30 ready sections and screens to copy.",
+    changes: [
+      "A blocks page with ready sections and screens for websites, sign in, dashboards and AI products.",
+      "Every block has a live preview, its code and one install command that also brings its components.",
+      "Bento Grid links no longer cover the text on phones.",
+    ],
+  },
+  {
+    date: "2026-12-28",
     title: "Dark Admin for Figma and React",
     summary: "A free dashboard template with a live preview.",
     changes: [

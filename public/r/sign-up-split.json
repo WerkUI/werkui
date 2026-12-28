@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sign-up-split",
+  "title": "Sign Up Split",
+  "description": "Live-looking product cards on the left and the form on the right.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://www.werkui.com/r/auth-form.json",
+    "https://www.werkui.com/r/brand-logos.json",
+    "https://www.werkui.com/r/gradient-panel.json",
+    "https://www.werkui.com/r/metric-card.json",
+    "https://www.werkui.com/r/sparkline-card.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/sign-up-split.tsx",
+      "content": "import { Users } from \"lucide-react\";\nimport { AuthForm } from \"@/components/ui/auth-form\";\nimport { GitHubLogo, GoogleLogo } from \"@/components/ui/brand-logos\";\nimport { GradientPanel } from \"@/components/ui/gradient-panel\";\nimport { MetricCard } from \"@/components/ui/metric-card\";\nimport { SparklineCard } from \"@/components/ui/sparkline-card\";\n\nconst logo = (\n  <a href=\"#\" className=\"flex w-fit items-center gap-2 rounded-sm text-lg font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none\">\n    <span aria-hidden className=\"size-6 rounded-md bg-primary\" />\n    Acme\n  </a>\n);\n\nconst providers = [\n  { name: \"Google\", icon: <GoogleLogo /> },\n  { name: \"GitHub\", icon: <GitHubLogo /> },\n];\n\nexport function SignUpSplit() {\n  return (\n    <main className=\"grid min-h-svh grid-cols-[minmax(0,1fr)] bg-background lg:grid-cols-2\">\n      <GradientPanel tone=\"dusk\" className=\"m-3 hidden items-center justify-center p-10 lg:flex\">\n        <div className=\"flex w-full max-w-sm flex-col gap-4 text-card-foreground\">\n          <MetricCard label=\"New sign ups\" value=\"756\" delta={11.3} icon={<Users />} />\n          <SparklineCard\n            title=\"Weekly visits\"\n            value=\"18.4K\"\n            data={[120, 180, 140, 260, 210, 300, 240, 380, 290, 360, 330, 400]}\n            footer=\"Last 12 weeks\"\n          />\n        </div>\n      </GradientPanel>\n      <div className=\"flex flex-col p-6 sm:p-10\">\n        {logo}\n        <div className=\"flex flex-1 items-center justify-center py-12\">\n          <AuthForm\n            mode=\"sign-up\"\n            providers={providers}\n            switchHref=\"#\"\n            legal={\n              <>\n                By continuing you accept our <a href=\"#\">Terms</a> and <a href=\"#\">Privacy policy</a>.\n              </>\n            }\n          />\n        </div>\n      </div>\n    </main>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

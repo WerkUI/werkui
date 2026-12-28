@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dashboard-orders",
+  "title": "Dashboard Orders",
+  "description": "Order metrics and a table with statuses and row selection.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://www.werkui.com/r/data-table.json",
+    "https://www.werkui.com/r/metric-card.json",
+    "https://www.werkui.com/r/page-header.json",
+    "https://www.werkui.com/r/select.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/dashboard-orders.tsx",
+      "content": "\"use client\";\n\nimport { Clock, PackageCheck, Receipt, ShoppingCart } from \"lucide-react\";\nimport { DataTable, StatusBadge, type DataTableColumn } from \"@/components/ui/data-table\";\nimport { MetricCard, MetricCardGrid } from \"@/components/ui/metric-card\";\nimport { PageHeader } from \"@/components/ui/page-header\";\nimport { Select } from \"@/components/ui/select\";\n\ntype Order = { id: string; date: string; customer: string; status: \"Paid\" | \"Pending\" | \"Refunded\"; total: number };\n\nconst orders: Order[] = [\n  { id: \"#1532\", date: \"Dec 30, 10:06 AM\", customer: \"Ava Chen\", status: \"Paid\", total: 329.4 },\n  { id: \"#1531\", date: \"Dec 29, 2:59 AM\", customer: \"Noah Patel\", status: \"Pending\", total: 117.24 },\n  { id: \"#1530\", date: \"Dec 29, 12:54 AM\", customer: \"Mia Lopez\", status: \"Pending\", total: 52.16 },\n  { id: \"#1529\", date: \"Dec 28, 2:32 PM\", customer: \"Leo Brown\", status: \"Paid\", total: 350.52 },\n  { id: \"#1528\", date: \"Dec 27, 2:20 PM\", customer: \"Zoe Kim\", status: \"Refunded\", total: 246.78 },\n  { id: \"#1527\", date: \"Dec 27, 9:48 AM\", customer: \"Omar Aziz\", status: \"Paid\", total: 84.9 },\n];\n\nconst tone = { Paid: \"success\", Pending: \"warning\", Refunded: \"destructive\" } as const;\n\nconst columns: DataTableColumn<Order>[] = [\n  { key: \"id\", header: \"Order\", cell: (order) => <span className=\"font-medium\">{order.id}</span> },\n  { key: \"date\", header: \"Date\", cell: (order) => <span className=\"text-muted-foreground\">{order.date}</span>, hideBelow: \"sm\" },\n  { key: \"customer\", header: \"Customer\", cell: (order) => order.customer, hideBelow: \"md\" },\n  { key: \"status\", header: \"Status\", cell: (order) => <StatusBadge tone={tone[order.status]}>{order.status}</StatusBadge> },\n  { key: \"total\", header: \"Total\", align: \"right\", cell: (order) => `$${order.total.toFixed(2)}` },\n];\n\nexport function DashboardOrders() {\n  return (\n    <section aria-label=\"Orders\" className=\"flex flex-col gap-4 bg-background p-4 sm:p-6\">\n      <PageHeader\n        titleAs=\"h2\"\n        title=\"Orders\"\n        description=\"Everything sold this month.\"\n        actions={\n          <Select aria-label=\"Month\" defaultValue=\"dec\">\n            <option value=\"dec\">December 2026</option>\n            <option value=\"nov\">November 2026</option>\n          </Select>\n        }\n      />\n      <MetricCardGrid>\n        <MetricCard label=\"Orders\" value=\"1,284\" delta={11.3} icon={<ShoppingCart />} />\n        <MetricCard label=\"Delivered\" value=\"1,106\" delta={8.7} icon={<PackageCheck />} />\n        <MetricCard label=\"Waiting\" value=\"142\" delta={2.4} icon={<Clock />} />\n        <MetricCard label=\"Average order\" value=\"$92.40\" delta={-1.8} icon={<Receipt />} />\n      </MetricCardGrid>\n      <DataTable title=\"Recent orders\" columns={columns} rows={orders} getRowId={(order) => order.id} selectable />\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

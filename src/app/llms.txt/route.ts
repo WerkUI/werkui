@@ -1,3 +1,4 @@
+import { blockPages } from "@/lib/blocks";
 import { componentGroups } from "@/lib/components-registry";
 import { site } from "@/lib/site";
 import { figmaTemplates } from "@/lib/figma-files";
@@ -29,6 +30,12 @@ export function GET() {
       "",
       ...group.items.map((c) => `- [${c.title}](${site.url}/docs/components/${c.slug}) (\`${c.slug}\`): ${c.description}`),
     ]),
+    "",
+    "## Blocks",
+    "",
+    "Ready sections and screens. They install the same way and bring the components they need.",
+    "",
+    ...blockPages.flatMap((page) => page.blocks.map((b) => `- [${b.title}](${site.url}/blocks/${page.slug}#${b.slug}) (\`${b.slug}\`): ${b.description}`)),
     "",
     "## Templates",
     "",

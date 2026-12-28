@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sign-in-gradient",
+  "title": "Sign In on a Gradient",
+  "description": "A card on a full-page gradient, with wide social buttons.",
+  "registryDependencies": [
+    "https://www.werkui.com/r/auth-form.json",
+    "https://www.werkui.com/r/brand-logos.json",
+    "https://www.werkui.com/r/gradient-panel.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/sign-in-gradient.tsx",
+      "content": "import { AuthForm } from \"@/components/ui/auth-form\";\nimport { AppleLogo, GitHubLogo, GoogleLogo } from \"@/components/ui/brand-logos\";\nimport { GradientPanel } from \"@/components/ui/gradient-panel\";\n\nexport function SignInGradient() {\n  return (\n    <main className=\"min-h-svh bg-background\">\n      <GradientPanel tone=\"sky\" className=\"flex min-h-svh items-center justify-center rounded-none px-4 py-12\">\n        <div className=\"flex w-full max-w-md justify-center rounded-3xl border bg-card p-6 text-card-foreground shadow-xl sm:p-10\">\n          <AuthForm\n            mode=\"sign-in\"\n            title=\"Sign in to Acme\"\n            description=\"Use the account you work with.\"\n            providerLayout=\"stack\"\n            providers={[\n              { name: \"Google\", icon: <GoogleLogo /> },\n              { name: \"Apple\", icon: <AppleLogo /> },\n              { name: \"GitHub\", icon: <GitHubLogo /> },\n            ]}\n            forgotHref=\"#\"\n            switchHref=\"#\"\n          />\n        </div>\n      </GradientPanel>\n    </main>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

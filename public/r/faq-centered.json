@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq-centered",
+  "title": "FAQ Centered",
+  "description": "All questions in one card under a centered heading.",
+  "registryDependencies": [
+    "https://www.werkui.com/r/faq-accordion.json",
+    "https://www.werkui.com/r/section-header.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/faq-centered.tsx",
+      "content": "import { SectionHeader } from \"@/components/ui/section-header\";\nimport { FaqAccordion } from \"@/components/faq-accordion\";\n\nconst questions = [\n  { question: \"Can I change plans later?\", answer: \"Yes, at any time. The difference is worked out by the day.\" },\n  { question: \"What happens when I cancel?\", answer: \"You keep access until the end of the period and can export everything.\" },\n  { question: \"Do you offer invoices?\", answer: \"Every payment comes with a PDF invoice.\" },\n  { question: \"Is there a free plan?\", answer: \"Yes. It covers one project and never runs out.\" },\n];\n\nexport function FaqCentered() {\n  return (\n    <section className=\"bg-muted/40 px-4 py-20 sm:px-6 sm:py-28\">\n      <div className=\"mx-auto max-w-3xl\">\n        <SectionHeader title=\"Good to know\" description=\"The answers people look for before they sign up.\" />\n        <div className=\"mt-12 rounded-2xl border bg-card px-6 shadow-sm sm:px-8\">\n          <FaqAccordion className=\"border-y-0\" items={questions} />\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

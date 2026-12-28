@@ -21,6 +21,7 @@ import {
   Type,
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { blockPages } from "@/lib/blocks";
 import { components } from "@/lib/components-registry";
 import { changelog, formatDate } from "@/lib/changelog";
 import { site } from "@/lib/site";
@@ -63,6 +64,7 @@ const nav: NavbarLink[] = [
       ),
     },
   },
+  { label: "Blocks", href: "/blocks" },
   {
     label: "Templates",
     featured: {
@@ -120,9 +122,11 @@ const searchItems = [
   { title: "Foundations", description: "Colour, type, shape, icons and light and dark", href: "/#foundations" },
   { title: "Free Figma files", description: "Dashboard kits and an agency page on Figma Community", href: "/templates#figma" },
   { title: "Templates", description: "Landing pages and dashboards built from WerkUI", href: "/templates" },
+  { title: "Blocks", description: "Ready sections and screens to copy", href: "/blocks" },
   { title: "Pricing", description: "What is free, what comes later, and how WerkUI compares", href: "/pricing" },
   ...templates.map((t) => ({ title: `${t.title} template`, description: t.description, href: `/templates/${t.slug}` })),
   ...figmaTemplates.map((f) => ({ title: `${f.template.title} template`, description: `${f.description} Free Figma file.`, href: `/templates/${f.template.slug}` })),
+  ...blockPages.map((page) => ({ title: `${page.title} blocks`, description: page.description, href: `/blocks/${page.slug}` })),
   ...components.map((c) => ({ title: c.title, description: c.description, href: `/docs/components/${c.slug}` })),
 ];
 

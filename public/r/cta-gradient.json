@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cta-gradient",
+  "title": "CTA Gradient",
+  "description": "A closing call to action on the brand gradient.",
+  "registryDependencies": [
+    "https://www.werkui.com/r/cta-section.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/cta-gradient.tsx",
+      "content": "import { CtaSection } from \"@/components/cta-section\";\n\nconst lightButton =\n  \"inline-flex h-11 items-center justify-center rounded-full bg-primary-foreground px-5 text-sm font-medium text-primary transition-colors hover:bg-primary-foreground/90 focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary focus-visible:outline-none\";\n\nexport function CtaGradient() {\n  return (\n    <div className=\"bg-background px-3 py-16 sm:px-6 sm:py-24\">\n      <CtaSection\n        variant=\"gradient\"\n        className=\"mx-auto max-w-6xl\"\n        title=\"Start your first week\"\n        description=\"Free for teams of three. No card needed.\"\n        actions={\n          <a href=\"#\" className={lightButton}>\n            Start free\n          </a>\n        }\n      />\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

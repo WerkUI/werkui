@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-chat-sidebar",
+  "title": "AI Chat with Sidebar",
+  "description": "A chat app with recent chats on the left and suggestions as rows.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://www.werkui.com/r/model-selector.json",
+    "https://www.werkui.com/r/page-header.json",
+    "https://www.werkui.com/r/prompt-input.json",
+    "https://www.werkui.com/r/prompt-suggestions.json",
+    "https://www.werkui.com/r/sidebar.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/ai-chat-sidebar.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { FileText, FolderOpen, MessageSquare, Search, SquarePen } from \"lucide-react\";\nimport { ModelSelector } from \"@/components/ui/model-selector\";\nimport { PageHeader } from \"@/components/ui/page-header\";\nimport { PromptInput } from \"@/components/ui/prompt-input\";\nimport { PromptSuggestions } from \"@/components/ui/prompt-suggestions\";\nimport { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarTrigger, SidebarUser } from \"@/components/ui/sidebar\";\n\nconst chats = [\"Launch plan for Q1\", \"Churn by segment\", \"Rewrite the pricing page\", \"Flaky checkout test\"];\n\nconst models = [\n  { id: \"fast\", name: \"Acme Fast\", description: \"Quick answers for everyday tasks\" },\n  { id: \"pro\", name: \"Acme Pro\", description: \"Best for writing, code and analysis\" },\n];\n\nconst suggestions = [\n  { label: \"Sum up the last board meeting\", icon: <FileText /> },\n  { label: \"Find every contract that ends in March\", icon: <Search /> },\n  { label: \"Turn the interview notes into themes\", icon: <FolderOpen /> },\n];\n\nexport function AiChatSidebar({ onSubmit }: { onSubmit?: (prompt: string) => void }) {\n  const input = React.useRef<HTMLTextAreaElement>(null);\n  const [value, setValue] = React.useState(\"\");\n\n  return (\n    <SidebarProvider>\n      <div className=\"flex min-h-svh w-full bg-background\">\n        <Sidebar className=\"lg:w-64\">\n          <SidebarHeader>\n            <span aria-hidden className=\"size-6 rounded-md bg-primary\" />\n            <span className=\"text-lg font-semibold\">Acme</span>\n          </SidebarHeader>\n          <SidebarContent>\n            <SidebarItem href=\"#\" icon={<SquarePen />} active>\n              New chat\n            </SidebarItem>\n            <SidebarItem href=\"#\" icon={<FolderOpen />} trailing=\"3\">\n              Projects\n            </SidebarItem>\n            <SidebarGroup label=\"Recent\" icon={<MessageSquare />} defaultOpen>\n              {chats.map((chat) => (\n                <SidebarItem key={chat} href=\"#\">\n                  {chat}\n                </SidebarItem>\n              ))}\n            </SidebarGroup>\n          </SidebarContent>\n          <SidebarFooter>\n            <SidebarUser href=\"#\" name=\"Sam Lee\" description=\"Pro plan\" />\n          </SidebarFooter>\n        </Sidebar>\n        <main className=\"flex min-w-0 flex-1 flex-col gap-10 p-4 sm:p-6\">\n          <PageHeader title=\"New chat\" leading={<SidebarTrigger />} />\n          <div className=\"mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-6\">\n            <h2 className=\"text-2xl font-semibold tracking-tight text-balance sm:text-3xl\">Good morning, Sam</h2>\n            <PromptSuggestions\n              variant=\"row\"\n              suggestions={suggestions}\n              onSelect={(prompt) => {\n                setValue(prompt);\n                input.current?.focus();\n              }}\n            />\n          </div>\n          <PromptInput\n            className=\"mx-auto w-full max-w-2xl\"\n            inputRef={input}\n            value={value}\n            onValueChange={setValue}\n            onSubmit={onSubmit}\n            placeholder=\"Ask about your files…\"\n            model={<ModelSelector side=\"top\" models={models} defaultValue=\"pro\" />}\n          />\n        </main>\n      </div>\n    </SidebarProvider>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}
