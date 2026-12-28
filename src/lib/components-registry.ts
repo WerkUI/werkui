@@ -63,6 +63,11 @@ import GoalGaugeCardDemo from "@/registry/werkui/examples/goal-gauge-card-demo";
 import BalanceCardDemo from "@/registry/werkui/examples/balance-card-demo";
 import SegmentedControlDemo from "@/registry/werkui/examples/segmented-control-demo";
 import AuthFormDemo from "@/registry/werkui/examples/auth-form-demo";
+import IconLinkDemo from "@/registry/werkui/examples/icon-link-demo";
+import ImageGalleryDemo from "@/registry/werkui/examples/image-gallery-demo";
+import ProductHeroDemo from "@/registry/werkui/examples/product-hero-demo";
+import OfferCardDemo from "@/registry/werkui/examples/offer-card-demo";
+import PreviewMarqueeDemo from "@/registry/werkui/examples/preview-marquee-demo";
 
 export type PropDoc = { name: string; type: string; default?: string; description: string };
 
@@ -266,7 +271,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("donut-chart-card"),
     Demo: DonutChartCardDemo,
-    isNew: true,
     props: [
       { name: "segments", type: '{ label: string; value: number }[]', description: "Up to five parts of the whole." },
       { name: "title", type: 'ReactNode', description: "Card title." },
@@ -284,7 +288,6 @@ export const components: RegistryComponent[] = [
     file: f("kpi-card"),
     Demo: KpiCardDemo,
     dependencies: ["lucide-react"],
-    isNew: true,
     props: [
       { name: "label", type: 'string', description: "Name of the number." },
       { name: "value", type: 'ReactNode', description: "The number." },
@@ -305,7 +308,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("highlight-bar-chart-card"),
     Demo: HighlightBarChartCardDemo,
-    isNew: true,
     props: [
       { name: "title", type: 'ReactNode', description: "Card title." },
       { name: "description", type: 'ReactNode', description: "Line under the title." },
@@ -324,7 +326,6 @@ export const components: RegistryComponent[] = [
     file: f("range-chart-card"),
     Demo: RangeChartCardDemo,
     dependencies: ["lucide-react"],
-    isNew: true,
     props: [
       { name: "title", type: 'ReactNode', description: "Card title." },
       { name: "action", type: 'ReactNode', description: "Top right slot, e.g. a Select." },
@@ -341,7 +342,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("goal-gauge-card"),
     Demo: GoalGaugeCardDemo,
-    isNew: true,
     props: [
       { name: "value", type: 'number', description: "Where the number stands now." },
       { name: "max", type: 'number', description: "The goal." },
@@ -359,7 +359,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("balance-card"),
     Demo: BalanceCardDemo,
-    isNew: true,
     props: [
       { name: "title", type: 'ReactNode', description: "Card title." },
       { name: "value", type: 'ReactNode', description: "The amount." },
@@ -376,7 +375,6 @@ export const components: RegistryComponent[] = [
     category: "Buttons",
     file: f("segmented-control"),
     Demo: SegmentedControlDemo,
-    isNew: true,
     props: [
       { name: "label", type: 'string', description: "What the choice is about, for screen readers." },
       { name: "options", type: '{ value: string; label: ReactNode }[]', description: "The choices." },
@@ -393,7 +391,6 @@ export const components: RegistryComponent[] = [
     category: "Sections",
     file: f("auth-form"),
     Demo: AuthFormDemo,
-    isNew: true,
     props: [
       { name: "mode", type: '"sign-in" | "sign-up" | "forgot-password"', default: '"sign-in"', description: "Which fields and texts the form shows." },
       { name: "title / description", type: 'ReactNode', description: "Heading and the line under it. Every mode has its own default." },
@@ -1038,6 +1035,85 @@ export const components: RegistryComponent[] = [
       { name: "onSchemeChange", type: "(id: string) => void", description: "Called with the id of the chosen scheme." },
       { name: "dark", type: "boolean", default: "false", description: "Whether the page is dark. The toolbar can change it." },
       { name: "minHeight", type: "number", default: "352", description: "Shortest the page gets, in pixels." },
+      { name: "maxHeight", type: "number", description: "Tallest the page gets on a phone before a screen size is picked, in pixels. Without it the page is shown in full." },
+    ],
+  },
+  {
+    slug: "icon-link",
+    title: "Icon Link",
+    description: "A round icon link that opens to show its name on hover and focus.",
+    category: "Buttons",
+    file: f("icon-link"),
+    Demo: IconLinkDemo,
+    isNew: true,
+    props: [
+      { name: "label", type: "string", description: "Name of the link. It opens next to the icon and is always read by screen readers." },
+      { name: "icon", type: "ReactNode", description: "An SVG icon or logo." },
+    ],
+  },
+  {
+    slug: "image-gallery",
+    title: "Image Gallery",
+    description: "One large picture with arrows, and a row of thumbnails to choose from.",
+    category: "Layout",
+    file: f("image-gallery"),
+    Demo: ImageGalleryDemo,
+    dependencies: ["lucide-react"],
+    isNew: true,
+    props: [
+      { name: "items", type: "{ title, content }[]", description: "content is an image or anything else that fills the frame. title names its thumbnail for screen readers." },
+    ],
+  },
+  {
+    slug: "product-hero",
+    title: "Product Hero",
+    description: "Opens the page of one product: name, text and buttons on a soft gradient, with a screenshot that runs off the edge.",
+    category: "Sections",
+    file: f("product-hero"),
+    Demo: ProductHeroDemo,
+    dependencies: ["lucide-react"],
+    uses: ["gradient-panel"],
+    isNew: true,
+    props: [
+      { name: "title", type: "ReactNode", description: "Name of the product, as the h1 of the page." },
+      { name: "description", type: "ReactNode", description: "Text under the title." },
+      { name: "breadcrumb", type: "{ label, href? }[]", description: "Path to this page. The last one needs no href." },
+      { name: "actions", type: "ReactNode", description: "Buttons and links under the text. One main button works best." },
+      { name: "media", type: "ReactNode", description: "Screenshot that fills the frame from its top left corner." },
+      { name: "tone", type: "GradientTone", default: "\"sky\"", description: "Tone of the soft gradient behind it all." },
+      { name: "background", type: "string", description: "Any CSS background to use instead of a tone." },
+    ],
+  },
+  {
+    slug: "offer-card",
+    title: "Offer Card",
+    description: "Price, buttons and what is included, in one card beside the pictures of a product.",
+    category: "Sections",
+    file: f("offer-card"),
+    Demo: OfferCardDemo,
+    isNew: true,
+    props: [
+      { name: "title", type: "ReactNode", description: "The price, or a word like Free." },
+      { name: "note", type: "ReactNode", description: "One line under the price." },
+      { name: "platforms", type: "{ name, icon }[]", description: "What it is available for, as round icons." },
+      { name: "actions", type: "ReactNode", description: "Buttons, stacked at full width." },
+      { name: "features", type: "{ icon, title, description? }[]", description: "What you get." },
+    ],
+  },
+  {
+    slug: "preview-marquee",
+    title: "Preview Marquee",
+    description: "Rows of live preview cards that move on their own and stop while you point at them.",
+    category: "Sections",
+    file: f("preview-marquee"),
+    Demo: PreviewMarqueeDemo,
+    dependencies: ["lucide-react"],
+    isNew: true,
+    props: [
+      { name: "items", type: "{ title, href, preview }[]", description: "preview is a live component or an image. It is made smaller until it fits." },
+      { name: "rows", type: "number", default: "2 from ten items on", description: "Number of rows. Every second one moves the other way." },
+      { name: "secondsPerCard", type: "number", default: "6", description: "Seconds a card needs to move by its own width." },
+      { name: "previewWidth", type: "number", default: "640", description: "Width in pixels that a preview is laid out at before it is made smaller." },
     ],
   },
   {

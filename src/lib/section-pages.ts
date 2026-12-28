@@ -3,10 +3,10 @@
  * Keys are pages of src/lib/blocks.ts, values are component slugs. next.config.ts reads this file too, so keep it free of imports.
  */
 export const sectionPages: Record<string, string[]> = {
-  hero: ["hero-section", "social-proof"],
+  hero: ["hero-section", "social-proof", "product-hero"],
   features: ["feature-cards", "feature-steps", "feature-tabs", "bento-grid", "connected-cards"],
-  showcase: ["tilted-showcase", "spotlight-carousel", "template-gallery", "foundation-grid", "theme-wall"],
-  pricing: ["pricing-cards", "comparison-table"],
+  showcase: ["tilted-showcase", "spotlight-carousel", "template-gallery", "foundation-grid", "theme-wall", "preview-marquee"],
+  pricing: ["pricing-cards", "comparison-table", "offer-card"],
   testimonials: ["testimonials-marquee", "logo-cloud"],
   stats: ["stats-grid"],
   faq: ["faq-accordion"],

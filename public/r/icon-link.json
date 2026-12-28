@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-link",
+  "title": "Icon Link",
+  "description": "A round icon link that opens to show its name on hover and focus.",
+  "files": [
+    {
+      "path": "src/registry/werkui/icon-link.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface IconLinkProps extends React.ComponentProps<\"a\"> {\n  /** Name of the link. It opens next to the icon on hover and focus, and screen readers always read it. */\n  label: string;\n  icon: React.ReactNode;\n}\n\n/** A round icon link that opens to show its name on hover and focus. */\nexport function IconLink({ label, icon, className, ...props }: IconLinkProps) {\n  return (\n    <a\n      className={cn(\n        \"group/icon-link inline-flex h-12 min-w-12 shrink-0 items-center justify-center rounded-full border bg-card px-3.5 text-sm font-semibold text-foreground shadow-sm shadow-black/5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-[1.125rem] [&_svg]:shrink-0\",\n        className,\n      )}\n      {...props}\n    >\n      {icon}\n      <span className=\"grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-out group-hover/icon-link:grid-cols-[1fr] group-focus-visible/icon-link:grid-cols-[1fr] motion-reduce:transition-none\">\n        <span className=\"overflow-hidden whitespace-nowrap\">\n          <span className=\"pl-2\">{label}</span>\n        </span>\n      </span>\n    </a>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "offer-card",
+  "title": "Offer Card",
+  "description": "Price, buttons and what is included, in one card beside the pictures of a product.",
+  "files": [
+    {
+      "path": "src/registry/werkui/offer-card.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface OfferCardProps extends Omit<React.ComponentProps<\"aside\">, \"title\"> {\n  /** The price, or a word like \"Free\". */\n  title: React.ReactNode;\n  /** One line under the price. */\n  note?: React.ReactNode;\n  /** What it is available for, as round icons. The name is read by screen readers. */\n  platforms?: { name: string; icon: React.ReactNode }[];\n  /** Buttons, stacked at full width. */\n  actions?: React.ReactNode;\n  /** What you get. */\n  features?: { icon: React.ReactNode; title: React.ReactNode; description?: React.ReactNode }[];\n}\n\n/** Price, buttons and what is included, in one card beside the pictures of a product. Add lg:sticky lg:top-24 to keep it in view. */\nexport function OfferCard({ title, note, platforms, actions, features, className, children, ...props }: OfferCardProps) {\n  return (\n    <aside className={cn(\"w-full min-w-0 rounded-3xl border bg-card p-6 text-card-foreground\", className)} {...props}>\n      <div className=\"flex items-center justify-between gap-4\">\n        <p className=\"min-w-0 text-3xl font-semibold tracking-tight\">{title}</p>\n        {platforms && (\n          <ul className=\"flex shrink-0 gap-2\">\n            {platforms.map((platform) => (\n              <li key={platform.name} title={platform.name} className=\"grid size-10 place-items-center rounded-full border bg-card shadow-md shadow-black/5 [&_svg]:size-[1.125rem]\">\n                {platform.icon}\n                <span className=\"sr-only\">{platform.name}</span>\n              </li>\n            ))}\n          </ul>\n        )}\n      </div>\n      {note && <p className=\"mt-2 text-sm text-muted-foreground\">{note}</p>}\n      {actions && <div className=\"mt-6 flex flex-col gap-3\">{actions}</div>}\n      {features && (\n        <ul className=\"mt-6 grid gap-5 border-t pt-6\">\n          {features.map((feature, i) => (\n            <li key={i} className=\"flex min-w-0 gap-3.5\">\n              <span className=\"grid size-10 shrink-0 place-items-center rounded-xl border bg-background [&_svg]:size-5 [&_svg]:[stroke-width:1.5]\">{feature.icon}</span>\n              <div className=\"min-w-0 text-sm\">\n                <p className=\"font-semibold\">{feature.title}</p>\n                {feature.description && <p className=\"mt-0.5 text-muted-foreground\">{feature.description}</p>}\n              </div>\n            </li>\n          ))}\n        </ul>\n      )}\n      {children}\n    </aside>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

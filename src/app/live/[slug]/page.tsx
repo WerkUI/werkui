@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ThemeProvider } from "next-themes";
 import { Suspense } from "react";
+import { LiveTheme } from "@/components/site/live-theme";
 import { siteSchemes } from "@/lib/color-schemes";
 import { getTemplate, templates } from "@/lib/templates";
 
@@ -17,18 +17,18 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return template ? { title: `${template.title} live preview`, description: template.description } : {};
 }
 
-// Keeps the theme the visitor picked in the header of the site. The first one is the site as designed and needs no attribute.
-const theme = `try{const s=localStorage.getItem("color-scheme");if(${JSON.stringify(siteSchemes.slice(1).map((s) => s.id))}.includes(s))document.documentElement.dataset.scheme=s}catch{}`;
+// Keeps the theme the visitor picked in the header of the site, unless the address names one. The first one is the site as designed and needs no attribute.
+const theme = `try{if(!new URLSearchParams(location.search).has("scheme")){const s=localStorage.getItem("color-scheme");if(${JSON.stringify(siteSchemes.slice(1).map((s) => s.id))}.includes(s))document.documentElement.dataset.scheme=s}}catch{}`;
 
 /** A template of the gallery as a full page, without the header and footer of the site. */
 export default function LiveTemplatePage({ params }: Params) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+    <LiveTheme>
       <script dangerouslySetInnerHTML={{ __html: theme }} />
       <Suspense>
         <LiveTemplate params={params} />
       </Suspense>
-    </ThemeProvider>
+    </LiveTheme>
   );
 }
 
