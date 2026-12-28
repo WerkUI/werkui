@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { outlineButton, primaryButton } from "@/components/site/buttons";
 import { ClientLink } from "@/components/site/client-link";
-import { blockGroups, blocks, type BlockPage } from "@/lib/blocks";
-import { BlockGallery } from "@/registry/werkui/block-gallery";
+import { blockGroups, type BlockPage } from "@/lib/blocks";
+import { BlockGallery, type BlockGalleryItem } from "@/registry/werkui/block-gallery";
 import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
 import { SelectionText } from "@/registry/werkui/selection-text";
 
@@ -19,8 +19,6 @@ const groupText: Record<BlockPage["group"], { title: string; description: string
   AI: { title: "AI chat", description: "The first screen of an AI product." },
 };
 
-const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
-
 export default function BlocksPage() {
   return (
     <>
@@ -30,7 +28,7 @@ export default function BlocksPage() {
           one command <SelectionText cursorLabel="WerkUI">each</SelectionText>
         </h1>
         <p className="mt-12 max-w-xl text-lg text-balance text-muted-foreground">
-          {blocks.length} blocks for landing pages, sign in, dashboards and AI chat. Install one and change the text.
+          Blocks for landing pages, sign in, dashboards and AI chat. Install one and change the text.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a href="#gallery" className={primaryButton}>
@@ -42,28 +40,27 @@ export default function BlocksPage() {
         </div>
       </GridFrame>
       <GridFrameDivider />
-      <GridFrame id="gallery" aria-label="Blocks" className="scroll-mt-16">
-        <BlockGallery
-          linkAs={ClientLink}
-          groups={blockGroups.map(({ group, pages }) => ({
-            ...groupText[group],
-            id: `group-${group}`,
-            note: count(pages.reduce((sum, page) => sum + page.blocks.length, 0), "block"),
-            items: pages.map((page) => {
-              const { Demo } = page.blocks[0] ?? page.sections[0];
-              const designs = page.blocks.length || page.sections.length;
-              return {
-                title: page.title,
-                description: count(designs, page.blocks.length ? "design" : "section"),
-                count: designs,
-                href: `/blocks/${page.slug}`,
-                keywords: [...page.blocks, ...page.sections].map((b) => b.title),
-                preview: <Demo />,
-              };
-            }),
-          }))}
-        />
-      </GridFrame>
+      <BlockGallery
+        id="gallery"
+        className="scroll-mt-16"
+        linkAs={ClientLink}
+        groups={blockGroups.map(({ group, pages }) => ({
+          ...groupText[group],
+          id: `group-${group}`,
+          items: pages.flatMap((page): BlockGalleryItem[] => {
+            const cards = page.blocks.map((block) => ({
+              title: block.title,
+              label: page.title,
+              href: `/blocks/${page.slug}#${block.slug}`,
+              preview: <block.Demo />,
+            }));
+            if (cards.length > 0) return cards;
+            // A page with single sections only gets one card for all of them.
+            const { Demo } = page.sections[0];
+            return [{ title: `${page.sections.length} single sections`, label: page.title, href: `/blocks/${page.slug}`, keywords: page.sections.map((c) => c.title), preview: <Demo /> }];
+          }),
+        }))}
+      />
     </>
   );
 }

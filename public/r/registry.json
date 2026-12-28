@@ -1977,11 +1977,12 @@
       "name": "block-gallery",
       "type": "registry:component",
       "title": "Block Gallery",
-      "description": "Live preview cards in named groups, with a search field and a category filter.",
+      "description": "Live preview cards on a lined grid in named groups, with a search field and a category filter.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
+        "https://www.werkui.com/r/grid-frame.json",
         "https://www.werkui.com/r/preview-window.json"
       ],
       "files": [
