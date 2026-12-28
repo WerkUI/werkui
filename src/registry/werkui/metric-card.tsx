@@ -18,8 +18,9 @@ export type MetricCardProps = Omit<React.ComponentProps<"div">, "children"> & {
   /**
    * "compact" always stacks the badge under the value and hides the action.
    * The default variant also stacks the badge by itself when the card is narrower than 13rem.
+   * "tile" puts a large icon on the left and hides the action.
    */
-  variant?: "default" | "compact";
+  variant?: "default" | "compact" | "tile";
   /** Shows the card in the brand colour. Use it for the one number that matters most. */
   highlight?: boolean;
 };
@@ -39,6 +40,44 @@ export function MetricCard({
 }: MetricCardProps) {
   const compact = variant === "compact";
   const up = delta !== undefined && delta >= 0;
+
+  if (variant === "tile") {
+    const Trend = up ? TrendingUp : TrendingDown;
+    return (
+      <div
+        className={cn(
+          "flex min-w-0 items-center gap-4 rounded-xl border bg-card p-4 text-card-foreground shadow-sm sm:p-5",
+          highlight && "border-transparent bg-primary bg-[image:var(--highlight-image,none)] text-primary-foreground",
+          className,
+        )}
+        {...props}
+      >
+        {icon ? (
+          <span
+            className={cn(
+              "grid size-12 shrink-0 place-items-center rounded-xl [&>svg]:size-6 [&>svg]:[stroke-width:1.5]",
+              highlight ? "bg-primary-foreground/15" : "bg-primary/10 text-primary-text",
+            )}
+            aria-hidden="true"
+          >
+            {icon}
+          </span>
+        ) : null}
+        <div className="flex min-w-0 flex-col gap-1">
+          <p className={cn("truncate text-sm", !highlight && "text-muted-foreground")}>{label}</p>
+          <p className="text-2xl leading-none font-semibold tracking-tight tabular-nums">{value}</p>
+          {delta !== undefined ? (
+            <p className={cn("mt-1 flex items-center gap-1 text-xs font-medium tabular-nums", !highlight && (up ? "text-success" : "text-destructive"))}>
+              <Trend strokeWidth={1.5} className="size-3.5" aria-hidden="true" />
+              <span className="sr-only">{up ? "Up" : "Down"}</span>
+              {Math.abs(delta)}%
+            </p>
+          ) : null}
+          {description ? <p className={cn("text-xs", !highlight && "text-muted-foreground")}>{description}</p> : null}
+        </div>
+      </div>
+    );
+  }
   return (
     <div
       className={cn(

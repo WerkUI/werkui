@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "donut-chart-card",
+  "title": "Donut Chart Card",
+  "description": "A donut split into up to five parts of a whole, with a total and a legend. Pure SVG.",
+  "files": [
+    {
+      "path": "src/registry/werkui/donut-chart-card.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type DonutSegment = {\n  label: string;\n  value: number;\n};\n\nexport type DonutChartCardProps = Omit<React.ComponentProps<\"div\">, \"title\"> & {\n  title?: React.ReactNode;\n  /** Slot at the top right. */\n  action?: React.ReactNode;\n  /** Up to five parts of the whole, coloured chart-1 to chart-5. */\n  segments: DonutSegment[];\n  /** Number in the middle. Defaults to the total. */\n  value?: React.ReactNode;\n  /** Line under the number. */\n  caption?: React.ReactNode;\n  /** Format the legend values. Defaults to the share in percent. */\n  formatValue?: (value: number, share: number) => string;\n};\n\nconst strokes = [\"stroke-chart-1\", \"stroke-chart-2\", \"stroke-chart-3\", \"stroke-chart-4\", \"stroke-chart-5\"];\nconst dots = [\"bg-chart-1\", \"bg-chart-2\", \"bg-chart-3\", \"bg-chart-4\", \"bg-chart-5\"];\nconst R = 86;\nconst LENGTH = 2 * Math.PI * R;\nconst GAP = 3;\n\n/** A donut split into parts of a whole, with the total in the middle and a legend. Pure SVG. */\nexport function DonutChartCard({\n  title,\n  action,\n  segments,\n  value,\n  caption,\n  formatValue = (_, share) => `${Number(share.toFixed(1))}%`,\n  className,\n  ...props\n}: DonutChartCardProps) {\n  const parts = segments.slice(0, 5).map((s) => ({ label: s.label, value: Math.max(0, s.value) }));\n  const total = parts.reduce((sum, s) => sum + s.value, 0);\n  const gap = parts.filter((s) => s.value > 0).length > 1 ? GAP : 0;\n  const lengths = parts.map((s) => (total > 0 ? (s.value / total) * LENGTH : 0));\n  const text = (v: number) => formatValue(v, total > 0 ? (v / total) * 100 : 0);\n\n  return (\n    <div className={cn(\"flex min-w-0 flex-col gap-5 rounded-xl border bg-card p-5 text-card-foreground shadow-sm\", className)} {...props}>\n      {title || action ? (\n        <div className=\"flex min-w-0 items-center justify-between gap-3\">\n          <h3 className=\"min-w-0 text-base font-medium\">{title}</h3>\n          {action}\n        </div>\n      ) : null}\n      <div className=\"relative mx-auto my-auto aspect-square w-full max-w-50\">\n        <svg viewBox=\"0 0 200 200\" className=\"size-full -rotate-90\" role=\"img\" aria-label={parts.map((s) => `${s.label} ${text(s.value)}`).join(\", \")}>\n          <circle cx={100} cy={100} r={R} fill=\"none\" strokeWidth={28} className=\"stroke-muted\" opacity={total > 0 ? 0 : 1} />\n          {parts.map((s, i) =>\n            lengths[i] > gap ? (\n              <circle\n                key={s.label}\n                cx={100}\n                cy={100}\n                r={R}\n                fill=\"none\"\n                strokeWidth={28}\n                strokeDasharray={`${lengths[i] - gap} ${LENGTH}`}\n                strokeDashoffset={-(lengths.slice(0, i).reduce((sum, l) => sum + l, 0) + gap / 2)}\n                className={cn(\"animate-arc-draw motion-reduce:animate-none\", strokes[i])}\n              />\n            ) : null,\n          )}\n        </svg>\n        <div className=\"absolute inset-0 flex flex-col items-center justify-center gap-0.5 px-10 text-center\">\n          <p className=\"text-2xl font-semibold tracking-tight tabular-nums\">{value ?? total.toLocaleString(\"en\")}</p>\n          {caption ? <p className=\"text-xs text-muted-foreground\">{caption}</p> : null}\n        </div>\n      </div>\n      <ul className=\"flex flex-col gap-3 text-sm\">\n        {parts.map((s, i) => (\n          <li key={s.label} className=\"flex min-w-0 items-center justify-between gap-3\">\n            <span className=\"flex min-w-0 items-center gap-2 text-muted-foreground\">\n              <span className={cn(\"size-2 shrink-0 rounded-full\", dots[i])} aria-hidden=\"true\" />\n              <span className=\"truncate\">{s.label}</span>\n            </span>\n            <span className=\"font-medium tabular-nums\">{text(s.value)}</span>\n          </li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-arc-draw": "arc-draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) backwards"
+    }
+  },
+  "css": {
+    "@keyframes arc-draw": {
+      "from": {
+        "stroke-dasharray": "0 540.35"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

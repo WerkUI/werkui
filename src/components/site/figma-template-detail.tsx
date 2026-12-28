@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getComponent } from "@/lib/components-registry";
 import { formatUsers, type FigmaScreen, type FigmaTemplate } from "@/lib/figma-files";
+import { installCommand } from "@/lib/site";
 import { toGalleryItem } from "@/lib/template-items";
 import { templates } from "@/lib/templates";
 import { FigmaLogo } from "@/registry/werkui/brand-logos";
@@ -11,6 +12,8 @@ import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
 import { SectionHeader } from "@/registry/werkui/section-header";
 import { TemplateGallery } from "@/registry/werkui/template-gallery";
 import { outlineButton, primaryButton } from "./buttons";
+import { InstallCommand } from "./install-command";
+import { LivePreview } from "./live-preview";
 import { ScaledDemo } from "./scaled-demo";
 
 function Screen({ title, screen, sizes, priority }: { title: string; screen: FigmaScreen; sizes: string; priority?: boolean }) {
@@ -34,9 +37,9 @@ function Screen({ title, screen, sizes, priority }: { title: string; screen: Fig
   );
 }
 
-/** Page of a template that is a Figma file only: its screens, the button to Figma and the matching code components. */
+/** Page of a template with a Figma file: the live preview and the install command when it is coded, its screens and the matching components. */
 export function FigmaTemplateDetail({ file }: { file: FigmaTemplate }) {
-  const { title, count, screens, uses } = file.template;
+  const { title, count, screens, uses, coded } = file.template;
   const [first, ...rest] = screens;
   const parts = uses.map((slug) => getComponent(slug)).filter((c) => c !== undefined);
 
@@ -46,17 +49,36 @@ export function FigmaTemplateDetail({ file }: { file: FigmaTemplate }) {
         <Link href="/templates" className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-4" aria-hidden /> All templates
         </Link>
-        <SectionHeader as="h1" align="left" className="mt-6" title={title} description={`${file.description} ${count} screens in a free Figma file.`} />
+        <SectionHeader as="h1" align="left" className="mt-6" title={title} description={`${file.description} ${count} screens in a free Figma file${coded ? ", and the same design in React" : ""}.`} />
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a href={file.href} target="_blank" rel="noreferrer" className={primaryButton}>
+          {coded ? (
+            <a href={coded.live} target="_blank" className={primaryButton}>
+              Live preview <ArrowUpRight />
+            </a>
+          ) : null}
+          <a href={file.href} target="_blank" rel="noreferrer" className={coded ? outlineButton : primaryButton}>
             <FigmaLogo className="size-4" /> Open in Figma
           </a>
-          <a href="#components" className={outlineButton}>
-            See the components
+          <a href={coded ? "#code" : "#components"} className={outlineButton}>
+            {coded ? "Get the code" : "See the components"}
           </a>
           <p className="w-full text-sm text-muted-foreground sm:w-auto sm:pl-2">{formatUsers(file.users)} users on Figma Community</p>
         </div>
       </GridFrame>
+      {coded ? (
+        <div className="mx-auto max-w-(--page-width) px-4 pb-20">
+          <LivePreview src={coded.live} title={title} />
+          <div id="code" className="mx-auto max-w-3xl scroll-mt-24 pt-16">
+            <SectionHeader
+              title="Get the code"
+              description={`Run this in a Next.js project with shadcn set up. It adds the pages under app/${coded.block} and every component they use.`}
+            />
+            <div className="mt-8">
+              <InstallCommand command={installCommand(coded.block)} />
+            </div>
+          </div>
+        </div>
+      ) : null}
       <div className="mx-auto grid max-w-(--page-width) gap-x-6 gap-y-12 px-4 pb-20 md:grid-cols-2">
         <div className="min-w-0 md:col-span-2">
           <Screen title={title} screen={first} sizes="(min-width: 1400px) 1368px, 100vw" priority />

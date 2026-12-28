@@ -22,6 +22,8 @@ export type DataTableProps<T> = Omit<React.ComponentProps<"div">, "title"> & {
   getRowId: (row: T) => string;
   /** Adds a checkbox column. */
   selectable?: boolean;
+  /** Ids of the rows that are selected at the start. */
+  defaultSelected?: string[];
   /** Called with the selected row ids. */
   onSelectionChange?: (ids: string[]) => void;
   /** Card title above the table. */
@@ -44,12 +46,25 @@ function Checkbox({ indeterminate, ...props }: React.ComponentProps<"input"> & {
     if (ref.current) ref.current.indeterminate = Boolean(indeterminate);
   }, [indeterminate]);
   return (
-    <input
-      ref={ref}
-      type="checkbox"
-      className="size-4 cursor-pointer rounded border-border accent-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-      {...props}
-    />
+    <span className="relative inline-grid size-4 align-middle">
+      <input
+        ref={ref}
+        type="checkbox"
+        className="peer size-4 cursor-pointer appearance-none rounded-[5px] border border-muted-foreground/50 bg-card transition-colors checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        {...props}
+      />
+      <svg
+        viewBox="0 0 16 16"
+        fill="none"
+        strokeWidth={1.75}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 size-4 stroke-primary-foreground opacity-0 peer-checked:opacity-100 peer-indeterminate:opacity-100"
+      >
+        <path d={indeterminate ? "M4.5 8h7" : "m4.5 8.25 2.25 2.25 4.75-5"} />
+      </svg>
+    </span>
   );
 }
 
@@ -59,6 +74,7 @@ export function DataTable<T>({
   rows,
   getRowId,
   selectable,
+  defaultSelected,
   onSelectionChange,
   title,
   action,
@@ -68,7 +84,7 @@ export function DataTable<T>({
   className,
   ...props
 }: DataTableProps<T>) {
-  const [selected, setSelected] = React.useState<Set<string>>(() => new Set());
+  const [selected, setSelected] = React.useState<Set<string>>(() => new Set(defaultSelected));
   const ids = rows.map(getRowId);
   const all = ids.length > 0 && ids.every((id) => selected.has(id));
   const some = !all && ids.some((id) => selected.has(id));

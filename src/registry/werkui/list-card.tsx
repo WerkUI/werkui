@@ -34,7 +34,7 @@ export function ListCard({ title, action, highlight, className, children, ...pro
   );
 }
 
-export type ListItemProps = Omit<React.ComponentProps<"li">, "title" | "children"> & {
+export type ListItemProps = Omit<React.ComponentProps<"li">, "title" | "children" | "value"> & {
   title: React.ReactNode;
   /** Second line, e.g. "20 purchases". */
   subtitle?: React.ReactNode;

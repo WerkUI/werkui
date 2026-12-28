@@ -232,13 +232,16 @@
       ],
       "cssVars": {
         "theme": {
-          "color-success": "var(--success)"
+          "color-success": "var(--success)",
+          "color-primary-text": "var(--primary-text)"
         },
         "light": {
-          "success": "#15803d"
+          "success": "#15803d",
+          "primary-text": "oklch(0.55 0.23 264)"
         },
         "dark": {
-          "success": "oklch(0.72 0.17 152)"
+          "success": "oklch(0.72 0.17 152)",
+          "primary-text": "#7ca3f5"
         }
       },
       "files": [
@@ -273,6 +276,9 @@
           "path": "src/registry/werkui/area-chart-card.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "lucide-react"
       ]
     },
     {
@@ -298,6 +304,207 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "donut-chart-card",
+      "type": "registry:ui",
+      "title": "Donut Chart Card",
+      "description": "A donut split into up to five parts of a whole, with a total and a legend. Pure SVG.",
+      "files": [
+        {
+          "path": "src/registry/werkui/donut-chart-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@keyframes arc-draw": {
+          "from": {
+            "stroke-dasharray": "0 540.35"
+          }
+        }
+      },
+      "cssVars": {
+        "theme": {
+          "animate-arc-draw": "arc-draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) backwards"
+        }
+      }
+    },
+    {
+      "name": "kpi-card",
+      "type": "registry:ui",
+      "title": "KPI Card",
+      "description": "One key number with its change and a small line, bars or a meter.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/kpi-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@keyframes bar-grow": {
+          "from": {
+            "transform": "scaleY(0)"
+          }
+        }
+      },
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "animate-bar-grow": "bar-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards"
+        },
+        "light": {
+          "success": "#15803d"
+        },
+        "dark": {
+          "success": "oklch(0.72 0.17 152)"
+        }
+      }
+    },
+    {
+      "name": "highlight-bar-chart-card",
+      "type": "registry:ui",
+      "title": "Highlight Bar Chart Card",
+      "description": "Bars with the highest one in full colour and a line for the average.",
+      "files": [
+        {
+          "path": "src/registry/werkui/highlight-bar-chart-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@keyframes bar-grow": {
+          "from": {
+            "transform": "scaleY(0)"
+          }
+        }
+      },
+      "cssVars": {
+        "theme": {
+          "animate-bar-grow": "bar-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards"
+        }
+      }
+    },
+    {
+      "name": "range-chart-card",
+      "type": "registry:ui",
+      "title": "Range Chart Card",
+      "description": "One range per label: a bar for the usual range and a line for the extremes.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/range-chart-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@keyframes bar-grow": {
+          "from": {
+            "transform": "scaleY(0)"
+          }
+        }
+      },
+      "cssVars": {
+        "theme": {
+          "animate-bar-grow": "bar-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards"
+        }
+      }
+    },
+    {
+      "name": "goal-gauge-card",
+      "type": "registry:ui",
+      "title": "Goal Gauge Card",
+      "description": "Progress towards a goal on a gauge of ticks, with the numbers behind it.",
+      "files": [
+        {
+          "path": "src/registry/werkui/goal-gauge-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@keyframes tick-in": {
+          "from": {
+            "opacity": "0"
+          }
+        }
+      },
+      "cssVars": {
+        "theme": {
+          "color-primary-text": "var(--primary-text)",
+          "animate-tick-in": "tick-in 0.4s ease-out backwards"
+        },
+        "light": {
+          "primary-text": "oklch(0.55 0.23 264)"
+        },
+        "dark": {
+          "primary-text": "#7ca3f5"
+        }
+      }
+    },
+    {
+      "name": "balance-card",
+      "type": "registry:ui",
+      "title": "Balance Card",
+      "description": "An amount with its change and one button, such as earnings to pay out.",
+      "files": [
+        {
+          "path": "src/registry/werkui/balance-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-primary-text": "var(--primary-text)"
+        },
+        "light": {
+          "success": "#15803d",
+          "primary-text": "oklch(0.55 0.23 264)"
+        },
+        "dark": {
+          "success": "oklch(0.72 0.17 152)",
+          "primary-text": "#7ca3f5"
+        }
+      }
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "One choice out of a few, side by side in a pill. Built on radio buttons.",
+      "files": [
+        {
+          "path": "src/registry/werkui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "auth-form",
+      "type": "registry:ui",
+      "title": "Auth Form",
+      "description": "Sign in, sign up and forgot password with social sign-in buttons.",
+      "files": [
+        {
+          "path": "src/registry/werkui/auth-form.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-primary-text": "var(--primary-text)"
+        },
+        "light": {
+          "primary-text": "oklch(0.55 0.23 264)"
+        },
+        "dark": {
+          "primary-text": "#7ca3f5"
+        }
+      }
     },
     {
       "name": "progress-list",
@@ -447,6 +654,9 @@
           "path": "src/registry/werkui/bar-chart-card.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "lucide-react"
       ]
     },
     {
@@ -959,6 +1169,147 @@
         {
           "path": "src/registry/werkui/world-map-card.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dark-admin",
+      "type": "registry:block",
+      "title": "Dark Admin",
+      "description": "A dashboard template for Next.js: analytics, sales, e-commerce, sign in, sign up and forgot password, in dark and light.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/area-chart-card.json",
+        "https://www.werkui.com/r/auth-form.json",
+        "https://www.werkui.com/r/avatar.json",
+        "https://www.werkui.com/r/balance-card.json",
+        "https://www.werkui.com/r/bar-chart-card.json",
+        "https://www.werkui.com/r/brand-logos.json",
+        "https://www.werkui.com/r/data-table.json",
+        "https://www.werkui.com/r/donut-chart-card.json",
+        "https://www.werkui.com/r/gauge-chart-card.json",
+        "https://www.werkui.com/r/goal-gauge-card.json",
+        "https://www.werkui.com/r/highlight-bar-chart-card.json",
+        "https://www.werkui.com/r/insight-card.json",
+        "https://www.werkui.com/r/kpi-card.json",
+        "https://www.werkui.com/r/list-card.json",
+        "https://www.werkui.com/r/metric-card.json",
+        "https://www.werkui.com/r/page-header.json",
+        "https://www.werkui.com/r/progress-list.json",
+        "https://www.werkui.com/r/range-chart-card.json",
+        "https://www.werkui.com/r/segmented-control.json",
+        "https://www.werkui.com/r/select.json",
+        "https://www.werkui.com/r/sidebar.json",
+        "https://www.werkui.com/r/stat-card.json",
+        "https://www.werkui.com/r/theme-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/dark-admin/layout.tsx",
+          "type": "registry:component",
+          "target": "components/dark-admin/layout.tsx"
+        },
+        {
+          "path": "src/templates/dark-admin/auth-shell.tsx",
+          "type": "registry:component",
+          "target": "components/dark-admin/auth-shell.tsx"
+        },
+        {
+          "path": "src/templates/dark-admin/analytics.tsx",
+          "type": "registry:component",
+          "target": "components/dark-admin/analytics.tsx"
+        },
+        {
+          "path": "src/templates/dark-admin/sales.tsx",
+          "type": "registry:component",
+          "target": "components/dark-admin/sales.tsx"
+        },
+        {
+          "path": "src/templates/dark-admin/ecommerce.tsx",
+          "type": "registry:component",
+          "target": "components/dark-admin/ecommerce.tsx"
+        },
+        {
+          "path": "src/templates/dark-admin/auth.tsx",
+          "type": "registry:component",
+          "target": "components/dark-admin/auth.tsx"
+        },
+        {
+          "path": "src/templates/dark-admin/ui.tsx",
+          "type": "registry:component",
+          "target": "components/dark-admin/ui.tsx"
+        },
+        {
+          "path": "src/templates/dark-admin/data.ts",
+          "type": "registry:component",
+          "target": "components/dark-admin/data.ts"
+        },
+        {
+          "path": "src/templates/dark-admin/theme.ts",
+          "type": "registry:component",
+          "target": "components/dark-admin/theme.ts"
+        },
+        {
+          "path": "src/app/live/dark-admin/layout.tsx",
+          "type": "registry:page",
+          "target": "app/dark-admin/layout.tsx"
+        },
+        {
+          "path": "src/app/live/dark-admin/page.tsx",
+          "type": "registry:page",
+          "target": "app/dark-admin/page.tsx"
+        },
+        {
+          "path": "src/app/live/dark-admin/sales/page.tsx",
+          "type": "registry:page",
+          "target": "app/dark-admin/sales/page.tsx"
+        },
+        {
+          "path": "src/app/live/dark-admin/ecommerce/page.tsx",
+          "type": "registry:page",
+          "target": "app/dark-admin/ecommerce/page.tsx"
+        },
+        {
+          "path": "src/app/live/dark-admin/sign-in/page.tsx",
+          "type": "registry:page",
+          "target": "app/dark-admin/sign-in/page.tsx"
+        },
+        {
+          "path": "src/app/live/dark-admin/sign-up/page.tsx",
+          "type": "registry:page",
+          "target": "app/dark-admin/sign-up/page.tsx"
+        },
+        {
+          "path": "src/app/live/dark-admin/forgot-password/page.tsx",
+          "type": "registry:page",
+          "target": "app/dark-admin/forgot-password/page.tsx"
+        },
+        {
+          "path": "public/flags/us.svg",
+          "type": "registry:file",
+          "target": "public/flags/us.svg"
+        },
+        {
+          "path": "public/flags/gb.svg",
+          "type": "registry:file",
+          "target": "public/flags/gb.svg"
+        },
+        {
+          "path": "public/flags/ca.svg",
+          "type": "registry:file",
+          "target": "public/flags/ca.svg"
+        },
+        {
+          "path": "public/flags/au.svg",
+          "type": "registry:file",
+          "target": "public/flags/au.svg"
+        },
+        {
+          "path": "public/flags/es.svg",
+          "type": "registry:file",
+          "target": "public/flags/es.svg"
         }
       ]
     }

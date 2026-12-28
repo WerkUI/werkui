@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type AreaChartSeries = {
@@ -22,6 +23,10 @@ export type AreaChartCardProps = Omit<React.ComponentProps<"div">, "title"> & {
   series: AreaChartSeries[];
   /** Number of horizontal grid lines above zero. */
   ticks?: number;
+  /** Index of the label that shows its value until the visitor points at another one. */
+  marker?: number;
+  /** One finding, shown under the chart. */
+  insight?: React.ReactNode;
   /** Format Y-axis labels. */
   formatTick?: (value: number) => string;
 };
@@ -68,6 +73,8 @@ export function AreaChartCard({
   labels,
   series,
   ticks = 5,
+  marker,
+  insight,
   formatTick = (v) => compact.format(v),
   className,
   ...props
@@ -162,14 +169,36 @@ export function AreaChartCard({
                 );
               })}
             </svg>
-            <div className="absolute inset-0 flex" aria-hidden="true">
-              {labels.map((label, i) => (
-                <div
-                  key={label + i}
-                  className="flex-1 hover:bg-foreground/[0.03]"
-                  title={`${label}: ${series.map((s) => `${s.name} ${formatTick(s.values[i] ?? 0)}`).join(", ")}`}
-                />
-              ))}
+            {/* Each label has a strip that shows its values. The marker is visible while no strip is pointed at. */}
+            <div className="group/plot absolute inset-0" aria-hidden="true">
+              {labels.map((label, i) => {
+                const left = n <= 1 ? 50 : (i / (n - 1)) * 100;
+                const width = 100 / Math.max(1, n - 1);
+                const edge = left < 20 ? "left-0" : left > 80 ? "right-0" : "left-1/2 -translate-x-1/2";
+                return (
+                  <div key={label + i} className="group/point absolute inset-y-0 -translate-x-1/2" style={{ left: `${left}%`, width: `${width}%` }}>
+                    <div
+                      className={cn(
+                        "pointer-events-none absolute inset-y-0 left-1/2 w-0 transition-opacity motion-reduce:transition-none",
+                        i === marker ? "group-hover/plot:opacity-0 group-hover/point:opacity-100!" : "opacity-0 group-hover/point:opacity-100",
+                      )}
+                    >
+                      <span className="absolute bottom-0 border-l border-dashed border-muted-foreground" style={{ height: `${((series[0]?.values[i] ?? 0) / top) * 100}%` }} />
+                      <span
+                        className="absolute size-3 -translate-x-1/2 translate-y-1/2 rounded-full border-2 border-card bg-chart-1"
+                        style={{ bottom: `${((series[0]?.values[i] ?? 0) / top) * 100}%` }}
+                      />
+                      <span
+                        className={cn("absolute z-10 mb-3 rounded-full bg-foreground px-2 py-1 text-xs font-medium whitespace-nowrap text-background", edge)}
+                        style={{ bottom: `${((series[0]?.values[i] ?? 0) / top) * 100}%` }}
+                      >
+                        {label}
+                        {series.slice(0, 2).map((s) => ` · ${formatTick(s.values[i] ?? 0)}`)}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
           <div className="mt-3 flex justify-between text-xs text-muted-foreground" aria-hidden="true">
@@ -181,6 +210,12 @@ export function AreaChartCard({
           </div>
         </div>
       </div>
+      {insight ? (
+        <p className="mt-5 flex items-start gap-2 rounded-lg bg-muted px-3 py-2.5 text-sm">
+          <Star className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+          {insight}
+        </p>
+      ) : null}
     </div>
   );
 }

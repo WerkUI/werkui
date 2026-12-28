@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "highlight-bar-chart-card",
+  "title": "Highlight Bar Chart Card",
+  "description": "Bars with the highest one in full colour and a line for the average.",
+  "files": [
+    {
+      "path": "src/registry/werkui/highlight-bar-chart-card.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type HighlightBarDatum = { label: string; value: number };\n\nexport type HighlightBarChartCardProps = Omit<React.ComponentProps<\"div\">, \"title\"> & {\n  title: React.ReactNode;\n  /** Line under the title. */\n  description?: React.ReactNode;\n  /** Small pill at the top right, e.g. a total. */\n  stat?: { label: string; value: React.ReactNode };\n  data: HighlightBarDatum[];\n  /** Word before the highest bar, e.g. \"Peak\". */\n  peakLabel?: string;\n  /** Word before the average. Pass an empty string to hide the line. */\n  averageLabel?: string;\n  /** Format the values in the labels. */\n  formatValue?: (value: number) => string;\n};\n\nconst compact = new Intl.NumberFormat(\"en\", { notation: \"compact\", maximumFractionDigits: 1 });\n\n/** Bars with the highest one in full colour and a line for the average, e.g. the busiest hours of a day. */\nexport function HighlightBarChartCard({\n  title,\n  description,\n  stat,\n  data,\n  peakLabel = \"Peak\",\n  averageLabel = \"Avg\",\n  formatValue = (v) => compact.format(v),\n  className,\n  ...props\n}: HighlightBarChartCardProps) {\n  const max = Math.max(0, ...data.map((d) => d.value)) || 1;\n  const peak = data.findIndex((d) => d.value === max);\n  const average = data.reduce((sum, d) => sum + d.value, 0) / (data.length || 1);\n\n  return (\n    <div className={cn(\"flex min-w-0 flex-col gap-3 rounded-xl border bg-card p-5 text-card-foreground shadow-sm\", className)} {...props}>\n      <div className=\"flex min-w-0 items-start justify-between gap-3\">\n        <div className=\"min-w-0\">\n          <h3 className=\"text-base font-medium\">{title}</h3>\n          {description ? <p className=\"mt-0.5 text-sm text-muted-foreground\">{description}</p> : null}\n        </div>\n        {stat ? (\n          <p className=\"shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs text-muted-foreground\">\n            {stat.label} <span className=\"font-medium text-foreground tabular-nums\">{stat.value}</span>\n          </p>\n        ) : null}\n      </div>\n      <div className=\"flex flex-1 flex-col pt-9\">\n        <ul className=\"relative flex min-h-42 flex-1 items-end gap-1 sm:gap-2\">\n          {data.map((d, i) => (\n            <li key={d.label} className=\"group relative flex h-full min-w-0 flex-1 flex-col justify-end\">\n              <span className=\"sr-only\">\n                {d.label}: {formatValue(d.value)}\n              </span>\n              <span\n                aria-hidden=\"true\"\n                className={cn(\n                  \"block origin-bottom animate-bar-grow rounded-md transition-colors motion-reduce:animate-none sm:rounded-lg\",\n                  i === peak ? \"bg-chart-1\" : \"bg-chart-1/45 group-hover:bg-chart-1/70\",\n                )}\n                style={{ height: `${(d.value / max) * 100}%`, animationDelay: `${i * 40}ms` }}\n              />\n              <span\n                aria-hidden=\"true\"\n                className={cn(\n                  \"pointer-events-none absolute z-10 mb-2 rounded-full bg-foreground px-2 py-1 text-xs font-medium whitespace-nowrap text-background\",\n                  i < data.length / 4 ? \"left-0\" : i >= (data.length * 3) / 4 ? \"right-0\" : \"left-1/2 -translate-x-1/2\",\n                  i !== peak && \"opacity-0 transition-opacity group-hover:opacity-100\",\n                )}\n                style={{ bottom: `${(d.value / max) * 100}%` }}\n              >\n                {i === peak && peakLabel ? `${peakLabel} · ` : \"\"}\n                {d.label} · {formatValue(d.value)}\n              </span>\n            </li>\n          ))}\n          {averageLabel && data.length > 1 ? (\n            <li className=\"pointer-events-none absolute inset-x-0 flex translate-y-1/2 items-center gap-1\" style={{ bottom: `${(average / max) * 100}%` }}>\n              <span className=\"rounded-full border bg-card px-2 py-0.5 text-xs whitespace-nowrap text-muted-foreground tabular-nums\">\n                {averageLabel} {formatValue(average)}\n              </span>\n              <span className=\"flex-1 border-t border-dashed border-muted-foreground\" />\n            </li>\n          ) : null}\n        </ul>\n        <div className=\"mt-3 flex gap-1 text-xs text-muted-foreground sm:gap-2\" aria-hidden=\"true\">\n          {data.map((d, i) => (\n            <span key={d.label} className={cn(\"flex min-w-0 flex-1 justify-center whitespace-nowrap\", data.length > 7 && i % 2 === 1 && \"max-sm:invisible\")}>\n              {d.label}\n            </span>\n          ))}\n        </div>\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-bar-grow": "bar-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards"
+    }
+  },
+  "css": {
+    "@keyframes bar-grow": {
+      "from": {
+        "transform": "scaleY(0)"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

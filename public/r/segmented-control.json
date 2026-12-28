@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control",
+  "title": "Segmented Control",
+  "description": "One choice out of a few, side by side in a pill. Built on radio buttons.",
+  "files": [
+    {
+      "path": "src/registry/werkui/segmented-control.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type SegmentedOption = { value: string; label: React.ReactNode };\n\nexport type SegmentedControlProps = Omit<React.ComponentProps<\"fieldset\">, \"onChange\" | \"children\" | \"defaultValue\"> & {\n  /** What the choice is about, for screen readers. */\n  label: string;\n  options: SegmentedOption[];\n  /** Chosen value when you control it. */\n  value?: string;\n  /** Value chosen at the start. */\n  defaultValue?: string;\n  /** Called with the new value. */\n  onValueChange?: (value: string) => void;\n};\n\n/** One choice out of a few, side by side in a pill. Radio buttons underneath, so arrow keys work and forms can read it. */\nexport function SegmentedControl({ label, options, value, defaultValue, onValueChange, name, className, ...props }: SegmentedControlProps) {\n  const id = React.useId();\n  return (\n    <fieldset className={cn(\"inline-flex max-w-full min-w-0 gap-1 overflow-x-auto rounded-full bg-muted p-1\", className)} {...props}>\n      <legend className=\"sr-only\">{label}</legend>\n      {options.map((o) => (\n        <label\n          key={o.value}\n          className=\"relative flex h-8 flex-1 cursor-pointer items-center justify-center rounded-full border border-transparent px-3 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground has-checked:border-border has-checked:bg-card has-checked:text-foreground has-checked:shadow-xs has-focus-visible:ring-2 has-focus-visible:ring-ring max-sm:px-2 max-sm:text-xs\"\n        >\n          <input\n            type=\"radio\"\n            name={name ?? id}\n            value={o.value}\n            {...(value === undefined ? { defaultChecked: o.value === defaultValue } : { checked: o.value === value })}\n            onChange={() => onValueChange?.(o.value)}\n            className=\"absolute inset-0 cursor-pointer appearance-none opacity-0\"\n          />\n          {o.label}\n        </label>\n      ))}\n    </fieldset>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

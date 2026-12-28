@@ -19,6 +19,7 @@
       }
     ],
     "paths": {
+      "@/components/dark-admin/*": ["./src/templates/dark-admin/*"],
       "@/components/ui/*": ["./src/components/ui/*", "./src/registry/werkui/*"],
       "@/*": ["./src/*"]
     }

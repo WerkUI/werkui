@@ -13,12 +13,15 @@ export type ChangelogEntry = {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-28",
-    title: "Dark Admin for Figma",
-    summary: "15 screens in dark and light, free on Figma Community.",
+    title: "Dark Admin for Figma and React",
+    summary: "A free dashboard template with a live preview.",
     changes: [
       "Dark Admin, a free Figma template: dashboards, sign up and sign in, in dark and light, for desktop, tablet and mobile.",
-      "A page for each Figma template, with its screens and the matching React components.",
+      "The same template in React: six linked pages with a live preview, installed with one command.",
+      "Eight new components: four chart cards, KPI and balance cards, a segmented control and a sign-in form.",
+      "Area Chart Card and Bar Chart Card can show a finding, and Metric Card has a layout with a large icon.",
     ],
+    components: ["donut-chart-card", "kpi-card", "highlight-bar-chart-card", "range-chart-card", "goal-gauge-card", "balance-card", "segmented-control", "auth-form"],
   },
   {
     date: "2026-12-27",
