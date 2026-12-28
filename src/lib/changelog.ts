@@ -16,7 +16,7 @@ export const changelog: ChangelogEntry[] = [
     title: "New blocks page",
     summary: "Search the blocks, open a kind and see every design in full size.",
     changes: [
-      "The blocks page groups its live previews by landing page, sign in, dashboard and AI chat, with search and a filter.",
+      "The blocks page shows every block as a live preview, grouped by landing page, sign in, dashboard and AI chat, with search, a filter and a button that copies the install command.",
       "Every kind of block has a page with large previews and tabs to move to the next kind.",
       "Three new components: Block Gallery, Preview Window and Tab Links.",
     ],

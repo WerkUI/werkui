@@ -1,19 +1,20 @@
 "use client";
 
 import * as React from "react";
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight, Check, Search, Terminal } from "lucide-react";
+import { GridFrame, GridFrameDivider } from "@/components/ui/grid-frame";
 import { PreviewWindow } from "@/components/ui/preview-window";
 import { cn } from "@/lib/utils";
 
 export interface BlockGalleryItem {
   title: string;
-  /** Line under the title, e.g. "3 designs". */
-  description?: React.ReactNode;
+  /** Small line above the title, e.g. the kind of block. */
+  label?: string;
   href: string;
   /** A live section or an image. */
   preview: React.ReactNode;
-  /** Number of designs behind this card. Up to two more windows peek out behind the first. */
-  count?: number;
+  /** Install command. Adds a round button that copies it. */
+  command?: string;
   /** More words the search finds this card by. */
   keywords?: string[];
 }
@@ -21,8 +22,6 @@ export interface BlockGalleryItem {
 export interface BlockGalleryGroup {
   title: string;
   description?: React.ReactNode;
-  /** Small coloured line under the description, e.g. "19 blocks". */
-  note?: React.ReactNode;
   /** Id of the group, for links that jump to it. */
   id?: string;
   items: BlockGalleryItem[];
@@ -36,7 +35,30 @@ export interface BlockGalleryProps extends React.ComponentProps<"div"> {
   linkAs?: React.ElementType;
 }
 
-/** Live preview cards in named groups, with a search field and a filter. The name of a group stays in view next to its cards. */
+function CopyCommand({ title, command }: { title: string; command: string }) {
+  const [copied, setCopied] = React.useState(false);
+  return (
+    <button
+      type="button"
+      title="Copy install command"
+      aria-label={copied ? "Copied" : `Copy the install command of ${title}`}
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(command);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1500);
+        } catch {
+          /* clipboard unavailable */
+        }
+      }}
+      className="relative z-10 grid size-11 cursor-pointer place-items-center rounded-full border bg-card shadow-sm transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-[1.125rem]"
+    >
+      {copied ? <Check className="text-primary-text" /> : <Terminal />}
+    </button>
+  );
+}
+
+/** Live preview cards on a lined grid, with a search field and a filter. A hatched band separates one group from the next. */
 export function BlockGallery({ groups, searchLabel = "Search blocks", linkAs: LinkTag = "a", className, ...props }: BlockGalleryProps) {
   const [query, setQuery] = React.useState("");
   const [picked, setPicked] = React.useState<string | null>(null);
@@ -45,14 +67,14 @@ export function BlockGallery({ groups, searchLabel = "Search blocks", linkAs: Li
     .filter((group) => !picked || group.title === picked)
     .map((group) => ({
       ...group,
-      items: group.items.filter((item) => !needle || [item.title, group.title, ...(item.keywords ?? [])].join(" ").toLowerCase().includes(needle)),
+      items: group.items.filter((item) => !needle || [item.title, item.label ?? "", group.title, ...(item.keywords ?? [])].join(" ").toLowerCase().includes(needle)),
     }))
     .filter((group) => group.items.length > 0);
   const total = visible.reduce((sum, group) => sum + group.items.length, 0);
 
   return (
     <div className={cn("w-full", className)} {...props}>
-      <div className="flex flex-col gap-3 border-b p-4 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+      <GridFrame aria-label={searchLabel} className="flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative w-full lg:max-w-xs">
           <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
           <input
@@ -65,7 +87,7 @@ export function BlockGallery({ groups, searchLabel = "Search blocks", linkAs: Li
           />
         </div>
         <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
-          {[null, ...groups.map((group) => group.title)].map((title) => (
+          {[{ title: null, items: groups.flatMap((group) => group.items) }, ...groups].map(({ title, items }) => (
             <button
               key={title ?? "all"}
               type="button"
@@ -76,57 +98,58 @@ export function BlockGallery({ groups, searchLabel = "Search blocks", linkAs: Li
                 picked === title ? "border-foreground bg-foreground text-background" : "bg-card text-muted-foreground hover:text-foreground",
               )}
             >
-              {title ?? "All"}
+              {title ?? "All"} <span className="opacity-60">{items.length}</span>
             </button>
           ))}
         </div>
         <p role="status" className="sr-only">
           {total} {total === 1 ? "result" : "results"} shown
         </p>
-      </div>
-      {visible.map((group) => (
-        <section
-          key={group.title}
-          id={group.id}
-          aria-label={group.title}
-          className="grid scroll-mt-16 gap-8 border-b px-4 py-12 last:border-b-0 sm:px-8 sm:py-16 xl:grid-cols-[14rem_minmax(0,1fr)] xl:gap-12"
-        >
-          <div className="xl:sticky xl:top-24 xl:self-start">
-            <h2 className="text-3xl font-semibold tracking-tight text-balance">{group.title}</h2>
-            {group.description && <p className="mt-3 text-muted-foreground">{group.description}</p>}
-            {group.note && <p className="mt-4 text-sm font-medium text-primary-text">{group.note}</p>}
-          </div>
-          <ul className="grid min-w-0 grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-            {group.items.map((item) => (
-              // Previews are live, so cards outside the screen are not laid out or painted.
-              <li key={item.href} className="group relative min-w-0 [contain-intrinsic-size:auto_19rem] [content-visibility:auto]">
-                <PreviewWindow sheets={Math.min(Math.max((item.count ?? 1) - 1, 0), 2)}>{item.preview}</PreviewWindow>
-                <div className="flex items-center justify-between gap-4 px-1 pt-4 pb-1">
-                  <div className="min-w-0">
-                    <h3 className="truncate text-xl font-semibold tracking-tight">
-                      <LinkTag
-                        href={item.href}
-                        className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
-                      >
-                        {item.title}
-                      </LinkTag>
-                    </h3>
-                    {item.description && <p className="mt-0.5 text-sm text-muted-foreground">{item.description}</p>}
-                  </div>
-                  <span
-                    aria-hidden
-                    className="grid size-11 shrink-0 place-items-center rounded-full border bg-card shadow-sm transition-colors group-hover:border-foreground group-hover:bg-foreground group-hover:text-background motion-reduce:transition-none"
-                  >
-                    <ArrowUpRight className="size-5" />
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
+      </GridFrame>
+      {visible.map((group, i) => (
+        <div key={group.title} id={group.id} className="scroll-mt-16">
+          {i > 0 && <GridFrameDivider />}
+          <GridFrame aria-label={group.title} className={cn(i === 0 && "border-t")}>
+            <div className="flex flex-col gap-1 px-4 py-8 sm:px-5 lg:flex-row lg:items-baseline lg:justify-between lg:gap-8">
+              <h2 className="text-3xl font-semibold tracking-tight">{group.title}</h2>
+              {group.description && <p className="text-muted-foreground">{group.description}</p>}
+            </div>
+            <div className="overflow-hidden border-t">
+              <ul className="-mr-px -mb-px grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                {group.items.map((item) => (
+                  // Previews are live, so cards outside the screen are not laid out or painted.
+                  <li key={item.href} className="min-w-0 border-r border-b p-3 [contain-intrinsic-size:auto_26rem] [content-visibility:auto] sm:p-4">
+                    <article className="group relative">
+                      <PreviewWindow>{item.preview}</PreviewWindow>
+                      <div className="flex items-center justify-between gap-4 px-1 pt-4 pb-1">
+                        <div className="min-w-0">
+                          {item.label && <p className="truncate text-sm text-muted-foreground">{item.label}</p>}
+                          <h3 className="truncate text-lg font-semibold tracking-tight">
+                            <LinkTag
+                              href={item.href}
+                              className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
+                            >
+                              {item.title}
+                            </LinkTag>
+                          </h3>
+                        </div>
+                        <div className="flex shrink-0 gap-2">
+                          {item.command && <CopyCommand title={item.title} command={item.command} />}
+                          <span aria-hidden className="grid size-11 place-items-center rounded-full bg-foreground text-background">
+                            <ArrowUpRight className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </GridFrame>
+        </div>
       ))}
       {total === 0 && (
-        <div className="flex flex-col items-center gap-4 px-6 py-24 text-center">
+        <GridFrame className="flex flex-col items-center gap-4 border-t px-6 py-24 text-center">
           <p className="text-muted-foreground">Nothing matches your search.</p>
           <button
             type="button"
@@ -138,7 +161,7 @@ export function BlockGallery({ groups, searchLabel = "Search blocks", linkAs: Li
           >
             Show all
           </button>
-        </div>
+        </GridFrame>
       )}
     </div>
   );

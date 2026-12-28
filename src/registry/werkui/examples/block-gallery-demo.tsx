@@ -7,26 +7,24 @@ import { BlockGallery } from "@/registry/werkui/block-gallery";
 
 export default function BlockGalleryDemo() {
   return (
-    <div className="w-full max-w-6xl border bg-background">
+    <div className="w-full bg-background">
       <BlockGallery
         groups={[
           {
             title: "Landing page",
             description: "Sections of a marketing site.",
-            note: "3 kinds",
             items: [
-              { title: "Hero", description: "3 designs", count: 3, href: "/blocks/hero", preview: <HeroSplit /> },
-              { title: "Pricing", description: "2 designs", count: 2, href: "/blocks/pricing", preview: <PricingPlans /> },
-              { title: "FAQ", description: "2 designs", count: 2, href: "/blocks/faq", preview: <FaqSplit /> },
+              { title: "Hero Split", label: "Hero", href: "/blocks/hero", command: "npx shadcn@latest add https://www.werkui.com/r/hero-split.json", preview: <HeroSplit /> },
+              { title: "Pricing Plans", label: "Pricing", href: "/blocks/pricing", command: "npx shadcn@latest add https://www.werkui.com/r/pricing-plans.json", preview: <PricingPlans /> },
+              { title: "FAQ Split", label: "FAQ", href: "/blocks/faq", command: "npx shadcn@latest add https://www.werkui.com/r/faq-split.json", preview: <FaqSplit /> },
             ],
           },
           {
             title: "Sign in",
             description: "Full pages for new and returning users.",
-            note: "2 kinds",
             items: [
-              { title: "Sign in", description: "3 designs", count: 3, href: "/blocks/sign-in", preview: <SignInSplit /> },
-              { title: "Sign up", description: "2 designs", count: 2, href: "/blocks/sign-up", preview: <SignUpBenefits /> },
+              { title: "Sign In Split", label: "Sign in", href: "/blocks/sign-in", command: "npx shadcn@latest add https://www.werkui.com/r/sign-in-split.json", preview: <SignInSplit /> },
+              { title: "Sign Up with Benefits", label: "Sign up", href: "/blocks/sign-up", command: "npx shadcn@latest add https://www.werkui.com/r/sign-up-benefits.json", preview: <SignUpBenefits /> },
             ],
           },
         ]}

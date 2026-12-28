@@ -8,6 +8,7 @@ import { CardPreview } from "@/components/site/card-preview";
 import { ClientLink } from "@/components/site/client-link";
 import { ComponentViewer } from "@/components/site/component-viewer";
 import { InstallCommand } from "@/components/site/install-command";
+import { ScrollToHash } from "@/components/site/scroll-to-hash";
 import { blockPrompt } from "@/lib/agents";
 import { blockGroups, blockPages, getBlockPage, type Block } from "@/lib/blocks";
 import { getComponent } from "@/lib/components-registry";
@@ -42,6 +43,7 @@ async function BlockType({ params }: Params) {
   if (!page) notFound();
   return (
     <article>
+      <ScrollToHash />
       <div className="sticky top-16 z-30 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto w-[calc(100%-2rem)] max-w-(--page-width) border-x px-2 sm:px-6">
           <TabLinks
