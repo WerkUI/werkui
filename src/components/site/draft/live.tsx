@@ -15,5 +15,5 @@ const nebulaFirst = [...siteSchemes].sort((a, b) => Number(b.id === "nebula") - 
 const siteFirst = siteSchemes.map((s, i) => (i === 0 ? { ...s, id: "site" } : s));
 
 export function Live({ src, title, own }: { src: string; title: string; own: boolean }) {
-  return <PreviewFrame src={src} title={`${title} live preview`} devices={devices} schemes={own ? nebulaFirst : siteFirst} dark={own} className="shadow-2xl shadow-black/15" />;
+  return <PreviewFrame src={src} title={`${title} live preview`} devices={devices} schemes={own ? nebulaFirst : siteFirst} dark={own} maxHeight={600} className="shadow-2xl shadow-black/15" />;
 }

@@ -258,7 +258,68 @@ function Split({ d }: { d: Data }) {
   );
 }
 
-const designs = { "1": SideCard, "2": Stage, "3": Split };
+/** Get the code opens the repository when there is one, so the GitHub icon does what it says. */
+const CodeLink = ({ d, className }: { d: Data; className: string }) =>
+  d.repo ? (
+    <a href={d.repo} target="_blank" rel="noreferrer" className={className}><GitHubLogo /> Get the code</a>
+  ) : (
+    <a href="#components" className={className}><Component aria-hidden /> See the components</a>
+  );
+
+function Mix({ d }: { d: Data }) {
+  return (
+    <>
+      <GridFrame className="px-4 pb-4 pt-4 sm:px-6 sm:pb-6 sm:pt-6">
+        <Backdrop d={d} className="grid items-center gap-10 px-6 pt-8 sm:px-12 lg:min-h-[36rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pr-0 lg:pt-0">
+          <div className="min-w-0 lg:py-14">
+            <Crumbs d={d} />
+            <h1 className={cn(h1, "mt-8")}>{d.title}</h1>
+            <p className="mt-5 max-w-md text-lg text-muted-foreground">{d.description}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3">
+              <a href={d.live} target="_blank" className={solid}>Live preview <ArrowUpRight aria-hidden /></a>
+              <CodeLink d={d} className="inline-flex h-12 items-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4" />
+            </div>
+          </div>
+          <div className="aspect-[4/3] min-w-0 self-end overflow-hidden rounded-t-2xl border border-b-0 shadow-2xl shadow-black/25 lg:aspect-auto lg:h-[31rem] lg:rounded-tr-none lg:border-r-0">
+            <Image src={d.background ? "/templates/dark-admin-analytics.webp" : `/templates/${d.slug}-light.webp`} alt={`${d.title} template`} width={1920} height={2113} sizes="(min-width: 1024px) 1000px, 100vw" priority className="size-full object-cover object-left-top" />
+          </div>
+        </Backdrop>
+      </GridFrame>
+      <GridFrameDivider />
+      <GridFrame className="px-4 py-16 sm:px-6 sm:py-20">
+        <SectionHeader title="Try it here" description="Switch the screen size, the colours and dark mode." className="mb-10 sm:mb-12" />
+        <Backdrop d={d} className="p-3 sm:p-10"><Live src={d.live} title={d.title} own={!!d.figma} /></Backdrop>
+      </GridFrame>
+      <GridFrameDivider />
+      <GridFrame className="px-4 py-16 sm:px-6 sm:py-20">
+        <SectionHeader align="left" title="All the screens" className="mb-8 sm:mb-10" />
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <div className="flex min-w-0 flex-col gap-14">
+            <Gallery slides={d.screens.map((s) => ({ title: s.title, node: <Shot d={d} screen={s} /> }))} />
+            <Code d={d} align="left" />
+          </div>
+          <aside className="min-w-0 rounded-3xl border bg-card p-6 lg:sticky lg:top-24">
+            <div className="flex items-center justify-between gap-4">
+              {d.figma ? <p className="text-3xl font-semibold tracking-tight">Free</p> : <p className="text-lg font-semibold">React and Tailwind</p>}
+              <Platforms d={d} />
+            </div>
+            {d.users && <div className="mt-2">{users(d)}</div>}
+            <div className="mt-6 flex flex-col gap-3">
+              {d.figma ? (
+                <><CodeLink d={d} className={solid} /><a href={d.figma} target="_blank" rel="noreferrer" className={line}><FigmaLogo /> Open in Figma</a></>
+              ) : (
+                <><a href={d.live} target="_blank" className={solid}>Live preview <ArrowUpRight aria-hidden /></a><CodeLink d={d} className={line} /></>
+              )}
+            </div>
+            <div className="mt-6 border-t pt-6"><Facts d={d} column /></div>
+          </aside>
+        </div>
+      </GridFrame>
+    </>
+  );
+}
+
+const designs = { "1": SideCard, "2": Stage, "3": Split, mix: Mix };
 
 export function DraftDetail({ design, slug }: { design: string; slug: string }) {
   const d = read(slug);
