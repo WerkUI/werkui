@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sign-in-split",
+  "title": "Sign In Split",
+  "description": "The form on the left and a product chart on a brand gradient on the right.",
+  "registryDependencies": [
+    "https://www.werkui.com/r/area-chart-card.json",
+    "https://www.werkui.com/r/auth-form.json",
+    "https://www.werkui.com/r/brand-logos.json",
+    "https://www.werkui.com/r/gradient-panel.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/sign-in-split.tsx",
+      "content": "import { AreaChartCard } from \"@/components/ui/area-chart-card\";\nimport { AuthForm } from \"@/components/ui/auth-form\";\nimport { GitHubLogo, GoogleLogo } from \"@/components/ui/brand-logos\";\nimport { GradientPanel } from \"@/components/ui/gradient-panel\";\n\nconst logo = (\n  <a href=\"#\" className=\"flex w-fit items-center gap-2 rounded-sm text-lg font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none\">\n    <span aria-hidden className=\"size-6 rounded-md bg-primary\" />\n    Acme\n  </a>\n);\n\nconst providers = [\n  { name: \"Google\", icon: <GoogleLogo /> },\n  { name: \"GitHub\", icon: <GitHubLogo /> },\n];\n\nexport function SignInSplit() {\n  return (\n    <main className=\"grid min-h-svh grid-cols-[minmax(0,1fr)] bg-background lg:grid-cols-2\">\n      <div className=\"flex flex-col p-6 sm:p-10\">\n        {logo}\n        <div className=\"flex flex-1 items-center justify-center py-12\">\n          <AuthForm mode=\"sign-in\" providers={providers} forgotHref=\"#\" switchHref=\"#\" />\n        </div>\n      </div>\n      <GradientPanel className=\"m-3 hidden flex-col justify-center gap-10 p-10 lg:flex xl:p-14\">\n        <div>\n          <p className=\"text-3xl font-semibold tracking-tight text-balance\">Your numbers, ready when you are</p>\n          <p className=\"mt-3 max-w-md text-primary-foreground/90\">Sign in to see what changed since your last visit.</p>\n        </div>\n        <AreaChartCard\n          className=\"text-card-foreground\"\n          title=\"Revenue\"\n          value=\"$240.8K\"\n          labels={[\"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"]}\n          series={[\n            { name: \"This year\", values: [125, 140, 118, 172, 205, 238] },\n            { name: \"Last year\", values: [90, 104, 96, 110, 128, 140] },\n          ]}\n          formatTick={(value) => (value === 0 ? \"0\" : `${value}K`)}\n        />\n      </GradientPanel>\n    </main>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

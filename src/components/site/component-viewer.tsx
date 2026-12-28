@@ -2,6 +2,7 @@
 
 import { useTheme } from "next-themes";
 import { useState } from "react";
+import { Monitor } from "lucide-react";
 import { CodeFrame } from "./code-frame";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { colorSchemes } from "@/lib/color-schemes";
@@ -12,6 +13,8 @@ import { PreviewFrame, previewDevices } from "@/registry/werkui/preview-frame";
 import { useScheme } from "@/registry/werkui/theme-menu";
 
 const fluidDevices = previewDevices.map((d, i) => (i === 0 ? { ...d, width: undefined } : d));
+// Blocks are whole sections and screens, so they get the width of a laptop.
+const blockDevices = [{ name: "Desktop", width: 1280, icon: <Monitor /> }, ...previewDevices.slice(1)];
 
 export function ComponentViewer({
   slug,
@@ -19,6 +22,7 @@ export function ComponentViewer({
   prompt,
   figma,
   fluid,
+  block,
   codeHtml,
   source,
 }: {
@@ -29,6 +33,8 @@ export function ComponentViewer({
   figma?: string;
   /** Small components keep their real size on desktop instead of being scaled down with a wide page. */
   fluid?: boolean;
+  /** A block: shown at laptop width and at least as tall as a small screen allows. */
+  block?: boolean;
   codeHtml: string;
   source: string;
 }) {
@@ -64,7 +70,7 @@ export function ComponentViewer({
         <PreviewFrame
           src={`/preview/${slug}`}
           title={`${title} preview`}
-          devices={fluid ? fluidDevices : previewDevices}
+          devices={block ? blockDevices : fluid ? fluidDevices : previewDevices}
           schemes={colorSchemes}
           scheme={scheme}
           onSchemeChange={setScheme}

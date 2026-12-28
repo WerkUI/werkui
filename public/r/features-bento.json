@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "features-bento",
+  "title": "Features Bento",
+  "description": "Wide and narrow cards mixed in one grid.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://www.werkui.com/r/bento-grid.json",
+    "https://www.werkui.com/r/section-header.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/features-bento.tsx",
+      "content": "import { BarChart3, Globe, Layers, Zap } from \"lucide-react\";\nimport { SectionHeader } from \"@/components/ui/section-header\";\nimport { BentoCard, BentoGrid } from \"@/components/bento-grid\";\n\nconst glow = <div className=\"absolute -top-10 -right-10 size-48 rounded-full bg-primary/15 blur-3xl\" />;\n\nexport function FeaturesBento() {\n  return (\n    <section className=\"bg-background px-6 py-20 sm:py-28\">\n      <div className=\"mx-auto max-w-6xl\">\n        <SectionHeader align=\"left\" title=\"Built for busy teams\" description=\"The parts you use every day are fast, and the rest stays out of the way.\" />\n        <BentoGrid className=\"mt-12\">\n          <BentoCard className=\"md:col-span-2\" name=\"Reports without the spreadsheet\" description=\"Every project, budget and hour in one weekly summary.\" icon={<BarChart3 />} href=\"#\" background={glow} />\n          <BentoCard name=\"Works everywhere\" description=\"Local currencies, time zones and languages.\" icon={<Globe />} href=\"#\" background={glow} />\n          <BentoCard name=\"Templates\" description=\"Start the next project from the last one.\" icon={<Layers />} href=\"#\" background={glow} />\n          <BentoCard className=\"md:col-span-2\" name=\"Automations that explain themselves\" description=\"Every step is written in plain words, so anyone can change it.\" icon={<Zap />} href=\"#\" background={glow} />\n        </BentoGrid>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

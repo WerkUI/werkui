@@ -39,7 +39,13 @@ export function BentoCard({
       {...props}
     >
       <div aria-hidden className="absolute inset-0">{background}</div>
-      <div className="relative z-10 flex flex-col gap-1 p-6 transition-transform duration-300 md:group-hover:-translate-y-6">
+      <div
+        className={cn(
+          "relative z-10 flex flex-col gap-1 p-6 transition-transform duration-300 md:group-hover:-translate-y-6",
+          // Phones have no hover, so the link is always there and needs its own line.
+          href && "max-md:pb-13",
+        )}
+      >
         {icon && <div className="mb-2 text-primary [&_svg]:size-9">{icon}</div>}
         <h3 className="text-xl font-semibold">{name}</h3>
         <p className="max-w-md text-sm text-muted-foreground">{description}</p>

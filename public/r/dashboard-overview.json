@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dashboard-overview",
+  "title": "Dashboard Overview",
+  "description": "A full screen with a sidebar, four metrics, a revenue chart and a device gauge.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://www.werkui.com/r/area-chart-card.json",
+    "https://www.werkui.com/r/gauge-chart-card.json",
+    "https://www.werkui.com/r/metric-card.json",
+    "https://www.werkui.com/r/page-header.json",
+    "https://www.werkui.com/r/sidebar.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/dashboard-overview.tsx",
+      "content": "import { ChartNoAxesColumn, CreditCard, Eye, House, Plus, Settings, Star, UserPlus, Users } from \"lucide-react\";\nimport { AreaChartCard } from \"@/components/ui/area-chart-card\";\nimport { GaugeChartCard } from \"@/components/ui/gauge-chart-card\";\nimport { MetricCard, MetricCardGrid } from \"@/components/ui/metric-card\";\nimport { PageHeader } from \"@/components/ui/page-header\";\nimport {\n  Sidebar,\n  SidebarContent,\n  SidebarFooter,\n  SidebarHeader,\n  SidebarItem,\n  SidebarProvider,\n  SidebarSearch,\n  SidebarSeparator,\n  SidebarTrigger,\n  SidebarUser,\n} from \"@/components/ui/sidebar\";\n\nconst pages = [\n  { label: \"Overview\", icon: <House />, active: true },\n  { label: \"Reports\", icon: <ChartNoAxesColumn /> },\n  { label: \"Customers\", icon: <Users />, trailing: \"12\" },\n  { label: \"Billing\", icon: <CreditCard /> },\n];\n\nexport function DashboardOverview() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex min-h-svh w-full bg-background\">\n        <Sidebar className=\"lg:w-60\">\n          <SidebarHeader>\n            <span aria-hidden className=\"size-6 rounded-md bg-primary\" />\n            <span className=\"text-lg font-semibold\">Acme</span>\n          </SidebarHeader>\n          <SidebarSearch />\n          <SidebarContent>\n            {pages.map((page) => (\n              <SidebarItem key={page.label} href=\"#\" icon={page.icon} active={page.active} trailing={page.trailing}>\n                {page.label}\n              </SidebarItem>\n            ))}\n            <SidebarSeparator />\n            <SidebarItem href=\"#\" icon={<Settings />}>\n              Settings\n            </SidebarItem>\n          </SidebarContent>\n          <SidebarFooter>\n            <SidebarUser href=\"#\" name=\"Sam Lee\" description=\"Account settings\" />\n          </SidebarFooter>\n        </Sidebar>\n        <main className=\"flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-6\">\n          <PageHeader\n            title=\"Welcome back, Sam\"\n            description=\"Here is how the year is going.\"\n            leading={<SidebarTrigger />}\n            actions={\n              <a href=\"#\" className=\"inline-flex h-9 items-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none\">\n                <Plus aria-hidden className=\"size-4\" /> Create report\n              </a>\n            }\n          />\n          <MetricCardGrid>\n            <MetricCard label=\"Pageviews\" value=\"50.8K\" delta={28.4} icon={<Eye />} />\n            <MetricCard label=\"Monthly users\" value=\"23.6K\" delta={-12.6} icon={<Users />} />\n            <MetricCard label=\"New sign ups\" value=\"756\" delta={3.1} icon={<UserPlus />} />\n            <MetricCard label=\"Subscriptions\" value=\"2.3K\" delta={11.3} icon={<Star />} />\n          </MetricCardGrid>\n          <div className=\"grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]\">\n            <AreaChartCard\n              title=\"Total revenue\"\n              value=\"$240.8K\"\n              labels={[\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"]}\n              series={[\n                { name: \"Revenue\", values: [42, 61, 55, 88, 120, 96, 125, 140, 118, 172, 205, 238] },\n                { name: \"Expenses\", values: [30, 48, 62, 70, 82, 74, 90, 104, 96, 110, 128, 140] },\n              ]}\n              formatTick={(value) => (value === 0 ? \"0\" : `${value}K`)}\n            />\n            <GaugeChartCard\n              title=\"Users by device\"\n              caption=\"Users\"\n              segments={[\n                { label: \"Desktop\", value: 15624 },\n                { label: \"Phone\", value: 5546 },\n                { label: \"Tablet\", value: 2478 },\n              ]}\n            />\n          </div>\n        </main>\n      </div>\n    </SidebarProvider>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

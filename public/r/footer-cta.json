@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer-cta",
+  "title": "Footer with CTA",
+  "description": "A last call to action on top, link columns and a large wordmark.",
+  "registryDependencies": [
+    "https://www.werkui.com/r/cta-section.json",
+    "https://www.werkui.com/r/footer.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/footer-cta.tsx",
+      "content": "import { CtaSection } from \"@/components/cta-section\";\nimport { Footer } from \"@/components/footer\";\n\nconst lightButton =\n  \"inline-flex h-11 items-center justify-center rounded-full bg-primary-foreground px-5 text-sm font-medium text-primary transition-colors hover:bg-primary-foreground/90 focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary focus-visible:outline-none\";\n\nconst logo = (\n  <a href=\"#\" className=\"flex w-fit items-center gap-2 rounded-sm text-lg font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none\">\n    <span aria-hidden className=\"size-6 rounded-md bg-primary\" />\n    Acme\n  </a>\n);\n\nconst columns = [\n  { title: \"Product\", links: [{ label: \"Features\", href: \"#features\" }, { label: \"Pricing\", href: \"#pricing\" }, { label: \"Changelog\", href: \"#changelog\" }] },\n  { title: \"Company\", links: [{ label: \"About\", href: \"#about\" }, { label: \"Careers\", href: \"#careers\" }, { label: \"Contact\", href: \"#contact\" }] },\n  { title: \"Legal\", links: [{ label: \"Privacy\", href: \"#privacy\" }, { label: \"Terms\", href: \"#terms\" }] },\n];\n\nexport function FooterCta() {\n  return (\n    <div className=\"bg-card\">\n      <div className=\"bg-background px-3 pb-16 sm:px-6\">\n        <CtaSection\n          variant=\"gradient\"\n          className=\"mx-auto max-w-6xl\"\n          title=\"Give Monday back to your team\"\n          description=\"Set up your first project in five minutes.\"\n          actions={\n            <a href=\"#\" className={lightButton}>\n              Start free\n            </a>\n          }\n        />\n      </div>\n      <Footer logo={logo} description=\"Planning for small teams.\" columns={columns} bottom={<p>© 2026 Acme</p>} wordmark=\"Acme\" />\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

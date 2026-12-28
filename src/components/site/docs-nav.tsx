@@ -9,10 +9,10 @@ export type DocsNavSection = {
   items: { title: string; href: string; isNew?: boolean }[];
 };
 
-export function DocsNav({ sections }: { sections: DocsNavSection[] }) {
+export function DocsNav({ sections, label = "Documentation" }: { sections: DocsNavSection[]; label?: string }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Documentation" className="flex flex-col gap-6 text-sm">
+    <nav aria-label={label} className="flex flex-col gap-6 text-sm">
       {sections.map((section) => (
         <div key={section.title}>
           <p className="mb-2 px-2 text-xs font-medium text-muted-foreground">{section.title}</p>

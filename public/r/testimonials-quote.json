@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "testimonials-quote",
+  "title": "Testimonials Quote",
+  "description": "One large quote on a warm gradient.",
+  "registryDependencies": [
+    "https://www.werkui.com/r/avatar.json",
+    "https://www.werkui.com/r/gradient-panel.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/testimonials-quote.tsx",
+      "content": "import { Avatar } from \"@/components/ui/avatar\";\nimport { GradientPanel } from \"@/components/ui/gradient-panel\";\n\n// Sample quote. Replace it with words from your own customer.\nexport function TestimonialsQuote() {\n  return (\n    <section className=\"bg-background px-6 py-20 sm:py-28\">\n      <GradientPanel tone=\"sunset\" className=\"mx-auto max-w-5xl p-4 text-foreground sm:p-10\">\n        <figure className=\"flex flex-col gap-10 rounded-2xl border bg-card p-8 text-card-foreground shadow-sm sm:p-14\">\n          <blockquote className=\"text-2xl leading-snug font-medium tracking-tight text-balance sm:text-4xl sm:leading-tight\">\n            “The Monday summary replaced a one-hour meeting. Everyone reads it, and we start the week already knowing what is late.”\n          </blockquote>\n          <figcaption className=\"flex items-center gap-4\">\n            <Avatar name=\"Sara Idris\" size=\"lg\" />\n            <span>\n              <span className=\"block font-semibold\">Sara Idris</span>\n              <span className=\"block text-sm text-muted-foreground\">Head of operations, Northwind</span>\n            </span>\n          </figcaption>\n        </figure>\n      </GradientPanel>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

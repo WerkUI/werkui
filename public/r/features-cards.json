@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "features-cards",
+  "title": "Features Cards",
+  "description": "Six features with icons in a grid that fits any width.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://www.werkui.com/r/feature-cards.json",
+    "https://www.werkui.com/r/section-header.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/features-cards.tsx",
+      "content": "import { BellRing, CalendarDays, FileText, Lock, Users, Zap } from \"lucide-react\";\nimport { SectionHeader } from \"@/components/ui/section-header\";\nimport { FeatureCards } from \"@/components/feature-cards\";\n\nexport function FeaturesCards() {\n  return (\n    <section className=\"bg-background px-6 py-20 sm:py-28\">\n      <div className=\"mx-auto max-w-6xl\">\n        <SectionHeader eyebrow=\"Features\" title=\"Everything the week needs\" description=\"Small tools that work together, so nobody has to ask for a status update.\" />\n        <FeatureCards\n          className=\"mt-14\"\n          items={[\n            { icon: <CalendarDays />, title: \"Shared calendar\", description: \"Projects and people on the same timeline.\" },\n            { icon: <Users />, title: \"Team capacity\", description: \"See who has room before you hand out work.\" },\n            { icon: <BellRing />, title: \"Quiet reminders\", description: \"One note when something is about to run late.\" },\n            { icon: <FileText />, title: \"Weekly summary\", description: \"A short report in your inbox every Monday.\" },\n            { icon: <Zap />, title: \"Automations\", description: \"Let routine steps run on their own.\" },\n            { icon: <Lock />, title: \"Roles and access\", description: \"Decide who can see and change each project.\" },\n          ]}\n        />\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

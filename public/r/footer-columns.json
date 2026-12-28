@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer-columns",
+  "title": "Footer Columns",
+  "description": "Logo, link columns and a bottom line.",
+  "registryDependencies": [
+    "https://www.werkui.com/r/footer.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/footer-columns.tsx",
+      "content": "import { Footer } from \"@/components/footer\";\n\nconst logo = (\n  <a href=\"#\" className=\"flex w-fit items-center gap-2 rounded-sm text-lg font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none\">\n    <span aria-hidden className=\"size-6 rounded-md bg-primary\" />\n    Acme\n  </a>\n);\n\nconst columns = [\n  { title: \"Product\", links: [{ label: \"Features\", href: \"#features\" }, { label: \"Pricing\", href: \"#pricing\" }, { label: \"Changelog\", href: \"#changelog\" }] },\n  { title: \"Company\", links: [{ label: \"About\", href: \"#about\" }, { label: \"Careers\", href: \"#careers\" }, { label: \"Contact\", href: \"#contact\" }] },\n  { title: \"Legal\", links: [{ label: \"Privacy\", href: \"#privacy\" }, { label: \"Terms\", href: \"#terms\" }] },\n];\n\nexport function FooterColumns() {\n  return (\n    <Footer\n      logo={logo}\n      description=\"Planning for small teams.\"\n      columns={columns}\n      bottom={\n        <>\n          <p>© 2026 Acme</p>\n          <p>Made for people who like short meetings.</p>\n        </>\n      }\n    />\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "testimonials-wall",
+  "title": "Testimonials Wall",
+  "description": "Two rows of quotes that scroll in opposite directions.",
+  "registryDependencies": [
+    "https://www.werkui.com/r/section-header.json",
+    "https://www.werkui.com/r/testimonials-marquee.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/testimonials-wall.tsx",
+      "content": "import { SectionHeader } from \"@/components/ui/section-header\";\nimport { TestimonialsMarquee } from \"@/components/testimonials-marquee\";\n\n// Sample quotes. Replace them with words from your own customers.\nconst testimonials = [\n  { name: \"Ava Morgan\", handle: \"@avamorgan\", quote: \"We stopped asking for status updates in the first week.\" },\n  { name: \"Leo Park\", handle: \"Founder, Northwind\", quote: \"It took ten minutes to set up and nobody needed training.\" },\n  { name: \"Sara Idris\", handle: \"@saraidris\", quote: \"The Monday summary replaced a one-hour meeting.\" },\n  { name: \"Tom Becker\", handle: \"Design lead, Fable\", quote: \"Finally a planning tool my designers open on their own.\" },\n  { name: \"Nia Okafor\", handle: \"@niaok\", quote: \"I can see a late project coming a week before it happens.\" },\n  { name: \"Jun Tanaka\", handle: \"CTO, Lumen\", quote: \"Simple on the surface, with an API for everything below it.\" },\n];\n\nexport function TestimonialsWall() {\n  return (\n    <section className=\"overflow-hidden bg-background py-20 sm:py-28\">\n      <SectionHeader className=\"px-6\" title=\"Teams that plan with Acme\" description=\"What people say after their first month.\" />\n      <TestimonialsMarquee className=\"mt-12\" testimonials={testimonials} />\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

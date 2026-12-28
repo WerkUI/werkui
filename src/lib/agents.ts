@@ -1,3 +1,4 @@
+import type { Block } from "@/lib/blocks";
 import type { RegistryComponent } from "@/lib/components-registry";
 import { installCommand, site } from "@/lib/site";
 
@@ -12,6 +13,13 @@ ${c.description}
 Install it with: ${installCommand(c.slug)}
 The example, code and props are at ${site.url}/docs/components/${c.slug}
 It is a React component for Tailwind CSS v4. Do not retype its code. Use theme tokens only, never fixed colours.`;
+
+/** Prompt of the "Open with" button on a block. */
+export const blockPrompt = (block: Block, page: string) => `Add the WerkUI ${block.title} block to my project.
+${block.description}
+Install it with: ${installCommand(block.slug)}
+The preview and code are at ${site.url}/blocks/${page}#${block.slug}
+It is a React component for Tailwind CSS v4 and brings the components it needs. Replace the sample text and links with mine. Use theme tokens only, never fixed colours.`;
 
 export const registryConfig = `{
   "registries": {

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "features-tabs",
+  "title": "Features Tabs",
+  "description": "One tab per job, each with a short list and a piece of the product.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://www.werkui.com/r/feature-tabs.json",
+    "https://www.werkui.com/r/progress-list.json",
+    "https://www.werkui.com/r/section-header.json",
+    "https://www.werkui.com/r/sparkline-card.json",
+    "https://www.werkui.com/r/stat-card.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/features-tabs.tsx",
+      "content": "import { CreditCard, LineChart, Users } from \"lucide-react\";\nimport { ProgressList } from \"@/components/ui/progress-list\";\nimport { SectionHeader } from \"@/components/ui/section-header\";\nimport { SparklineCard } from \"@/components/ui/sparkline-card\";\nimport { StatCard, StatCardGroup } from \"@/components/ui/stat-card\";\nimport { FeatureTabs } from \"@/components/feature-tabs\";\n\nexport function FeaturesTabs() {\n  return (\n    <section className=\"bg-background px-6 py-20 sm:py-28\">\n      <div className=\"mx-auto max-w-6xl\">\n        <SectionHeader title=\"One product, three jobs\" description=\"Pick the part your team needs first. The rest is there when you want it.\" />\n        <FeatureTabs\n          className=\"mt-12\"\n          label=\"Product areas\"\n          tabs={[\n            {\n              label: \"Revenue\",\n              icon: <LineChart />,\n              title: \"See revenue as it lands\",\n              description: \"Every payment, refund and renewal in one chart.\",\n              points: [\"Daily, monthly and yearly views\", \"Export to CSV\"],\n              media: <SparklineCard title=\"Total profit\" value=\"$144.6K\" data={[120, 180, 140, 260, 210, 300, 240, 380, 290, 360, 330, 400]} />,\n            },\n            {\n              label: \"Customers\",\n              icon: <Users />,\n              title: \"Know who is staying\",\n              description: \"Retention, churn and growth by segment.\",\n              points: [\"Saved segments\", \"Weekly email summary\"],\n              tone: \"dusk\",\n              media: (\n                <StatCardGroup>\n                  <StatCard label=\"Customers\" value=\"320\" caption=\"Last 90 days\" progress={75} />\n                  <StatCard label=\"Churned\" value=\"20\" caption=\"Last 90 days\" progress={35} />\n                </StatCardGroup>\n              ),\n            },\n            {\n              label: \"Billing\",\n              icon: <CreditCard />,\n              title: \"Bill in any country\",\n              description: \"Local currencies and tax without extra setup.\",\n              points: [\"PDF invoices\", \"Automatic reminders\"],\n              tone: \"sunset\",\n              media: (\n                <div className=\"rounded-xl border bg-card p-5 shadow-sm\">\n                  <ProgressList\n                    items={[\n                      { label: \"Germany\", value: 45 },\n                      { label: \"Pakistan\", value: 30 },\n                      { label: \"Canada\", value: 25 },\n                    ]}\n                  />\n                </div>\n              ),\n            },\n          ]}\n        />\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

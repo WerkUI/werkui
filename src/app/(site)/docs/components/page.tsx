@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CardPreview } from "@/components/site/card-preview";
 import { componentGroups, components } from "@/lib/components-registry";
 import { FeatureCards } from "@/registry/werkui/feature-cards";
@@ -14,7 +15,11 @@ export default function ComponentsIndexPage() {
       <p className="text-sm text-muted-foreground">Docs / Components</p>
       <h1 className="mt-2 text-4xl font-medium tracking-tight">Components</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">
-        {components.length} components for landing pages and dashboards. Each one is free, copy-paste and yours to edit.
+        {components.length} components for landing pages and dashboards. Each one is free, copy-paste and yours to edit. Looking for whole sections and screens? See the{" "}
+        <Link href="/blocks" className="text-foreground underline underline-offset-4">
+          blocks
+        </Link>
+        .
       </p>
       {componentGroups.map((group) => (
         <section key={group.category} aria-labelledby={`group-${group.category}`} className="mt-12">

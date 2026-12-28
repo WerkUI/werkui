@@ -16,6 +16,9 @@ function render(tree: CssTree, depth = 0): string {
 type Item = {
   name: string;
   type: string;
+  title?: string;
+  description?: string;
+  registryDependencies?: string[];
   dependencies?: string[];
   cssVars?: { theme?: Record<string, string> };
   css?: CssTree;

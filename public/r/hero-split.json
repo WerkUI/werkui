@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-split",
+  "title": "Hero Split",
+  "description": "Text on the left and product cards on a light gradient on the right.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://www.werkui.com/r/announcement-banner.json",
+    "https://www.werkui.com/r/gradient-panel.json",
+    "https://www.werkui.com/r/hero-section.json",
+    "https://www.werkui.com/r/metric-card.json",
+    "https://www.werkui.com/r/sparkline-card.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/hero-split.tsx",
+      "content": "import { CreditCard, Users } from \"lucide-react\";\nimport { AnnouncementBanner } from \"@/components/ui/announcement-banner\";\nimport { GradientPanel } from \"@/components/ui/gradient-panel\";\nimport { MetricCard } from \"@/components/ui/metric-card\";\nimport { SparklineCard } from \"@/components/ui/sparkline-card\";\nimport { HeroSection } from \"@/components/hero-section\";\n\nconst primaryButton =\n  \"inline-flex h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none\";\nconst outlineButton =\n  \"inline-flex h-11 items-center justify-center rounded-full border bg-card px-5 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none\";\n\nexport function HeroSplit() {\n  return (\n    <div className=\"bg-background\">\n      <HeroSection\n        layout=\"split\"\n        className=\"lg:py-10\"\n        announcement={\n          <AnnouncementBanner href=\"#\" badge=\"New\">\n            Yearly reports are here\n          </AnnouncementBanner>\n        }\n        title=\"Know your numbers before the meeting\"\n        description=\"Revenue, customers and churn in one place, updated while you sleep.\"\n        actions={\n          <>\n            <a href=\"#\" className={primaryButton}>\n              Start free\n            </a>\n            <a href=\"#\" className={outlineButton}>\n              Book a demo\n            </a>\n          </>\n        }\n        media={\n          <GradientPanel tone=\"sky\" className=\"flex h-full flex-col justify-center gap-4 p-6 text-foreground sm:p-10\">\n            <div className=\"grid gap-4 sm:grid-cols-2\">\n              <MetricCard variant=\"compact\" label=\"Customers\" value=\"2,340\" delta={11.3} icon={<Users />} />\n              <MetricCard variant=\"compact\" label=\"Subscriptions\" value=\"$48.2K\" delta={8.4} icon={<CreditCard />} />\n            </div>\n            <SparklineCard\n              title=\"Revenue\"\n              value=\"$144.6K\"\n              data={[120, 180, 140, 260, 210, 300, 240, 380, 290, 360, 330, 400]}\n              footer=\"Last 12 months\"\n            />\n          </GradientPanel>\n        }\n      />\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

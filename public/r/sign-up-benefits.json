@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sign-up-benefits",
+  "title": "Sign Up with Benefits",
+  "description": "Three reasons to join next to the form. Fits a free trial.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://www.werkui.com/r/auth-form.json",
+    "https://www.werkui.com/r/brand-logos.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/sign-up-benefits.tsx",
+      "content": "import { Check } from \"lucide-react\";\nimport { AuthForm } from \"@/components/ui/auth-form\";\nimport { GitHubLogo, GoogleLogo } from \"@/components/ui/brand-logos\";\n\nconst logo = (\n  <a href=\"#\" className=\"flex w-fit items-center gap-2 rounded-sm text-lg font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none\">\n    <span aria-hidden className=\"size-6 rounded-md bg-primary\" />\n    Acme\n  </a>\n);\n\nconst providers = [\n  { name: \"Google\", icon: <GoogleLogo /> },\n  { name: \"GitHub\", icon: <GitHubLogo /> },\n];\n\nconst benefits = [\n  { title: \"Free for 14 days\", description: \"Every feature, no card needed.\" },\n  { title: \"Ready in minutes\", description: \"Import your data from a spreadsheet.\" },\n  { title: \"Bring the whole team\", description: \"Invite as many people as you like during the trial.\" },\n];\n\nexport function SignUpBenefits() {\n  return (\n    <main className=\"min-h-svh bg-background\">\n      <div className=\"mx-auto grid min-h-svh max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-6 py-12 lg:grid-cols-2 lg:gap-20\">\n        <div className=\"flex flex-col gap-10\">\n          {logo}\n          <div>\n            <p className=\"text-3xl font-semibold tracking-tight text-balance sm:text-5xl sm:leading-[1.08]\">Start your free trial</p>\n            <p className=\"mt-4 text-lg text-muted-foreground\">See if Acme fits before you pay anything.</p>\n          </div>\n          <ul className=\"flex flex-col gap-6\">\n            {benefits.map((benefit) => (\n              <li key={benefit.title} className=\"flex gap-4\">\n                <span aria-hidden className=\"grid size-7 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground\">\n                  <Check className=\"size-4\" />\n                </span>\n                <span>\n                  <span className=\"block font-medium\">{benefit.title}</span>\n                  <span className=\"mt-1 block text-muted-foreground\">{benefit.description}</span>\n                </span>\n              </li>\n            ))}\n          </ul>\n        </div>\n        <div className=\"flex justify-center rounded-2xl border bg-card p-6 shadow-sm sm:p-10\">\n          <AuthForm\n            mode=\"sign-up\"\n            providers={providers}\n            switchHref=\"#\"\n            legal={\n              <>\n                By continuing you accept our <a href=\"#\">Terms</a> and <a href=\"#\">Privacy policy</a>.\n              </>\n            }\n          />\n        </div>\n      </div>\n    </main>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

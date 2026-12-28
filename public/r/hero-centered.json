@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-centered",
+  "title": "Hero Centered",
+  "description": "Announcement, headline and two buttons in the middle, with a row of people below.",
+  "registryDependencies": [
+    "https://www.werkui.com/r/announcement-banner.json",
+    "https://www.werkui.com/r/avatar.json",
+    "https://www.werkui.com/r/gradient-text.json",
+    "https://www.werkui.com/r/hero-section.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/hero-centered.tsx",
+      "content": "import { Avatar, AvatarGroup } from \"@/components/ui/avatar\";\nimport { AnnouncementBanner } from \"@/components/ui/announcement-banner\";\nimport { GradientText } from \"@/components/ui/gradient-text\";\nimport { HeroSection } from \"@/components/hero-section\";\n\nconst primaryButton =\n  \"inline-flex h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none\";\nconst outlineButton =\n  \"inline-flex h-11 items-center justify-center rounded-full border bg-card px-5 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none\";\n\nexport function HeroCentered() {\n  return (\n    <div className=\"bg-background\">\n      <HeroSection\n        className=\"py-24 sm:py-32\"\n        announcement={\n          <AnnouncementBanner href=\"#\" badge=\"New\">\n            Shared inboxes are here\n          </AnnouncementBanner>\n        }\n        title={\n          <>\n            Support that feels <GradientText>personal</GradientText>\n          </>\n        }\n        description=\"Every message from every channel in one inbox, with the history next to it.\"\n        actions={\n          <>\n            <a href=\"#\" className={primaryButton}>\n              Try it free\n            </a>\n            <a href=\"#\" className={outlineButton}>\n              See how it works\n            </a>\n          </>\n        }\n        media={\n          <div className=\"flex flex-wrap items-center justify-center gap-x-4 gap-y-3\">\n            <AvatarGroup aria-hidden max={4} size=\"lg\" className=\"-space-x-1\">\n              {[\"Ava Chen\", \"Noah Patel\", \"Mia Lopez\", \"Leo Brown\"].map((name) => (\n                <Avatar key={name} name={name} size=\"lg\" />\n              ))}\n            </AvatarGroup>\n            <p className=\"text-sm text-muted-foreground\">Built with support teams, for support teams</p>\n          </div>\n        }\n      />\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

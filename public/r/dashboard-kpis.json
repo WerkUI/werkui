@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dashboard-kpis",
+  "title": "Dashboard KPIs",
+  "description": "Three key numbers with small charts, busiest hours and traffic sources.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://www.werkui.com/r/donut-chart-card.json",
+    "https://www.werkui.com/r/highlight-bar-chart-card.json",
+    "https://www.werkui.com/r/kpi-card.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/blocks/dashboard-kpis.tsx",
+      "content": "import { Eye, LogOut, Users } from \"lucide-react\";\nimport { DonutChartCard } from \"@/components/ui/donut-chart-card\";\nimport { HighlightBarChartCard } from \"@/components/ui/highlight-bar-chart-card\";\nimport { KpiCard } from \"@/components/ui/kpi-card\";\n\nexport function DashboardKpis() {\n  return (\n    <section aria-label=\"Traffic\" className=\"flex flex-col gap-4 bg-background p-4 sm:p-6\">\n      <div className=\"grid grid-cols-[repeat(auto-fit,minmax(min(15rem,100%),1fr))] gap-4\">\n        <KpiCard\n          label=\"Unique visitors\"\n          value=\"482.6K\"\n          icon={<Users />}\n          delta={12.4}\n          comparison=\"vs last year\"\n          detail=\"Last year: 429.3K\"\n          chart={{ type: \"line\", data: [18, 24, 22, 33, 30, 36, 35, 43, 41, 48] }}\n        />\n        <KpiCard\n          label=\"Page views\"\n          value=\"1.8M\"\n          icon={<Eye />}\n          delta={8.1}\n          comparison=\"vs last year\"\n          detail=\"3.7 pages per visit\"\n          chart={{ type: \"bars\", data: [42, 58, 48, 66, 52, 78, 62, 96] }}\n        />\n        <KpiCard label=\"Bounce rate\" value=\"38.6%\" icon={<LogOut />} delta={-2.3} lowerIsBetter comparison=\"vs last year\" chart={{ type: \"meter\", value: 38.6 }} />\n      </div>\n      <div className=\"grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]\">\n        <HighlightBarChartCard\n          title=\"Busiest hours\"\n          description=\"Average visitors per hour, last 30 days\"\n          stat={{ label: \"Daily total\", value: \"28.8K\" }}\n          data={[\n            { label: \"8am\", value: 1200 },\n            { label: \"9am\", value: 1600 },\n            { label: \"10am\", value: 2300 },\n            { label: \"11am\", value: 3200 },\n            { label: \"12pm\", value: 3800 },\n            { label: \"1pm\", value: 3200 },\n            { label: \"2pm\", value: 2800 },\n            { label: \"3pm\", value: 3000 },\n            { label: \"4pm\", value: 2400 },\n            { label: \"5pm\", value: 2100 },\n          ]}\n        />\n        <DonutChartCard\n          title=\"Traffic sources\"\n          value=\"482.6K\"\n          caption=\"Total visitors\"\n          segments={[\n            { label: \"Organic\", value: 34.7 },\n            { label: \"Direct\", value: 28.4 },\n            { label: \"Social\", value: 27.7 },\n            { label: \"Referral\", value: 9.2 },\n          ]}\n        />\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}
