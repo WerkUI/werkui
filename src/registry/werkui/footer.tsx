@@ -60,13 +60,13 @@ export function Footer({ logo, description, columns, actions, bottom, wordmark, 
         <p
           aria-hidden
           style={{ fontSize: `${(140 / wordmark.length).toFixed(1)}cqw` }}
-          className="-mb-[0.22em] mt-4 select-none bg-gradient-to-b from-primary/35 to-primary/5 bg-clip-text text-center font-semibold leading-[0.85] tracking-tighter text-transparent"
+          className={cn("-mb-[0.22em] select-none bg-gradient-to-b from-primary/35 to-primary/5 bg-clip-text text-center font-semibold leading-[0.85] tracking-tighter text-transparent", bottom ? "mt-4" : "mt-14")}
         >
           {wordmark}
         </p>
       )}
       {wordmark && typeof wordmark !== "string" && (
-        <div aria-hidden className="mx-auto -mb-[3cqw] mt-6 w-[88cqw] select-none opacity-35 [mask-image:linear-gradient(black,transparent)]">
+        <div aria-hidden className={cn("mx-auto -mb-[3cqw] w-[88cqw] select-none opacity-35 [mask-image:linear-gradient(black,transparent)]", bottom ? "mt-6" : "mt-16")}>
           {wordmark}
         </div>
       )}

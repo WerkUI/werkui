@@ -7,10 +7,10 @@ const letters =
 /** Left edge of the first column of "UI"; the squares sit 14.6 apart. */
 const start = 335.1;
 const both = [0, 1, 4, 5, 7, 8];
-const rows = [both, both, both, both, both, [0, 1, 2, 3, 4, 5, 7, 8], [1, 2, 3, 4, 7, 8]];
+export const logoRows = [both, both, both, both, both, [0, 1, 2, 3, 4, 5, 7, 8], [1, 2, 3, 4, 7, 8]];
 
 // From light to dark on a light page and the other way round on a dark one. Made from the primary colour, so the logo follows the theme.
-const shades = [
+export const logoShades = [
   "fill-[color-mix(in_oklab,var(--primary)_52%,white)] dark:fill-primary",
   "fill-[color-mix(in_oklab,var(--primary)_76%,white)] dark:fill-[color-mix(in_oklab,var(--primary)_76%,white)]",
   "fill-primary dark:fill-[color-mix(in_oklab,var(--primary)_40%,white)]",
@@ -22,8 +22,8 @@ export function WerkuiLogo({ className, ...props }: Omit<React.ComponentProps<"s
   return (
     <svg viewBox="0 -10 463.9 114" role="img" aria-label="WerkUI" className={cn("h-6 w-auto", className)} {...props}>
       <path d={letters} fill="currentColor" />
-      {rows.map((columns, row) => (
-        <g key={row} className={shades[Math.floor(row / 2)]}>
+      {logoRows.map((columns, row) => (
+        <g key={row} className={logoShades[Math.floor(row / 2)]}>
           {columns.map((column) => (
             <rect key={column} x={(start + column * 14.6).toFixed(1)} y={(row * 14.6).toFixed(1)} width="12" height="12" rx="3.4" />
           ))}

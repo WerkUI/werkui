@@ -1,13 +1,13 @@
 import Link from "next/link";
+import { PixelWordmark } from "@/components/site/pixel-wordmark";
 import { WerkuiLogo } from "@/components/site/werkui-logo";
+import { legalPages } from "@/lib/legal";
 import { site } from "@/lib/site";
 import { figmaTemplates } from "@/lib/figma-files";
 import { templates } from "@/lib/templates";
 import { Footer } from "@/registry/werkui/footer";
 
-const link = "underline underline-offset-4 hover:text-foreground";
-
-export function SiteFooter() {
+export function SiteFooter({ design }: React.ComponentProps<typeof PixelWordmark>) {
   return (
     <Footer
       logo={
@@ -39,14 +39,9 @@ export function SiteFooter() {
             { label: "Rayvens", href: "https://rayvens.com" },
           ],
         },
+        { title: "Legal", links: legalPages },
       ]}
-      bottom={
-        <p>
-          Designed by <a href="https://malikali.de" className={link}>Malik</a> and code by{" "}
-          <a href="https://rayvens.com" className={link}>Rayvens</a>. Open source under the MIT license.
-        </p>
-      }
-      wordmark={<WerkuiLogo aria-hidden className="h-auto w-full" />}
+      wordmark={<PixelWordmark design={design} />}
     />
   );
 }

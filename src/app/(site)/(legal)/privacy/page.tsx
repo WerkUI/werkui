@@ -1,0 +1,120 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Address, Contact, LegalPage, type LegalSection } from "@/components/site/legal-page";
+import { operator } from "@/lib/legal";
+
+export const metadata: Metadata = { title: "Privacy policy", description: "What happens to your data when you visit WerkUI." };
+
+const sections: LegalSection[] = [
+  {
+    id: "controller",
+    title: "Who is responsible",
+    body: (
+      <>
+        <p>The controller for data processing on this website is:</p>
+        <Address />
+        <Contact />
+      </>
+    ),
+  },
+  {
+    id: "hosting",
+    title: "Hosting and server logs",
+    body: (
+      <>
+        <p>This website is hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA. When you open a page, or install a component from werkui.com with the command line, your browser or tool sends technical data to Vercel. This can be:</p>
+        <ul>
+          <li>your IP address</li>
+          <li>the date and time of the request</li>
+          <li>the page or file you asked for and the amount of data sent</li>
+          <li>browser, operating system and the page you came from</li>
+        </ul>
+        <p>This data is needed to deliver the website and to keep it stable and secure. The legal basis is our legitimate interest in doing so (Art. 6 (1) (f) GDPR). We do not combine it with other data and do not use it to find out who you are.</p>
+        <p>Data can be processed in the USA. Vercel is certified under the EU-U.S. Data Privacy Framework. More in the <a href="https://vercel.com/legal/privacy-policy">privacy policy of Vercel</a>.</p>
+      </>
+    ),
+  },
+  {
+    id: "storage",
+    title: "Cookies and local storage",
+    body: (
+      <>
+        <p>We set no cookies. Your browser only remembers display settings such as light or dark mode, and these are never sent to us. The <Link href="/cookies">cookies page</Link> lists each one.</p>
+      </>
+    ),
+  },
+  {
+    id: "contact",
+    title: "When you contact us",
+    body: (
+      <>
+        <p>If you write us an email or call, we use what you tell us, such as your name, your address and your message, to answer you. The legal basis is Art. 6 (1) (b) GDPR if it is about a contract, and otherwise our legitimate interest in answering (Art. 6 (1) (f) GDPR).</p>
+      </>
+    ),
+  },
+  {
+    id: "links",
+    title: "GitHub, Figma and other links",
+    body: (
+      <>
+        <p>Links to GitHub, Figma, AI tools and other websites are plain links. Nothing is sent to them until you click. After that, their own privacy policies apply. Issues and comments you write on GitHub are public.</p>
+      </>
+    ),
+  },
+  {
+    id: "duration",
+    title: "How long data is kept",
+    body: (
+      <>
+        <p>We keep personal data only as long as we need it for its purpose. We then delete it, unless the law asks us to keep it longer, for example for tax reasons.</p>
+      </>
+    ),
+  },
+  {
+    id: "rights",
+    title: "Your rights",
+    body: (
+      <>
+        <p>Under the GDPR you can at any time ask us:</p>
+        <ul>
+          <li>which data we have about you, where it comes from and who receives it (Art. 15)</li>
+          <li>to correct or delete it (Art. 16 and 17)</li>
+          <li>to restrict how we use it (Art. 18)</li>
+          <li>to hand it over in a common, machine-readable format (Art. 20)</li>
+        </ul>
+        <p>If you have given us consent, you can withdraw it at any time for the future. An email to <a href={`mailto:${operator.email}`}>{operator.email}</a> is enough.</p>
+      </>
+    ),
+  },
+  {
+    id: "objection",
+    title: "Right to object",
+    body: (
+      <>
+        <p><strong>Where we use your data because of a legitimate interest (Art. 6 (1) (f) GDPR), you can object at any time for reasons that come from your situation (Art. 21 GDPR).</strong> We then stop, unless we have compelling reasons that outweigh yours or need the data for legal claims.</p>
+      </>
+    ),
+  },
+  {
+    id: "complaint",
+    title: "Right to complain",
+    body: (
+      <>
+        <p>You can complain to a data protection authority, for example where you live or work. The authority for us is the State Commissioner for Data Protection and Freedom of Information Baden-Württemberg, in Stuttgart.</p>
+      </>
+    ),
+  },
+  {
+    id: "changes",
+    title: "Changes",
+    body: (
+      <>
+        <p>We update this page when the website changes, for example before we add analytics, accounts or payments.</p>
+      </>
+    ),
+  },
+];
+
+export default function Page() {
+  return <LegalPage href="/privacy" title="Privacy policy" intro="WerkUI has no accounts, no analytics and no advertising. This page explains the little data that is still needed to show you the website." updated="29 December 2026" sections={sections} />;
+}
