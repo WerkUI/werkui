@@ -5,6 +5,7 @@ import AnnouncementBannerDemo from "@/registry/werkui/examples/announcement-bann
 import MarqueeDemo from "@/registry/werkui/examples/marquee-demo";
 import CookieConsentDemo from "@/registry/werkui/examples/cookie-consent-demo";
 import FlickerGridDemo from "@/registry/werkui/examples/flicker-grid-demo";
+import ReplayDemo from "@/registry/werkui/examples/replay-demo";
 import GradientTextDemo from "@/registry/werkui/examples/gradient-text-demo";
 import BentoGridDemo from "@/registry/werkui/examples/bento-grid-demo";
 import HeroSectionDemo from "@/registry/werkui/examples/hero-section-demo";
@@ -598,7 +599,6 @@ export const components: RegistryComponent[] = [
     category: "Layout",
     file: f("cookie-consent"),
     Demo: CookieConsentDemo,
-    isNew: true,
     props: [
       { name: "children", type: "ReactNode", description: "What the cookies are for, in one or two sentences." },
       { name: "title", type: "ReactNode", default: '"Cookies"', description: "Heading of the card." },
@@ -618,7 +618,6 @@ export const components: RegistryComponent[] = [
     category: "Layout",
     file: f("flicker-grid"),
     Demo: FlickerGridDemo,
-    isNew: true,
     props: [
       { name: "rows", type: "string[]", description: 'Draws a shape instead of filling the box: one string per row, "." for an empty place, "X" or "1" to "9" for a square. The number picks a colour. The shape scales with its width.' },
       { name: "colors", type: "string[]", description: 'Text colour classes for the squares, e.g. "text-primary dark:text-white". By default they take the text colour.' },
@@ -627,6 +626,19 @@ export const components: RegistryComponent[] = [
       { name: "radius", type: "number", default: "0.25", description: "Rounding of the squares: 0 is square and 0.5 is a circle." },
       { name: "speed", type: "number", default: "0.4", description: "How often a square changes: 1 is about once a second." },
       { name: "opacity", type: "[min, max]", default: "[0.15, 1]", description: "Opacity range of the squares." },
+    ],
+  },
+  {
+    slug: "replay",
+    title: "Replay",
+    description: "Starts the entrance animations of the components inside it when they scroll into view, so nobody misses a chart being drawn. It can also repeat them, for a hero or a demo.",
+    category: "Layout",
+    file: f("replay"),
+    Demo: ReplayDemo,
+    isNew: true,
+    props: [
+      { name: "every", type: "number", description: "Seconds between two runs. Without it the animations play once." },
+      { name: "amount", type: "number", default: "0.2", description: "Part of the box that must be visible before the animations start, from 0 to 1." },
     ],
   },
   {

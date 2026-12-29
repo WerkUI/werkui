@@ -102,7 +102,7 @@ export function BarChartCard({
               />
             ))}
             <div className="absolute inset-0 flex">
-              {data.map((d) => {
+              {data.map((d, i) => {
                 const total = d.above + d.below;
                 return (
                   <div
@@ -114,8 +114,9 @@ export function BarChartCard({
                   >
                     {total > 0 ? (
                       <div
-                        className="absolute left-1/2 flex w-3 -translate-x-1/2 flex-col overflow-hidden rounded-full transition-opacity group-hover:opacity-80"
-                        style={{ top: `${pct(d.above)}%`, height: `${(total / range) * 100}%` }}
+                        className="absolute left-1/2 flex w-3 -translate-x-1/2 flex-col animate-bar-grow overflow-hidden rounded-full transition-opacity group-hover:opacity-80 motion-reduce:animate-none"
+                        // Each bar grows out of the zero line in both directions.
+                        style={{ top: `${pct(d.above)}%`, height: `${(total / range) * 100}%`, transformOrigin: `50% ${(d.above / total) * 100}%`, animationDelay: `${i * 40}ms` }}
                       >
                         <div className="bg-chart-1" style={{ flexGrow: d.above }} />
                         <div className={below} style={{ flexGrow: d.below }} />

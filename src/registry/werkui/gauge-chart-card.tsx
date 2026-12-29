@@ -60,15 +60,15 @@ export function GaugeChartCard({
         >
           <path d="M20,100 A80,80 0 0 1 180,100" fill="none" strokeWidth={16} className="stroke-muted" />
           {parts.map((s, i) => {
-            const dash = `0 ${offsets[i]} ${lengths[i]} ${HALF * 2}`;
             return (
               <path
                 key={s.label}
                 d="M20,100 A80,80 0 0 1 180,100"
                 fill="none"
                 strokeWidth={16}
-                strokeDasharray={dash}
-                className={fills[i]}
+                strokeDasharray={`${lengths[i]} ${HALF * 2}`}
+                strokeDashoffset={-offsets[i]}
+                className={cn("animate-arc-draw motion-reduce:animate-none", fills[i])}
               />
             );
           })}

@@ -24,7 +24,7 @@ function ProgressRing({ value, label }: { value: number; label: string }) {
           fill="none"
           strokeWidth="9"
           strokeDasharray={`${(progress / 100) * CIRCUMFERENCE} ${CIRCUMFERENCE}`}
-          className="stroke-primary transition-[stroke-dasharray] duration-700 motion-reduce:transition-none"
+          className="animate-arc-draw stroke-primary transition-[stroke-dasharray] duration-700 motion-reduce:animate-none motion-reduce:transition-none"
         />
       </svg>
       <span className="absolute inset-0 flex items-center justify-center text-xs font-normal text-card-foreground">
