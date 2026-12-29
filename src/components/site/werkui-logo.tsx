@@ -11,10 +11,10 @@ export const logoRows = [both, both, both, both, both, [0, 1, 2, 3, 4, 5, 7, 8],
 
 // From light to dark on a light page and the other way round on a dark one. Made from the primary colour, so the logo follows the theme.
 export const logoShades = [
-  "fill-[color-mix(in_oklab,var(--primary)_52%,white)] dark:fill-primary",
-  "fill-[color-mix(in_oklab,var(--primary)_76%,white)] dark:fill-[color-mix(in_oklab,var(--primary)_76%,white)]",
-  "fill-primary dark:fill-[color-mix(in_oklab,var(--primary)_40%,white)]",
-  "fill-[color-mix(in_oklab,var(--primary)_62%,black)] dark:fill-white",
+  "text-[color-mix(in_oklab,var(--primary)_52%,white)] dark:text-primary",
+  "text-[color-mix(in_oklab,var(--primary)_76%,white)] dark:text-[color-mix(in_oklab,var(--primary)_76%,white)]",
+  "text-primary dark:text-[color-mix(in_oklab,var(--primary)_40%,white)]",
+  "text-[color-mix(in_oklab,var(--primary)_62%,black)] dark:text-white",
 ];
 
 /** The WerkUI logo. Set the height with a class; the letters take the text colour. The same drawing is in public/brand. */
@@ -23,7 +23,7 @@ export function WerkuiLogo({ className, ...props }: Omit<React.ComponentProps<"s
     <svg viewBox="0 -10 463.9 114" role="img" aria-label="WerkUI" className={cn("h-6 w-auto", className)} {...props}>
       <path d={letters} fill="currentColor" />
       {logoRows.map((columns, row) => (
-        <g key={row} className={logoShades[Math.floor(row / 2)]}>
+        <g key={row} fill="currentColor" className={logoShades[Math.floor(row / 2)]}>
           {columns.map((column) => (
             <rect key={column} x={(start + column * 14.6).toFixed(1)} y={(row * 14.6).toFixed(1)} width="12" height="12" rx="3.4" />
           ))}

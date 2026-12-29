@@ -46,6 +46,18 @@
       ]
     },
     {
+      "name": "flicker-grid",
+      "type": "registry:ui",
+      "title": "Flicker Grid",
+      "description": "Small squares that keep changing their opacity, as a background or in the shape of a logo or a word.",
+      "files": [
+        {
+          "path": "src/registry/werkui/flicker-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "gradient-text",
       "type": "registry:ui",
       "title": "Gradient Text",

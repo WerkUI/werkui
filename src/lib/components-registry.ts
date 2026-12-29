@@ -3,6 +3,7 @@ import ShimmerButtonDemo from "@/registry/werkui/examples/shimmer-button-demo";
 import SocialProofDemo from "@/registry/werkui/examples/social-proof-demo";
 import AnnouncementBannerDemo from "@/registry/werkui/examples/announcement-banner-demo";
 import MarqueeDemo from "@/registry/werkui/examples/marquee-demo";
+import FlickerGridDemo from "@/registry/werkui/examples/flicker-grid-demo";
 import GradientTextDemo from "@/registry/werkui/examples/gradient-text-demo";
 import BentoGridDemo from "@/registry/werkui/examples/bento-grid-demo";
 import HeroSectionDemo from "@/registry/werkui/examples/hero-section-demo";
@@ -590,6 +591,24 @@ export const components: RegistryComponent[] = [
     ],
   },
   {
+    slug: "flicker-grid",
+    title: "Flicker Grid",
+    description: "Small squares that keep changing their opacity. Fill the background of a section, or draw a logo or a word with them. Follows the theme, stops off screen and stays still for reduced motion.",
+    category: "Layout",
+    file: f("flicker-grid"),
+    Demo: FlickerGridDemo,
+    isNew: true,
+    props: [
+      { name: "rows", type: "string[]", description: 'Draws a shape instead of filling the box: one string per row, "." for an empty place, "X" or "1" to "9" for a square. The number picks a colour. The shape scales with its width.' },
+      { name: "colors", type: "string[]", description: 'Text colour classes for the squares, e.g. "text-primary dark:text-white". By default they take the text colour.' },
+      { name: "size", type: "number", default: "4", description: "Side of a square in pixels. Without rows only." },
+      { name: "gap", type: "number", default: "0.5", description: "Space between two squares, as a part of the square." },
+      { name: "radius", type: "number", default: "0.25", description: "Rounding of the squares: 0 is square and 0.5 is a circle." },
+      { name: "speed", type: "number", default: "0.4", description: "How often a square changes: 1 is about once a second." },
+      { name: "opacity", type: "[min, max]", default: "[0.15, 1]", description: "Opacity range of the squares." },
+    ],
+  },
+  {
     slug: "gradient-text",
     title: "Gradient Text",
     description: "Inline text with a slowly moving gradient. Uses your chart colour tokens.",
@@ -1060,7 +1079,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("topbar"),
     Demo: TopbarDemo,
-    isNew: true,
     dependencies: ["@base-ui/react", "lucide-react"],
     uses: ["avatar"],
     props: [
@@ -1079,7 +1097,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("pagination"),
     Demo: PaginationDemo,
-    isNew: true,
     dependencies: ["lucide-react"],
     props: [
       { name: "page", type: "number", description: "Current page, starting at 1." },
@@ -1095,7 +1112,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("profile-card"),
     Demo: ProfileCardDemo,
-    isNew: true,
     uses: ["avatar"],
     props: [
       { name: "name", type: "string", description: "Name, also used for the initials." },
@@ -1114,7 +1130,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("modal"),
     Demo: ModalDemo,
-    isNew: true,
     dependencies: ["@base-ui/react", "lucide-react"],
     props: [
       { name: "open", type: "boolean", description: "Whether the dialog is open." },
@@ -1132,7 +1147,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("input"),
     Demo: InputDemo,
-    isNew: true,
     props: [
       { name: "label", type: "string", description: "Label above the field." },
       { name: "hint", type: "ReactNode", description: "Help under the field." },
@@ -1147,7 +1161,6 @@ export const components: RegistryComponent[] = [
     category: "Sections",
     file: f("auth-panel"),
     Demo: AuthPanelDemo,
-    isNew: true,
     props: [
       { name: "title", type: "ReactNode", description: "The promise at the bottom." },
       { name: "description", type: "ReactNode", description: "Line under it." },
@@ -1236,7 +1249,6 @@ export const components: RegistryComponent[] = [
     file: f("preview-window"),
     Demo: PreviewWindowDemo,
     uses: ["gradient-panel"],
-    isNew: true,
     props: [
       { name: "children", type: "ReactNode", description: "A live section or page. Short ones sit in the middle, tall ones run off the bottom edge." },
       { name: "sheets", type: "number", default: "0", description: "Empty windows behind the first one, to show that there are more versions." },
@@ -1252,7 +1264,6 @@ export const components: RegistryComponent[] = [
     category: "Buttons",
     file: f("tab-links"),
     Demo: TabLinksDemo,
-    isNew: true,
     props: [
       { name: "label", type: "string", description: "Name of the navigation, for screen readers." },
       { name: "groups", type: "{ label, href }[][]", description: "Links in groups. A thin line stands between two groups." },
@@ -1269,7 +1280,6 @@ export const components: RegistryComponent[] = [
     Demo: BlockGalleryDemo,
     dependencies: ["lucide-react"],
     uses: ["grid-frame", "preview-window"],
-    isNew: true,
     props: [
       { name: "groups", type: "BlockGalleryGroup[]", description: "title, optional description and id, and items with title, label, badge, href, preview and keywords for the search." },
       { name: "searchLabel", type: "string", default: '"Search blocks"', description: "Placeholder and name of the search field." },

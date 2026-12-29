@@ -32,6 +32,7 @@ The CSS animations (shimmer, marquee, gradient) are plain keyframes shipped insi
 | class-variance-authority | 0.7.1 | Apache-2.0 | Component variants |
 | lucide-react | 1.82.0 | ISC | Icons |
 | next-themes | 0.4.6 | MIT | Light and dark theme switching |
+| @vercel/analytics | 2.0.1 | MIT | Visitor statistics without cookies on werkui.com (not in any component) |
 | shiki | 4.6.0 | MIT | Syntax highlighting on docs pages |
 | tw-animate-css | 1.4.0 | MIT | Animation utilities used by shadcn styles |
 | typescript | 5.9.3 | Apache-2.0 | Type checking |

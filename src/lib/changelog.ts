@@ -12,6 +12,13 @@ export type ChangelogEntry = {
 // Newest first. The first entry is the featured card in the Resources menu.
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-29",
+    title: "Flicker Grid",
+    summary: "Squares that flicker, as a background or in the shape of your logo.",
+    changes: ["Flicker Grid fills a section with flickering squares, or draws a word or a logo with them. The large WerkUI at the end of every page is made with it."],
+    components: ["flicker-grid"],
+  },
+  {
     date: "2026-12-28",
     title: "Elegant, a free shop dashboard",
     summary: "Six pages in light and dark, for Figma and React.",
