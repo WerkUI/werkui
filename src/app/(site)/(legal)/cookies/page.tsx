@@ -10,7 +10,7 @@ const sections: LegalSection[] = [
     title: "No cookies",
     body: (
       <>
-        <p>We use no analytics, no advertising and no tracking, and we set no cookies of our own.</p>
+        <p>We set no cookies and show no advertising. Visits are counted with Vercel Web Analytics, which works without cookies and stores nothing on your device. What it records is in the <Link href="/privacy#analytics">privacy policy</Link>.</p>
       </>
     ),
   },

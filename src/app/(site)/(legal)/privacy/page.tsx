@@ -35,6 +35,22 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    id: "analytics",
+    title: "Visitor statistics",
+    body: (
+      <>
+        <p>We use Vercel Web Analytics to see how many people visit WerkUI and which pages they read. It sets no cookies and stores nothing on your device. For each page you open, it records:</p>
+        <ul>
+          <li>the time, the page and the website you came from</li>
+          <li>your country, region and city, worked out from the request</li>
+          <li>the type of device, the operating system and the browser</li>
+        </ul>
+        <p>To count a visitor only once, Vercel makes a hash, a kind of code, from the request. It is discarded after 24 hours and does not follow you to other websites. Your IP address is not saved with the statistics, and we only see totals, not single people.</p>
+        <p>The legal basis is our legitimate interest in knowing what is useful on the website (Art. 6 (1) (f) GDPR). You can object at any time, see <a href="#objection">Right to object</a>. More in the <a href="https://vercel.com/docs/analytics/privacy-policy">description by Vercel</a>.</p>
+      </>
+    ),
+  },
+  {
     id: "storage",
     title: "Cookies and local storage",
     body: (
@@ -109,12 +125,12 @@ const sections: LegalSection[] = [
     title: "Changes",
     body: (
       <>
-        <p>We update this page when the website changes, for example before we add analytics, accounts or payments.</p>
+        <p>We update this page when the website changes, for example before we add accounts or payments.</p>
       </>
     ),
   },
 ];
 
 export default function Page() {
-  return <LegalPage href="/privacy" title="Privacy policy" intro="WerkUI has no accounts, no analytics and no advertising. This page explains the little data that is still needed to show you the website." updated="29 December 2026" sections={sections} />;
+  return <LegalPage href="/privacy" title="Privacy policy" intro="WerkUI has no accounts and no advertising. This page explains the little data that is needed to show you the website and to count visits without cookies." updated="29 December 2026" sections={sections} />;
 }
