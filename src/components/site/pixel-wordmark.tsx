@@ -1,3 +1,4 @@
+import { FlickerGrid } from "@/registry/werkui/flicker-grid";
 import { logoRows, logoShades } from "./werkui-logo";
 
 // The letters of the logo on a grid four times finer than the one of "UI".
@@ -34,41 +35,25 @@ const letters = [
   ".........XXXX......XXXX............XXXXXXXXX.....XXXXXXXXXXX......XXXXXXXXXX..XXXXXXXXXXX",
   ".........XXX........XXX..............XXXXXX......XXX.....XXX.......XX.....XX.......XXXXX.",
 ];
+// "UI" on the grid of the logo. The number is the shade of the row.
+const large = logoRows.map((columns, row) => Array.from({ length: 9 }, (_, column) => (columns.includes(column) ? Math.floor(row / 2) + 1 : ".")).join(""));
+
+// Units of the logo drawing: the large squares are 12 wide and 14.6 apart, the small ones a quarter of that.
 const step = 14.6;
-const size = step / 4;
-/** The "k" is three small rows taller than "UI". */
-const top = -3 * size;
 const start = 335.1;
 const width = start + 9 * step - 2.6;
+/** The "k" is three small rows taller than "UI". */
+const top = (3 * step) / 4;
+const percent = (part: number) => `${((part / width) * 100).toFixed(3)}%`;
+const squares = { gap: 2.6 / 12, radius: 0.28 };
 
-// Whole runs, cut into squares by the pattern.
-const runs = letters
-  .flatMap((row, y) =>
-    [...row.matchAll(/X+/g)].map((run) => {
-      const length = (run[0].length * size).toFixed(2);
-      return `M${(run.index * size).toFixed(2)} ${(top + y * size).toFixed(2)}h${length}v${size.toFixed(2)}h-${length}z`;
-    }),
-  )
-  .join("");
-
-/** The WerkUI logo for the large line at the end of the footer: "werk" in small squares, "UI" in the large ones of the logo (owner, 2026-12-29). */
+/** The WerkUI logo for the large line at the end of the footer: "werk" in small squares, "UI" in the large ones of the logo (owner, 2026-12-29). The squares flicker. */
 export function PixelWordmark() {
-  // The room under the letters keeps the last row clear of the edge, where the footer fades and cuts.
   return (
-    <svg viewBox={`0 ${top - 1} ${width} ${7 * step - top + width * 0.07}`} aria-hidden className="h-auto w-full">
-      <defs>
-        <pattern id="wordmark-square" y={top} width={size} height={size} patternUnits="userSpaceOnUse">
-          <rect width="3" height="3" rx="0.84" fill="currentColor" />
-        </pattern>
-      </defs>
-      <path d={runs} fill="url(#wordmark-square)" />
-      {logoRows.map((columns, row) => (
-        <g key={row} className={logoShades[Math.floor(row / 2)]}>
-          {columns.map((column) => (
-            <rect key={column} x={(start + column * step).toFixed(1)} y={(row * step).toFixed(1)} width="12" height="12" rx="3.4" />
-          ))}
-        </g>
-      ))}
-    </svg>
+    // The room under the letters keeps the last row clear of the edge, where the footer fades and cuts.
+    <div className="flex items-start justify-between pb-[7%]">
+      <FlickerGrid rows={letters} {...squares} opacity={[0.2, 1]} style={{ width: percent((89 * step) / 4 - 0.65) }} />
+      <FlickerGrid rows={large} colors={logoShades} {...squares} opacity={[0.35, 1]} style={{ width: percent(9 * step - 2.6), marginTop: percent(top) }} />
+    </div>
   );
 }
