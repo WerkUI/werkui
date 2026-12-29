@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { LegalPage, type LegalSection } from "@/components/site/legal-page";
-import { operator } from "@/lib/legal";
+import { Emails, LegalPage, type LegalSection } from "@/components/site/legal-page";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Terms of use", description: "What you can do with WerkUI components, UI blocks and templates." };
@@ -66,7 +65,7 @@ const sections: LegalSection[] = [
     title: "Questions",
     body: (
       <>
-        <p>Write to <a href={`mailto:${operator.email}`}>{operator.email}</a>.</p>
+        <p>Write to <Emails />.</p>
       </>
     ),
   },

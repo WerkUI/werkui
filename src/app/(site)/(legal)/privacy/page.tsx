@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Address, Contact, LegalPage, type LegalSection } from "@/components/site/legal-page";
-import { operator } from "@/lib/legal";
+import { Address, Contact, Emails, LegalPage, type LegalSection } from "@/components/site/legal-page";
 
 export const metadata: Metadata = { title: "Privacy policy", description: "What happens to your data when you visit WerkUI." };
 
@@ -82,7 +81,7 @@ const sections: LegalSection[] = [
           <li>to restrict how we use it (Art. 18)</li>
           <li>to hand it over in a common, machine-readable format (Art. 20)</li>
         </ul>
-        <p>If you have given us consent, you can withdraw it at any time for the future. An email to <a href={`mailto:${operator.email}`}>{operator.email}</a> is enough.</p>
+        <p>If you have given us consent, you can withdraw it at any time for the future. An email to <Emails /> is enough.</p>
       </>
     ),
   },
