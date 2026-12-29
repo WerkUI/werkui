@@ -1,96 +1,111 @@
-import { logoRows, logoShades } from "./werkui-logo";
+import { logoShades } from "./werkui-logo";
 
-// The letters of the logo on a grid three times and two times finer than the one of "UI".
-const fine = [
-  ".......................................................X..........",
-  "....................................................XXXX..........",
-  "..................................................XXXXXX..........",
-  "...................................................XXXXX..........",
-  "...................................................XXXXX..........",
-  "....................................................XXXX..........",
-  "....................................................XXXX..........",
-  "....................................................XXXX..........",
-  "....................................................XXXX..........",
-  "XXXXXXX.XXXXXXX....XXXX.....XXXXX.......XXX..XXXX...XXXX...XXXXXXX",
-  "..XXXXX...XXXXX....XXX....XXX..XXX...XXXXXX.XXXXX...XXXX....XXXX..",
-  "..XXXXX...XXXXX....XX....XXX....XXX...XXXXXXXXXXX...XXXX....XX....",
-  "...XXXX....XXXX...XX....XXXX....XXX....XXXXX..XX....XXXX...XX.....",
-  "...XXXX...XXXXX...XX....XXXXXXXXXXX....XXXX.........XXXX..X.......",
-  "....XXX...XXXXX...XX....XXXXXXXXXX.....XXXX.........XXXX.XX.......",
-  "....XXXX..XXXXX..XX.....XXX............XXXX.........XXXXXXXX......",
-  "....XXXX.XX.XXXX.XX.....XXX............XXXX.........XXXXXXXXX.....",
-  ".....XXX.XX..XXX.XX.....XXXX...........XXXX.........XXXX.XXXX.....",
-  ".....XXXXXX..XXXXX......XXXX...........XXXX.........XXXX..XXXX....",
-  "......XXXX...XXXXX......XXXXXX...XX....XXXX.........XXXX...XXXX...",
-  "......XXXX....XXXX.......XXXXXXXXXX....XXXX.........XXXX...XXXXX..",
-  "......XXXX....XXX.........XXXXXXXX....XXXXXX......XXXXXXX..XXXXXXX",
-  ".......XX......XX..........XXXXX.....XXXXXXXX.....XXXXXXX..XXXXXXX",
+// The letters of the logo in small squares, four to one square of its "UI".
+const letters = [
+  ".........................................................................................",
+  "........................................................................XXX..............",
+  ".....................................................................XXXXX...............",
+  "...................................................................XXXXXXX...............",
+  "....................................................................XXXXXX...............",
+  ".....................................................................XXXXX...............",
+  ".....................................................................XXXXX...............",
+  ".....................................................................XXXXX...............",
+  ".....................................................................XXXXX...............",
+  ".....................................................................XXXXX...............",
+  ".....................................................................XXXXX...............",
+  ".....................................................................XXXXX...............",
+  "XXXXXXXXX..XXXXXXXXX.....XXXXXX.......XXXXX............XX....XXX.....XXXXX...........XXX.",
+  "XXXXXXXXX..XXXXXXXXX.....XXXXXX.....XXXXXXXXX.......XXXXX..XXXXXX....XXXXX....XXXXXXXXX..",
+  "..XXXXXXX....XXXXXX......XXXX......XXX....XXXX....XXXXXXX.XXXXXXX....XXXXX......XXXXX....",
+  "...XXXXXX.....XXXXXX.....XXX......XXX......XXXX...XXXXXXXXXXXXXXX....XXXXX......XXX......",
+  "....XXXXX.....XXXXXX.....XX......XXXX......XXXX....XXXXXXXX.XXXX.....XXXXX.....XX........",
+  "....XXXXX.....XXXXXX....XXX.....XXXXX.....XXXXX....XXXXXXX...........XXXXX....XX.........",
+  "....XXXXXX....XXXXXX....XXX.....XXXXXXXXXXXXXXX....XXXXXX............XXXXX...XX..........",
+  ".....XXXXX...XXXXXXX....XX......XXXXXXXXXXXXXX.....XXXXXX............XXXXX..XXX..........",
+  ".....XXXXX...XXXXXXXX...XX.....XXXXX...............XXXXXX............XXXXXXXXXX..........",
+  "......XXXX...XX.XXXXX..XXX.....XXXXX...............XXXXXX............XXXXXXXXXXX.........",
+  "......XXXX..XXX..XXXX..XX......XXXXX...............XXXXXX............XXXXX.XXXXXX........",
+  "......XXXXX.XXX..XXXX..XX.......XXXXX..............XXXXXX............XXXXX..XXXXXX.......",
+  ".......XXXX.XX...XXXX.XXX.......XXXXX..............XXXXXX............XXXXX...XXXXX.......",
+  ".......XXXXXXX....XXXXXX........XXXXXX.......XX....XXXXXX............XXXXX...XXXXXX......",
+  ".......XXXXXXX....XXXXXX........XXXXXXXX....XXX....XXXXXX............XXXXX....XXXXXX.....",
+  "........XXXXX.....XXXXXX.........XXXXXXXXXXXXX.....XXXXXX............XXXXX.....XXXXXX....",
+  "........XXXXX......XXXX...........XXXXXXXXXXX......XXXXXXX..........XXXXXXX....XXXXXXXX..",
+  ".........XXXX......XXXX............XXXXXXXXX.....XXXXXXXXXXX......XXXXXXXXXX..XXXXXXXXXXX",
+  ".........XXX........XXX..............XXXXXX......XXX.....XXX.......XX.....XX.......XXXXX.",
 ];
-const large = [
-  "............................................",
-  "...................................XX.......",
-  "..................................XXX.......",
-  "..................................XXX.......",
-  "..................................XXX.......",
-  "..................................XXX.......",
-  "..................................XXX.......",
-  ".XXXX.XXXX...XX...XXXXX..XXXXXXXX.XXX...XXX.",
-  "..XXX..XXX..XX...XX..XX..XXXXXXX..XXX...X...",
-  "..XXX..XXX..X...XXXXXXXX..XXX.....XXX..X....",
-  "...XX..XXX..X...XX........XXX.....XXXXXX....",
-  "...XX.XXXX.XX...XX........XXX.....XXXXXX....",
-  "...XX.X..XXX....XXX.......XXX.....XXX.XXX...",
-  "....XXX..XXX....XXX...X...XXX.....XXX..XXX..",
-  "....XXX..XXX.....XXXXXX...XXX.....XXX..XXXX.",
-  "....XX....X.......XXXX...XXXXX...XXXXX.XXXXX",
+// "UI" in the same small squares, so the corners can be round.
+const ui = [
+  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
+  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
+  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
+  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
+  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
+  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
+  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
+  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
+  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
+  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
+  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
+  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
+  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
+  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
+  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
+  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
+  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
+  "XXXXXXXXX......XXXXXXXXX....XXXXXXXX",
+  "XXXXXXXXX......XXXXXXXXX....XXXXXXXX",
+  "XXXXXXXXXX....XXXXXXXXXX....XXXXXXXX",
+  "XXXXXXXXXXXXXXXXXXXXXXXX....XXXXXXXX",
+  "XXXXXXXXXXXXXXXXXXXXXXXX....XXXXXXXX",
+  "XXXXXXXXXXXXXXXXXXXXXXXX....XXXXXXXX",
+  ".XXXXXXXXXXXXXXXXXXXXXX.....XXXXXXXX",
+  ".XXXXXXXXXXXXXXXXXXXXXX.....XXXXXXXX",
+  "..XXXXXXXXXXXXXXXXXXXX......XXXXXXXX",
+  "...XXXXXXXXXXXXXXXXXX.......XXXXXXXX",
+  ".....XXXXXXXXXXXXXX.........XXXXXXXX",
 ];
-const step = 14.6;
-const start = 335.1;
-const width = start + 9 * step - 2.6;
-const designs = {
-  fine: { map: fine, size: step / 3, squares: false },
-  large: { map: large, size: step / 2, squares: false },
-  mixed: { map: fine, size: step / 3, squares: true },
-};
+const size = 3.65;
+/** Column of the "U". */
+const start = 92;
+/** The "k" is three rows taller than "UI". */
+const top = -3 * size;
+const width = (start + ui[0].length) * size - 0.65;
 
-/** A four-point star in a square of the given size. A higher bend makes it fuller. */
-function star(x: number, y: number, size: number, bend: number) {
-  const half = size / 2;
-  const [cx, cy, d] = [x + half, y + half, half * bend];
-  const n = (value: number) => value.toFixed(2);
-  return `M${n(cx)} ${n(y)}Q${n(cx + d)} ${n(cy - d)} ${n(x + size)} ${n(cy)}Q${n(cx + d)} ${n(cy + d)} ${n(cx)} ${n(y + size)}Q${n(cx - d)} ${n(cy + d)} ${n(x)} ${n(cy)}Q${n(cx - d)} ${n(cy - d)} ${n(cx)} ${n(y)}z`;
-}
+/** A path of whole runs. The mask cuts them into squares. */
+const draw = (rows: string[], left: number, first: number) =>
+  rows
+    .flatMap((row, y) =>
+      [...row.matchAll(/X+/g)].map((run) => {
+        const length = (run[0].length * size).toFixed(2);
+        return `M${((left + run.index) * size).toFixed(2)} ${((first + y) * size).toFixed(2)}h${length}v${size}h-${length}z`;
+      }),
+    )
+    .join("");
 
-/** The WerkUI logo drawn in small stars, for the large line at the end of the footer. */
-export function PixelWordmark({ design = "fine" }: { design?: keyof typeof designs }) {
-  const { map, size, squares } = designs[design];
-  const top = (7 - map.length * (size / step)) * step;
-  const id = `wordmark-${design}`;
-  // One path of whole runs, cut into stars by the pattern.
-  const runs = map.flatMap((row, y) =>
-    [...row.matchAll(/X+/g)].map((run) => {
-      const length = (run[0].length * size).toFixed(2);
-      return `M${(run.index * size).toFixed(2)} ${(top + y * size).toFixed(2)}h${length}v${size.toFixed(2)}h-${length}z`;
-    }),
-  );
+/** Rows of "UI" that share one shade. */
+const band = ui.length / 4;
+
+/** The WerkUI logo drawn in small squares only (owner, 2026-12-29), for the large line at the end of the footer. */
+export function PixelWordmark() {
+  const height = ui.length * size - top;
   // The room under the letters keeps the last row clear of the edge, where the footer fades and cuts.
   return (
-    <svg viewBox={`0 ${top - 1} ${width} ${7 * step - top + width * 0.07}`} aria-hidden className="h-auto w-full overflow-visible">
+    <svg viewBox={`0 ${top - 1} ${width} ${height + width * 0.07}`} aria-hidden className="h-auto w-full">
       <defs>
-        <pattern id={id} y={top} width={size} height={size} patternUnits="userSpaceOnUse">
-          <path d={star(0, 0, size, 0.27)} fill="currentColor" />
+        <pattern id="wordmark-square" y={top} width={size} height={size} patternUnits="userSpaceOnUse">
+          <rect width="3" height="3" rx="0.84" fill="white" />
         </pattern>
+        <mask id="wordmark-squares" maskUnits="userSpaceOnUse" x="0" y={top} width={width} height={height}>
+          <rect y={top} width={width} height={height} fill="url(#wordmark-square)" />
+        </mask>
       </defs>
-      <path d={runs.join("")} fill={`url(#${id})`} />
-      {logoRows.map((columns, row) => (
-        <g key={row} className={logoShades[Math.floor(row / 2)]}>
-          {squares ? (
-            columns.map((column) => <rect key={column} x={(start + column * step).toFixed(1)} y={(row * step).toFixed(1)} width="12" height="12" rx="3.4" />)
-          ) : (
-            <path d={columns.map((column) => star(start + column * step - 1.3, row * step - 1.3, step, 0.18)).join("")} />
-          )}
-        </g>
-      ))}
+      <g mask="url(#wordmark-squares)">
+        <path d={draw(letters, 0, -3)} fill="currentColor" />
+        {logoShades.map((shade, i) => (
+          <path key={shade} d={draw(ui.slice(i * band, (i + 1) * band), start, i * band)} className={shade} />
+        ))}
+      </g>
     </svg>
   );
 }
