@@ -13,6 +13,16 @@ export type ChangelogEntry = {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-29",
+    title: "Cookie Consent",
+    summary: "A small consent card with two equal buttons.",
+    changes: [
+      "Cookie Consent asks at the bottom of the page without blocking it. You decide what happens after the answer.",
+      "WerkUI uses it to ask before Google Analytics starts. Change your answer at any time with Cookie settings in the footer.",
+    ],
+    components: ["cookie-consent"],
+  },
+  {
+    date: "2026-12-29",
     title: "Flicker Grid",
     summary: "Squares that flicker, as a background or in the shape of your logo.",
     changes: ["Flicker Grid fills a section with flickering squares, or draws a word or a logo with them. The large WerkUI at the end of every page is made with it."],

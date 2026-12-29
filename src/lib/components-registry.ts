@@ -3,6 +3,7 @@ import ShimmerButtonDemo from "@/registry/werkui/examples/shimmer-button-demo";
 import SocialProofDemo from "@/registry/werkui/examples/social-proof-demo";
 import AnnouncementBannerDemo from "@/registry/werkui/examples/announcement-banner-demo";
 import MarqueeDemo from "@/registry/werkui/examples/marquee-demo";
+import CookieConsentDemo from "@/registry/werkui/examples/cookie-consent-demo";
 import FlickerGridDemo from "@/registry/werkui/examples/flicker-grid-demo";
 import GradientTextDemo from "@/registry/werkui/examples/gradient-text-demo";
 import BentoGridDemo from "@/registry/werkui/examples/bento-grid-demo";
@@ -591,6 +592,26 @@ export const components: RegistryComponent[] = [
     ],
   },
   {
+    slug: "cookie-consent",
+    title: "Cookie Consent",
+    description: "A small card at the bottom of the page that asks for consent. Accept and Decline look the same, and the page stays usable. It reports the answer and leaves saving it and loading scripts to you.",
+    category: "Layout",
+    file: f("cookie-consent"),
+    Demo: CookieConsentDemo,
+    isNew: true,
+    props: [
+      { name: "children", type: "ReactNode", description: "What the cookies are for, in one or two sentences." },
+      { name: "title", type: "ReactNode", default: '"Cookies"', description: "Heading of the card." },
+      { name: "policyHref", type: "string", description: "Page with the details." },
+      { name: "policyLabel", type: "ReactNode", default: '"Read more"', description: "Text of that link." },
+      { name: "onAccept", type: "() => void", description: "Called when the visitor accepts. Save the answer and load your scripts here." },
+      { name: "onDecline", type: "() => void", description: "Called when the visitor declines or takes the consent back." },
+      { name: "acceptLabel", type: "ReactNode", default: '"Accept"', description: "Text of the first answer." },
+      { name: "declineLabel", type: "ReactNode", default: '"Decline"', description: "Text of the second answer." },
+      { name: "focusOnOpen", type: "boolean", default: "false", description: "Move the keyboard focus to the card, and back when it closes. Use it when the card opens from a settings button." },
+    ],
+  },
+  {
     slug: "flicker-grid",
     title: "Flicker Grid",
     description: "Small squares that keep changing their opacity. Fill the background of a section, or draw a logo or a word with them. Follows the theme, stops off screen and stays still for reduced motion.",
@@ -919,7 +940,7 @@ export const components: RegistryComponent[] = [
     props: [
       { name: "logo", type: "ReactNode", description: "Logo or brand." },
       { name: "description", type: "ReactNode", description: "Line under the logo." },
-      { name: "columns", type: "{ title, links }[]", description: "Link columns." },
+      { name: "columns", type: "{ title, links, extra }[]", description: "Link columns. extra is an entry after the links, e.g. a button for the cookie settings." },
       { name: "actions", type: "ReactNode", description: "Icon links or buttons." },
       { name: "bottom", type: "ReactNode", description: "Copyright and legal links." },
       { name: "wordmark", type: "ReactNode", description: "Brand name set very large at the bottom edge. Pass a logo to draw it instead of text." },

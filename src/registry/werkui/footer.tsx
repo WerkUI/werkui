@@ -4,6 +4,8 @@ import { cn } from "@/lib/utils";
 export interface FooterColumn {
   title: string;
   links: { label: string; href: string }[];
+  /** An entry after the links that is not a link, e.g. a "Cookie settings" button. It gets the look of the links. */
+  extra?: React.ReactNode;
 }
 
 export interface FooterProps extends React.ComponentProps<"footer"> {
@@ -18,6 +20,11 @@ export interface FooterProps extends React.ComponentProps<"footer"> {
   /** Brand name set very large and cut off at the bottom edge, or a logo drawn in its place. Decorative. */
   wordmark?: React.ReactNode;
 }
+
+const entry =
+  "rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const extra =
+  "[&_button]:cursor-pointer [&_button]:rounded-sm [&_button]:text-muted-foreground [&_button]:transition-colors [&_button]:hover:text-foreground [&_button]:focus-visible:outline-2 [&_button]:focus-visible:outline-offset-2 [&_button]:focus-visible:outline-ring";
 
 /** A site footer with a brand block, link columns, a bottom line and an optional oversized wordmark. */
 export function Footer({ logo, description, columns, actions, bottom, wordmark, className, ...props }: FooterProps) {
@@ -39,12 +46,13 @@ export function Footer({ logo, description, columns, actions, bottom, wordmark, 
                     <li key={link.href + link.label}>
                       <a
                         href={link.href}
-                        className="rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                        className={entry}
                       >
                         {link.label}
                       </a>
                     </li>
                   ))}
+                  {column.extra && <li className={extra}>{column.extra}</li>}
                 </ul>
               </nav>
             ))}

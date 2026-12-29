@@ -13,6 +13,7 @@ const nodes: Record<string, string> = {
   avatar: "24:178",
   "balance-card": "65:419",
   "bar-chart-card": "65:902",
+  "cookie-consent": "285:3876",
   "data-table": "28:269",
   "donut-chart-card": "65:755",
   "gauge-chart-card": "27:51",

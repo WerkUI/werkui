@@ -1,6 +1,7 @@
 import { Heart } from "lucide-react";
 import Link from "next/link";
 import { PixelWordmark } from "@/components/site/pixel-wordmark";
+import { CookieSettingsButton } from "@/components/site/site-consent";
 import { WerkuiLogo } from "@/components/site/werkui-logo";
 import { legalPages } from "@/lib/legal";
 import { componentHref } from "@/lib/section-pages";
@@ -66,7 +67,7 @@ export function SiteFooter() {
             { label: "Figma", href: site.figma },
           ],
         },
-        { title: "Legal", links: legalPages },
+        { title: "Legal", links: legalPages, extra: <CookieSettingsButton /> },
       ]}
       wordmark={<PixelWordmark />}
     />
