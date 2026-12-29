@@ -8,7 +8,7 @@ import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
 import { SelectionText } from "@/registry/werkui/selection-text";
 
 export const metadata: Metadata = {
-  title: "Blocks",
+  title: "UI Blocks",
   description: "Ready sections and screens for websites, sign in, dashboards and AI products. Copy one or install it with one command.",
 };
 
@@ -28,11 +28,11 @@ export default function BlocksPage() {
           one command <SelectionText cursorLabel="WerkUI">each</SelectionText>
         </h1>
         <p className="mt-12 max-w-xl text-lg text-balance text-muted-foreground">
-          Blocks for landing pages, sign in, dashboards and AI chat. Install one and change the text.
+          UI blocks for landing pages, sign in, dashboards and AI chat. Install one and change the text.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a href="#gallery" className={primaryButton}>
-            Browse blocks
+            Browse UI blocks
           </a>
           <Link href="/docs/components" className={outlineButton}>
             See the components
@@ -41,6 +41,7 @@ export default function BlocksPage() {
       </GridFrame>
       <GridFrameDivider />
       <BlockGallery
+        searchLabel="Search UI blocks"
         id="gallery"
         className="scroll-mt-16"
         linkAs={ClientLink}

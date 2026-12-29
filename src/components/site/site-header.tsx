@@ -71,14 +71,14 @@ const nav: NavbarLink[] = [
     },
   },
   {
-    label: "Blocks",
+    label: "UI Blocks",
     items: [
       { label: "Landing page", href: "/blocks#group-Website", description: "Heroes, pricing and FAQs", icon: <LayoutTemplate /> },
       { label: "Sign in", href: "/blocks/sign-in", description: "Pages for returning users", icon: <LogIn /> },
       { label: "Sign up", href: "/blocks/sign-up", description: "Pages for new users", icon: <UserPlus /> },
       { label: "Dashboard", href: "/blocks/dashboard", description: "Overview, KPIs and orders", icon: <LayoutDashboard /> },
       { label: "AI chat", href: "/blocks/ai-chat", description: "The first screen of an AI app", icon: <MessageSquare /> },
-      { label: "All blocks", href: "/blocks", description: `See all ${blocks.length} with live previews`, icon: <Blocks /> },
+      { label: "All UI Blocks", href: "/blocks", description: `See all ${blocks.length} with live previews`, icon: <Blocks /> },
     ],
     featured: {
       eyebrow: "Ready to copy",
@@ -87,7 +87,7 @@ const nav: NavbarLink[] = [
       href: "/blocks/hero",
       media: (
         <GradientPanel tone="dusk" className="flex size-full items-center justify-center rounded-none text-2xl font-semibold tracking-tight text-foreground">
-          {blocks.length} blocks
+          {blocks.length} UI blocks
         </GradientPanel>
       ),
     },
@@ -150,7 +150,7 @@ const searchItems = [
   { title: "Foundations", description: "Colour, type, shape, icons and light and dark", href: "/#foundations" },
   { title: "Free Figma files", description: "Dashboard kits and an agency page on Figma Community", href: "/templates#figma" },
   { title: "Templates", description: "Landing pages and dashboards built from WerkUI", href: "/templates" },
-  { title: "Blocks", description: "Ready sections and screens to copy", href: "/blocks" },
+  { title: "UI Blocks", description: "Ready sections and screens to copy", href: "/blocks" },
   { title: "Pricing", description: "What is free, what comes later, and how WerkUI compares", href: "/pricing" },
   ...templates.map((t) => ({ title: `${t.title} template`, description: t.description, href: `/templates/${t.slug}` })),
   ...figmaTemplates.map((f) => ({ title: `${f.template.title} template`, description: `${f.description} Free Figma file.`, href: `/templates/${f.template.slug}` })),
