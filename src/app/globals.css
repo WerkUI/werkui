@@ -60,6 +60,8 @@
   --animate-step-progress: step-progress 6s linear forwards;
   --animate-bar-grow: bar-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   --animate-arc-draw: arc-draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  --animate-chart-reveal: chart-reveal 1.2s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  --animate-progress-grow: progress-grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   --animate-tick-in: tick-in 0.4s ease-out backwards;
   --animate-drift: drift 14s ease-in-out infinite alternate;
 
@@ -84,6 +86,13 @@
   }
   @keyframes arc-draw {
     from { stroke-dasharray: 0 540.35; }
+  }
+  @keyframes chart-reveal {
+    from { clip-path: inset(-10% 100% -10% -5%); }
+    to { clip-path: inset(-10% -5% -10% -5%); }
+  }
+  @keyframes progress-grow {
+    from { transform: scaleX(0); }
   }
   @keyframes tick-in {
     from { opacity: 0; }

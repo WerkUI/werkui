@@ -61,7 +61,8 @@ export function SparklineCard({
                   width={bw}
                   height={h}
                   rx={Math.min(3, bw / 2)}
-                  className={i % 2 ? "fill-chart-2" : "fill-chart-1"}
+                  className={cn("origin-bottom animate-bar-grow [transform-box:fill-box] motion-reduce:animate-none", i % 2 ? "fill-chart-2" : "fill-chart-1")}
+                  style={{ animationDelay: `${i * 30}ms` }}
                 />
               );
             })
@@ -72,7 +73,7 @@ export function SparklineCard({
               strokeLinejoin="round"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
-              className="stroke-chart-1"
+              className="animate-chart-reveal stroke-chart-1 motion-reduce:animate-none"
               points={data.map((v, i) => `${n <= 1 ? W / 2 : (i / (n - 1)) * W},${H - ((v - min) / span) * H}`).join(" ")}
             />
           )}

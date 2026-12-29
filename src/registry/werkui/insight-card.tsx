@@ -57,7 +57,11 @@ export function InsightCard({
           </p>
           <div aria-hidden className="mt-2 flex gap-1">
             {Array.from({ length: progress.max }, (_, i) => (
-              <span key={i} className={cn("h-2.5 min-w-0 flex-1 rounded-[3px] bg-current", i >= progress.value && "opacity-30")} />
+              <span
+                key={i}
+                className={cn("h-2.5 min-w-0 flex-1 rounded-[3px] bg-current", i < progress.value ? "animate-tick-in motion-reduce:animate-none" : "opacity-30")}
+                style={{ animationDelay: `${i * 60}ms` }}
+              />
             ))}
           </div>
         </div>

@@ -13,6 +13,18 @@ export type ChangelogEntry = {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-29",
+    title: "Charts that draw themselves",
+    summary: "Bars grow, lines draw and rings fill when they appear.",
+    changes: [
+      "Bar Chart, Area Chart, Gauge Chart, Sparkline, Progress List, Stat Card and Insight Card now have an entrance animation. It is plain CSS and stays off for people who prefer reduced motion.",
+      "Replay starts these animations when they scroll into view, and can repeat them.",
+      "The hero and the colour wall on the home page are alive: a prompt types itself, orders come in and charts are drawn.",
+      "The large WerkUI at the end of every page is cut at the bottom edge.",
+    ],
+    components: ["replay"],
+  },
+  {
+    date: "2026-12-29",
     title: "Cookie Consent",
     summary: "A small consent card with two equal buttons.",
     changes: [

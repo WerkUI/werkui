@@ -136,7 +136,7 @@ export function AreaChartCard({
             <svg
               viewBox={`0 0 ${W} ${H}`}
               preserveAspectRatio="none"
-              className="absolute inset-0 size-full overflow-visible"
+              className="absolute inset-0 size-full animate-chart-reveal overflow-visible motion-reduce:animate-none"
               role="img"
               aria-label={`${typeof title === "string" ? title : "Chart"}: ${series
                 .map((s) => `${s.name} from ${formatTick(s.values[0] ?? 0)} to ${formatTick(s.values[s.values.length - 1] ?? 0)}`)

@@ -8,11 +8,12 @@ import { DataTable, StatusBadge } from "@/registry/werkui/data-table";
 import { GaugeChartCard } from "@/registry/werkui/gauge-chart-card";
 import { InsightCard } from "@/registry/werkui/insight-card";
 import { MetricCard } from "@/registry/werkui/metric-card";
-import { ModelSelector } from "@/registry/werkui/model-selector";
 import { PricingCards } from "@/registry/werkui/pricing-cards";
+import { NumberTicker } from "@/registry/werkui/number-ticker";
 import { ProgressList } from "@/registry/werkui/progress-list";
-import { PromptInput } from "@/registry/werkui/prompt-input";
+import { LivePrompt } from "@/registry/werkui/examples/live-demos";
 import { PromptSuggestions } from "@/registry/werkui/prompt-suggestions";
+import { Replay } from "@/registry/werkui/replay";
 import { SidebarItem } from "@/registry/werkui/sidebar";
 import { SparklineCard } from "@/registry/werkui/sparkline-card";
 import { StatCard, StatCardGroup } from "@/registry/werkui/stat-card";
@@ -22,6 +23,9 @@ import { ThemeWall, ThemeWallColumn } from "@/registry/werkui/theme-wall";
 const themes = fullSchemes.filter((s) => ["blueprint", "nebula", "magma", "black", "teal"].includes(s.id));
 
 const card = "rounded-xl border bg-card text-card-foreground shadow-sm";
+
+const whole = { maximumFractionDigits: 0 };
+const oneDigit = { minimumFractionDigits: 1, maximumFractionDigits: 1 };
 
 const runs = [
   { agent: "Support", status: "Done", cost: 1.84 },
@@ -35,15 +39,10 @@ export default function ThemeWallDemo() {
   // Starts in the theme the visitor chose for the site.
   const scheme = useScheme();
   return (
+    <Replay>
     <ThemeWall key={scheme} schemes={themes} defaultScheme={scheme || undefined} custom>
       <ThemeWallColumn>
-        <PromptInput
-          defaultValue="Summarise this week's support tickets"
-          onAttach={() => {}}
-          thinking
-          onThinkingChange={() => {}}
-          model={<ModelSelector defaultValue="pro" models={[{ id: "pro", name: "Werk Pro" }]} />}
-        />
+        <LivePrompt suggestions={false} />
         <PromptSuggestions
           className="justify-start"
           suggestions={[
@@ -68,7 +67,7 @@ export default function ThemeWallDemo() {
         </div>
         <SparklineCard
           title="Active workspaces"
-          value="1,284"
+          value={<NumberTicker value={1284} format={whole} />}
           data={[120, 180, 140, 260, 210, 300, 240, 380, 290, 360, 330, 400]}
           footer="Last 12 weeks"
         />
@@ -77,7 +76,7 @@ export default function ThemeWallDemo() {
       <ThemeWallColumn>
         <AreaChartCard
           title="Monthly revenue"
-          value="$48.2K"
+          value={<NumberTicker value={48.2} prefix="$" suffix="K" format={oneDigit} />}
           labels={["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]}
           series={[
             { name: "Revenue", values: [18, 24, 22, 33, 39, 48].map((v) => v * 1000) },
@@ -85,8 +84,8 @@ export default function ThemeWallDemo() {
           ]}
         />
         <div className="grid grid-cols-2 gap-4">
-          <MetricCard variant="compact" label="Credits" value="82.4K" delta={12.5} icon={<Coins />} />
-          <MetricCard variant="compact" label="Members" value="316" delta={4.2} icon={<Users />} />
+          <MetricCard variant="compact" label="Credits" value={<NumberTicker value={82.4} suffix="K" format={oneDigit} />} delta={12.5} icon={<Coins />} />
+          <MetricCard variant="compact" label="Members" value={<NumberTicker value={316} format={whole} />} delta={4.2} icon={<Users />} />
         </div>
         <DataTable
           title="Agent runs"
@@ -119,6 +118,7 @@ export default function ThemeWallDemo() {
         />
         <GaugeChartCard
           title="Tokens by model"
+          value={<NumberTicker value={23648} format={whole} />}
           caption="Tokens this month"
           segments={[
             { label: "Werk Pro", value: 15624 },
@@ -126,7 +126,7 @@ export default function ThemeWallDemo() {
             { label: "Werk Reason", value: 2478 },
           ]}
         />
-        <MetricCard label="Conversations" value="9,418" delta={18.3} icon={<MessageSquare />} description="vs last month" />
+        <MetricCard label="Conversations" value={<NumberTicker value={9418} format={whole} />} delta={18.3} icon={<MessageSquare />} description="vs last month" />
       </ThemeWallColumn>
 
       <ThemeWallColumn>
@@ -139,8 +139,8 @@ export default function ThemeWallDemo() {
           <SidebarItem icon={<KeyRound />}>API keys</SidebarItem>
         </div>
         <StatCardGroup className="sm:grid-cols-1 sm:gap-y-0 sm:divide-y sm:px-5 sm:py-1 sm:*:py-4">
-          <StatCard label="Solved by AI" value="1,920" caption="Last 90 days" progress={75} />
-          <StatCard label="Handed over" value="640" caption="Last 90 days" progress={25} />
+          <StatCard label="Solved by AI" value={<NumberTicker value={1920} format={whole} />} caption="Last 90 days" progress={75} />
+          <StatCard label="Handed over" value={<NumberTicker value={640} format={whole} />} caption="Last 90 days" progress={25} />
         </StatCardGroup>
         <div className={`${card} flex flex-col gap-4 p-5`}>
           <h3 className="text-base font-medium">Team</h3>
@@ -158,12 +158,13 @@ export default function ThemeWallDemo() {
         </div>
         <SparklineCard
           title="Messages"
-          value="24.6K"
+          value={<NumberTicker value={24.6} suffix="K" format={oneDigit} />}
           variant="bar"
           data={[12, 18, 9, 22, 15, 26, 19, 30, 14, 24, 28, 21, 33, 17, 25, 29]}
           footer="Last 16 days"
         />
       </ThemeWallColumn>
     </ThemeWall>
+    </Replay>
   );
 }

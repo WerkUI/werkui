@@ -46,7 +46,7 @@ export function ProgressList({ items, color = "primary", className, ...props }: 
               aria-label={typeof item.label === "string" ? item.label : undefined}
               className="h-1.5 overflow-hidden rounded-full bg-muted"
             >
-              <div className={cn("h-full rounded-full", barColor[item.color ?? color])} style={{ width: `${v}%` }} />
+              <div className={cn("h-full origin-left animate-progress-grow rounded-full motion-reduce:animate-none", barColor[item.color ?? color])} style={{ width: `${v}%`, animationDelay: `${i * 80}ms` }} />
             </div>
           </li>
         );

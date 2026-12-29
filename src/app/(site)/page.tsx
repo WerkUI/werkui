@@ -21,11 +21,13 @@ import PromptInputDemo from "@/registry/werkui/examples/prompt-input-demo";
 import ShimmerButtonDemo from "@/registry/werkui/examples/shimmer-button-demo";
 import SpotlightCarouselDemo from "@/registry/werkui/examples/spotlight-carousel-demo";
 import ThemeWallDemo from "@/registry/werkui/examples/theme-wall-demo";
+import { LiveOrders, LivePrompt } from "@/registry/werkui/examples/live-demos";
 import { FaqAccordion } from "@/registry/werkui/faq-accordion";
 import { FeatureSteps } from "@/registry/werkui/feature-steps";
 import { GradientPanel } from "@/registry/werkui/gradient-panel";
 import { HeroSection } from "@/registry/werkui/hero-section";
 import { LogoCloud } from "@/registry/werkui/logo-cloud";
+import { Replay } from "@/registry/werkui/replay";
 import { SectionHeader } from "@/registry/werkui/section-header";
 import { SocialProof } from "@/registry/werkui/social-proof";
 import { StatsGrid } from "@/registry/werkui/stats-grid";
@@ -43,11 +45,11 @@ const demo = (slug: string, height = "h-52") => <ScaledDemo key={slug} slug={slu
 // Dealt into three columns in this order, so each column alternates whole pages and single components.
 const showcase = [
   shot("saas-landing"),
-  demo("prompt-input", "h-52 lg:h-40"),
+  <ScaledDemo key="prompt" className="h-52 bg-muted/30 lg:h-40"><LivePrompt /></ScaledDemo>,
   shot("admin-dashboard"),
   demo("pricing-cards"),
   shot("agency-landing"),
-  demo("data-table"),
+  <ScaledDemo key="orders" className="h-52 bg-muted/30"><LiveOrders /></ScaledDemo>,
   shot("analytics-dashboard"),
   demo("bar-chart-card"),
   shot("pricing-page"),
@@ -113,7 +115,9 @@ export default function HomePage() {
           }
           media={
             // Runs past the page column to the right edge of the window.
-            <TiltedShowcase items={showcase} className="h-[26rem] sm:h-[34rem] lg:h-[48rem] lg:w-[calc(100%+max(0px,(100vw-var(--page-width))/2)+1.5rem)]" />
+            <Replay every={9} className="h-[26rem] sm:h-[34rem] lg:h-[48rem] lg:w-[calc(100%+max(0px,(100vw-var(--page-width))/2)+1.5rem)]">
+              <TiltedShowcase items={showcase} className="min-h-0" />
+            </Replay>
           }
         />
       </div>

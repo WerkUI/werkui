@@ -50,8 +50,8 @@ const squares = { gap: 2.6 / 12, radius: 0.28 };
 /** The WerkUI logo for the large line at the end of the footer: "werk" in small squares, "UI" in the large ones of the logo (owner, 2026-12-29). The squares flicker. */
 export function PixelWordmark() {
   return (
-    // The room under the letters keeps the last row clear of the edge, where the footer fades and cuts.
-    <div className="flex items-start justify-between pb-[7%]">
+    // The footer cuts the last rows, so the word looks as if it goes on below the page (owner, 2026-12-29).
+    <div className="flex items-start justify-between pb-[0.75%]">
       <FlickerGrid rows={letters} {...squares} opacity={[0.2, 1]} style={{ width: percent((89 * step) / 4 - 0.65) }} />
       <FlickerGrid rows={large} colors={logoShades} {...squares} opacity={[0.35, 1]} style={{ width: percent(9 * step - 2.6), marginTop: percent(top) }} />
     </div>
