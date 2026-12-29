@@ -1,10 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   Blocks,
   BookOpen,
   Bot,
-  Briefcase,
-  ChartLine,
   ChartNoAxesColumn,
   CircleHelp,
   GalleryVerticalEnd,
@@ -17,9 +16,7 @@ import {
   MousePointerClick,
   Palette,
   PenTool,
-  Rocket,
   Sparkles,
-  Tag,
   Terminal,
   Type,
   UserPlus,
@@ -31,7 +28,6 @@ import { components, partCount } from "@/lib/components-registry";
 import { changelog, formatDate } from "@/lib/changelog";
 import { site } from "@/lib/site";
 import { figmaTemplates } from "@/lib/figma-files";
-import { templates } from "@/lib/templates";
 import { cn } from "@/lib/utils";
 import { componentHref } from "@/lib/section-pages";
 import { AntigravityLogo, ClaudeLogo, CodexLogo, FigmaLogo, GitHubLogo } from "@/registry/werkui/brand-logos";
@@ -41,7 +37,6 @@ import { ClientLink } from "./client-link";
 import { WerkuiLogo } from "@/components/site/werkui-logo";
 import { SearchDialog } from "./search-dialog";
 import { SiteThemeMenu } from "./site-theme-menu";
-import { TemplateShot } from "./template-shot";
 
 const latest = changelog[0];
 
@@ -95,27 +90,22 @@ const nav: NavbarLink[] = [
   {
     label: "Templates",
     featured: {
-      eyebrow: "Dashboard template",
-      title: "Store dashboard",
-      description: "Orders, best sellers and sales by channel.",
-      href: "/templates/store-dashboard",
-      media: <TemplateShot slug="store-dashboard" title="" sizes="240px" className="absolute inset-x-0 top-0 w-full" />,
+      eyebrow: "Free template",
+      title: "Elegant",
+      description: "A shop dashboard in Figma and React.",
+      href: "/templates/elegant",
+      media: <Image src="/templates/elegant-mockup-dashboard.webp" alt="" width={1920} height={1080} sizes="240px" className="size-full object-cover" />,
     },
     items: [
-      { label: "SaaS landing", href: "/templates/saas-landing", description: "A product page with pricing", icon: <Rocket /> },
-      { label: "Agency landing", href: "/templates/agency-landing", description: "A studio page with case studies", icon: <Briefcase /> },
-      { label: "Admin dashboard", href: "/templates/admin-dashboard", description: "Metrics, revenue and orders", icon: <LayoutDashboard /> },
-      { label: "Analytics dashboard", href: "/templates/analytics-dashboard", description: "Traffic, goals and sources", icon: <ChartLine /> },
-      { label: "Dark Admin", href: "/templates/dark-admin", description: "Free dashboards for Figma", icon: <PenTool /> },
+      { label: "Dark Admin", href: "/templates/dark-admin", description: "Free dashboards, Figma and React", icon: <PenTool /> },
       { label: "Elegant", href: "/templates/elegant", description: "Free shop dashboard, Figma and React", icon: <ShoppingBag /> },
-      { label: "All templates", href: "/templates", description: `See all ${templates.length + figmaTemplates.length} side by side`, icon: <GalleryVerticalEnd /> },
+      { label: "All templates", href: "/templates", description: "See them side by side", icon: <GalleryVerticalEnd /> },
     ],
   },
   {
     label: "Resources",
     items: [
       { label: "Docs", href: "/docs", description: "What WerkUI is", icon: <BookOpen /> },
-      { label: "Pricing", href: "/pricing", description: "What is free, what comes later", icon: <Tag /> },
       { label: "Installation", href: "/docs/installation", description: "Next.js, Vite or Remix", icon: <Terminal /> },
       { label: "AI agents", href: "/docs/agents", description: "Claude Code, Cursor and Codex", icon: <Bot /> },
       { label: "Changelog", href: "/docs/changelog", description: "What is new, by date", icon: <History /> },
@@ -149,12 +139,11 @@ const searchItems = [
   { title: "Changelog", description: "What is new in WerkUI", href: "/docs/changelog" },
   { title: "Foundations", description: "Colour, type, shape, icons and light and dark", href: "/#foundations" },
   { title: "Free Figma files", description: "Dashboard kits and an agency page on Figma Community", href: "/templates#figma" },
-  { title: "Templates", description: "Landing pages and dashboards built from WerkUI", href: "/templates" },
+  { title: "Templates", description: "Free dashboards in Figma and React", href: "/templates" },
   { title: "UI Blocks", description: "Ready sections and screens to copy", href: "/blocks" },
   { title: "Pricing", description: "What is free, what comes later, and how WerkUI compares", href: "/pricing" },
-  ...templates.map((t) => ({ title: `${t.title} template`, description: t.description, href: `/templates/${t.slug}` })),
   ...figmaTemplates.map((f) => ({ title: `${f.template.title} template`, description: `${f.description} Free Figma file.`, href: `/templates/${f.template.slug}` })),
-  ...blockPages.map((page) => ({ title: `${page.title} blocks`, description: page.description, href: `/blocks/${page.slug}` })),
+  ...blockPages.map((page) => ({ title: `${page.title} UI blocks`, description: page.description, href: `/blocks/${page.slug}` })),
   ...components.map((c) => ({ title: c.title, description: c.description, href: componentHref(c.slug) })),
 ];
 

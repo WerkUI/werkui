@@ -36,12 +36,14 @@ export interface TemplateGalleryProps extends React.ComponentProps<"div"> {
   filters?: boolean;
   /** Put each template on a card of its own. By default the picture and the text sit straight on the grid. */
   cards?: boolean;
+  /** Cards beside each other on a wide screen. With fewer than three the pictures are wider than tall. */
+  columns?: 1 | 2 | 3;
   /** Heading element of the card titles. */
   titleAs?: "h2" | "h3";
 }
 
 /** Template cards on a lined grid, with search, a category filter and screenshots that scroll on hover. */
-export function TemplateGallery({ items, filters = true, cards = false, titleAs: Title = "h3", className, ...props }: TemplateGalleryProps) {
+export function TemplateGallery({ items, filters = true, cards = false, columns = 3, titleAs: Title = "h3", className, ...props }: TemplateGalleryProps) {
   const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState<string | null>(null);
   const categories = [...new Set(items.map((item) => item.category))];
@@ -92,7 +94,7 @@ export function TemplateGallery({ items, filters = true, cards = false, titleAs:
       )}
       {visible.length > 0 ? (
         <div className="overflow-hidden">
-          <ul className="-mb-px -mr-px grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className={cn("-mb-px -mr-px grid grid-cols-1", columns > 1 && "sm:grid-cols-2", columns === 3 && "lg:grid-cols-3")}>
             {visible.map((item) => (
               <li key={item.href} className="min-w-0 border-b border-r p-3 sm:p-4">
                 <article
@@ -102,7 +104,7 @@ export function TemplateGallery({ items, filters = true, cards = false, titleAs:
                       "rounded-3xl border bg-card p-2 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-foreground/10 motion-reduce:transition-none",
                   )}
                 >
-                  <GradientPanel soft tone={item.tone ?? "sky"} className="aspect-[4/5] rounded-2xl px-5 pt-5 sm:px-6 sm:pt-6">
+                  <GradientPanel soft tone={item.tone ?? "sky"} className={cn("aspect-[4/5] rounded-2xl px-5 pt-5 sm:px-6 sm:pt-6", columns < 3 && "lg:aspect-[4/3]", columns === 1 && "sm:aspect-[4/3]")}>
                     {item.background && <div aria-hidden className="absolute inset-0 -z-10" style={{ background: `${softWash}, ${item.background}` }} />}
                     <div className="size-full overflow-hidden rounded-t-xl border border-b-0 bg-background shadow-2xl shadow-black/20 [&_img]:size-full [&_img]:object-cover [&_img]:object-[0%_0%] [&_img]:transition-[object-position] [&_img]:duration-[3s] [&_img]:ease-in-out group-focus-within:[&_img]:object-[100%_100%] group-hover:[&_img]:object-[100%_100%] motion-reduce:[&_img]:transition-none">
                       {item.preview}

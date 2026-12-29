@@ -2,7 +2,6 @@ import { blockPages } from "@/lib/blocks";
 import { componentGroups } from "@/lib/components-registry";
 import { site } from "@/lib/site";
 import { figmaTemplates } from "@/lib/figma-files";
-import { templates } from "@/lib/templates";
 import { componentHref } from "@/lib/section-pages";
 
 /** The site as plain Markdown for AI agents. See https://llmstxt.org */
@@ -40,7 +39,6 @@ export function GET() {
     "",
     "## Templates",
     "",
-    ...templates.map((t) => `- [${t.title}](${site.url}/templates/${t.slug}): ${t.description} Built from ${t.uses.map((u) => `\`${u}\``).join(", ")}.`),
     ...figmaTemplates.map((f) => `- [${f.template.title}](${site.url}/templates/${f.template.slug}): ${f.description} Free Figma file${f.template.coded ? ` and a coded Next.js version, live at ${site.url}${f.template.coded.live}, installed with \`npx shadcn@latest add ${site.url}/r/${f.template.coded.block}.json\`${f.template.coded.repo ? `, or as a full project at ${f.template.coded.repo}` : ""}` : ", no code"}.`),
     "",
   ];

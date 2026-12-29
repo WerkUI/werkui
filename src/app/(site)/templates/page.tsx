@@ -5,8 +5,7 @@ import { glassButton, lightButton, outlineButton, primaryButton } from "@/compon
 import { ScaledDemo } from "@/components/site/scaled-demo";
 import { getComponent, partCount } from "@/lib/components-registry";
 import { figmaFiles, figmaTemplates, figmaUsers, formatUsers } from "@/lib/figma-files";
-import { toFigmaGalleryItem, toGalleryItem } from "@/lib/template-items";
-import { templates } from "@/lib/templates";
+import { toFigmaGalleryItem } from "@/lib/template-items";
 import { componentHref } from "@/lib/section-pages";
 import { ComparisonTable } from "@/registry/werkui/comparison-table";
 import { CtaSection } from "@/registry/werkui/cta-section";
@@ -19,13 +18,13 @@ import { TokenSwatches } from "@/registry/werkui/token-swatches";
 
 export const metadata: Metadata = {
   title: "Templates",
-  description: "Landing pages and dashboards assembled from WerkUI components, with one design system underneath.",
+  description: "Free dashboard templates in Figma and React, built from WerkUI components.",
 };
 
-const shared = ["stat-card", "area-chart-card", "pricing-cards", "data-table", "sidebar", "comparison-table"];
+const shared = ["area-chart-card", "data-table", "sidebar", "donut-chart-card"];
 
 const usedIn = (slug: string) => {
-  const names = templates.filter((t) => t.uses.includes(slug)).map((t) => t.title);
+  const names = figmaTemplates.filter((f) => f.template.uses.includes(slug)).map((f) => f.template.title);
   return `Used in ${new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(names)}.`;
 };
 
@@ -34,11 +33,11 @@ export default function TemplatesPage() {
     <>
       <GridFrame className="flex flex-col items-center px-6 pb-20 pt-16 text-center sm:pb-28 sm:pt-24">
         <h1 className="text-balance text-4xl font-semibold leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl">
-          Different templates, <br className="hidden sm:block" />
-          one design <SelectionText cursorLabel="WerkUI">system</SelectionText>
+          Start with a template, <br className="hidden sm:block" />
+          make it <SelectionText cursorLabel="You">yours</SelectionText>
         </h1>
         <p className="mt-14 max-w-2xl text-balance text-lg text-muted-foreground">
-          Landing pages and dashboards built from WerkUI components, in React and Figma. Open one, look around, then take the parts you need.
+          Free dashboards for SaaS teams, in Figma and React. Preview one live, change the colours and build on it.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a href="#gallery" className={primaryButton}>
@@ -51,7 +50,7 @@ export default function TemplatesPage() {
       </GridFrame>
       <GridFrameDivider />
       <GridFrame id="gallery" aria-label="Templates" className="scroll-mt-16">
-        <TemplateGallery titleAs="h2" items={[...figmaTemplates.map(toFigmaGalleryItem), ...templates.map(toGalleryItem)]} />
+        <TemplateGallery titleAs="h2" filters={false} columns={2} items={figmaTemplates.map(toFigmaGalleryItem)} />
       </GridFrame>
       <GridFrameDivider />
       <GridFrame id="figma" className="scroll-mt-16 px-4 py-20 sm:px-10 sm:py-28">

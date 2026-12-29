@@ -4,22 +4,21 @@ import { Suspense } from "react";
 import { TemplateDetail } from "@/components/site/template-detail";
 import { figmaTemplates, getFigmaTemplate } from "@/lib/figma-files";
 import { site } from "@/lib/site";
-import { getTemplate, templates } from "@/lib/templates";
 
 type Params = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return [...templates.map((t) => ({ slug: t.slug })), ...figmaTemplates.map((f) => ({ slug: f.template.slug }))];
+  return figmaTemplates.map((f) => ({ slug: f.template.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const file = getFigmaTemplate(slug);
-  const t = file ? { slug, title: file.template.title, description: file.description } : getTemplate(slug);
-  if (!t) return {};
+  if (!file) return {};
+  const t = file.template;
   return {
     title: `${t.title} template`,
-    description: t.description,
+    description: file.description,
     openGraph: {
       type: "website",
       siteName: site.name,
@@ -38,7 +37,7 @@ export default function TemplatePage({ params }: Params) {
 
 async function TemplateDetails({ params }: Params) {
   const { slug } = await params;
-  const template = getFigmaTemplate(slug) ?? getTemplate(slug);
+  const template = getFigmaTemplate(slug);
   if (!template) notFound();
   return <TemplateDetail template={template} />;
 }

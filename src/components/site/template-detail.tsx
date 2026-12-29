@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { ArrowUpRight, Component, Layers, MonitorSmartphone, Palette, SunMoon } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Component, Layers, MonitorSmartphone, SunMoon } from "lucide-react";
 import { getComponent } from "@/lib/components-registry";
 import { figmaTemplates, formatUsers, type FigmaTemplate } from "@/lib/figma-files";
 import { componentHref } from "@/lib/section-pages";
 import { installCommand } from "@/lib/site";
-import { platforms, toFigmaGalleryItem, toGalleryItem } from "@/lib/template-items";
-import { templates, type Template } from "@/lib/templates";
+import { platforms, toFigmaGalleryItem } from "@/lib/template-items";
 import { FigmaLogo, GitHubLogo } from "@/registry/werkui/brand-logos";
 import { GradientPanel, softWash } from "@/registry/werkui/gradient-panel";
 import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
@@ -19,7 +19,6 @@ import { TemplateGallery } from "@/registry/werkui/template-gallery";
 import { neutralButton, outlineButton } from "./buttons";
 import { InstallCommand } from "./install-command";
 import { LivePreview } from "./live-preview";
-import { TemplateShot } from "./template-shot";
 
 type Detail = {
   slug: string;
@@ -45,7 +44,7 @@ type Detail = {
 const heroSizes = "(min-width: 1024px) 1000px, 100vw";
 const gallerySizes = "(min-width: 1024px) 1000px, 100vw";
 
-const galleryItems = [...figmaTemplates.map((f) => ({ slug: f.template.slug, item: toFigmaGalleryItem(f) })), ...templates.map((t) => ({ slug: t.slug, item: toGalleryItem(t) }))];
+const galleryItems = figmaTemplates.map((f) => ({ slug: f.template.slug, item: toFigmaGalleryItem(f) }));
 
 function figmaDetail({ template: t, description, href, users }: FigmaTemplate): Detail {
   return {
@@ -79,48 +78,11 @@ function figmaDetail({ template: t, description, href, users }: FigmaTemplate): 
   };
 }
 
-function codedDetail(t: Template): Detail {
-  const shot = (mode?: "light" | "dark", position?: string) => (
-    <GradientPanel soft tone={t.tone} className="size-full rounded-none px-[7%] pt-[6%]">
-      <div className="size-full overflow-hidden rounded-t-xl border border-b-0 shadow-2xl shadow-black/20 [&_img]:size-full [&_img]:object-cover [&_img]:object-(--at)" style={{ "--at": position ?? "0% 0%" } as React.CSSProperties}>
-        <TemplateShot slug={t.slug} title={t.title} sizes={gallerySizes} mode={mode} />
-      </div>
-    </GradientPanel>
-  );
-  return {
-    slug: t.slug,
-    title: t.title,
-    description: t.description,
-    live: `/live/${t.slug}`,
-    backdrop: { tone: t.tone },
-    media: <TemplateShot slug={t.slug} title={t.title} sizes={heroSizes} />,
-    screensTitle: "Light and dark",
-    screens: [
-      { title: "Light", content: shot("light") },
-      { title: "Dark", content: shot("dark") },
-      // A landing page is much taller than the picture.
-      ...(t.category === "Landing page" ? [{ title: "Further down the page", content: shot(undefined, "0% 62%") }] : []),
-    ],
-    offer: {
-      title: t.category,
-      note: "Built with React and Tailwind CSS",
-      platforms: [platforms.react],
-      features: [
-        { icon: <Component />, title: `${t.uses.length} components`, description: "Each one with its own page and code" },
-        { icon: <MonitorSmartphone />, title: "Desktop, tablet, mobile", description: "The layout follows the screen" },
-        { icon: <SunMoon />, title: "Light and dark", description: "Both modes from the same tokens" },
-        { icon: <Palette />, title: "Your colours", description: "Change the token values, not the pages" },
-      ],
-    },
-    uses: t.uses,
-  };
-}
-
 const blank = { target: "_blank", rel: "noreferrer" };
 
 /** Page of one template: the pitch, the live preview, its screens beside the buttons, the code and the components it is built from. */
-export function TemplateDetail({ template }: { template: Template | FigmaTemplate }) {
-  const d = "template" in template ? figmaDetail(template) : codedDetail(template);
+export function TemplateDetail({ template }: { template: FigmaTemplate }) {
+  const d = figmaDetail(template);
   const parts = d.uses.map((slug) => getComponent(slug)).filter((c) => c !== undefined);
   const more = galleryItems.filter((g) => g.slug !== d.slug).slice(0, 3);
   const code = d.repo ?? (d.block ? "#code" : undefined);
@@ -221,9 +183,14 @@ export function TemplateDetail({ template }: { template: Template | FigmaTemplat
         <PreviewMarquee className="mt-12" items={parts.map((c) => ({ title: c.title, href: componentHref(c.slug), preview: <c.Demo /> }))} />
       </GridFrame>
       <GridFrameDivider />
-      <GridFrame aria-label="More templates">
-        <SectionHeader align="left" title="More templates" className="px-6 pt-16 pb-4 sm:px-10" />
-        <TemplateGallery filters={false} items={more.map((g) => g.item)} />
+      <GridFrame aria-label="More templates" className={more.length === 1 ? "lg:grid lg:grid-cols-2" : undefined}>
+        <div className="flex flex-col items-start justify-center gap-6 px-6 pt-16 pb-6 sm:px-10 lg:border-r lg:py-16">
+          <SectionHeader align="left" title="More templates" description="Free as well, in Figma and React." />
+          <Link href="/templates" className={outlineButton}>
+            See all templates
+          </Link>
+        </div>
+        <TemplateGallery filters={false} columns={more.length === 1 ? 1 : 3} items={more.map((g) => g.item)} />
       </GridFrame>
     </>
   );
