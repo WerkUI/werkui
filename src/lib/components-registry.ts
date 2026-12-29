@@ -832,6 +832,7 @@ export const components: RegistryComponent[] = [
       { name: "items", type: "TemplateItem[]", description: "title, category, href, preview and optional label (the price), platforms ({ name, icon }[]), liveHref for the Live preview button, tone, or background for any CSS gradient." },
       { name: "filters", type: "boolean", default: "true", description: "Show the search field and the category filter." },
       { name: "cards", type: "boolean", default: "false", description: "Put each template on a card of its own. By default the picture and the text sit straight on the grid." },
+      { name: "columns", type: "1 | 2 | 3", default: "3", description: "Cards beside each other on a wide screen. With fewer than three the pictures are wider than tall." },
       { name: "titleAs", type: "\"h2\" | \"h3\"", default: "\"h3\"", description: "Heading element of the card titles." },
     ],
   },

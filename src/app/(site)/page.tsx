@@ -7,10 +7,9 @@ import { InstallCommand } from "@/components/site/install-command";
 import { ScaledDemo } from "@/components/site/scaled-demo";
 import { TemplateShot } from "@/components/site/template-shot";
 import { components, getComponent, partCount } from "@/lib/components-registry";
-import { figmaUsers } from "@/lib/figma-files";
+import { figmaTemplates, figmaUsers } from "@/lib/figma-files";
 import { agentPrompt } from "@/lib/agents";
 import { installCommand } from "@/lib/site";
-import { templates } from "@/lib/templates";
 import { componentHref } from "@/lib/section-pages";
 import { AnnouncementBanner } from "@/registry/werkui/announcement-banner";
 import { CtaSection } from "@/registry/werkui/cta-section";
@@ -132,7 +131,7 @@ export default function HomePage() {
           items={[
             { value: 34, title: "Colour tokens", description: "Named by role, each with a light and a dark value." },
             { value: components.length, title: "Components and sections", description: "From navbars and heroes to charts and data tables." },
-            { value: templates.length, title: "Template previews", description: "Landing pages and dashboards made from the components." },
+            { value: figmaTemplates.length, title: "Free templates", description: "Dashboards in Figma and React, made from the components." },
             { value: 100, suffix: "%", title: "Free and open source", description: "MIT licensed for personal and commercial projects." },
           ]}
         />
@@ -227,7 +226,7 @@ export default function HomePage() {
       <GradientPanel tone="fade" className="rounded-none px-4 pb-16 pt-24 sm:px-6 sm:pb-20 sm:pt-32">
         <SectionHeader
           title="Templates built on the system"
-          description="Landing pages and dashboards made only from WerkUI components, so any two of them fit together."
+          description="Free dashboards in Figma and React, made only from WerkUI components."
           className="[&_p]:text-primary-foreground/90"
         />
         <div className="mx-auto mt-12 max-w-(--page-width) text-foreground sm:mt-16">
@@ -235,7 +234,7 @@ export default function HomePage() {
         </div>
         <div className="mt-8 flex justify-center text-foreground">
           <Link href="/templates" className={outlineButton}>
-            See all {templates.length} templates <ArrowRight />
+            See the templates <ArrowRight />
           </Link>
         </div>
       </GradientPanel>

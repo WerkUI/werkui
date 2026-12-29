@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/components", destination: "/docs/components", permanent: true },
       { source: "/components/:slug", destination: "/docs/components/:slug", permanent: true },
+      // Drafts that were in the gallery until 2026-12-29. Not permanent, they can come back.
+      { source: "/templates/:slug(saas-landing|agency-landing|pricing-page|admin-dashboard|analytics-dashboard|store-dashboard)", destination: "/templates", permanent: false },
       ...Object.values(sectionPages)
         .flat()
         .map((slug) => ({ source: `/docs/components/${slug}`, destination: componentHref(slug), permanent: true })),

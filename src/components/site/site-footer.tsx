@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PixelWordmark } from "@/components/site/pixel-wordmark";
 import { WerkuiLogo } from "@/components/site/werkui-logo";
 import { legalPages } from "@/lib/legal";
+import { componentHref } from "@/lib/section-pages";
 import { site } from "@/lib/site";
 import { figmaTemplates } from "@/lib/figma-files";
 import { Footer } from "@/registry/werkui/footer";
@@ -27,20 +28,39 @@ export function SiteFooter() {
       }
       columns={[
         {
-          title: "Design system",
+          title: "Components",
           links: [
-            { label: "Foundations", href: "/#foundations" },
-            { label: "Components", href: "/docs/components" },
-            { label: "UI Blocks", href: "/blocks" },
-            { label: "Introduction", href: "/docs" },
-            { label: "Installation", href: "/docs/installation" },
-            { label: "AI agents", href: "/docs/agents" },
+            { label: "Buttons", href: "/docs/components#group-Buttons" },
+            { label: "AI", href: "/docs/components#group-AI" },
+            { label: "Bar chart", href: componentHref("bar-chart-card") },
+            { label: "Data table", href: componentHref("data-table") },
+            { label: "Sidebar", href: componentHref("sidebar") },
+            { label: "Modal", href: componentHref("modal") },
+            { label: "All components", href: "/docs/components" },
           ],
         },
-        { title: "Templates", links: figmaTemplates.map(({ template }) => ({ label: template.title, href: `/templates/${template.slug}` })) },
         {
-          title: "Project",
+          title: "UI Blocks",
           links: [
+            { label: "Hero", href: "/blocks/hero" },
+            { label: "Features", href: "/blocks/features" },
+            { label: "Pricing", href: "/blocks/pricing" },
+            { label: "Testimonials", href: "/blocks/testimonials" },
+            { label: "Sign in", href: "/blocks/sign-in" },
+            { label: "Dashboard", href: "/blocks/dashboard" },
+            { label: "All UI Blocks", href: "/blocks" },
+          ],
+        },
+        {
+          title: "Templates",
+          links: [...figmaTemplates.map(({ template }) => ({ label: template.title, href: `/templates/${template.slug}` })), { label: "All templates", href: "/templates" }],
+        },
+        {
+          title: "Resources",
+          links: [
+            { label: "Docs", href: "/docs" },
+            { label: "Installation", href: "/docs/installation" },
+            { label: "AI agents", href: "/docs/agents" },
             { label: "Changelog", href: "/docs/changelog" },
             { label: "GitHub", href: site.github },
             { label: "Figma", href: site.figma },

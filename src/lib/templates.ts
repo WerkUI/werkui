@@ -19,8 +19,12 @@ export type Template = {
   uses: string[];
 };
 
-// Screenshots live in public/templates. Rebuild them with `npm run templates:shots` after changing a template.
-export const templates: Template[] = [
+/**
+ * Drafts, not offered on the site (owner, 2026-12-29: only Dark Admin and Elegant are final). /live/<slug> still serves them for the screenshots,
+ * which the hero of the home page uses. A finished template gets its own entry in figma-files.ts.
+ * Screenshots live in public/templates. Rebuild them with `npm run templates:shots` after changing a template.
+ */
+export const draftTemplates: Template[] = [
   {
     slug: "saas-landing",
     title: "SaaS landing",
@@ -77,4 +81,4 @@ export const templates: Template[] = [
   },
 ];
 
-export const getTemplate = (slug: string) => templates.find((t) => t.slug === slug);
+export const getDraftTemplate = (slug: string) => draftTemplates.find((t) => t.slug === slug);

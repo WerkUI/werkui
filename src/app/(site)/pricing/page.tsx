@@ -4,9 +4,8 @@ import { glassButton, lightButton } from "@/components/site/buttons";
 import { ScaledDemo } from "@/components/site/scaled-demo";
 import { comparedOn, compareSources } from "@/lib/compare";
 import { components } from "@/lib/components-registry";
-import { figmaFiles, figmaUsers } from "@/lib/figma-files";
+import { figmaFiles, figmaTemplates, figmaUsers } from "@/lib/figma-files";
 import { site } from "@/lib/site";
-import { templates } from "@/lib/templates";
 import { CtaSection } from "@/registry/werkui/cta-section";
 import { FaqAccordion } from "@/registry/werkui/faq-accordion";
 import { FeatureCards } from "@/registry/werkui/feature-cards";
@@ -30,7 +29,7 @@ const plans: PricingPlan[] = [
     cta: { label: "Browse components", href: "/docs/components" },
     features: [
       `All ${components.length} components and sections, with source code`,
-      `${templates.length} template previews, source on GitHub`,
+      `${figmaTemplates.length} dashboard templates, in Figma and React`,
       "Light and dark theme tokens",
       "Setup for Claude Code, Cursor and Codex",
       `${figmaFiles.length} free Figma files from the same designer`,

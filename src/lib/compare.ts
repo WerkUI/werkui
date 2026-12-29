@@ -1,5 +1,5 @@
 import { components } from "@/lib/components-registry";
-import { templates } from "@/lib/templates";
+import { figmaTemplates } from "@/lib/figma-files";
 
 /** Month the facts below were last read on each library's own pages. Check them again before changing it. */
 export const comparedOn = "December 2026";
@@ -65,7 +65,7 @@ export const compareRows: CompareRow[] = [
   },
   {
     feature: "Full pages",
-    werkui: yes(`${templates.length} previews, public source`),
+    werkui: yes(`${figmaTemplates.length} free, public source`),
     untitled: yes("250+ examples in PRO"),
     heroui: yes("In Pro"),
     magic: yes("9+ in Pro"),
