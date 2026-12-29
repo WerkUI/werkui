@@ -28,7 +28,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const page = getBlockPage((await params).slug);
-  return page ? { title: `${page.title} blocks`, description: page.description } : {};
+  return page ? { title: `${page.title} UI blocks`, description: page.description } : {};
 }
 
 export default function BlockTypePage({ params }: Params) {
@@ -55,13 +55,13 @@ async function BlockType({ params }: Params) {
     <article>
       <ScrollToHash />
       <StickyTabs
-        label="Kinds of blocks"
+        label="Kinds of UI blocks"
         current={`/blocks/${page.slug}`}
         groups={blockGroups.map((group) => group.pages.map((p) => ({ label: p.title, href: `/blocks/${p.slug}` })))}
       />
       <GridFrame className="px-4 pt-10 pb-16 sm:px-8">
         <p className="text-sm text-muted-foreground">
-          <Link href="/blocks" className="rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">Blocks</Link> / <span className="text-foreground">{page.title}</span>
+          <Link href="/blocks" className="rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">UI Blocks</Link> / <span className="text-foreground">{page.title}</span>
         </p>
         <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">{page.title}</h1>
         <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{page.description}</p>
@@ -88,7 +88,7 @@ async function BlockType({ params }: Params) {
           <GridFrame id="components" aria-label="Components" className="scroll-mt-32 overflow-hidden py-16 sm:py-20">
             <SectionHeader
               title="Make your own version"
-              description="Blocks are put together from components like these. Open one for its code, its props and a one-line install."
+              description="UI blocks are put together from components like these. Open one for its code, its props and a one-line install."
               className="px-4"
             />
             <PreviewMarquee className="mt-12" items={partsFor(page).map((c) => ({ title: c.title, href: componentHref(c.slug), preview: <c.Demo /> }))} />

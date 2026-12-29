@@ -75,7 +75,7 @@ export async function ComponentDetail({ component: c }: { component: RegistryCom
       <GridFrame className="px-4 pt-10 pb-16 sm:px-8">
         <div className="flex items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            {(page ? [["Blocks", "/blocks"], [page.title, `/blocks/${page.slug}`]] : [["Components", "/docs/components"], [group, `/docs/components#group-${group}`]]).map(([label, href]) => (
+            {(page ? [["UI Blocks", "/blocks"], [page.title, `/blocks/${page.slug}`]] : [["Components", "/docs/components"], [group, `/docs/components#group-${group}`]]).map(([label, href]) => (
               <Fragment key={href}>
                 <Link href={href} className="rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">{label}</Link> /{" "}
               </Fragment>

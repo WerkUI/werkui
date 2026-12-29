@@ -120,7 +120,7 @@ export default function TemplatesPage() {
           otherLabel="One-off template"
           oursLabel="WerkUI"
           rows={[
-            { feature: "Adding a page", other: "Design the missing parts yourself", ours: "Install another block that already matches" },
+            { feature: "Adding a page", other: "Design the missing parts yourself", ours: "Install another UI block that already matches" },
             { feature: "Changing the brand", other: "Find and replace colours file by file", ours: "Edit the theme tokens once" },
             { feature: "Dark mode", other: "Depends on the template", ours: "In every component" },
             { feature: "The code", other: "Often tied to a page builder or package", ours: "Plain React and Tailwind in your project" },
@@ -132,7 +132,7 @@ export default function TemplatesPage() {
       <GridFrame className="p-3">
         <CtaSection
           variant="gradient"
-          title="Start with one block"
+          title="Start with one UI block"
           description="Every part of these templates is a free component you can install today."
           actions={
             <>

@@ -18,7 +18,7 @@ export function SiteFooter() {
           <WerkuiLogo className="h-8" />
         </Link>
       }
-      description="The free, open-source design system for SaaS and AI landing pages and dashboards."
+      description={"The free, open-source design system for SaaS\u00a0&\u00a0AI\u00a0apps."}
       actions={
         <p className="text-sm text-muted-foreground">
           Made with <Heart role="img" aria-label="love" className="mx-0.5 inline size-3.5 -translate-y-px fill-primary text-primary" /> by{" "}
@@ -31,7 +31,7 @@ export function SiteFooter() {
           links: [
             { label: "Foundations", href: "/#foundations" },
             { label: "Components", href: "/docs/components" },
-            { label: "Blocks", href: "/blocks" },
+            { label: "UI Blocks", href: "/blocks" },
             { label: "Introduction", href: "/docs" },
             { label: "Installation", href: "/docs/installation" },
             { label: "AI agents", href: "/docs/agents" },
@@ -41,7 +41,6 @@ export function SiteFooter() {
         {
           title: "Project",
           links: [
-            { label: "Pricing", href: "/pricing" },
             { label: "Changelog", href: "/docs/changelog" },
             { label: "GitHub", href: site.github },
             { label: "Figma", href: site.figma },

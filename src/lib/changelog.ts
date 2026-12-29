@@ -34,10 +34,10 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: "2026-12-28",
-    title: "New blocks page",
-    summary: "Search the blocks, open a kind and see every design in full size.",
+    title: "New UI Blocks page",
+    summary: "Search the UI blocks, open a kind and see every design in full size.",
     changes: [
-      "The blocks page shows every block as a live preview, grouped by landing page, sign in, dashboard and AI chat, with search and a filter.",
+      "The UI Blocks page shows every block as a live preview, grouped by landing page, sign in, dashboard and AI chat, with search and a filter.",
       "Every kind of block has a page with large previews and tabs to move to the next kind.",
       "Three new components: Block Gallery, Preview Window and Tab Links.",
     ],
@@ -67,12 +67,12 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: "2026-12-28",
-    title: "Blocks",
+    title: "UI Blocks",
     summary: "30 ready sections and screens to copy.",
     changes: [
-      "A blocks page with ready sections and screens for websites, sign in, dashboards and AI products.",
+      "A UI Blocks page with ready sections and screens for websites, sign in, dashboards and AI products.",
       "Every block has a live preview, its code and one install command that also brings its components.",
-      "Section components such as Hero Section and Pricing Cards moved from Components to Blocks. Old links still work.",
+      "Section components such as Hero Section and Pricing Cards moved from Components to UI Blocks. Old links still work.",
       "Bento Grid links no longer cover the text on phones.",
     ],
   },

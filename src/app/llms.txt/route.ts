@@ -32,7 +32,7 @@ export function GET() {
       ...group.items.map((c) => `- [${c.title}](${site.url}${componentHref(c.slug)}) (\`${c.slug}\`): ${c.description}`),
     ]),
     "",
-    "## Blocks",
+    "## UI Blocks",
     "",
     "Ready sections and screens. They install the same way and bring the components they need.",
     "",

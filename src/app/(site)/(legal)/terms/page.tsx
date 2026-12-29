@@ -3,7 +3,7 @@ import { LegalPage, type LegalSection } from "@/components/site/legal-page";
 import { operator } from "@/lib/legal";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Terms of use", description: "What you can do with WerkUI components, blocks and templates." };
+export const metadata: Metadata = { title: "Terms of use", description: "What you can do with WerkUI components, UI blocks and templates." };
 
 const sections: LegalSection[] = [
   {
@@ -11,7 +11,7 @@ const sections: LegalSection[] = [
     title: "Code",
     body: (
       <>
-        <p>The components, blocks and templates in the <a href={site.github}>public WerkUI repository</a> are open source under the <a href={`${site.github}/blob/main/LICENSE`}>MIT license</a>. You can use, change and share them for free, in personal, commercial and client projects. Keep the copyright and license notice with the code.</p>
+        <p>The components, UI blocks and templates in the <a href={site.github}>public WerkUI repository</a> are open source under the <a href={`${site.github}/blob/main/LICENSE`}>MIT license</a>. You can use, change and share them for free, in personal, commercial and client projects. Keep the copyright and license notice with the code.</p>
       </>
     ),
   },

@@ -1,6 +1,6 @@
-import { logoShades } from "./werkui-logo";
+import { logoRows, logoShades } from "./werkui-logo";
 
-// The letters of the logo in small squares, four to one square of its "UI".
+// The letters of the logo on a grid four times finer than the one of "UI".
 const letters = [
   ".........................................................................................",
   "........................................................................XXX..............",
@@ -34,78 +34,41 @@ const letters = [
   ".........XXXX......XXXX............XXXXXXXXX.....XXXXXXXXXXX......XXXXXXXXXX..XXXXXXXXXXX",
   ".........XXX........XXX..............XXXXXX......XXX.....XXX.......XX.....XX.......XXXXX.",
 ];
-// "UI" in the same small squares, so the corners can be round.
-const ui = [
-  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
-  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
-  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
-  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
-  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
-  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
-  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
-  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
-  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
-  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
-  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
-  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
-  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
-  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
-  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
-  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
-  "XXXXXXXX........XXXXXXXX....XXXXXXXX",
-  "XXXXXXXXX......XXXXXXXXX....XXXXXXXX",
-  "XXXXXXXXX......XXXXXXXXX....XXXXXXXX",
-  "XXXXXXXXXX....XXXXXXXXXX....XXXXXXXX",
-  "XXXXXXXXXXXXXXXXXXXXXXXX....XXXXXXXX",
-  "XXXXXXXXXXXXXXXXXXXXXXXX....XXXXXXXX",
-  "XXXXXXXXXXXXXXXXXXXXXXXX....XXXXXXXX",
-  ".XXXXXXXXXXXXXXXXXXXXXX.....XXXXXXXX",
-  ".XXXXXXXXXXXXXXXXXXXXXX.....XXXXXXXX",
-  "..XXXXXXXXXXXXXXXXXXXX......XXXXXXXX",
-  "...XXXXXXXXXXXXXXXXXX.......XXXXXXXX",
-  ".....XXXXXXXXXXXXXX.........XXXXXXXX",
-];
-const size = 3.65;
-/** Column of the "U". */
-const start = 92;
-/** The "k" is three rows taller than "UI". */
+const step = 14.6;
+const size = step / 4;
+/** The "k" is three small rows taller than "UI". */
 const top = -3 * size;
-const width = (start + ui[0].length) * size - 0.65;
+const start = 335.1;
+const width = start + 9 * step - 2.6;
 
-/** A path of whole runs. The mask cuts them into squares. */
-const draw = (rows: string[], left: number, first: number) =>
-  rows
-    .flatMap((row, y) =>
-      [...row.matchAll(/X+/g)].map((run) => {
-        const length = (run[0].length * size).toFixed(2);
-        return `M${((left + run.index) * size).toFixed(2)} ${((first + y) * size).toFixed(2)}h${length}v${size}h-${length}z`;
-      }),
-    )
-    .join("");
+// Whole runs, cut into squares by the pattern.
+const runs = letters
+  .flatMap((row, y) =>
+    [...row.matchAll(/X+/g)].map((run) => {
+      const length = (run[0].length * size).toFixed(2);
+      return `M${(run.index * size).toFixed(2)} ${(top + y * size).toFixed(2)}h${length}v${size.toFixed(2)}h-${length}z`;
+    }),
+  )
+  .join("");
 
-/** Rows of "UI" that share one shade. */
-const band = ui.length / 4;
-
-/** The WerkUI logo drawn in small squares only (owner, 2026-12-29), for the large line at the end of the footer. */
+/** The WerkUI logo for the large line at the end of the footer: "werk" in small squares, "UI" in the large ones of the logo (owner, 2026-12-29). */
 export function PixelWordmark() {
-  const height = ui.length * size - top;
   // The room under the letters keeps the last row clear of the edge, where the footer fades and cuts.
   return (
-    <svg viewBox={`0 ${top - 1} ${width} ${height + width * 0.07}`} aria-hidden className="h-auto w-full">
+    <svg viewBox={`0 ${top - 1} ${width} ${7 * step - top + width * 0.07}`} aria-hidden className="h-auto w-full">
       <defs>
         <pattern id="wordmark-square" y={top} width={size} height={size} patternUnits="userSpaceOnUse">
-          <rect width="3" height="3" rx="0.84" fill="white" />
+          <rect width="3" height="3" rx="0.84" fill="currentColor" />
         </pattern>
-        <mask id="wordmark-squares" maskUnits="userSpaceOnUse" x="0" y={top} width={width} height={height}>
-          <rect y={top} width={width} height={height} fill="url(#wordmark-square)" />
-        </mask>
       </defs>
-      <g mask="url(#wordmark-squares)">
-        <path d={draw(letters, 0, -3)} fill="currentColor" />
-        {logoShades.map((shade, i) => (
-          <path key={shade} d={draw(ui.slice(i * band, (i + 1) * band), start, i * band)} className={shade} />
-        ))}
-      </g>
+      <path d={runs} fill="url(#wordmark-square)" />
+      {logoRows.map((columns, row) => (
+        <g key={row} className={logoShades[Math.floor(row / 2)]}>
+          {columns.map((column) => (
+            <rect key={column} x={(start + column * step).toFixed(1)} y={(row * step).toFixed(1)} width="12" height="12" rx="3.4" />
+          ))}
+        </g>
+      ))}
     </svg>
   );
 }

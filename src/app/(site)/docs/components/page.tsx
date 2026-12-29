@@ -36,7 +36,7 @@ export default function ComponentsIndexPage() {
             Browse components
           </a>
           <Link href="/blocks" className={outlineButton}>
-            See the blocks
+            See the UI blocks
           </Link>
         </div>
       </GridFrame>
