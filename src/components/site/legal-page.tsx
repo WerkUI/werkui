@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { legalPages, operator } from "@/lib/legal";
 import { GridFrame } from "@/registry/werkui/grid-frame";
 import { StickyTabs } from "./sticky-tabs";
@@ -51,20 +50,10 @@ export function Address() {
   );
 }
 
-/** Every address of the operator, joined with "or" in a sentence. */
-export function Emails() {
-  return operator.emails.map((email, i) => (
-    <Fragment key={email}>
-      {i > 0 && " or "}
-      <a href={`mailto:${email}`}>{email}</a>
-    </Fragment>
-  ));
-}
-
 export function Contact() {
   return (
     <p>
-      Email: <Emails />
+      Email: <a href={`mailto:${operator.email}`}>{operator.email}</a>
       <br />
       Phone: <a href={`tel:${operator.phone.replaceAll(" ", "")}`}>{operator.phone}</a>
     </p>
