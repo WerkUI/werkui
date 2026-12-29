@@ -46,6 +46,18 @@
       ]
     },
     {
+      "name": "cookie-consent",
+      "type": "registry:ui",
+      "title": "Cookie Consent",
+      "description": "A small card at the bottom of the page that asks for consent, with two equal buttons.",
+      "files": [
+        {
+          "path": "src/registry/werkui/cookie-consent.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "flicker-grid",
       "type": "registry:ui",
       "title": "Flicker Grid",

@@ -36,7 +36,7 @@ const sections: LegalSection[] = [
   },
   {
     id: "analytics",
-    title: "Visitor statistics",
+    title: "Visitor statistics without cookies",
     body: (
       <>
         <p>We use Vercel Web Analytics to see how many people visit WerkUI and which pages they read. It sets no cookies and stores nothing on your device. For each page you open, it records:</p>
@@ -51,11 +51,31 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    id: "google-analytics",
+    title: "Google Analytics",
+    body: (
+      <>
+        <p>If you press Accept in the cookie banner, we also use Google Analytics 4. The provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. It shows us how visitors find WerkUI, which pages they use and what we should improve. Until you accept, nothing is loaded from Google and nothing is sent to it.</p>
+        <p>Google Analytics records:</p>
+        <ul>
+          <li>the pages you open, when and for how long, and actions such as scrolling, searches, downloads and clicks on links to other websites</li>
+          <li>the website or campaign you came from</li>
+          <li>your device, operating system, browser, language and screen size</li>
+          <li>your approximate location, worked out from your IP address. Google Analytics 4 does not save the IP address</li>
+          <li>a random number in the cookie <code>_ga</code> that recognises your browser on your next visit</li>
+        </ul>
+        <p>The legal basis is your consent (Art. 6 (1) (a) GDPR, and section 25 (1) TDDDG for the cookies). Google can process the data in the USA, also at Google LLC, which is certified under the EU-U.S. Data Privacy Framework.</p>
+        <p>The cookies stay for 2 years unless you delete them. Google deletes the data about single visits after 14 months at the latest. Reports with totals stay longer.</p>
+        <p>You can take your consent back at any time for the future: press Cookie settings at the end of any page and choose Decline. The measurement then stops and the cookies are deleted. More in the <a href="https://policies.google.com/privacy">privacy policy of Google</a>.</p>
+      </>
+    ),
+  },
+  {
     id: "storage",
     title: "Cookies and local storage",
     body: (
       <>
-        <p>We set no cookies. Your browser only remembers display settings such as light or dark mode, and these are never sent to us. The <Link href="/cookies">cookies page</Link> lists each one.</p>
+        <p>We only set the cookies of Google Analytics, and only if you accept them. Your browser also remembers your answer and display settings such as light or dark mode, and these are never sent to us. The <Link href="/cookies">cookies page</Link> lists each one.</p>
       </>
     ),
   },
@@ -98,7 +118,7 @@ const sections: LegalSection[] = [
           <li>to restrict how we use it (Art. 18)</li>
           <li>to hand it over in a common, machine-readable format (Art. 20)</li>
         </ul>
-        <p>If you have given us consent, you can withdraw it at any time for the future. An email to <a href={`mailto:${operator.email}`}>{operator.email}</a> is enough.</p>
+        <p>If you have given us consent, you can withdraw it at any time for the future. For Google Analytics, use Cookie settings at the end of any page. For anything else, an email to <a href={`mailto:${operator.email}`}>{operator.email}</a> is enough.</p>
       </>
     ),
   },
@@ -132,5 +152,5 @@ const sections: LegalSection[] = [
 ];
 
 export default function Page() {
-  return <LegalPage href="/privacy" title="Privacy policy" intro="WerkUI has no accounts and no advertising. This page explains the little data that is needed to show you the website and to count visits without cookies." updated="29 December 2026" sections={sections} />;
+  return <LegalPage href="/privacy" title="Privacy policy" intro="WerkUI has no accounts and no advertising. This page explains the little data that is needed to show you the website and to count visits." updated="29 December 2026" sections={sections} />;
 }
