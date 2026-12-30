@@ -897,7 +897,7 @@
       "name": "logo-cloud",
       "type": "registry:component",
       "title": "Logo Cloud",
-      "description": "A centered, wrapping row of muted logos under a short line of text.",
+      "description": "Logos under a short line of text, or in one bordered strip with a cell for each.",
       "files": [
         {
           "path": "src/registry/werkui/logo-cloud.tsx",
@@ -1214,6 +1214,18 @@
       "files": [
         {
           "path": "src/registry/werkui/prompt-suggestions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "logo-hub",
+      "type": "registry:ui",
+      "title": "Logo Hub",
+      "description": "Your product in the middle and the tools it works with around it, joined by lines on which a light travels.",
+      "files": [
+        {
+          "path": "src/registry/werkui/logo-hub.tsx",
           "type": "registry:ui"
         }
       ]

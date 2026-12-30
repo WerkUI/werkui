@@ -232,10 +232,11 @@ export default function HomePage() {
         />
         <LogoCloud
           colored
-          className="mt-16 sm:mt-20 [&_ul]:max-w-none"
+          variant="strip"
+          className="mt-4"
           title="Works with the tools you already use"
           logos={tools.map(({ name, Logo }) => (
-            <span key={name} className="flex h-6 items-center gap-2.5 text-lg font-semibold tracking-tight">
+            <span key={name} className="flex flex-col items-center gap-3">
               <Logo />
               {name}
             </span>

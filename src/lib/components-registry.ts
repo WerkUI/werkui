@@ -36,6 +36,7 @@ import TiltedShowcaseDemo from "@/registry/werkui/examples/tilted-showcase-demo"
 import StatsGridDemo from "@/registry/werkui/examples/stats-grid-demo";
 import FeatureCardsDemo from "@/registry/werkui/examples/feature-cards-demo";
 import LogoCloudDemo from "@/registry/werkui/examples/logo-cloud-demo";
+import LogoHubDemo from "@/registry/werkui/examples/logo-hub-demo";
 import FaqAccordionDemo from "@/registry/werkui/examples/faq-accordion-demo";
 import CtaSectionDemo from "@/registry/werkui/examples/cta-section-demo";
 import GradientPanelDemo from "@/registry/werkui/examples/gradient-panel-demo";
@@ -803,7 +804,7 @@ export const components: RegistryComponent[] = [
   {
     slug: "logo-cloud",
     title: "Logo Cloud",
-    description: "A centered, wrapping row of muted logos under a short line of text.",
+    description: "Logos under a short line of text, or in one bordered strip with a cell for each. Muted, or in their own colours.",
     category: "Sections",
     file: f("logo-cloud"),
     Demo: LogoCloudDemo,
@@ -811,6 +812,7 @@ export const components: RegistryComponent[] = [
       { name: "title", type: "ReactNode", description: "Line above the logos." },
       { name: "logos", type: "ReactNode[]", description: "SVGs, images or wordmarks. Give each an accessible name." },
       { name: "colored", type: "boolean", default: "false", description: "Shows the logos in their own colours instead of muted grey." },
+      { name: "variant", type: '"plain" | "strip"', default: '"plain"', description: "strip puts the title and every logo into its own cell of one bordered strip." },
     ],
   },
   {
@@ -1038,6 +1040,22 @@ export const components: RegistryComponent[] = [
     props: [
       { name: "colors", type: "{ name, token }[]", default: "Primary", description: "One row for each colour. token is the CSS variable the ten steps are mixed from, e.g. --primary." },
       { name: "className", type: "string", description: 'Set the height here, e.g. "h-56".' },
+    ],
+  },
+  {
+    slug: "logo-hub",
+    title: "Logo Hub",
+    description: "Your product in the middle and the tools it works with around it, joined by lines on which a light travels. Plain SVG, no script.",
+    category: "Layout",
+    file: f("logo-hub"),
+    Demo: LogoHubDemo,
+    isNew: true,
+    props: [
+      { name: "left", type: "{ name, icon }[]", description: "Logos on the left, from top to bottom. Two or three work best. In a narrow space only the icons show." },
+      { name: "right", type: "{ name, icon }[]", description: "Logos on the right." },
+      { name: "children", type: "ReactNode", description: "What everything is connected to, e.g. your logo." },
+      { name: "duration", type: "number", default: "4", description: "Seconds one light needs for its way to the middle, the pause after it included." },
+      { name: "className", type: "string", description: 'Set the height here, e.g. "h-80".' },
     ],
   },
   {
