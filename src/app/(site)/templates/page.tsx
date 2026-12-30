@@ -114,18 +114,18 @@ export default function TemplatesPage() {
       </GridFrame>
       <GridFrameDivider />
       <GridFrame className="px-4 py-20 sm:px-10 sm:py-28">
-        <SectionHeader title="What a shared system changes" description="A template is only as useful as the second page you build with it." />
+        <SectionHeader title="Why start with a design system" description="A normal template ends at the last page. A system keeps going." />
         <ComparisonTable
-          className="mt-12"
-          caption="A one-off template compared with a WerkUI template"
-          otherLabel="One-off template"
+          variant="raised"
+          className="mx-auto mt-12 max-w-5xl sm:mt-14"
+          caption="A normal template compared with a WerkUI template"
+          otherLabel="A normal template"
           oursLabel="WerkUI"
           rows={[
-            { feature: "Adding a page", other: "Design the missing parts yourself", ours: "Install another UI block that already matches" },
-            { feature: "Changing the brand", other: "Find and replace colours file by file", ours: "Edit the theme tokens once" },
-            { feature: "Dark mode", other: "Depends on the template", ours: "In every component" },
-            { feature: "The code", other: "Often tied to a page builder or package", ours: "Plain React and Tailwind in your project" },
-            { feature: "Mixing templates", other: "Two styles that do not fit together", ours: "Any two share the same parts" },
+            { feature: "Adding a page", other: "You design the missing parts yourself", ours: "Install a UI block that already matches" },
+            { feature: "Changing the brand", other: "Replace colours file by file", ours: "Change the theme tokens once" },
+            { feature: "Dark mode", other: "Only if the template has it", ours: "In every component" },
+            { feature: "Mixing templates", other: "Two styles that do not fit", ours: "Both use the same components" },
           ]}
         />
       </GridFrame>

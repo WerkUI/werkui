@@ -1,8 +1,8 @@
 "use client";
 
 import { Bot, ChartColumn, Coins, House, KeyRound, Lightbulb, MessageSquare, PenLine, Users } from "lucide-react";
-import { Manrope, Outfit } from "next/font/google";
 import { fullSchemes } from "@/lib/color-schemes";
+import { fonts, radii } from "@/lib/theme-choices";
 import { AreaChartCard } from "@/registry/werkui/area-chart-card";
 import { Avatar } from "@/registry/werkui/avatar";
 import { DataTable, StatusBadge } from "@/registry/werkui/data-table";
@@ -22,24 +22,6 @@ import { useScheme } from "@/registry/werkui/theme-menu";
 import { ThemeWall, ThemeWallColumn } from "@/registry/werkui/theme-wall";
 
 const themes = fullSchemes.filter((s) => ["blueprint", "nebula", "magma", "black", "teal"].includes(s.id));
-
-// Cards use --radius * 1.4. Fluent 2 (Microsoft) rounds large surfaces by 8px, Material 3 (Google) cards by 12px.
-// Apple publishes no number: about 26px is what iOS shows on cards.
-const radii = [
-  { name: "WerkUI", value: "0.75rem" },
-  { name: "Microsoft", value: "0.36rem" },
-  { name: "Google", value: "0.54rem" },
-  { name: "Apple", value: "1.16rem" },
-];
-
-// Downloaded only when this wall is on the page.
-const manrope = Manrope({ subsets: ["latin"], preload: false });
-const outfit = Outfit({ subsets: ["latin"], preload: false });
-const fonts = [
-  { name: "Geist", value: "var(--font-geist-sans)" },
-  { name: "Manrope", value: manrope.style.fontFamily },
-  { name: "Outfit", value: outfit.style.fontFamily },
-];
 
 const card = "rounded-xl border bg-card text-card-foreground shadow-sm";
 

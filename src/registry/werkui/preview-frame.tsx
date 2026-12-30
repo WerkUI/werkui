@@ -41,6 +41,10 @@ export interface PreviewFrameProps extends Omit<React.ComponentProps<"div">, "ti
   scheme?: string;
   /** Called with the id of the chosen scheme. */
   onSchemeChange?: (id: string) => void;
+  /** Theme tokens for the page in light and in dark, e.g. { "--radius": "0.5rem" }. They win over its own. */
+  tokens?: { light: Record<string, string>; dark: Record<string, string> };
+  /** Added to the address of the full screen button, so your page can show the same choice there. */
+  params?: Record<string, string>;
   /** Whether the page is dark. Changing it later resets the choice made in the toolbar. */
   dark?: boolean;
   /** Shortest the page gets, in pixels. */
@@ -68,6 +72,8 @@ export function PreviewFrame({
   schemes = [],
   scheme: controlled,
   onSchemeChange,
+  tokens,
+  params,
   dark: initialDark = false,
   minHeight = 352,
   maxHeight,
@@ -113,7 +119,17 @@ export function PreviewFrame({
     root.classList.toggle("dark", dark);
     root.style.colorScheme = dark ? "dark" : "light";
     if (scheme) root.dataset.scheme = scheme;
-  }, [dark, scheme]);
+    const rules = (selector: string, values: Record<string, string>) => `${selector}{${Object.entries(values).map(([name, value]) => `${name}:${value}`).join(";")}}`;
+    let style = root.querySelector<HTMLStyleElement>("style[data-preview-tokens]");
+    if (!style && !tokens) return;
+    if (!style) {
+      style = root.ownerDocument.createElement("style");
+      style.dataset.previewTokens = "";
+      root.ownerDocument.head.append(style);
+    }
+    // Repeated, so the rules are stronger than those of a scheme.
+    style.textContent = tokens ? rules(":root:root:root", tokens.light) + rules(".dark:root:root:root", tokens.dark) : "";
+  }, [dark, scheme, tokens]);
 
   React.useEffect(paint, [paint]);
 
@@ -134,7 +150,7 @@ export function PreviewFrame({
   }, [load, run]);
   React.useEffect(() => () => observer.current?.disconnect(), []);
 
-  const query = new URLSearchParams({ ...(scheme ? { scheme } : {}), ...(dark ? { theme: "dark" } : {}) }).toString();
+  const query = new URLSearchParams({ ...(scheme ? { scheme } : {}), ...(dark ? { theme: "dark" } : {}), ...params }).toString();
 
   return (
     <div className={cn("w-full overflow-hidden rounded-xl border bg-card", className)} {...props}>
