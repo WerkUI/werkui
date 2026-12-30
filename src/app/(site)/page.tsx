@@ -176,7 +176,7 @@ export default function HomePage() {
             {
               value: tokenCount,
               title: "Design tokens",
-              description: "Colour, corners, type and motion, in light and dark.",
+              description: "Colour, type and motion, light and dark.",
               className: "lg:col-span-5",
               media: (
                 <div className="flex h-full items-end p-6 sm:p-8">
