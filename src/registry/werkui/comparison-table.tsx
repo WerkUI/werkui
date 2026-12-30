@@ -55,7 +55,7 @@ function RaisedTable({ rows, otherLabel, oursLabel, featureLabel, caption, class
               </th>
               <td role="cell" className={cn(line, "align-top text-muted-foreground sm:pr-6")}>
                 <span className="flex items-start gap-3">
-                  <X aria-hidden className="mt-0.5 size-5 shrink-0" />
+                  <X aria-hidden className="size-6 shrink-0 rounded-full bg-foreground/7 p-1.5 [stroke-width:2.5]" />
                   <span className="min-w-0">
                     <span aria-hidden className="block text-sm sm:hidden">{otherLabel}</span>
                     {row.other}
@@ -64,7 +64,7 @@ function RaisedTable({ rows, otherLabel, oursLabel, featureLabel, caption, class
               </td>
               <td role="cell" className="align-top font-medium sm:h-px sm:px-5 lg:px-7">
                 <span className={cn(line, "flex h-full items-start gap-3")}>
-                  <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-primary-text" />
+                  <Check aria-hidden className="size-6 shrink-0 rounded-full bg-primary p-1.5 text-primary-foreground [stroke-width:3]" />
                   <span className="min-w-0">
                     <span aria-hidden className="block text-sm text-primary-text sm:hidden">{oursLabel}</span>
                     {row.ours}
