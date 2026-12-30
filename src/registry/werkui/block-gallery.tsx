@@ -97,7 +97,7 @@ export function BlockGallery({ groups, searchLabel = "Search blocks", framed = t
               <ul className="-mr-px -mb-px grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                 {group.items.map((item) => (
                   // Previews are live, so cards outside the screen are not laid out or painted.
-                  <li key={item.href} className="min-w-0 border-r border-b p-3 [contain-intrinsic-size:auto_26rem] [content-visibility:auto] sm:p-4">
+                  <li key={item.href} className="min-w-0 border-r border-b bg-card p-3 [contain-intrinsic-size:auto_26rem] [content-visibility:auto] sm:p-4">
                     <article className="group relative">
                       <PreviewWindow framed={framed}>{item.preview}</PreviewWindow>
                       <div className="flex items-center justify-between gap-4 px-1 pt-4 pb-1">
@@ -113,8 +113,8 @@ export function BlockGallery({ groups, searchLabel = "Search blocks", framed = t
                             {item.badge && <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium tracking-normal text-primary-text">{item.badge}</span>}
                           </h3>
                         </div>
-                        <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-foreground text-background">
-                          <ArrowUpRight className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
+                        <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors group-focus-within:bg-foreground group-focus-within:text-background group-hover:bg-foreground group-hover:text-background motion-reduce:transition-none">
+                          <ArrowUpRight className="size-5" />
                         </span>
                       </div>
                     </article>

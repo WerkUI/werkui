@@ -32,11 +32,13 @@ export default function TemplatesPage() {
   return (
     <>
       <GridFrame className="flex flex-col items-center px-6 pb-20 pt-16 text-center sm:pb-28 sm:pt-24">
-        <h1 className="text-balance text-4xl font-semibold leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl">
-          Start with a template, <br className="hidden sm:block" />
-          make it <SelectionText cursorLabel="You">yours</SelectionText>
+        <h1 className="text-[clamp(1.2rem,6.4vw,1.9rem)] sm:text-[clamp(2.4rem,6.1vw,3rem)] leading-[1.15] font-semibold tracking-tight text-balance sm:leading-[1.1] lg:text-6xl">
+          Ready-made <SelectionText cursorAt="top" cursorLabel="WerkUI">templates</SelectionText>,
+          <br />
+          based on one <br className="sm:hidden" />
+          design system
         </h1>
-        <p className="mt-14 max-w-2xl text-balance text-lg text-muted-foreground">
+        <p className="mt-6 max-w-2xl text-balance text-lg text-muted-foreground">
           Free dashboards for SaaS teams, in Figma and React. Preview one live, change the colours and build on it.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">

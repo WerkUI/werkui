@@ -116,7 +116,13 @@ function Page({ children, sheets = 0, width: pageWidth }: { children: React.Reac
 /** A live section as a small window on a soft gradient. Short ones sit in the middle, tall ones run off the bottom edge. */
 export function PreviewWindow({ framed = true, pageWidth = framed ? 1280 : 720, tone = "sky", sheets, className, children, ...props }: PreviewWindowProps) {
   return (
-    <GradientPanel soft tone={tone} className={cn("aspect-[4/3] w-full rounded-2xl", framed ? "px-6 pt-8 sm:px-7 sm:pt-9" : "p-6 sm:p-7", className)} {...props}>
+    <GradientPanel
+      soft
+      tone={tone}
+      // A second wash, so the gradient stays behind what is shown on it.
+      className={cn("aspect-[4/3] w-full rounded-2xl after:absolute after:inset-0 after:-z-10 after:bg-card/45", framed ? "px-6 pt-8 sm:px-7 sm:pt-9" : "p-6 sm:p-7", className)}
+      {...props}
+    >
       {framed ? (
         <Page width={pageWidth} sheets={sheets}>
           {children}
