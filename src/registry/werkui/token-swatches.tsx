@@ -10,10 +10,27 @@ export interface TokenSwatch {
 
 export interface TokenSwatchesProps extends React.ComponentProps<"ul"> {
   swatches: TokenSwatch[];
+  /** Only the colours, as small tiles in close rows. The names stay readable for screen readers and on hover. */
+  compact?: boolean;
 }
 
 /** Theme colours read live from CSS variables, so they always match the active theme and mode. */
-export function TokenSwatches({ swatches, className, ...props }: TokenSwatchesProps) {
+export function TokenSwatches({ swatches, compact = false, className, ...props }: TokenSwatchesProps) {
+  if (compact)
+    return (
+      <ul className={cn("grid w-full grid-cols-[repeat(auto-fill,minmax(2.25rem,1fr))] gap-2", className)} {...props}>
+        {swatches.map((swatch) => (
+          <li
+            key={swatch.token}
+            title={swatch.token}
+            className="h-9 rounded-lg ring-1 ring-inset ring-foreground/10"
+            style={{ background: `var(${swatch.token})` }}
+          >
+            <span className="sr-only">{swatch.name}</span>
+          </li>
+        ))}
+      </ul>
+    );
   return (
     <ul
       className={cn("grid w-full grid-cols-[repeat(auto-fill,minmax(min(6.5rem,100%),1fr))] gap-3", className)}

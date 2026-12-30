@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-cells",
+  "title": "Feature Cells",
+  "description": "Cells joined by thin lines, each with a title that runs on into its text and a live preview below. A cell can be one link.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/feature-cells.tsx",
+      "content": "import * as React from \"react\";\nimport { ArrowUpRight } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\n/** Cells joined by thin lines, in a full-width grid. Set the columns with className, e.g. \"lg:grid-cols-2\". */\nexport function FeatureCells({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div className={cn(\"grid w-full grid-cols-1 gap-px overflow-hidden bg-border\", className)} {...props} />;\n}\n\nexport interface FeatureCellProps extends Omit<React.ComponentProps<\"div\">, \"title\"> {\n  title: React.ReactNode;\n  /** Runs on after the title in a quieter colour. */\n  description?: React.ReactNode;\n  /** Live preview or picture under the text. It runs to the edges of the cell. */\n  media?: React.ReactNode;\n  /** Makes the whole cell one link. For cells without anything to click in the media. */\n  href?: string;\n}\n\n/** One cell: a title that runs on into its description, and a preview below. */\nexport function FeatureCell({ title, description, media, href, className, children, ...props }: FeatureCellProps) {\n  return (\n    <div\n      className={cn(\"group/cell relative flex min-w-0 flex-col bg-background text-foreground transition-colors\", href && \"hover:bg-card\", className)}\n      {...props}\n    >\n      <div className={cn(\"flex items-start justify-between gap-4\", media || children ? \"px-6 pt-8 sm:px-10 sm:pt-12\" : \"p-6\")}>\n        <div className={cn(\"max-w-md text-pretty\", media || children ? \"text-lg leading-snug sm:text-xl\" : \"text-base\")}>\n          <h3 className=\"inline font-semibold\">\n            {href ? (\n              <a href={href} className=\"outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset\">\n                {title}\n              </a>\n            ) : (\n              title\n            )}\n          </h3>{\" \"}\n          {description && <p className=\"inline text-muted-foreground\">{description}</p>}\n        </div>\n        {href && (\n          <ArrowUpRight\n            aria-hidden\n            className=\"mt-0.5 size-5 shrink-0 text-muted-foreground transition-[translate,color] duration-300 group-hover/cell:translate-x-0.5 group-hover/cell:-translate-y-0.5 group-hover/cell:text-primary-text motion-reduce:transition-none\"\n          />\n        )}\n      </div>\n      {children}\n      {media && <div className=\"mt-8 flex min-w-0 flex-1 flex-col justify-end sm:mt-10\">{media}</div>}\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

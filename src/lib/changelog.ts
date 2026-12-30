@@ -12,6 +12,20 @@ export type ChangelogEntry = {
 // Newest first. The first entry is the featured card in the Resources menu.
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-30",
+    title: "A new home page",
+    summary: "Five new components that move, and a landing page built with them.",
+    changes: [
+      "Token Playground shows a theme file next to your components and rewrites it as you pick a colour, corner or font.",
+      "Prompt to UI types a request and builds the page piece by piece. Terminal types a command and prints its output.",
+      "Demo Cursor clicks through your components by itself. Feature Cells joins previews with thin lines.",
+      "Brand Logos has eight more logos: Next.js, Tailwind CSS, TypeScript, Motion, shadcn, Vite, ChatGPT and Perplexity.",
+      "Stats Grid has a cards variant, Logo Cloud can show colours, Token Swatches has a compact view and Section Header an inline layout.",
+      "The home page and the footer are new, and the numbers on the home page are counted from the code.",
+    ],
+    components: ["token-playground", "prompt-to-ui", "terminal", "demo-cursor", "feature-cells"],
+  },
+  {
     date: "2026-12-29",
     title: "Charts that draw themselves",
     summary: "Bars grow, lines draw and rings fill when they appear.",

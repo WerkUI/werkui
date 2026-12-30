@@ -1,9 +1,18 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
+export interface FooterLink {
+  label: string;
+  href: string;
+  /** Small icon before the label, e.g. the logo of a community. */
+  icon?: React.ReactNode;
+  /** Shows the link in the brand colour, e.g. for "All components" at the end of a list. */
+  highlight?: boolean;
+}
+
 export interface FooterColumn {
   title: string;
-  links: { label: string; href: string }[];
+  links: FooterLink[];
   /** An entry after the links that is not a link, e.g. a "Cookie settings" button. It gets the look of the links. */
   extra?: React.ReactNode;
 }
@@ -37,7 +46,7 @@ export function Footer({ logo, description, columns, actions, bottom, wordmark, 
             {description && <p className="max-w-sm text-pretty text-muted-foreground">{description}</p>}
             {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
           </div>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[repeat(auto-fit,minmax(8rem,1fr))]">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[repeat(auto-fit,minmax(7rem,1fr))]">
             {columns.map((column) => (
               <nav key={column.title} aria-label={column.title}>
                 <p className="font-semibold">{column.title}</p>
@@ -46,8 +55,9 @@ export function Footer({ logo, description, columns, actions, bottom, wordmark, 
                     <li key={link.href + link.label}>
                       <a
                         href={link.href}
-                        className={entry}
+                        className={cn(entry, link.icon && "inline-flex items-center gap-2 [&_svg]:size-4", link.highlight && "font-medium text-primary-text hover:underline hover:underline-offset-4")}
                       >
+                        {link.icon}
                         {link.label}
                       </a>
                     </li>

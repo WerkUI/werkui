@@ -12,6 +12,8 @@ export interface SectionHeaderProps extends Omit<React.ComponentProps<"div">, "t
   align?: "center" | "left";
   /** Heading element. Defaults to h2. */
   as?: "h1" | "h2" | "h3";
+  /** "inline" runs the description on after the title, in the same large type and a quieter colour. */
+  layout?: "stacked" | "inline";
 }
 
 /** Eyebrow, title and supporting text that open a page section. */
@@ -22,6 +24,7 @@ export function SectionHeader({
   description,
   align = "center",
   as: Heading = "h2",
+  layout = "stacked",
   className,
   ...props
 }: SectionHeaderProps) {
@@ -40,9 +43,17 @@ export function SectionHeader({
         </span>
       )}
       {eyebrow && <p className="mb-3 text-sm font-semibold text-primary-text sm:text-base">{eyebrow}</p>}
-      <Heading className="text-balance text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.08]">{title}</Heading>
-      {description && (
-        <p className="mt-4 text-balance text-base text-muted-foreground sm:mt-5 sm:text-lg">{description}</p>
+      {layout === "inline" ? (
+        <div className="text-pretty text-2xl font-semibold tracking-tight sm:text-4xl sm:leading-[1.2]">
+          <Heading className="inline">{title}</Heading> {description && <p className="inline text-muted-foreground">{description}</p>}
+        </div>
+      ) : (
+        <>
+          <Heading className="text-balance text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.08]">{title}</Heading>
+          {description && (
+            <p className="mt-4 text-balance text-base text-muted-foreground sm:mt-5 sm:text-lg">{description}</p>
+          )}
+        </>
       )}
     </div>
   );

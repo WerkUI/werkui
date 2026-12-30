@@ -6,10 +6,12 @@ export interface LogoCloudProps extends Omit<React.ComponentProps<"section">, "t
   title?: React.ReactNode;
   /** Logos as SVGs, images or wordmarks. Give each an accessible name. */
   logos: React.ReactNode[];
+  /** Show the logos in their own colours instead of muted grey. */
+  colored?: boolean;
 }
 
-/** A centered, wrapping row of muted logos under a short line of text. */
-export function LogoCloud({ title, logos, className, ...props }: LogoCloudProps) {
+/** A centered, wrapping row of logos, muted or in their own colours, under a short line of text. */
+export function LogoCloud({ title, logos, colored = false, className, ...props }: LogoCloudProps) {
   return (
     <section className={cn("w-full text-center", className)} {...props}>
       {title && <p className="text-sm text-muted-foreground sm:text-base">{title}</p>}
@@ -17,7 +19,10 @@ export function LogoCloud({ title, logos, className, ...props }: LogoCloudProps)
         {logos.map((logo, i) => (
           <li
             key={i}
-            className="flex h-8 items-center text-muted-foreground opacity-80 grayscale transition hover:text-foreground hover:opacity-100 hover:grayscale-0 [&_img]:h-full [&_img]:w-auto [&_svg]:h-full [&_svg]:w-auto"
+            className={cn(
+              "flex h-8 items-center [&_img]:h-full [&_img]:w-auto [&_svg]:h-full [&_svg]:w-auto",
+              !colored && "text-muted-foreground opacity-80 grayscale transition hover:text-foreground hover:opacity-100 hover:grayscale-0",
+            )}
           >
             {logo}
           </li>
