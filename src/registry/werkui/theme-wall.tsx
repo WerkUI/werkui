@@ -6,6 +6,7 @@ import { Check, Copy, Pipette } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Tokens = Record<string, string>;
+type Choice = { name: string; value: string };
 
 export type ThemeWallScheme = {
   id: string;
@@ -32,8 +33,10 @@ export interface ThemeWallProps extends React.ComponentProps<"div"> {
   code?: boolean;
   /** Name of that file. */
   file?: string;
-  /** Values for --radius to choose from in the file, e.g. { name: "Soft", value: "0.75rem" }. The first one is shown at the start. */
-  radii?: { name: string; value: string }[];
+  /** Values for --radius to choose from, e.g. { name: "Soft", value: "0.75rem" }. The first one is shown at the start. */
+  radii?: Choice[];
+  /** Values for --font-sans to choose from, e.g. { name: "Inter", value: "var(--font-inter)" }. Load the fonts yourself. */
+  fonts?: Choice[];
 }
 
 /** Lightness in OKLCH (0 to 1) and WCAG luminance of a #rrggbb colour. */
@@ -151,9 +154,8 @@ function toHex(context: CanvasRenderingContext2D, color: string) {
 }
 
 /** The theme file. It reads the colours from the wall, so it always shows what is really used. */
-function ThemeFile({ file, theme, radii, radius, onRadius }: { file: string; theme?: { light: Tokens; dark: Tokens }; radii: { name: string; value: string }[]; radius?: string; onRadius: (value: string) => void }) {
+function ThemeFile({ file, theme, extra }: { file: string; theme?: { light: Tokens; dark: Tokens }; extra: Tokens }) {
   const ref = React.useRef<HTMLDivElement>(null);
-  const id = React.useId();
   const [lines, setLines] = React.useState<{ values: string[]; changed: number[]; run: number }>({ values: [], changed: [], run: 0 });
   const [copied, setCopied] = React.useState(false);
 
@@ -162,7 +164,7 @@ function ThemeFile({ file, theme, radii, radius, onRadius }: { file: string; the
     if (!context) return;
     const read = () => {
       const values = [...(ref.current?.querySelectorAll("[data-swatch]") ?? [])].map((swatch) => toHex(context, getComputedStyle(swatch).backgroundColor));
-      if (radius) values.push(radius);
+      values.push(...Object.values(extra));
       setLines((before) => {
         const changed = before.values.length ? values.flatMap((value, i) => (value === before.values[i] ? [] : [i])) : [];
         return before.values.length && !changed.length ? before : { values, changed, run: before.run + 1 };
@@ -173,7 +175,7 @@ function ThemeFile({ file, theme, radii, radius, onRadius }: { file: string; the
     const mode = new MutationObserver(() => requestAnimationFrame(read));
     mode.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style"] });
     return () => mode.disconnect();
-  }, [theme, radius]);
+  }, [theme, extra]);
 
   React.useEffect(() => {
     if (!copied) return;
@@ -183,7 +185,7 @@ function ThemeFile({ file, theme, radii, radius, onRadius }: { file: string; the
 
   const copy = () => {
     const block = (selector: string, tokens: Tokens) => `${selector} {\n${Object.entries(tokens).map(([name, value]) => `  ${name}: ${value};\n`).join("")}}\n`;
-    const css = `${block(":root", { ...(radius ? { "--radius": radius } : {}), ...theme?.light })}\n${block(".dark", theme?.dark ?? {})}`;
+    const css = `${block(":root", { ...extra, ...theme?.light })}\n${block(".dark", theme?.dark ?? {})}`;
     navigator.clipboard?.writeText(css).then(() => setCopied(true), () => {});
   };
 
@@ -219,30 +221,8 @@ function ThemeFile({ file, theme, radii, radius, onRadius }: { file: string; the
           <span aria-live="polite">{copied ? "Copied" : "Copy theme"}</span>
         </button>
       </div>
-      {radii.length > 1 && (
-        <fieldset className="flex items-center gap-1 border-b px-5 py-2.5">
-          <legend className="sr-only">Corners</legend>
-          <span aria-hidden className="mr-auto text-xs font-medium text-muted-foreground">Corners</span>
-          {radii.map((choice) => (
-            <label
-              key={choice.name}
-              className="relative flex h-8 cursor-pointer items-center gap-2 rounded-lg px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground has-checked:bg-muted has-checked:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring"
-            >
-              <input
-                type="radio"
-                name={id}
-                checked={choice.value === radius}
-                onChange={() => onRadius(choice.value)}
-                className="absolute inset-0 cursor-pointer appearance-none opacity-0"
-              />
-              <span aria-hidden className="size-3 border-t-[1.5px] border-l-[1.5px] border-current" style={{ borderTopLeftRadius: `calc(${choice.value} * 0.55)` }} />
-              {choice.name}
-            </label>
-          ))}
-        </fieldset>
-      )}
       <ol className="overflow-hidden py-4 font-mono max-lg:max-h-72 max-lg:[mask-image:linear-gradient(to_top,transparent,#000_5rem)] text-xs leading-7 sm:text-[0.8125rem] sm:leading-8">
-        {[":root {", ...shown, ...(radius ? ["--radius"] : []), "}"].map((name, i, all) =>
+        {[":root {", ...shown, ...Object.keys(extra), "}"].map((name, i, all) =>
           i === 0 || i === all.length - 1 ? (
             <li key={name} className="flex gap-3 px-4 sm:px-5">
               <span aria-hidden className="w-4 shrink-0 text-right text-muted-foreground/60 select-none">{i + 1}</span>
@@ -271,6 +251,30 @@ const Strip = ({ colors }: { colors: string[] }) => (
 
 const spectrum = [25, 85, 150, 210, 264, 330].map((hue) => `oklch(0.7 0.17 ${hue})`);
 
+/** Corners or fonts in the bar, built like the colour buttons: the choice on top and its name below. */
+function Choices({ label, options, value, onPick, children }: { label: string; options: Choice[]; value?: string; onPick: (value: string) => void; children: (choice: Choice) => React.ReactNode }) {
+  const id = React.useId();
+  return (
+    <fieldset className="flex min-w-0 flex-1 flex-col gap-2 p-2 text-sm font-medium xl:flex-none">
+      <legend className="sr-only">{label}</legend>
+      <span className="flex h-9 rounded-md bg-muted p-0.5">
+        {options.map((choice) => (
+          <label
+            key={choice.name}
+            className="relative flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 xl:flex-none rounded-[calc(var(--radius)*0.65)] px-2 text-muted-foreground transition-colors hover:text-foreground has-checked:bg-card has-checked:text-foreground has-checked:shadow-sm has-focus-visible:ring-2 has-focus-visible:ring-ring sm:px-3 dark:has-checked:bg-foreground/15"
+          >
+            <input type="radio" name={id} checked={choice.value === value} onChange={() => onPick(choice.value)} className="absolute inset-0 cursor-pointer appearance-none opacity-0" />
+            {children(choice)}
+          </label>
+        ))}
+      </span>
+      <span aria-hidden className="text-center text-muted-foreground">{label}</span>
+    </fieldset>
+  );
+}
+
+const none: Choice[] = [];
+
 /**
  * A wall of components with colour buttons above it. Choosing a colour changes the theme tokens
  * of the wall only, so every component in it follows and the rest of the page stays as it is.
@@ -284,7 +288,8 @@ export function ThemeWall({
   label = "Colour",
   code = false,
   file = "globals.css",
-  radii = [],
+  radii = none,
+  fonts = none,
   className,
   children,
   ...props
@@ -295,6 +300,13 @@ export function ThemeWall({
   const own = React.useMemo(() => (color ? schemeFromColor(color) : undefined), [color]);
   const base = schemes[0];
   const [radius, setRadius] = React.useState(radii[0]?.value);
+  const [font, setFont] = React.useState(fonts[0]?.value);
+  const fontName = fonts.find((choice) => choice.value === font)?.name;
+  const extra = React.useMemo<Tokens>(
+    () => ({ ...(radius ? { "--radius": radius } : {}), ...(fontName ? { "--font-sans": `"${fontName}"` } : {}) }),
+    [radius, fontName],
+  );
+  const options = radii.length > 1 || fonts.length > 1;
   // The visitor's colour changes the brand tokens. The rest comes from the first scheme.
   const current = React.useMemo(
     () =>
@@ -310,7 +322,8 @@ export function ThemeWall({
           __html: revealCss + (current ? rules(wall, current.light) + rules(`.dark ${wall}`, current.dark) : ""),
         }}
       />
-      <div className="mx-auto grid w-full max-w-3xl grid-cols-3 gap-1 rounded-2xl border bg-card p-1.5 shadow-xs sm:flex">
+      <div className={cn("mx-auto w-full rounded-2xl border bg-card p-1.5 shadow-xs", options ? "max-w-3xl xl:flex xl:max-w-[76rem]" : "max-w-3xl")}>
+      <div className="grid min-w-0 flex-1 grid-cols-3 gap-1 sm:flex">
         <div role="radiogroup" aria-label={label} className="contents">
           {schemes.map((s) => {
             const on = !own && s.id === picked;
@@ -355,6 +368,26 @@ export function ThemeWall({
           </label>
         ) : null}
       </div>
+      {options && (
+        <div className="mt-1.5 flex min-w-0 gap-1 border-t pt-1.5 max-sm:flex-col xl:mt-0 xl:ml-1.5 xl:shrink-0 xl:border-t-0 xl:border-l xl:pt-0 xl:pl-1.5">
+          {radii.length > 1 && (
+            <Choices label="Corners" options={radii} value={radius} onPick={setRadius}>
+              {(choice) => (
+                <>
+                  <span aria-hidden className="size-3 shrink-0 border-t-[1.5px] border-l-[1.5px] border-current" style={{ borderTopLeftRadius: `calc(${choice.value} * 0.55)` }} />
+                  {choice.name}
+                </>
+              )}
+            </Choices>
+          )}
+          {fonts.length > 1 && (
+            <Choices label="Font" options={fonts} value={font} onPick={setFont}>
+              {(choice) => <span className="truncate" style={{ fontFamily: choice.value }}>{choice.name}</span>}
+            </Choices>
+          )}
+        </div>
+      )}
+      </div>
 
       <div
         data-theme-wall={id}
@@ -365,8 +398,12 @@ export function ThemeWall({
           code && "border lg:grid lg:grid-cols-[22rem_minmax(0,1fr)]",
         )}
       >
-        {code && <ThemeFile file={file} theme={current} radii={radii} radius={radius} onRadius={setRadius} />}
-        <div inert className="@container h-[42rem] min-w-0 overflow-hidden p-3 sm:h-[48rem] sm:p-4 [&_*]:transition-[border-radius] [&_*]:duration-500 motion-reduce:[&_*]:transition-none">
+        {code && <ThemeFile file={file} theme={current} extra={extra} />}
+        <div
+          inert
+          style={font ? ({ "--font-sans": font, fontFamily: font } as React.CSSProperties) : undefined}
+          className="@container h-[42rem] min-w-0 overflow-hidden bg-card bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-3 sm:h-[48rem] sm:p-5 dark:bg-background [&_*]:transition-[border-radius] [&_*]:duration-500 motion-reduce:[&_*]:transition-none"
+        >
           <div className="grid grid-cols-1 items-start gap-4 @xl:grid-cols-2 @4xl:grid-cols-3 @7xl:grid-cols-4">{children}</div>
         </div>
       </div>

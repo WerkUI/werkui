@@ -68,18 +68,23 @@ export function FlickerGrid({ rows, colors = ownColor, accents = noAccents, acce
       const fills = swatches.map((swatch) => getComputedStyle(swatch).color);
       context.clearRect(0, 0, canvas.width, canvas.height);
       for (const square of squares) {
-        context.beginPath();
-        context.roundRect(square.x * step, square.y * step, side, side, side * radius);
+        const paint = () => {
+          // Corners of tiny squares cannot be seen, and plain ones draw much faster.
+          if (side < 5) return context.fillRect(square.x * step, square.y * step, side, side);
+          context.beginPath();
+          context.roundRect(square.x * step, square.y * step, side, side, side * radius);
+          context.fill();
+        };
         if (square.tint < 0.99) {
           context.globalAlpha = square.now * (1 - square.tint);
           context.fillStyle = fills[square.color] ?? fills[0];
-          context.fill();
+          paint();
         }
         if (square.tint > 0.01) {
           // Never as pale as the other squares, or the colour would not show.
           context.globalAlpha = Math.max(square.now, max * 0.6) * square.tint;
           context.fillStyle = fills[square.accent];
-          context.fill();
+          paint();
         }
       }
     };

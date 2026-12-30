@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { glassButton, lightButton, outlineButton, primaryButton } from "@/components/site/buttons";
+import { outlineButton, primaryButton } from "@/components/site/buttons";
 import { CodeBlock } from "@/components/site/code-block";
 import { InstallCommand } from "@/components/site/install-command";
 import { ScaledDemo } from "@/components/site/scaled-demo";
@@ -24,7 +24,6 @@ import ThemeWallDemo from "@/registry/werkui/examples/theme-wall-demo";
 import { LiveOrders, LivePrompt } from "@/registry/werkui/examples/live-demos";
 import { FaqAccordion } from "@/registry/werkui/faq-accordion";
 import { FeatureCell, FeatureCells } from "@/registry/werkui/feature-cells";
-import { FlickerGrid } from "@/registry/werkui/flicker-grid";
 import { GradientPanel } from "@/registry/werkui/gradient-panel";
 import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
 import { HeroSection } from "@/registry/werkui/hero-section";
@@ -38,6 +37,13 @@ import { SocialProof } from "@/registry/werkui/social-proof";
 import { StatsGrid } from "@/registry/werkui/stats-grid";
 import { TiltedShowcase } from "@/registry/werkui/tilted-showcase";
 import { WordRotate } from "@/registry/werkui/word-rotate";
+
+const scales = [
+  { name: "Primary", token: "--primary" },
+  { name: "Secondary", token: "--secondary-foreground" },
+  { name: "Success", token: "--success" },
+  { name: "Warning", token: "--warning" },
+];
 
 const shot = (slug: string) => (
   // Short dashboards end where the picture ends, so the card has no empty strip.
@@ -129,9 +135,9 @@ export default function HomePage() {
                   See templates
                 </Link>
               </div>
-              {/* Drawn people, not real users. The number is the sum of the Community files in figma-files.ts. */}
+              {/* Generated 3D characters, not real users. The number is the sum of the Community files in figma-files.ts. */}
               <SocialProof
-                avatars={[1, 2, 3, 4, 5].map((n) => `/avatars/${n}.svg`)}
+                avatars={[1, 2, 3, 4, 5].map((n) => `/avatars/${n}.webp`)}
                 title={`${figmaUsers} designers`}
                 description={
                   <>
@@ -174,7 +180,7 @@ export default function HomePage() {
               className: "lg:col-span-5",
               media: (
                 <div className="flex h-full items-end p-6 sm:p-8">
-                  <ShadeScale className="h-full min-h-56" />
+                  <ShadeScale colors={scales} className="h-full min-h-64" />
                 </div>
               ),
             },
@@ -302,7 +308,7 @@ export default function HomePage() {
 
       <section className="relative isolate overflow-hidden px-4 py-24 sm:px-6 sm:py-32">
         <GradientPanel soft tone="sky" className="absolute inset-0 -z-10 rounded-none [mask-image:linear-gradient(transparent,#000_35%,#000_65%,transparent)]" />
-        <SectionHeader title="Templates built on the system" description="Free dashboards in Figma and React, made only from WerkUI components." />
+        <SectionHeader title="Templates built on the WerkUI design system" description="Free dashboards in Figma and React, made only from WerkUI components." />
         <div className="mx-auto mt-12 max-w-(--page-width) sm:mt-16">
           <SpotlightCarouselDemo />
         </div>
@@ -314,33 +320,26 @@ export default function HomePage() {
       </section>
 
       <GridFrameDivider />
-      <GridFrame id="faq" className="scroll-mt-16 px-6 py-20 sm:py-28">
-        <SectionHeader title="Good to know" description="Short answers about the license, the setup and Figma." />
-        <FaqAccordion items={faqs} defaultOpen={0} className="mx-auto mt-10 max-w-3xl border-b-0 sm:mt-14" />
+      <GridFrame id="faq" className="grid scroll-mt-16 lg:grid-cols-2">
+        <div className="px-6 py-16 max-lg:pb-10 sm:px-10 sm:py-24">
+          <SectionHeader align="left" className="lg:sticky lg:top-32" title="Good to know" description="Short answers about the license, the setup and Figma." />
+        </div>
+        <FaqAccordion items={faqs} defaultOpen={0} className="border-b-0 px-6 sm:px-10 lg:border-t-0 lg:border-l" />
       </GridFrame>
       <GridFrameDivider />
 
       <GridFrame className="p-3 sm:p-4">
         <CtaSection
-          variant="gradient"
-          // The gradient in shades of the brand colour only.
-          className="[--chart-2:color-mix(in_oklab,var(--primary)_70%,white)] [--chart-3:color-mix(in_oklab,var(--primary)_55%,white)] [--chart-4:color-mix(in_oklab,var(--primary)_75%,white)] sm:[&>section]:py-32 [&>section]:py-24"
-          title="Design it in Figma. Ship it in React."
-          description="One set of tokens and components in both. Free, open source and yours to change."
-          backdrop={
-            <FlickerGrid
-              size={6}
-              speed={0.3}
-              opacity={[0, 0.4]}
-              className="text-primary-foreground [mask-image:radial-gradient(ellipse_at_center,transparent_35%,#000)]"
-            />
-          }
+          className="rounded-3xl px-6 py-24 sm:py-32"
+          title="Start with a system, not a blank page"
+          description="Tokens, components and templates that already fit together, in Figma and in React. Free and open source."
+          backdrop={<GradientPanel soft tone="sky" className="size-full rounded-none" />}
           actions={
             <>
-              <a href={site.figma} target="_blank" rel="noreferrer" className={glassButton}>
+              <a href={site.figma} target="_blank" rel="noreferrer" className={outlineButton}>
                 <FigmaLogo /> Start in Figma
               </a>
-              <Link href="/docs/installation" className={lightButton}>
+              <Link href="/docs/installation" className={primaryButton}>
                 Start in code <ArrowRight />
               </Link>
             </>

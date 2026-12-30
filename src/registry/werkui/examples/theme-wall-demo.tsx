@@ -1,6 +1,7 @@
 "use client";
 
 import { Bot, ChartColumn, Coins, House, KeyRound, Lightbulb, MessageSquare, PenLine, Users } from "lucide-react";
+import { Manrope, Outfit } from "next/font/google";
 import { fullSchemes } from "@/lib/color-schemes";
 import { AreaChartCard } from "@/registry/werkui/area-chart-card";
 import { Avatar } from "@/registry/werkui/avatar";
@@ -11,7 +12,7 @@ import { MetricCard } from "@/registry/werkui/metric-card";
 import { PricingCards } from "@/registry/werkui/pricing-cards";
 import { NumberTicker } from "@/registry/werkui/number-ticker";
 import { ProgressList } from "@/registry/werkui/progress-list";
-import { LivePrompt } from "@/registry/werkui/examples/live-demos";
+import { LiveAgent, LivePrompt } from "@/registry/werkui/examples/live-demos";
 import { PromptSuggestions } from "@/registry/werkui/prompt-suggestions";
 import { Replay } from "@/registry/werkui/replay";
 import { SidebarItem } from "@/registry/werkui/sidebar";
@@ -25,6 +26,15 @@ const themes = fullSchemes.filter((s) => ["blueprint", "nebula", "magma", "black
 const radii = [
   { name: "Soft", value: "0.75rem" },
   { name: "Round", value: "1.125rem" },
+];
+
+// Downloaded only when this wall is on the page.
+const manrope = Manrope({ subsets: ["latin"], preload: false });
+const outfit = Outfit({ subsets: ["latin"], preload: false });
+const fonts = [
+  { name: "Geist", value: "var(--font-geist-sans)" },
+  { name: "Manrope", value: manrope.style.fontFamily },
+  { name: "Outfit", value: outfit.style.fontFamily },
 ];
 
 const card = "rounded-xl border bg-card text-card-foreground shadow-sm";
@@ -45,7 +55,7 @@ export default function ThemeWallDemo() {
   const scheme = useScheme();
   return (
     <Replay>
-    <ThemeWall key={scheme} schemes={themes} defaultScheme={scheme || undefined} custom code radii={radii}>
+    <ThemeWall key={scheme} schemes={themes} defaultScheme={scheme || undefined} custom code radii={radii} fonts={fonts}>
       <ThemeWallColumn>
         <LivePrompt suggestions={false} />
         <PromptSuggestions
@@ -56,6 +66,7 @@ export default function ThemeWallDemo() {
             { label: "Brainstorm", icon: <Lightbulb /> },
           ]}
         />
+        <LiveAgent />
         <InsightCard progress={{ label: "Weeks above target", value: 9, max: 12 }}>
           Your support agent solved 34% more tickets on its own this quarter.
         </InsightCard>

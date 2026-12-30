@@ -4,12 +4,19 @@ import * as React from "react";
 import { Check, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+export type ShadeScaleColor = {
+  /** Name shown on the open step, e.g. "Primary". */
+  name: string;
+  /** CSS variable the ten steps are mixed from, e.g. "--primary". */
+  token: string;
+};
+
 export interface ShadeScaleProps extends Omit<React.ComponentProps<"ul">, "children"> {
-  /** CSS variable of the colour the scale is mixed from. */
-  token?: string;
-  /** Name in front of the step numbers, read by screen readers. */
-  name?: string;
+  /** One row for each colour. */
+  colors?: ShadeScaleColor[];
 }
+
+const primary: ShadeScaleColor[] = [{ name: "Primary", token: "--primary" }];
 
 // Lightness of each step in OKLCH, and how much of the colour's strength it keeps.
 const steps = [
@@ -35,34 +42,30 @@ function toHex(color: string) {
 }
 
 /**
- * One theme colour as a scale from light to dark. The step under the pointer opens and shows its value, a click copies it.
- * The steps are mixed from the live CSS variable, so they follow the theme. Set the height with a class.
+ * Theme colours as scales from light to dark. The step under the pointer opens in every row and shows the values, a click copies one.
+ * The steps are mixed from the live CSS variables, so they follow the theme. Set the height with a class.
  */
-export function ShadeScale({ token = "--primary", name = "Primary", className, ...props }: ShadeScaleProps) {
+export function ShadeScale({ colors = primary, className, ...props }: ShadeScaleProps) {
   const ref = React.useRef<HTMLUListElement>(null);
   const [open, setOpen] = React.useState(6);
-  const [hexes, setHexes] = React.useState<string[]>([]);
-  const [copied, setCopied] = React.useState(false);
+  const [hexes, setHexes] = React.useState<Record<string, string>>({});
+  const [copied, setCopied] = React.useState("");
 
   React.useEffect(() => {
-    const read = () => setHexes([...(ref.current?.querySelectorAll("button") ?? [])].map((button) => toHex(getComputedStyle(button).backgroundColor)));
+    const read = () =>
+      setHexes(Object.fromEntries([...(ref.current?.querySelectorAll("button") ?? [])].map((button) => [button.dataset.shade, toHex(getComputedStyle(button).backgroundColor)])));
     read();
     // Themes are switched on the root element.
     const theme = new MutationObserver(() => requestAnimationFrame(read));
     theme.observe(document.documentElement, { attributes: true });
     return () => theme.disconnect();
-  }, [token]);
+  }, [colors]);
 
   React.useEffect(() => {
     if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(false), 1500);
+    const timer = window.setTimeout(() => setCopied(""), 1500);
     return () => window.clearTimeout(timer);
   }, [copied]);
-
-  const show = (i: number) => {
-    if (i !== open) setCopied(false);
-    setOpen(i);
-  };
 
   return (
     <ul ref={ref} className={cn("flex h-48 w-full gap-1 sm:gap-1.5", className)} {...props}>
@@ -71,38 +74,50 @@ export function ShadeScale({ token = "--primary", name = "Primary", className, .
         return (
           <li
             key={step}
+            onPointerEnter={() => setOpen(i)}
             className={cn(
-              "flex min-w-0 basis-0 flex-col gap-2 transition-[flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-              on ? "grow-[4]" : "grow",
+              "flex min-w-0 basis-0 flex-col gap-1 transition-[flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:gap-1.5",
+              on ? "grow-[4.5]" : "grow",
             )}
           >
-            <button
-              type="button"
-              aria-label={`Copy ${name} ${step}${hexes[i] ? `, ${hexes[i]}` : ""}`}
-              onPointerEnter={() => show(i)}
-              onFocus={() => show(i)}
-              onClick={() => {
-                show(i);
-                navigator.clipboard?.writeText(hexes[i] ?? "").then(() => setCopied(true), () => {});
-              }}
-              className={cn(
-                "relative min-h-0 flex-1 cursor-pointer overflow-hidden rounded-lg ring-1 ring-foreground/5 outline-none ring-inset focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card sm:rounded-xl",
-                lightness > 0.65 ? "text-black" : "text-white",
-              )}
-              style={{ backgroundColor: `oklch(from var(${token}) ${lightness} calc(c * ${strength}) h)` }}
-            >
-              <span
-                aria-hidden
-                className={cn(
-                  "absolute inset-x-2 bottom-2 flex flex-col items-start gap-1.5 text-left transition-opacity motion-reduce:transition-none sm:inset-x-3 sm:bottom-3",
-                  on ? "opacity-100 delay-200 duration-300" : "opacity-0 duration-100",
-                )}
-              >
-                {copied && on ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-                <span className="font-mono text-[0.6875rem] whitespace-nowrap sm:text-xs">{copied && on ? "Copied" : hexes[i]}</span>
-              </span>
-            </button>
-            <span aria-hidden className={cn("text-center text-[0.625rem] tabular-nums transition-colors sm:text-xs", on ? "font-medium text-foreground" : "text-muted-foreground")}>
+            {colors.map(({ name, token }) => {
+              const shade = `${token}-${step}`;
+              const hex = hexes[shade];
+              const done = copied === shade;
+              return (
+                <button
+                  key={token}
+                  type="button"
+                  data-shade={shade}
+                  aria-label={`Copy ${name} ${step}${hex ? `, ${hex}` : ""}`}
+                  onFocus={() => setOpen(i)}
+                  onClick={() => {
+                    setOpen(i);
+                    navigator.clipboard?.writeText(hex ?? "").then(() => setCopied(shade), () => {});
+                  }}
+                  className={cn(
+                    "group relative min-h-0 flex-1 cursor-pointer overflow-hidden rounded-lg ring-1 ring-foreground/5 outline-none ring-inset focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card",
+                    lightness > 0.65 ? "text-black" : "text-white",
+                  )}
+                  style={{ backgroundColor: `oklch(from var(${token}) ${lightness} calc(c * ${strength}) h)` }}
+                >
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute inset-x-2 bottom-1.5 flex items-end justify-between gap-1 text-left transition-opacity motion-reduce:transition-none sm:inset-x-2.5 sm:bottom-2",
+                      on ? "opacity-100 delay-200 duration-300" : "opacity-0 duration-100",
+                    )}
+                  >
+                    <span className="flex flex-col whitespace-nowrap">
+                      <span className="text-[0.6875rem] leading-4 font-medium sm:text-xs">{name}</span>
+                      <span className="font-mono text-[0.6875rem] leading-4">{done ? "Copied" : hex}</span>
+                    </span>
+                    {done ? <Check className="size-3.5 shrink-0" /> : <Copy className="hidden size-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100 sm:block" />}
+                  </span>
+                </button>
+              );
+            })}
+            <span aria-hidden className={cn("mt-1 text-center text-[0.625rem] tabular-nums transition-colors sm:text-xs", on ? "font-medium text-foreground" : "text-muted-foreground")}>
               {step}
             </span>
           </li>

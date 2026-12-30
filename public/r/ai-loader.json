@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-loader",
+  "title": "AI Loader",
+  "description": "Shows that an AI is working on an answer: three dots, a shining line of text, a list of steps or a skeleton.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/ai-loader.tsx",
+      "content": "import * as React from \"react\";\nimport { Check, Circle, LoaderCircle, Sparkles } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface AiLoaderProps extends Omit<React.ComponentProps<\"div\">, \"children\"> {\n  /** \"dots\" for a short wait, \"thinking\" with a line of text, \"steps\" for an agent at work, \"skeleton\" where the answer will appear. */\n  variant?: \"dots\" | \"thinking\" | \"steps\" | \"skeleton\";\n  /** Text of \"thinking\", and what screen readers hear in the others. */\n  label?: string;\n  /** What the agent does, in order. For \"steps\". */\n  steps?: React.ReactNode[];\n  /** Index of the step it is working on. The ones before it are done. */\n  current?: number;\n}\n\nconst lines = [\"w-full\", \"w-11/12\", \"w-3/5\"];\n\n/** Shows that an AI is working on an answer: three dots, a shining line of text, a list of steps or a skeleton. */\nexport function AiLoader({ variant = \"dots\", label = \"Thinking…\", steps = [], current = 0, className, ...props }: AiLoaderProps) {\n  return (\n    <div role=\"status\" className={cn(\"min-w-0 text-sm\", variant !== \"dots\" && variant !== \"thinking\" && \"w-full\", className)} {...props}>\n      {variant === \"dots\" && (\n        <span className=\"flex h-5 items-center gap-1\">\n          <span className=\"sr-only\">{label}</span>\n          {[0, 1, 2].map((dot) => (\n            <span key={dot} aria-hidden className=\"size-2 animate-pulse rounded-full bg-primary motion-reduce:animate-none\" style={{ animationDelay: `${dot * 0.25}s`, animationDuration: \"1.2s\" }} />\n          ))}\n        </span>\n      )}\n      {variant === \"thinking\" && (\n        <span className=\"flex items-center gap-2 font-medium\">\n          <Sparkles aria-hidden strokeWidth={1.5} className=\"size-4 shrink-0 animate-pulse text-primary-text motion-reduce:animate-none\" />\n          <span className=\"animate-gradient bg-[linear-gradient(90deg,var(--foreground),var(--muted-foreground),color-mix(in_oklab,var(--muted-foreground)_45%,transparent),var(--muted-foreground),var(--foreground))] [background-size:300%_100%] bg-clip-text text-transparent [animation-duration:5s] motion-reduce:animate-none motion-reduce:text-foreground\">\n            {label}\n          </span>\n        </span>\n      )}\n      {variant === \"steps\" && (\n        <ol className=\"flex flex-col gap-3\">\n          {steps.map((step, i) => {\n            const done = i < current;\n            const working = i === current;\n            return (\n              <li key={i} aria-current={working ? \"step\" : undefined} className={cn(\"flex items-center gap-2 transition-colors duration-300\", working ? \"font-medium text-foreground\" : \"text-muted-foreground\")}>\n                {done ? (\n                  <Check aria-hidden strokeWidth={1.75} className=\"size-4 shrink-0 text-success transition-[scale] duration-300 motion-reduce:transition-none starting:scale-0\" />\n                ) : working ? (\n                  <LoaderCircle aria-hidden strokeWidth={1.75} className=\"size-4 shrink-0 animate-spin text-primary-text motion-reduce:animate-none\" />\n                ) : (\n                  <Circle aria-hidden strokeWidth={1.5} className=\"size-4 shrink-0 scale-75\" />\n                )}\n                <span className=\"min-w-0 truncate\">{step}</span>\n              </li>\n            );\n          })}\n        </ol>\n      )}\n      {variant === \"skeleton\" && (\n        <>\n          <span className=\"sr-only\">{label}</span>\n          <span aria-hidden className=\"flex flex-col gap-3\">\n            {lines.map((width, i) => (\n              <span key={width} className={cn(\"h-3 animate-pulse rounded-full bg-foreground/10 motion-reduce:animate-none\", width)} style={{ animationDelay: `${i * 0.15}s` }} />\n            ))}\n          </span>\n        </>\n      )}\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-gradient": "gradient 8s linear infinite"
+    }
+  },
+  "css": {
+    "@keyframes gradient": {
+      "to": {
+        "background-position": "var(--bg-size, 300%) 0"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

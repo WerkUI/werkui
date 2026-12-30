@@ -1147,7 +1147,7 @@
       "name": "shade-scale",
       "type": "registry:ui",
       "title": "Shade Scale",
-      "description": "One theme colour as a scale from light to dark. The step under the pointer opens, shows its value and copies it.",
+      "description": "Your theme colours as scales from light to dark. The step under the pointer opens in every row and shows the values, and a click copies one.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1217,6 +1217,33 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "ai-loader",
+      "type": "registry:ui",
+      "title": "AI Loader",
+      "description": "Shows that an AI is working on an answer: three dots, a shining line of text, a list of steps or a skeleton.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/ai-loader.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "animate-gradient": "gradient 8s linear infinite"
+        }
+      },
+      "css": {
+        "@keyframes gradient": {
+          "to": {
+            "background-position": "var(--bg-size, 300%) 0"
+          }
+        }
+      }
     },
     {
       "name": "open-in-ai",
