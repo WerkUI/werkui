@@ -1058,7 +1058,7 @@ export const components: RegistryComponent[] = [
   {
     slug: "shade-scale",
     title: "Shade Scale",
-    description: "Your theme colours as scales from light to dark. The step under the pointer opens in every row and shows the values, and a click copies one. Mixed from the live CSS variables, so they follow the theme.",
+    description: "Your theme colours as scales from light to dark. The lightest step is open at first, the step under the pointer opens in every row and shows the values, and a click copies one. Mixed from the live CSS variables, so they follow the theme.",
     category: "Layout",
     file: f("shade-scale"),
     Demo: ShadeScaleDemo,
