@@ -1,12 +1,19 @@
 // Takes the screenshots in public/templates from the full-page live previews at /live/<slug>.
 // Start the site first (npm run dev), then: npm run templates:shots [base URL]
+// Add --mockups to take only the first view of the coded templates in mockupSlugs, on a desktop and a phone, in every theme.
 // Needs Playwright with Chromium available on the machine; it is not a dependency of the site.
 import { createRequire } from "node:module";
 import { readFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
-const base = process.argv[2] ?? "http://localhost:3000";
+const mockupsOnly = process.argv.includes("--mockups");
+const base = process.argv.slice(2).find((a) => !a.startsWith("--")) ?? "http://localhost:3000";
+const mockupSlugs = ["elegant"];
+const screens = [
+  { name: "desktop", viewport: { width: 1440, height: 1080 }, deviceScaleFactor: 1.5 },
+  { name: "mobile", viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 },
+];
 const source = await readFile(new URL("../src/lib/templates.ts", import.meta.url), "utf8");
 const slugs = [...source.matchAll(/^ {4}slug: "([^"]+)"/gm)].map((m) => m[1]);
 // The first theme of the header menu has no suffix in its file names.
@@ -17,6 +24,20 @@ const maxHeight = 2400;
 
 const browser = await chromium.launch();
 await Promise.all(
+  schemes.flatMap((scheme) => ["light", "dark"].map((theme) => [scheme, theme])).map(async ([scheme, theme]) => {
+    for (const { name, ...options } of screens) {
+      const page = await browser.newPage({ ...options, reducedMotion: "reduce" });
+      for (const slug of mockupSlugs) {
+        await page.goto(`${base}/live/${slug}?scheme=${scheme.id}&theme=${theme}`, { waitUntil: "networkidle" });
+        await page.waitForTimeout(500);
+        await sharp(await page.screenshot()).webp({ quality: 82 }).toFile(`public/templates/${slug}-screen-${name}-${scheme.id}-${theme}.webp`);
+        console.log(slug, name, scheme.id, theme);
+      }
+      await page.close();
+    }
+  }),
+);
+if (!mockupsOnly) await Promise.all(
   schemes.flatMap((scheme) => ["light", "dark"].map((theme) => [scheme, theme])).map(async ([scheme, theme]) => {
     const page = await browser.newPage({ viewport: { width: 1368, height: 1000 }, colorScheme: theme, reducedMotion: "reduce" });
     await page.addInitScript((id) => localStorage.setItem("color-scheme", id), scheme.id);

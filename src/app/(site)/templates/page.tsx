@@ -1,32 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, PenTool } from "lucide-react";
-import { glassButton, lightButton, outlineButton, primaryButton } from "@/components/site/buttons";
-import { ScaledDemo } from "@/components/site/scaled-demo";
-import { getComponent, partCount } from "@/lib/components-registry";
+import { outlineButton, primaryButton } from "@/components/site/buttons";
+import { TemplateScreen } from "@/components/site/template-shot";
+import { partCount } from "@/lib/components-registry";
 import { figmaFiles, figmaTemplates, figmaUsers, formatUsers } from "@/lib/figma-files";
 import { toFigmaGalleryItem } from "@/lib/template-items";
-import { componentHref } from "@/lib/section-pages";
+import BuildFlowDemo from "@/registry/werkui/examples/build-flow-demo";
 import { ComparisonTable } from "@/registry/werkui/comparison-table";
 import { CtaSection } from "@/registry/werkui/cta-section";
+import { DeviceMockup } from "@/registry/werkui/device-mockup";
 import { FeatureCards } from "@/registry/werkui/feature-cards";
 import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
 import { SectionHeader } from "@/registry/werkui/section-header";
 import { SelectionText } from "@/registry/werkui/selection-text";
 import { TemplateGallery } from "@/registry/werkui/template-gallery";
-import { TokenSwatches } from "@/registry/werkui/token-swatches";
 
 export const metadata: Metadata = {
   title: "Templates",
   description: "Free dashboard templates in Figma and React, built from WerkUI components.",
 };
 
-const shared = ["area-chart-card", "data-table", "sidebar", "donut-chart-card"];
-
-const usedIn = (slug: string) => {
-  const names = figmaTemplates.filter((f) => f.template.uses.includes(slug)).map((f) => f.template.title);
-  return `Used in ${new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(names)}.`;
-};
+const screen = "h-full w-full object-cover object-left-top";
 
 export default function TemplatesPage() {
   return (
@@ -75,37 +70,12 @@ export default function TemplatesPage() {
       <GridFrameDivider />
       <GridFrame className="px-4 py-20 sm:px-10 sm:py-28">
         <SectionHeader
-          title="The system under every template"
-          description="Colours, type and spacing come from the same tokens. Change a token and every template on this page follows."
+          title="Small parts in, a finished template out"
+          description="Every template is put together from the components and tokens of one design system."
         />
-        <TokenSwatches
-          className="mt-12 md:grid-cols-7"
-          swatches={[
-            { name: "Primary", token: "--primary" },
-            { name: "Background", token: "--background" },
-            { name: "Card", token: "--card" },
-            { name: "Muted", token: "--muted" },
-            { name: "Accent", token: "--accent" },
-            { name: "Foreground", token: "--foreground" },
-            { name: "Chart 1", token: "--chart-1" },
-            { name: "Chart 2", token: "--chart-2" },
-            { name: "Chart 3", token: "--chart-3" },
-            { name: "Chart 4", token: "--chart-4" },
-            { name: "Chart 5", token: "--chart-5" },
-            { name: "Success", token: "--success" },
-            { name: "Warning", token: "--warning" },
-            { name: "Destructive", token: "--destructive" },
-          ]}
-        />
-        <FeatureCards
-          className="mt-6"
-          items={shared.map((slug) => ({
-            media: <ScaledDemo slug={slug} className="h-full" />,
-            title: getComponent(slug)?.title,
-            description: usedIn(slug),
-            href: componentHref(slug),
-          }))}
-        />
+        <div className="mt-12 rounded-3xl border bg-muted/40 p-4 py-8 sm:mt-14 sm:p-10">
+          <BuildFlowDemo />
+        </div>
         <div className="mt-10 flex justify-center">
           <Link href="/docs/components" className={outlineButton}>
             See all {partCount} components <ArrowRight />
@@ -114,36 +84,41 @@ export default function TemplatesPage() {
       </GridFrame>
       <GridFrameDivider />
       <GridFrame className="px-4 py-20 sm:px-10 sm:py-28">
-        <SectionHeader title="What a shared system changes" description="A template is only as useful as the second page you build with it." />
+        <SectionHeader title="Why start with a design system" description="A normal template ends at the last page. A system keeps going." />
         <ComparisonTable
-          className="mt-12"
-          caption="A one-off template compared with a WerkUI template"
-          otherLabel="One-off template"
+          variant="raised"
+          className="mx-auto mt-12 max-w-5xl sm:mt-14"
+          caption="A normal template compared with a WerkUI template"
+          otherLabel="A normal template"
           oursLabel="WerkUI"
           rows={[
-            { feature: "Adding a page", other: "Design the missing parts yourself", ours: "Install another UI block that already matches" },
-            { feature: "Changing the brand", other: "Find and replace colours file by file", ours: "Edit the theme tokens once" },
-            { feature: "Dark mode", other: "Depends on the template", ours: "In every component" },
-            { feature: "The code", other: "Often tied to a page builder or package", ours: "Plain React and Tailwind in your project" },
-            { feature: "Mixing templates", other: "Two styles that do not fit together", ours: "Any two share the same parts" },
+            { feature: "Adding a page", other: "You design the missing parts yourself", ours: "Install a UI block that already matches" },
+            { feature: "Changing the brand", other: "Replace colours file by file", ours: "Change the theme tokens once" },
+            { feature: "Dark mode", other: "Only if the template has it", ours: "In every component" },
+            { feature: "Mixing templates", other: "Two styles that do not fit", ours: "Both use the same components" },
           ]}
         />
       </GridFrame>
       <GridFrameDivider />
       <GridFrame className="p-3">
         <CtaSection
-          variant="gradient"
-          title="Start with one UI block"
-          description="Every part of these templates is a free component you can install today."
+          title="Start with a template, keep the system"
+          description="Open one live, take the code or the Figma file, and build on it. Free and open source."
           actions={
             <>
-              <Link href="/docs/components" className={lightButton}>
-                Browse components
-              </Link>
-              <Link href="/docs/installation" className={glassButton}>
-                Installation
+              <a href="#gallery" className={primaryButton}>
+                Browse templates <ArrowRight />
+              </a>
+              <Link href="/docs/components" className={outlineButton}>
+                See the components
               </Link>
             </>
+          }
+          media={
+            <DeviceMockup
+              desktop={<TemplateScreen slug="elegant" device="desktop" alt="" sizes="(min-width: 1024px) 760px, 100vw" className={screen} />}
+              mobile={<TemplateScreen slug="elegant" device="mobile" alt="" sizes="200px" className={screen} />}
+            />
           }
         />
       </GridFrame>

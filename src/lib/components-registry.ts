@@ -36,6 +36,7 @@ import TiltedShowcaseDemo from "@/registry/werkui/examples/tilted-showcase-demo"
 import StatsGridDemo from "@/registry/werkui/examples/stats-grid-demo";
 import FeatureCardsDemo from "@/registry/werkui/examples/feature-cards-demo";
 import LogoCloudDemo from "@/registry/werkui/examples/logo-cloud-demo";
+import BuildFlowDemo from "@/registry/werkui/examples/build-flow-demo";
 import LogoHubDemo from "@/registry/werkui/examples/logo-hub-demo";
 import FaqAccordionDemo from "@/registry/werkui/examples/faq-accordion-demo";
 import CtaSectionDemo from "@/registry/werkui/examples/cta-section-demo";
@@ -59,6 +60,7 @@ import AiPromptHeroDemo from "@/registry/werkui/examples/ai-prompt-hero-demo";
 import BrandLogosDemo from "@/registry/werkui/examples/brand-logos-demo";
 import OpenInAiDemo from "@/registry/werkui/examples/open-in-ai-demo";
 import PreviewFrameDemo from "@/registry/werkui/examples/preview-frame-demo";
+import ThemeBarDemo from "@/registry/werkui/examples/theme-bar-demo";
 import ThemeMenuDemo from "@/registry/werkui/examples/theme-menu-demo";
 import AiLoaderDemo from "@/registry/werkui/examples/ai-loader-demo";
 import DeviceMockupDemo from "@/registry/werkui/examples/device-mockup-demo";
@@ -865,6 +867,7 @@ export const components: RegistryComponent[] = [
       { name: "actions", type: "ReactNode", description: "Buttons or links." },
       { name: "variant", type: '"plain" | "card" | "gradient"', default: '"plain"', description: "card puts it in a tinted, rounded panel, gradient on a brand gradient." },
       { name: "backdrop", type: "ReactNode", description: "Decoration behind the text, e.g. a Flicker Grid. It fills the section." },
+      { name: "media", type: "ReactNode", description: "A picture beside the text, e.g. a Device Mockup. It puts the section on a light gradient, so variant, backdrop and align have no effect." },
       { name: "align", type: '"center" | "left"', default: '"center"', description: "left puts the actions next to the text on large screens." },
     ],
   },
@@ -1044,6 +1047,7 @@ export const components: RegistryComponent[] = [
     file: f("comparison-table"),
     Demo: ComparisonTableDemo,
     props: [
+      { name: "variant", type: '"solid" | "raised"', default: '"solid"', description: "solid fills your column with the brand colour. raised is an open table with your column on a card in front." },
       { name: "rows", type: "{ feature, other, ours }[]", description: "One entry per compared feature." },
       { name: "otherLabel", type: "ReactNode", description: "Column heading of the alternative." },
       { name: "oursLabel", type: "ReactNode", description: "Column heading of your product." },
@@ -1063,6 +1067,21 @@ export const components: RegistryComponent[] = [
     props: [
       { name: "colors", type: "{ name, token }[]", default: "Primary", description: "One row for each colour. token is the CSS variable the ten steps are mixed from, e.g. --primary." },
       { name: "className", type: "string", description: 'Set the height here, e.g. "h-56".' },
+    ],
+  },
+  {
+    slug: "build-flow",
+    title: "Build Flow",
+    description: "Small parts run along lines of light into your logo and come out as a finished product. From left to right, in a narrow space from top to bottom. Plain SVG, no script.",
+    category: "Layout",
+    file: f("build-flow"),
+    Demo: BuildFlowDemo,
+    isNew: true,
+    props: [
+      { name: "parts", type: "ReactNode[]", description: "What everything is made from, e.g. small components. Three work best. They are only shown, not clickable." },
+      { name: "children", type: "ReactNode", description: "What brings the parts together, e.g. your logo." },
+      { name: "result", type: "ReactNode", description: "What comes out, e.g. a screenshot of the finished page." },
+      { name: "duration", type: "number", default: "5", description: "Seconds from the start of one round of lights to the next." },
     ],
   },
   {
@@ -1280,6 +1299,8 @@ export const components: RegistryComponent[] = [
       { name: "schemes", type: "{ id, name, color, palette? }[]", default: "[]", description: "Colour schemes in the menu. palette is the strip next to the name. The id is set as data-scheme on the html element of the page." },
       { name: "scheme", type: "string", description: "Id of the selected scheme when controlled." },
       { name: "onSchemeChange", type: "(id: string) => void", description: "Called with the id of the chosen scheme." },
+      { name: "tokens", type: "{ light, dark }", description: "Theme tokens for the page, e.g. --radius. They win over its own, so a Theme Bar can change the page." },
+      { name: "params", type: "Record<string, string>", description: "Added to the address of the full screen button." },
       { name: "dark", type: "boolean", default: "false", description: "Whether the page is dark. The toolbar can change it." },
       { name: "minHeight", type: "number", default: "352", description: "Shortest the page gets, in pixels." },
       { name: "maxHeight", type: "number", description: "Tallest the page gets on a phone before a screen size is picked, in pixels. Without it the page is shown in full." },
@@ -1511,6 +1532,7 @@ export const components: RegistryComponent[] = [
     file: f("theme-wall"),
     Demo: ThemeWallDemo,
     dependencies: ["lucide-react"],
+    uses: ["theme-bar"],
     props: [
       { name: "schemes", type: "{ id, name, palette, light, dark }[]", description: "Colours to choose from. light and dark hold the theme tokens to change, e.g. --primary. Leave both empty for your own theme. palette holds the colours of the round button, the main one last." },
       { name: "defaultScheme", type: "string", description: "Id of the colour shown first. Defaults to the first scheme." },
@@ -1524,6 +1546,27 @@ export const components: RegistryComponent[] = [
       { name: "children", type: "ReactNode", description: "The columns. They show your components as a picture, so visitors cannot focus or click them." },
       { name: "ThemeWallColumn", type: "component", description: "One column. The wall shows one to four next to each other, depending on its width." },
       { name: "schemeFromColor", type: "(hex: string) => { palette, light, dark }", description: "Builds a scheme from a #rrggbb colour, with readable text on it." },
+    ],
+  },
+  {
+    slug: "theme-bar",
+    title: "Theme Bar",
+    description: "A small round bar with the colours, corners and fonts of a theme, and a picker for a colour of your own. It reports the choice, and you set the tokens on a preview or on the whole page.",
+    category: "Buttons",
+    isNew: true,
+    file: f("theme-bar"),
+    Demo: ThemeBarDemo,
+    dependencies: ["lucide-react"],
+    props: [
+      { name: "schemes", type: "{ id, name, palette, light, dark }[]", description: "Colours to choose from. light and dark hold the theme tokens. palette holds the colours of the round button, the main one last." },
+      { name: "value", type: "{ scheme?, color?, radius?, font? }", description: "What is chosen now. Parts that are left out show the first choice. color is the visitor's own and wins over the scheme." },
+      { name: "onValueChange", type: "(value, from: HTMLElement) => void", description: "Called with the new choice and the button it was made with." },
+      { name: "custom", type: "boolean", default: "false", description: "Adds a colour picker." },
+      { name: "customLabel", type: "string", default: '"Your colour"', description: "Text on the colour picker." },
+      { name: "label", type: "string", default: '"Colour"', description: "Accessible name of the colour buttons." },
+      { name: "radii", type: "{ name: string; value: string }[]", description: "Corner sizes for --radius. The name of the chosen one stands beside its curve." },
+      { name: "fonts", type: "{ name: string; value: string }[]", description: "Fonts for --font-sans. Load the fonts yourself." },
+      { name: "schemeFromColor", type: "(hex: string) => { palette, light, dark }", description: "Builds the tokens of a scheme from a #rrggbb colour, with readable text on it." },
     ],
   },
   {

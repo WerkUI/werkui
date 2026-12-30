@@ -26,7 +26,7 @@ export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-30",
     title: "A new home page",
-    summary: "Nine new components, and a landing page built with them.",
+    summary: "Eleven new components, and a landing page built with them.",
     changes: [
       "Token Playground shows a theme file next to your components and rewrites it as you pick a colour, corner or font.",
       "Prompt to UI types a request and builds the page piece by piece. Terminal types a command and prints its output.",
@@ -36,6 +36,10 @@ export const changelog: ChangelogEntry[] = [
       "Shade Scale shows your theme colours from light to dark, and Device Mockup puts a desktop screen and a phone in one frame.",
       "Block Gallery and Preview Window have a lighter gradient, and Selection Text can end its drag at the top.",
       "Theme Wall has a small bar of round colour buttons, corners and fonts, and can show the theme file beside your components with a button that copies the theme.",
+      "Every template can be tried in your brand: a bar above its live preview changes the colour, corners and font. The bar is a component too, Theme Bar.",
+      "Build Flow shows small parts running into your logo and coming out as a finished page.",
+      "CTA Section can show a picture beside the text, for example a Device Mockup.",
+      "Comparison Table has a raised variant, with your column on a card in front of an open table.",
       "AI Loader shows an AI at work: dots, a shining line of text, the steps of an agent or a skeleton.",
       "Flicker Grid has accent colours that come and go, CTA Section has a backdrop, and Spotlight Carousel fills its row with fewer than five items.",
       "Colour themes and light or dark are now two buttons in the header, and Theme Menu comes with the separate Theme Mode Button.",
@@ -43,7 +47,7 @@ export const changelog: ChangelogEntry[] = [
       "Number Ticker keeps the width of the final number while it counts, so the text beside it stands still.",
       "The home page and the footer are new, and the numbers on the home page are counted from the code.",
     ],
-    components: ["token-playground", "prompt-to-ui", "terminal", "demo-cursor", "feature-cells", "shade-scale", "device-mockup", "ai-loader", "logo-hub"],
+    components: ["token-playground", "prompt-to-ui", "terminal", "demo-cursor", "feature-cells", "shade-scale", "device-mockup", "ai-loader", "logo-hub", "theme-bar", "build-flow"],
   },
   {
     date: "2026-12-29",

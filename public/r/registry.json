@@ -1219,6 +1219,18 @@
       ]
     },
     {
+      "name": "build-flow",
+      "type": "registry:ui",
+      "title": "Build Flow",
+      "description": "Small parts run along lines of light into your logo and come out as a finished product.",
+      "files": [
+        {
+          "path": "src/registry/werkui/build-flow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "logo-hub",
       "type": "registry:ui",
       "title": "Logo Hub",
@@ -1321,12 +1333,30 @@
       ]
     },
     {
+      "name": "theme-bar",
+      "type": "registry:ui",
+      "title": "Theme Bar",
+      "description": "A small round bar with the colours, corners and fonts of a theme, and a picker for a colour of your own.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/theme-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "theme-wall",
       "type": "registry:component",
       "title": "Theme Wall",
       "description": "A wall of your components with colour buttons above it and the theme file beside it. One click changes the theme tokens and everything follows.",
       "dependencies": [
         "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/theme-bar.json"
       ],
       "files": [
         {

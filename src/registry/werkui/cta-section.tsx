@@ -11,6 +11,8 @@ export interface CtaSectionProps extends Omit<React.ComponentProps<"section">, "
   variant?: "plain" | "card" | "gradient";
   /** Decoration behind the text, e.g. a Flicker Grid. It fills the section. */
   backdrop?: React.ReactNode;
+  /** A picture beside the text, e.g. a Device Mockup. It fills its half and puts the section on a light gradient. */
+  media?: React.ReactNode;
   /** Text alignment. */
   align?: "center" | "left";
 }
@@ -22,10 +24,26 @@ export function CtaSection({
   actions,
   variant = "plain",
   backdrop,
+  media,
   align = "center",
   className,
   ...props
 }: CtaSectionProps) {
+  if (media)
+    return (
+      <GradientPanel soft tone="sky" className={cn("w-full text-foreground", className)}>
+        <section className="grid lg:grid-cols-2" {...props}>
+          <div className="flex flex-col items-start justify-center gap-8 px-6 py-12 sm:px-12 sm:py-16 xl:px-16">
+            <div>
+              <h2 className="text-balance text-3xl font-[650] tracking-tight sm:text-5xl sm:leading-[1.08]">{title}</h2>
+              {description && <p className="mt-4 text-lg text-balance text-muted-foreground">{description}</p>}
+            </div>
+            {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
+          </div>
+          <div className="h-80 min-w-0 sm:h-96 lg:h-auto lg:min-h-[30rem]">{media}</div>
+        </section>
+      </GradientPanel>
+    );
   const section = (
     <section
       className={cn(

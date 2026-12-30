@@ -115,7 +115,7 @@ export function TemplateDetail({ template }: { template: FigmaTemplate }) {
         <>
           <GridFrameDivider />
           <GridFrame className="px-4 py-16 sm:px-6 sm:py-20">
-            <SectionHeader title="Try it here" description="Switch the screen size, the colours and dark mode." className="mb-10 sm:mb-12" />
+            <SectionHeader title="Try it here" description="Pick a colour, the corners and a font, or bring your own brand colour. The whole template follows." className="mb-10 sm:mb-12" />
             <GradientPanel soft tone={d.backdrop.tone} className="p-3 sm:p-10">
               {d.backdrop.background && <div aria-hidden className="absolute inset-0 -z-10" style={{ background: `${softWash}, ${d.backdrop.background}` }} />}
               <LivePreview src={d.live} title={d.title} look={d.look} />

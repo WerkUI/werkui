@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LiveTokens } from "@/components/site/live-tokens";
 import { schemeCss } from "@/lib/color-schemes";
 
 export const metadata: Metadata = { robots: { index: false } };
@@ -12,6 +13,7 @@ export default function LiveLayout({ children }: { children: React.ReactNode }) 
     <>
       <style dangerouslySetInnerHTML={{ __html: schemeCss }} />
       <script dangerouslySetInnerHTML={{ __html: setup }} />
+      <LiveTokens />
       {children}
     </>
   );
