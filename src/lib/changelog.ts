@@ -22,7 +22,7 @@ export const changelog: ChangelogEntry[] = [
       "Brand Logos has eight more logos: Next.js, Tailwind CSS, TypeScript, Motion, shadcn, Vite, ChatGPT and Perplexity.",
       "Stats Grid has a cards variant, Logo Cloud can show colours, Token Swatches has a compact view and Section Header an inline layout.",
       "Shade Scale shows your theme colours from light to dark, and Device Mockup puts a desktop screen and a phone in one frame.",
-      "Theme Wall can show the theme file beside your components, with corner sizes, fonts and a button that copies the theme.",
+      "Theme Wall has a small bar of round colour buttons, corners and fonts, and can show the theme file beside your components with a button that copies the theme.",
       "AI Loader shows an AI at work: dots, a shining line of text, the steps of an agent or a skeleton.",
       "Flicker Grid has accent colours that come and go, CTA Section has a backdrop, and Spotlight Carousel fills its row with fewer than five items.",
       "Colour themes and light or dark are now two buttons in the header, and Theme Menu comes with the separate Theme Mode Button.",

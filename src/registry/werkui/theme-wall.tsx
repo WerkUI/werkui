@@ -11,7 +11,7 @@ type Choice = { name: string; value: string };
 export type ThemeWallScheme = {
   id: string;
   name: string;
-  /** Colours of the strip on the button, from light to strong. */
+  /** Colours of the round button, from light to strong. The last one fills half of it. */
   palette: string[];
   /** Theme tokens to change in light, e.g. { "--primary": "…" }. Leave empty to show your own theme. */
   light: Tokens;
@@ -238,45 +238,57 @@ function ThemeFile({ file, theme, extra }: { file: string; theme?: { light: Toke
 }
 
 const option =
-  "relative flex min-w-0 cursor-pointer flex-col gap-2 rounded-xl border border-transparent p-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring";
-const optionOn = "border-foreground bg-muted text-foreground";
+  "relative flex shrink-0 cursor-pointer items-center rounded-full p-1.5 text-sm font-medium transition-colors duration-300 hover:bg-muted has-focus-visible:ring-2 has-focus-visible:ring-ring";
+const input = "absolute inset-0 size-full cursor-pointer appearance-none opacity-0";
 
-const Strip = ({ colors }: { colors: string[] }) => (
-  <span aria-hidden className="flex h-9 overflow-hidden rounded-md ring-1 ring-foreground/10">
-    {colors.map((color, i) => (
-      <span key={i} className="flex-1" style={{ background: color }} />
-    ))}
+/** The main colour on one half, two more colours of the theme on the other. */
+const Disc = ({ colors }: { colors: string[] }) => {
+  const main = colors[colors.length - 1];
+  return (
+    <span
+      aria-hidden
+      className="size-6 shrink-0 rounded-full ring-1 ring-foreground/10 ring-inset sm:size-7"
+      style={{ background: `conic-gradient(from 30deg, ${main} 50%, ${colors.at(-3) ?? main} 0 75%, ${colors.at(-2) ?? main} 0)` }}
+    />
+  );
+};
+
+/** Name beside the chosen colour. It is always there for screen readers and slides open when chosen. */
+const Name = ({ on, children }: { on: boolean; children: React.ReactNode }) => (
+  <span className={cn("grid transition-[grid-template-columns] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none", on ? "grid-cols-[1fr]" : "grid-cols-[0fr]")}>
+    <span className="overflow-hidden">
+      <span className="block pr-2 pl-2 whitespace-nowrap sm:pr-2.5 sm:pl-2.5">{children}</span>
+    </span>
   </span>
 );
 
-const spectrum = [25, 85, 150, 210, 264, 330].map((hue) => `oklch(0.7 0.17 ${hue})`);
+const spectrum = `conic-gradient(${[25, 85, 150, 210, 264, 330, 25].map((hue) => `oklch(0.7 0.17 ${hue})`).join()})`;
 
-/** Corners or fonts in the bar, built like the colour buttons: the choice on top and its name below. */
+const Divider = ({ className }: { className?: string }) => <span aria-hidden className={cn("h-7 w-px shrink-0 bg-border", className)} />;
+
+/** Corners or fonts in the bar: one small round button for each choice. */
 function Choices({ label, options, value, onPick, children }: { label: string; options: Choice[]; value?: string; onPick: (value: string) => void; children: (choice: Choice) => React.ReactNode }) {
   const id = React.useId();
   return (
-    <fieldset className="flex min-w-0 flex-1 flex-col gap-2 p-2 text-sm font-medium xl:flex-none">
-      <legend className="sr-only">{label}</legend>
-      <span className="flex h-9 rounded-md bg-muted p-0.5">
-        {options.map((choice) => (
-          <label
-            key={choice.name}
-            className="relative flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 xl:flex-none rounded-[calc(var(--radius)*0.65)] px-2 text-muted-foreground transition-colors hover:text-foreground has-checked:bg-card has-checked:text-foreground has-checked:shadow-sm has-focus-visible:ring-2 has-focus-visible:ring-ring sm:px-3 dark:has-checked:bg-foreground/15"
-          >
-            <input type="radio" name={id} checked={choice.value === value} onChange={() => onPick(choice.value)} className="absolute inset-0 cursor-pointer appearance-none opacity-0" />
-            {children(choice)}
-          </label>
-        ))}
-      </span>
-      <span aria-hidden className="text-center text-muted-foreground">{label}</span>
-    </fieldset>
+    <div role="radiogroup" aria-label={label} className="flex gap-1">
+      {options.map((choice) => (
+        <label
+          key={choice.name}
+          title={choice.name}
+          className="relative grid h-9 w-10 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors duration-300 hover:text-foreground has-checked:bg-muted has-checked:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring sm:h-10 sm:w-11"
+        >
+          <input type="radio" name={id} aria-label={choice.name} checked={choice.value === value} onChange={() => onPick(choice.value)} className={input} />
+          {children(choice)}
+        </label>
+      ))}
+    </div>
   );
 }
 
 const none: Choice[] = [];
 
 /**
- * A wall of components with colour buttons above it. Choosing a colour changes the theme tokens
+ * A wall of components with a bar of round colour buttons above it. Choosing a colour changes the theme tokens
  * of the wall only, so every component in it follows and the rest of the page stays as it is.
  * The wall is a picture of your components: visitors cannot focus or click what is in it.
  */
@@ -322,71 +334,75 @@ export function ThemeWall({
           __html: revealCss + (current ? rules(wall, current.light) + rules(`.dark ${wall}`, current.dark) : ""),
         }}
       />
-      <div className={cn("mx-auto w-full rounded-2xl border bg-card p-1.5 shadow-xs", options ? "max-w-3xl xl:flex xl:max-w-[76rem]" : "max-w-3xl")}>
-      <div className="grid min-w-0 flex-1 grid-cols-3 gap-1 sm:flex">
-        <div role="radiogroup" aria-label={label} className="contents">
-          {schemes.map((s) => {
-            const on = !own && s.id === picked;
-            return (
-              <label key={s.id} className={cn(option, "sm:flex-1", on && optionOn)}>
-                <input
-                  type="radio"
-                  name={id}
-                  value={s.id}
-                  checked={on}
-                  onChange={(event) => {
-                    const from = event.currentTarget.parentElement!;
-                    reveal(from, () => {
-                      setColor(undefined);
-                      setPicked(s.id);
-                    });
-                  }}
-                  className="absolute inset-0 cursor-pointer appearance-none opacity-0"
-                />
-                <Strip colors={s.palette} />
-                <span className="truncate text-center">{s.name}</span>
-              </label>
-            );
-          })}
+      <div className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1.5 rounded-[1.75rem] border bg-card p-1.5 text-card-foreground shadow-lg shadow-foreground/5 md:rounded-full sm:p-2">
+        <div className="flex max-w-full flex-wrap items-center justify-center sm:gap-1">
+          <div role="radiogroup" aria-label={label} className="contents">
+            {schemes.map((s) => {
+              const on = !own && s.id === picked;
+              return (
+                <label key={s.id} title={s.name} className={cn(option, on && "bg-muted")}>
+                  <input
+                    type="radio"
+                    name={id}
+                    value={s.id}
+                    checked={on}
+                    onChange={(event) => {
+                      const from = event.currentTarget.parentElement!;
+                      reveal(from, () => {
+                        setColor(undefined);
+                        setPicked(s.id);
+                      });
+                    }}
+                    className={input}
+                  />
+                  <Disc colors={s.palette} />
+                  <Name on={on}>{s.name}</Name>
+                </label>
+              );
+            })}
+          </div>
+          {custom ? (
+            <label title={customLabel} className={cn(option, own && "bg-muted")}>
+              <input
+                type="color"
+                value={color ?? "#ea580c"}
+                onClick={(event) => {
+                  if (!color) setColor(event.currentTarget.value);
+                }}
+                onChange={(event) => setColor(event.target.value)}
+                className="absolute inset-0 size-full cursor-pointer opacity-0"
+              />
+              <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full sm:size-7" style={{ background: spectrum }}>
+                <span className="grid size-[1.125rem] place-items-center rounded-full bg-card sm:size-5" style={{ background: color }}>
+                  {!color && <Pipette className="size-2.5 sm:size-3" />}
+                </span>
+              </span>
+              <Name on={!!own}>{customLabel}</Name>
+            </label>
+          ) : null}
         </div>
-        {custom ? (
-          <label className={cn(option, "sm:flex-1", own && optionOn)}>
-            <input
-              type="color"
-              value={color ?? "#ea580c"}
-              onClick={(event) => {
-                if (!color) setColor(event.currentTarget.value);
-              }}
-              onChange={(event) => setColor(event.target.value)}
-              className="absolute inset-0 size-full cursor-pointer opacity-0"
-            />
-            <Strip colors={own?.palette ?? spectrum} />
-            <span className="flex min-w-0 items-center justify-center gap-1.5">
-              <Pipette className="size-3.5 shrink-0 max-sm:hidden" strokeWidth={1.5} aria-hidden />
-              <span className="truncate">{customLabel}</span>
-            </span>
-          </label>
-        ) : null}
-      </div>
-      {options && (
-        <div className="mt-1.5 flex min-w-0 gap-1 border-t pt-1.5 max-sm:flex-col xl:mt-0 xl:ml-1.5 xl:shrink-0 xl:border-t-0 xl:border-l xl:pt-0 xl:pl-1.5">
-          {radii.length > 1 && (
-            <Choices label="Corners" options={radii} value={radius} onPick={setRadius}>
-              {(choice) => (
-                <>
-                  <span aria-hidden className="size-3 shrink-0 border-t-[1.5px] border-l-[1.5px] border-current" style={{ borderTopLeftRadius: `calc(${choice.value} * 0.55)` }} />
-                  {choice.name}
-                </>
-              )}
-            </Choices>
-          )}
-          {fonts.length > 1 && (
-            <Choices label="Font" options={fonts} value={font} onPick={setFont}>
-              {(choice) => <span className="truncate" style={{ fontFamily: choice.value }}>{choice.name}</span>}
-            </Choices>
-          )}
-        </div>
-      )}
+        {options && (
+          <div className="flex items-center gap-2 max-md:w-full max-md:justify-center max-md:border-t max-md:pt-1.5">
+            <Divider className="max-md:hidden" />
+            {radii.length > 1 && (
+              <Choices label="Corners" options={radii} value={radius} onPick={setRadius}>
+                {(choice) => (
+                  <span aria-hidden className="size-3.5 translate-0.5 border-t-2 border-l-2 border-current" style={{ borderTopLeftRadius: `calc(${choice.value} * 0.6)` }} />
+                )}
+              </Choices>
+            )}
+            {radii.length > 1 && fonts.length > 1 && <Divider />}
+            {fonts.length > 1 && (
+              <Choices label="Font" options={fonts} value={font} onPick={setFont}>
+                {(choice) => (
+                  <span aria-hidden className="text-base" style={{ fontFamily: choice.value }}>
+                    Aa
+                  </span>
+                )}
+              </Choices>
+            )}
+          </div>
+        )}
       </div>
 
       <div

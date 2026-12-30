@@ -166,7 +166,10 @@ export default function HomePage() {
           title={
             <>
               One design system for any{" "}
-              <WordRotate className="text-primary-text" words={["SaaS site.", "AI platform.", "dashboard.", "startup.", "portfolio."]} />
+              {/* On a line of its own, so a short word leaves no gap. */}
+              <span className="block">
+                <WordRotate className="text-primary-text" words={["SaaS site.", "AI platform.", "dashboard.", "startup.", "portfolio."]} />
+              </span>
             </>
           }
           description="Tokens set the rules, components follow them, UI Blocks bring them together, and templates turn them into a finished product."

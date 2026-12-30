@@ -1468,7 +1468,7 @@ export const components: RegistryComponent[] = [
     Demo: ThemeWallDemo,
     dependencies: ["lucide-react"],
     props: [
-      { name: "schemes", type: "{ id, name, palette, light, dark }[]", description: "Colours to choose from. light and dark hold the theme tokens to change, e.g. --primary. Leave both empty for your own theme. palette is the strip on the button." },
+      { name: "schemes", type: "{ id, name, palette, light, dark }[]", description: "Colours to choose from. light and dark hold the theme tokens to change, e.g. --primary. Leave both empty for your own theme. palette holds the colours of the round button, the main one last." },
       { name: "defaultScheme", type: "string", description: "Id of the colour shown first. Defaults to the first scheme." },
       { name: "custom", type: "boolean", default: "false", description: "Adds a colour picker that builds a full scheme from one colour." },
       { name: "customLabel", type: "string", default: '"Your colour"', description: "Text on the colour picker." },
