@@ -2417,6 +2417,472 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A button in six looks and four sizes, with a loading state.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-primary-text": "var(--primary-text)"
+        },
+        "light": {
+          "primary-text": "oklch(0.55 0.23 264)"
+        },
+        "dark": {
+          "primary-text": "#7ca3f5"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A small label for a status, a count or a category, in six colours and three sizes.",
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "success": "#15803d",
+          "warning": "#b45309",
+          "info": "#0369a1"
+        },
+        "dark": {
+          "success": "oklch(0.72 0.17 152)",
+          "warning": "oklch(0.8 0.15 75)",
+          "info": "oklch(0.76 0.13 235)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "A keyword or a picked value, with an optional icon and a remove button.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/tag.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "filter-chip",
+      "type": "registry:ui",
+      "title": "Filter Chip",
+      "description": "A filter that people switch on and off, with a check mark that slides in and an optional number of results.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/filter-chip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A thin line between two groups, horizontal or vertical, with or without a word in the middle.",
+      "files": [
+        {
+          "path": "src/registry/werkui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A turning ring for short waits.",
+      "cssVars": {
+        "theme": {
+          "color-primary-text": "var(--primary-text)"
+        },
+        "light": {
+          "primary-text": "oklch(0.55 0.23 264)"
+        },
+        "dark": {
+          "primary-text": "#7ca3f5"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Grey shapes that hold the place of content while it loads, so the page does not jump.",
+      "files": [
+        {
+          "path": "src/registry/werkui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A key or a shortcut on the keyboard.",
+      "files": [
+        {
+          "path": "src/registry/werkui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A text field for more than one line that grows with the text, with a label, a hint and an error.",
+      "files": [
+        {
+          "path": "src/registry/werkui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A real checkbox with a label, a description and the in-between state for select all.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "One choice out of a few, as a plain list or as cards with an icon and a price.",
+      "files": [
+        {
+          "path": "src/registry/werkui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Turns one setting on or off right away.",
+      "files": [
+        {
+          "path": "src/registry/werkui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select-menu",
+      "type": "registry:ui",
+      "title": "Select Menu",
+      "description": "A select with its own list, for options with icons.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-primary-text": "var(--primary-text)"
+        },
+        "light": {
+          "primary-text": "oklch(0.55 0.23 264)"
+        },
+        "dark": {
+          "primary-text": "#7ca3f5"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/select-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A field that filters a long list while you type.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-primary-text": "var(--primary-text)"
+        },
+        "light": {
+          "primary-text": "oklch(0.55 0.23 264)"
+        },
+        "dark": {
+          "primary-text": "#7ca3f5"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "A list of actions behind a button, with icons, shortcuts, links and rows to switch on and off.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-primary-text": "var(--primary-text)"
+        },
+        "light": {
+          "primary-text": "oklch(0.55 0.23 264)"
+        },
+        "dark": {
+          "primary-text": "#7ca3f5"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month to pick a day or a range from.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "A field that opens a calendar for one day.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A track with one thumb for a value, or two for a range such as a price filter.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number Input",
+      "description": "A number with minus and plus buttons that can be written as a price or a percentage.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/number-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-uploader",
+      "type": "registry:ui",
+      "title": "File Uploader",
+      "description": "An area to drop files or choose them, and a row for each file with its progress or its error.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/file-uploader.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Views in the same place, as pills, with an underline or in a column.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-primary-text": "var(--primary-text)"
+        },
+        "light": {
+          "primary-text": "oklch(0.55 0.23 264)"
+        },
+        "dark": {
+          "primary-text": "#7ca3f5"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short hint when people point at a button or reach it with the keyboard.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small panel next to a button, for details, a short form or a last question before something is deleted.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from the right, the left or the bottom, for details and longer forms.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "How far one task is, as a bar or as a ring.",
+      "files": [
+        {
+          "path": "src/registry/werkui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress-steps",
+      "type": "registry:ui",
+      "title": "Progress Steps",
+      "description": "The steps of a longer task: what is done, where you are and what is left.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-primary-text": "var(--primary-text)"
+        },
+        "light": {
+          "primary-text": "oklch(0.55 0.23 264)"
+        },
+        "dark": {
+          "primary-text": "#7ca3f5"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/progress-steps.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

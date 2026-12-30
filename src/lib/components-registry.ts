@@ -85,6 +85,32 @@ import ProfileCardDemo from "@/registry/werkui/examples/profile-card-demo";
 import AuthPanelDemo from "@/registry/werkui/examples/auth-panel-demo";
 import ModalDemo from "@/registry/werkui/examples/modal-demo";
 import InputDemo from "@/registry/werkui/examples/input-demo";
+import ButtonDemo from "@/registry/werkui/examples/button-demo";
+import BadgeDemo from "@/registry/werkui/examples/badge-demo";
+import TagDemo from "@/registry/werkui/examples/tag-demo";
+import FilterChipDemo from "@/registry/werkui/examples/filter-chip-demo";
+import SeparatorDemo from "@/registry/werkui/examples/separator-demo";
+import SpinnerDemo from "@/registry/werkui/examples/spinner-demo";
+import SkeletonDemo from "@/registry/werkui/examples/skeleton-demo";
+import KbdDemo from "@/registry/werkui/examples/kbd-demo";
+import TextareaDemo from "@/registry/werkui/examples/textarea-demo";
+import CheckboxDemo from "@/registry/werkui/examples/checkbox-demo";
+import RadioGroupDemo from "@/registry/werkui/examples/radio-group-demo";
+import SwitchDemo from "@/registry/werkui/examples/switch-demo";
+import SelectMenuDemo from "@/registry/werkui/examples/select-menu-demo";
+import ComboboxDemo from "@/registry/werkui/examples/combobox-demo";
+import DropdownMenuDemo from "@/registry/werkui/examples/dropdown-menu-demo";
+import CalendarDemo from "@/registry/werkui/examples/calendar-demo";
+import DatePickerDemo from "@/registry/werkui/examples/date-picker-demo";
+import SliderDemo from "@/registry/werkui/examples/slider-demo";
+import NumberInputDemo from "@/registry/werkui/examples/number-input-demo";
+import FileUploaderDemo from "@/registry/werkui/examples/file-uploader-demo";
+import TabsDemo from "@/registry/werkui/examples/tabs-demo";
+import TooltipDemo from "@/registry/werkui/examples/tooltip-demo";
+import PopoverDemo from "@/registry/werkui/examples/popover-demo";
+import DrawerDemo from "@/registry/werkui/examples/drawer-demo";
+import ProgressDemo from "@/registry/werkui/examples/progress-demo";
+import ProgressStepsDemo from "@/registry/werkui/examples/progress-steps-demo";
 
 export type PropDoc = { name: string; type: string; default?: string; description: string };
 
@@ -92,7 +118,7 @@ export type RegistryComponent = {
   slug: string;
   title: string;
   description: string;
-  category: "Buttons" | "Text" | "Layout" | "Sections" | "Dashboard" | "AI";
+  category: "Base" | "Buttons" | "Text" | "Layout" | "Sections" | "Dashboard" | "AI";
   /** Path of the component source, relative to the project root. */
   file: string;
   Demo: ComponentType;
@@ -106,7 +132,7 @@ export type RegistryComponent = {
 };
 
 /** Order of the groups in the docs. A category that is not listed goes last. */
-const categoryOrder: string[] = ["AI", "Sections", "Dashboard", "Text", "Buttons", "Layout"];
+const categoryOrder: string[] = ["Base", "AI", "Sections", "Dashboard", "Text", "Buttons", "Layout"];
 
 const f = (slug: string) => `src/registry/werkui/${slug}.tsx`;
 
@@ -184,7 +210,7 @@ export const components: RegistryComponent[] = [
     slug: "select",
     title: "Select",
     description: "A styled native select for filters and periods. Keyboard, screen readers and phone pickers work as the browser provides. Optional leading icon, two sizes.",
-    category: "Dashboard",
+    category: "Base",
     file: f("select"),
     Demo: SelectDemo,
     dependencies: ["lucide-react"],
@@ -197,17 +223,18 @@ export const components: RegistryComponent[] = [
   {
     slug: "avatar",
     title: "Avatar",
-    description: "A round user picture, or initials on the primary colour when there is no image. Three sizes, a status dot, and AvatarGroup for overlapping stacks with a +N chip.",
-    category: "Dashboard",
+    description: "A round user picture, or initials on the primary colour when there is no image. Five sizes, a status dot, and AvatarGroup for overlapping stacks with a +N chip.",
+    category: "Base",
     file: f("avatar"),
     Demo: AvatarDemo,
     props: [
       { name: "name", type: "string", description: "Full name: alt text and initials." },
       { name: "src", type: "string", description: "Image URL. Initials are shown when missing." },
-      { name: "size", type: '"sm" | "md" | "lg" | "xl"', default: '"md"', description: "24, 32, 40 or 64px." },
+      { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl"', default: '"md"', description: "20, 24, 32, 40 or 64px." },
       { name: "tone", type: '"brand" | "neutral"', default: '"brand"', description: "Colours of the initials. neutral keeps long lists calm." },
       { name: "status", type: '"online" | "away" | "offline"', description: "Dot at the bottom right (success, warning or muted token)." },
       { name: "AvatarGroup", type: "component", description: "Overlapping avatars. Props: max (default 4), size of the +N chip." },
+      { name: "AvatarLabel", type: "component", description: "An avatar with the name and one line next to it. Props: description, and everything Avatar takes." },
     ],
   },
   {
@@ -391,7 +418,7 @@ export const components: RegistryComponent[] = [
     slug: "segmented-control",
     title: "Segmented Control",
     description: "One choice out of a few, side by side in a pill, e.g. the period of a chart. Radio buttons underneath, so arrow keys work and a form can read it.",
-    category: "Buttons",
+    category: "Base",
     file: f("segmented-control"),
     Demo: SegmentedControlDemo,
     props: [
@@ -640,7 +667,6 @@ export const components: RegistryComponent[] = [
     category: "Layout",
     file: f("terminal"),
     Demo: TerminalDemo,
-    isNew: true,
     dependencies: ["motion"],
     props: [
       { name: "command", type: "string", description: "The command that is typed." },
@@ -656,7 +682,6 @@ export const components: RegistryComponent[] = [
     category: "Layout",
     file: f("demo-cursor"),
     Demo: DemoCursorDemo,
-    isNew: true,
     props: [
       { name: "stops", type: "string", default: '"[data-stop]"', description: "CSS selector of the elements to click, in page order." },
       { name: "interval", type: "number", default: "1.8", description: "Seconds between two clicks." },
@@ -670,7 +695,6 @@ export const components: RegistryComponent[] = [
     category: "AI",
     file: f("prompt-to-ui"),
     Demo: PromptToUiDemo,
-    isNew: true,
     dependencies: ["motion", "lucide-react"],
     props: [
       { name: "prompt", type: "string", description: "The request that is typed." },
@@ -687,7 +711,6 @@ export const components: RegistryComponent[] = [
     category: "Sections",
     file: f("feature-cells"),
     Demo: FeatureCellsDemo,
-    isNew: true,
     dependencies: ["lucide-react"],
     props: [
       { name: "title", type: "ReactNode", description: "Start of the text, in bold." },
@@ -704,7 +727,6 @@ export const components: RegistryComponent[] = [
     category: "Sections",
     file: f("token-playground"),
     Demo: TokenPlaygroundDemo,
-    isNew: true,
     dependencies: ["motion"],
     props: [
       { name: "colors", type: "{ name: string; value: string }[]", description: "Values for --primary, dark enough for white text." },
@@ -1250,7 +1272,7 @@ export const components: RegistryComponent[] = [
     slug: "modal",
     title: "Modal",
     description: "A dialog in the middle of the page with a title, a text and its own buttons. Keeps the focus inside and closes with Escape or a click outside.",
-    category: "Dashboard",
+    category: "Base",
     file: f("modal"),
     Demo: ModalDemo,
     dependencies: ["@base-ui/react", "lucide-react"],
@@ -1267,13 +1289,16 @@ export const components: RegistryComponent[] = [
     slug: "input",
     title: "Input",
     description: "A text field with a label, a hint and an error message that screen readers link to the field.",
-    category: "Dashboard",
+    category: "Base",
     file: f("input"),
     Demo: InputDemo,
     props: [
       { name: "label", type: "string", description: "Label above the field." },
       { name: "hint", type: "ReactNode", description: "Help under the field." },
       { name: "error", type: "ReactNode", description: "Error under the field. Marks the field as invalid." },
+      { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "32, 40 or 48px high." },
+      { name: "icon", type: "ReactNode", description: "Icon inside the field, before the text." },
+      { name: "addonBefore / addonAfter", type: "ReactNode", description: "Text in a box before or after the field, e.g. https:// or .com." },
       { name: "...props", type: "input props", description: "Every prop of an input, e.g. type, name and required." },
     ],
   },
@@ -1476,6 +1501,463 @@ export const components: RegistryComponent[] = [
       { name: "caption", type: "ReactNode", description: "Small line under the map." },
       { name: "action", type: "ReactNode", description: "Top right slot." },
       { name: "WorldMap", type: "component", description: "The map without the card. Props: countries." },
+    ],
+  },
+  {
+    slug: "button",
+    title: "Button",
+    description: "A button in six looks and four sizes, with a loading state. IconButton is the square version and ButtonGroup joins buttons into one bar.",
+    category: "Base",
+    isNew: true,
+    file: f("button"),
+    Demo: ButtonDemo,
+    dependencies: ["lucide-react"],
+    props: [
+      { name: "variant", type: "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"link\"", default: "\"primary\"", description: "How strong the button is. Use one primary button per area." },
+      { name: "size", type: "\"xs\" | \"sm\" | \"md\" | \"lg\"", default: "\"md\"", description: "28, 32, 40 or 48px high." },
+      { name: "loading", type: "boolean", default: "false", description: "Shows a spinner and blocks the button." },
+      { name: "type", type: "string", default: "\"button\"", description: "Set \"submit\" for the button that sends a form." },
+      { name: "buttonVariants", type: "function", description: "The classes of a button, for links that look like one: buttonVariants({ variant, size })." },
+      { name: "IconButton", type: "component", description: "A square button with one icon. Needs a label for screen readers." },
+      { name: "ButtonGroup", type: "component", description: "Joins outline buttons into one bar. Needs a label." },
+    ],
+  },
+  {
+    slug: "badge",
+    title: "Badge",
+    description: "A small label for a status, a count or a category, in six colours and three sizes.",
+    category: "Base",
+    isNew: true,
+    file: f("badge"),
+    Demo: BadgeDemo,
+    props: [
+      { name: "color", type: "\"brand\" | \"neutral\" | \"success\" | \"warning\" | \"error\" | \"info\"", default: "\"brand\"", description: "What the badge means." },
+      { name: "size", type: "\"xs\" | \"sm\" | \"md\"", default: "\"sm\"", description: "18, 22 or 26px high." },
+      { name: "dot", type: "boolean", default: "false", description: "Small dot before the text, for a status." },
+    ],
+  },
+  {
+    slug: "tag",
+    title: "Tag",
+    description: "A keyword or a picked value, with an optional icon and a remove button.",
+    category: "Base",
+    isNew: true,
+    file: f("tag"),
+    Demo: TagDemo,
+    dependencies: ["lucide-react"],
+    props: [
+      { name: "size", type: "\"sm\" | \"md\"", default: "\"md\"", description: "24 or 28px high." },
+      { name: "icon", type: "ReactNode", description: "Icon or small avatar before the text." },
+      { name: "onRemove", type: "() => void", description: "Adds a remove button and is called when it is pressed." },
+      { name: "removeLabel", type: "string", default: "\"Remove\" and the text", description: "Name of the remove button for screen readers." },
+    ],
+  },
+  {
+    slug: "filter-chip",
+    title: "Filter Chip",
+    description: "A filter that people switch on and off, with a check mark that slides in and an optional number of results.",
+    category: "Base",
+    isNew: true,
+    file: f("filter-chip"),
+    Demo: FilterChipDemo,
+    dependencies: ["lucide-react"],
+    props: [
+      { name: "selected", type: "boolean", description: "On or off when you control it." },
+      { name: "defaultSelected", type: "boolean", default: "false", description: "Whether it is on at the start." },
+      { name: "onSelectedChange", type: "(selected: boolean) => void", description: "Called with the new state." },
+      { name: "count", type: "number", description: "Number of results behind the filter." },
+    ],
+  },
+  {
+    slug: "separator",
+    title: "Separator",
+    description: "A thin line between two groups, horizontal or vertical, with or without a word in the middle.",
+    category: "Base",
+    isNew: true,
+    file: f("separator"),
+    Demo: SeparatorDemo,
+    props: [
+      { name: "orientation", type: "\"horizontal\" | \"vertical\"", default: "\"horizontal\"", description: "Direction of the line." },
+      { name: "label", type: "ReactNode", description: "Text in the middle of a horizontal line." },
+    ],
+  },
+  {
+    slug: "spinner",
+    title: "Spinner",
+    description: "A turning ring for short waits. It slows down for people who prefer less motion.",
+    category: "Base",
+    isNew: true,
+    file: f("spinner"),
+    Demo: SpinnerDemo,
+    props: [
+      { name: "size", type: "\"sm\" | \"md\" | \"lg\"", default: "\"md\"", description: "16, 24 or 40px." },
+      { name: "label", type: "string", default: "\"Loading\"", description: "Read by screen readers." },
+    ],
+  },
+  {
+    slug: "skeleton",
+    title: "Skeleton",
+    description: "Grey shapes that hold the place of content while it loads, so the page does not jump.",
+    category: "Base",
+    isNew: true,
+    file: f("skeleton"),
+    Demo: SkeletonDemo,
+    props: [
+      { name: "className", type: "string", description: "Size and shape, e.g. h-32 rounded-lg." },
+      { name: "SkeletonGroup", type: "component", description: "Wraps the skeletons of one area and tells screen readers that it loads. Props: label." },
+    ],
+  },
+  {
+    slug: "kbd",
+    title: "Kbd",
+    description: "A key or a shortcut on the keyboard.",
+    category: "Base",
+    isNew: true,
+    file: f("kbd"),
+    Demo: KbdDemo,
+    props: [
+      { name: "keys", type: "string[]", description: "Keys of a shortcut, e.g. [\"⌘\", \"K\"]. Or pass one key as children." },
+    ],
+  },
+  {
+    slug: "textarea",
+    title: "Textarea",
+    description: "A text field for more than one line that grows with the text, with a label, a hint and an error.",
+    category: "Base",
+    isNew: true,
+    file: f("textarea"),
+    Demo: TextareaDemo,
+    props: [
+      { name: "label", type: "string", description: "Label above the field." },
+      { name: "hint", type: "ReactNode", description: "Help under the field." },
+      { name: "error", type: "ReactNode", description: "Error under the field. Marks the field as invalid." },
+      { name: "rows", type: "number", default: "3", description: "Lines to show at the start in browsers that cannot grow the field." },
+      { name: "...props", type: "textarea props", description: "Every prop of a textarea, e.g. name and maxLength." },
+    ],
+  },
+  {
+    slug: "checkbox",
+    title: "Checkbox",
+    description: "A real checkbox with a label, a description and the in-between state for select all.",
+    category: "Base",
+    isNew: true,
+    file: f("checkbox"),
+    Demo: CheckboxDemo,
+    dependencies: ["lucide-react"],
+    props: [
+      { name: "label", type: "ReactNode", description: "Text next to the box. Without it, set an aria-label." },
+      { name: "description", type: "ReactNode", description: "Line under the label." },
+      { name: "size", type: "\"sm\" | \"md\"", default: "\"md\"", description: "16 or 20px." },
+      { name: "indeterminate", type: "boolean", default: "false", description: "Shows a dash, for some of the rows are selected." },
+      { name: "onCheckedChange", type: "(checked: boolean) => void", description: "Called with the new state." },
+      { name: "...props", type: "input props", description: "Every prop of an input, e.g. checked, defaultChecked and name." },
+    ],
+  },
+  {
+    slug: "radio-group",
+    title: "Radio Group",
+    description: "One choice out of a few, as a plain list or as cards with an icon and a price.",
+    category: "Base",
+    isNew: true,
+    file: f("radio-group"),
+    Demo: RadioGroupDemo,
+    props: [
+      { name: "label", type: "ReactNode", description: "The question the options answer." },
+      { name: "hideLabel", type: "boolean", default: "false", description: "Hides the label. Screen readers still read it." },
+      { name: "options", type: "{ value, label, description?, icon?, meta?, disabled? }[]", description: "The choices. icon and meta are for cards, e.g. a price." },
+      { name: "variant", type: "\"list\" | \"cards\"", default: "\"list\"", description: "cards puts every option in its own box." },
+      { name: "value", type: "string", description: "Chosen value when you control it." },
+      { name: "defaultValue", type: "string", description: "Value at the start." },
+      { name: "onValueChange", type: "(value: string) => void", description: "Called with the new value." },
+    ],
+  },
+  {
+    slug: "switch",
+    title: "Switch",
+    description: "Turns one setting on or off right away. Works in forms like a checkbox.",
+    category: "Base",
+    isNew: true,
+    file: f("switch"),
+    Demo: SwitchDemo,
+    props: [
+      { name: "label", type: "ReactNode", description: "Text of the setting. Without it, set an aria-label." },
+      { name: "description", type: "ReactNode", description: "Line under the label." },
+      { name: "size", type: "\"sm\" | \"md\"", default: "\"md\"", description: "20 or 24px high." },
+      { name: "switchAtEnd", type: "boolean", default: "false", description: "Puts the switch after the text, at the end of the row." },
+      { name: "onCheckedChange", type: "(checked: boolean) => void", description: "Called with the new state." },
+      { name: "...props", type: "input props", description: "Every prop of an input, e.g. checked, defaultChecked and name." },
+    ],
+  },
+  {
+    slug: "select-menu",
+    title: "Select Menu",
+    description: "A select with its own list, for options with icons. For plain text on phones, use Select.",
+    category: "Base",
+    isNew: true,
+    file: f("select-menu"),
+    Demo: SelectMenuDemo,
+    dependencies: ["@base-ui/react", "lucide-react"],
+    props: [
+      { name: "label", type: "string", description: "Label above the field." },
+      { name: "options", type: "{ value, label, icon?, disabled? }[]", description: "The choices." },
+      { name: "value", type: "string | null", description: "Chosen value when you control it." },
+      { name: "defaultValue", type: "string | null", description: "Value at the start." },
+      { name: "onValueChange", type: "(value: string | null) => void", description: "Called with the new value." },
+      { name: "placeholder", type: "string", default: "\"Choose\"", description: "Text while nothing is chosen." },
+      { name: "size", type: "\"sm\" | \"md\" | \"lg\"", default: "\"md\"", description: "32, 40 or 48px high." },
+      { name: "hint", type: "ReactNode", description: "Help under the field." },
+      { name: "error", type: "ReactNode", description: "Error under the field. Marks the field as invalid." },
+    ],
+  },
+  {
+    slug: "combobox",
+    title: "Combobox",
+    description: "A field that filters a long list while you type. MultiSelect takes more than one choice and shows them as tags.",
+    category: "Base",
+    isNew: true,
+    file: f("combobox"),
+    Demo: ComboboxDemo,
+    dependencies: ["@base-ui/react", "lucide-react"],
+    props: [
+      { name: "label", type: "string", description: "Label above the field." },
+      { name: "options", type: "{ value, label, disabled? }[]", description: "The choices." },
+      { name: "value", type: "string | null", description: "Chosen value when you control it. MultiSelect takes a string[]." },
+      { name: "defaultValue", type: "string | null", description: "Value at the start. MultiSelect takes a string[]." },
+      { name: "onValueChange", type: "(value) => void", description: "Called with the new value, or with the new list in MultiSelect." },
+      { name: "placeholder", type: "string", default: "\"Search\"", description: "Text in the empty field." },
+      { name: "empty", type: "ReactNode", default: "\"Nothing found.\"", description: "Shown when no option fits the text." },
+      { name: "hint", type: "ReactNode", description: "Help under the field." },
+      { name: "error", type: "ReactNode", description: "Error under the field. Marks the field as invalid." },
+      { name: "MultiSelect", type: "component", description: "The same field for more than one choice." },
+    ],
+  },
+  {
+    slug: "dropdown-menu",
+    title: "Dropdown Menu",
+    description: "A list of actions behind a button, with icons, shortcuts, links and rows to switch on and off.",
+    category: "Base",
+    isNew: true,
+    file: f("dropdown-menu"),
+    Demo: DropdownMenuDemo,
+    dependencies: ["@base-ui/react", "lucide-react"],
+    props: [
+      { name: "trigger", type: "ReactElement", description: "The button that opens the menu." },
+      { name: "align", type: "\"start\" | \"center\" | \"end\"", default: "\"end\"", description: "Edge of the button the menu lines up with." },
+      { name: "side", type: "\"top\" | \"bottom\" | \"left\" | \"right\"", default: "\"bottom\"", description: "Where it opens. It moves when there is no room." },
+      { name: "DropdownMenuItem", type: "component", description: "One action. Props: icon, shortcut, destructive, disabled, onSelect, and href for a link." },
+      { name: "DropdownMenuCheckboxItem", type: "component", description: "A row that is on or off. Props: checked, defaultChecked, onCheckedChange." },
+      { name: "DropdownMenuGroup", type: "component", description: "Rows that belong together. Props: label." },
+      { name: "DropdownMenuSeparator", type: "component", description: "A line between groups." },
+    ],
+  },
+  {
+    slug: "calendar",
+    title: "Calendar",
+    description: "A month to pick a day or a range from. No date library, and every day can be reached with the keyboard.",
+    category: "Base",
+    isNew: true,
+    file: f("calendar"),
+    Demo: CalendarDemo,
+    dependencies: ["lucide-react"],
+    props: [
+      { name: "mode", type: "\"single\" | \"range\"", default: "\"single\"", description: "One day, or a start and an end." },
+      { name: "value", type: "Date | { from?, to? }", description: "Chosen day or range when you control it." },
+      { name: "defaultValue", type: "Date | { from?, to? }", description: "Day or range at the start." },
+      { name: "onValueChange", type: "(value) => void", description: "Called with a Date, or with { from, to }. to is missing until the second day is picked." },
+      { name: "months", type: "number", default: "1", description: "How many months to show. They stack on phones." },
+      { name: "defaultMonth", type: "Date", default: "the chosen day or today", description: "Month to show first." },
+      { name: "min / max", type: "Date", description: "First and last day people can choose." },
+      { name: "isDateDisabled", type: "(date: Date) => boolean", description: "Return true for days that cannot be chosen." },
+      { name: "weekStartsOn", type: "0 | 1", default: "0", description: "0 is Sunday, 1 is Monday." },
+      { name: "locale", type: "string", default: "\"en-US\"", description: "Language of the month and day names." },
+    ],
+  },
+  {
+    slug: "date-picker",
+    title: "Date Picker",
+    description: "A field that opens a calendar for one day. DateRangePicker shows two months with quick ranges and waits for Apply.",
+    category: "Base",
+    isNew: true,
+    file: f("date-picker"),
+    Demo: DatePickerDemo,
+    dependencies: ["@base-ui/react", "lucide-react"],
+    uses: ["calendar"],
+    props: [
+      { name: "label", type: "string", description: "Label above the field." },
+      { name: "value", type: "Date | null", description: "Chosen day when you control it. DateRangePicker takes { from?, to? }." },
+      { name: "defaultValue", type: "Date | null", description: "Day at the start." },
+      { name: "onValueChange", type: "(value) => void", description: "Called with the new day, or with the range after Apply." },
+      { name: "placeholder", type: "string", default: "\"Pick a date\"", description: "Text while nothing is chosen." },
+      { name: "name", type: "string", description: "Name in a form. The day is sent as 2027-02-18." },
+      { name: "hint", type: "ReactNode", description: "Help under the field." },
+      { name: "error", type: "ReactNode", description: "Error under the field. Marks the field as invalid." },
+      { name: "min, max, isDateDisabled, weekStartsOn, locale", type: "", description: "Passed to the Calendar." },
+      { name: "DateRangePicker", type: "component", description: "For a start and an end. presets takes { label, range() } for quick ranges." },
+    ],
+  },
+  {
+    slug: "slider",
+    title: "Slider",
+    description: "A track with one thumb for a value, or two for a range such as a price filter.",
+    category: "Base",
+    isNew: true,
+    file: f("slider"),
+    Demo: SliderDemo,
+    dependencies: ["@base-ui/react"],
+    props: [
+      { name: "label", type: "string", description: "Label above the field." },
+      { name: "value", type: "number | number[]", description: "One number, or two for a range, when you control it." },
+      { name: "defaultValue", type: "number | number[]", description: "Value at the start." },
+      { name: "onValueChange", type: "(value) => void", description: "Called while the thumb moves." },
+      { name: "onValueCommitted", type: "(value) => void", description: "Called when the thumb is let go." },
+      { name: "min / max / step", type: "number", default: "0 / 100 / 1", description: "Limits and size of one step." },
+      { name: "formatValue", type: "(value: number) => string", description: "Writes the value, e.g. as a price." },
+      { name: "showLimits", type: "boolean", default: "false", description: "Shows the lowest and highest value under the track." },
+      { name: "hideLabel", type: "boolean", default: "false", description: "Hides the label and the value. Screen readers still read them." },
+    ],
+  },
+  {
+    slug: "number-input",
+    title: "Number Input",
+    description: "A number with minus and plus buttons that can be written as a price or a percentage.",
+    category: "Base",
+    isNew: true,
+    file: f("number-input"),
+    Demo: NumberInputDemo,
+    dependencies: ["@base-ui/react", "lucide-react"],
+    props: [
+      { name: "label", type: "string", description: "Label above the field." },
+      { name: "value", type: "number | null", description: "The number when you control it." },
+      { name: "defaultValue", type: "number", description: "Number at the start." },
+      { name: "onValueChange", type: "(value: number | null) => void", description: "Called with the new number, or null when the field is empty." },
+      { name: "min / max / step", type: "number", description: "Limits and size of one step." },
+      { name: "format", type: "Intl.NumberFormatOptions", description: "How the number is written, e.g. as a currency." },
+      { name: "locale", type: "string", default: "\"en-US\"", description: "Language of the number." },
+      { name: "hint", type: "ReactNode", description: "Help under the field." },
+      { name: "error", type: "ReactNode", description: "Error under the field. Marks the field as invalid." },
+    ],
+  },
+  {
+    slug: "file-uploader",
+    title: "File Uploader",
+    description: "An area to drop files or choose them, and a row for each file with its progress or its error. You do the upload.",
+    category: "Base",
+    isNew: true,
+    file: f("file-uploader"),
+    Demo: FileUploaderDemo,
+    dependencies: ["lucide-react"],
+    props: [
+      { name: "label", type: "ReactNode", default: "\"Drop files here or browse\"", description: "Text of the area." },
+      { name: "hint", type: "ReactNode", description: "What is allowed." },
+      { name: "onFiles", type: "(files: File[]) => void", description: "Called with the files. Dropped files are not checked against accept, so check type and size." },
+      { name: "...props", type: "input props", description: "Every prop of a file input, e.g. accept and multiple." },
+      { name: "FileItem", type: "component", description: "One file. Props: name, detail, progress, error, onRemove." },
+    ],
+  },
+  {
+    slug: "tabs",
+    title: "Tabs",
+    description: "Views in the same place, as pills, with an underline or in a column. The marker slides to the open tab.",
+    category: "Base",
+    isNew: true,
+    file: f("tabs"),
+    Demo: TabsDemo,
+    dependencies: ["@base-ui/react"],
+    props: [
+      { name: "label", type: "string", description: "What the tabs are about, for screen readers." },
+      { name: "items", type: "{ value, label, icon?, count?, disabled?, content? }[]", description: "The tabs and what they show." },
+      { name: "variant", type: "\"segmented\" | \"underline\" | \"vertical\"", default: "\"segmented\"", description: "vertical stacks on top of the content on phones." },
+      { name: "value", type: "string", description: "Chosen value when you control it." },
+      { name: "defaultValue", type: "string", description: "Value at the start." },
+      { name: "onValueChange", type: "(value: string) => void", description: "Called with the new tab." },
+    ],
+  },
+  {
+    slug: "tooltip",
+    title: "Tooltip",
+    description: "A short hint when people point at a button or reach it with the keyboard.",
+    category: "Base",
+    isNew: true,
+    file: f("tooltip"),
+    Demo: TooltipDemo,
+    dependencies: ["@base-ui/react"],
+    props: [
+      { name: "content", type: "ReactNode", description: "Short text. Do not put something important only here, because phones have no hover." },
+      { name: "children", type: "ReactElement", description: "One button or link." },
+      { name: "side", type: "\"top\" | \"bottom\" | \"left\" | \"right\"", default: "\"top\"", description: "Where it opens." },
+      { name: "align", type: "\"start\" | \"center\" | \"end\"", default: "\"center\"", description: "Edge it lines up with." },
+      { name: "delay", type: "number", default: "300", description: "Wait in milliseconds." },
+      { name: "TooltipProvider", type: "component", description: "Put it around a toolbar, so the next tooltips open without a wait." },
+    ],
+  },
+  {
+    slug: "popover",
+    title: "Popover",
+    description: "A small panel next to a button, for details, a short form or a last question before something is deleted.",
+    category: "Base",
+    isNew: true,
+    file: f("popover"),
+    Demo: PopoverDemo,
+    dependencies: ["@base-ui/react"],
+    props: [
+      { name: "trigger", type: "ReactElement", description: "The button that opens it." },
+      { name: "title", type: "ReactNode", description: "Heading." },
+      { name: "description", type: "ReactNode", description: "Line under the title." },
+      { name: "footer", type: "ReactNode", description: "Buttons at the bottom right." },
+      { name: "open / onOpenChange", type: "boolean / (open) => void", description: "When you control it." },
+      { name: "side", type: "\"top\" | \"bottom\" | \"left\" | \"right\"", default: "\"bottom\"", description: "Where it opens." },
+      { name: "align", type: "\"start\" | \"center\" | \"end\"", default: "\"center\"", description: "Edge it lines up with." },
+      { name: "PopoverClose", type: "component", description: "Put it around a button that closes the popover." },
+    ],
+  },
+  {
+    slug: "drawer",
+    title: "Drawer",
+    description: "A panel that slides in from the right, the left or the bottom, for details and longer forms.",
+    category: "Base",
+    isNew: true,
+    file: f("drawer"),
+    Demo: DrawerDemo,
+    dependencies: ["@base-ui/react", "lucide-react"],
+    props: [
+      { name: "open", type: "boolean", description: "Whether it is open." },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when people close it with the button, Escape or a click outside." },
+      { name: "title", type: "ReactNode", description: "Heading." },
+      { name: "description", type: "ReactNode", description: "Line under the title." },
+      { name: "footer", type: "ReactNode", description: "Buttons that stay at the bottom." },
+      { name: "side", type: "\"right\" | \"left\" | \"bottom\"", default: "\"right\"", description: "Edge it slides in from." },
+    ],
+  },
+  {
+    slug: "progress",
+    title: "Progress",
+    description: "How far one task is, as a bar or as a ring.",
+    category: "Base",
+    isNew: true,
+    file: f("progress"),
+    Demo: ProgressDemo,
+    props: [
+      { name: "value", type: "number", description: "0 to 100." },
+      { name: "label", type: "string", description: "What it measures." },
+      { name: "display", type: "ReactNode", default: "the value with %", description: "Text of the value, e.g. 6.4 of 10 GB." },
+      { name: "size", type: "\"sm\" | \"md\"", default: "\"md\"", description: "Height of the bar: 6 or 8px." },
+      { name: "hideLabel", type: "boolean", default: "false", description: "Hides the label and the value. Screen readers still read them." },
+      { name: "ProgressCircle", type: "component", description: "The ring. Props: value, label, display and size (sm, md, lg)." },
+    ],
+  },
+  {
+    slug: "progress-steps",
+    title: "Progress Steps",
+    description: "The steps of a longer task: what is done, where you are and what is left. Turns vertical on phones.",
+    category: "Base",
+    isNew: true,
+    file: f("progress-steps"),
+    Demo: ProgressStepsDemo,
+    dependencies: ["lucide-react"],
+    props: [
+      { name: "steps", type: "{ title, description? }[]", description: "The steps." },
+      { name: "current", type: "number", description: "Number of the current step, starting at 1." },
+      { name: "orientation", type: "\"horizontal\" | \"vertical\"", default: "\"horizontal\"", description: "Horizontal steps turn vertical on phones." },
     ],
   },
 ];

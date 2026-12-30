@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "title": "Kbd",
+  "description": "A key or a shortcut on the keyboard.",
+  "files": [
+    {
+      "path": "src/registry/werkui/kbd.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type KbdProps = React.ComponentProps<\"kbd\"> & {\n  /** Keys of a shortcut, e.g. [\"⌘\", \"K\"]. Or pass one key as children. */\n  keys?: string[];\n};\n\nconst key =\n  \"inline-flex h-5 min-w-5 items-center justify-center rounded-md border bg-muted px-1 font-sans text-[11px] font-medium text-muted-foreground\";\n\n/** A key or a shortcut on the keyboard. */\nexport function Kbd({ keys, className, children, ...props }: KbdProps) {\n  if (!keys) {\n    return (\n      <kbd className={cn(key, className)} {...props}>\n        {children}\n      </kbd>\n    );\n  }\n  return (\n    <kbd className={cn(\"inline-flex items-center gap-1\", className)} {...props}>\n      {keys.map((k) => (\n        <kbd key={k} className={key}>\n          {k}\n        </kbd>\n      ))}\n    </kbd>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

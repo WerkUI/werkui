@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "filter-chip",
+  "title": "Filter Chip",
+  "description": "A filter that people switch on and off, with a check mark that slides in and an optional number of results.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/filter-chip.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Check } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type FilterChipProps = Omit<React.ComponentProps<\"button\">, \"onChange\"> & {\n  /** On or off when you control it. */\n  selected?: boolean;\n  /** Whether it is on at the start. */\n  defaultSelected?: boolean;\n  /** Called with the new state. */\n  onSelectedChange?: (selected: boolean) => void;\n  /** Number of results behind the filter. */\n  count?: number;\n};\n\n/** A filter people switch on and off. Several chips can be on at the same time. */\nexport function FilterChip({ selected, defaultSelected = false, onSelectedChange, count, onClick, className, children, ...props }: FilterChipProps) {\n  const [inner, setInner] = React.useState(defaultSelected);\n  const on = selected ?? inner;\n  return (\n    <button\n      type=\"button\"\n      aria-pressed={on}\n      onClick={(event) => {\n        onClick?.(event);\n        if (event.defaultPrevented) return;\n        setInner(!on);\n        onSelectedChange?.(!on);\n      }}\n      className={cn(\n        \"inline-flex h-8 shrink-0 cursor-pointer items-center rounded-full border bg-card px-3 text-sm font-medium whitespace-nowrap text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 aria-pressed:border-primary aria-pressed:bg-accent aria-pressed:text-accent-foreground\",\n        className,\n      )}\n      {...props}\n    >\n      <span aria-hidden className={cn(\"grid overflow-hidden transition-[width,opacity] duration-200 motion-reduce:transition-none\", on ? \"w-5 opacity-100\" : \"w-0 opacity-0\")}>\n        <Check className=\"size-3.5\" />\n      </span>\n      {children}\n      {count === undefined ? null : <span className=\"ml-1.5 text-xs tabular-nums opacity-70\">{count}</span>}\n    </button>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

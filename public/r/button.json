@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "A button in six looks and four sizes, with a loading state.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/button.tsx",
+      "content": "import * as React from \"react\";\nimport { LoaderCircle } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nconst variants = {\n  primary: \"bg-primary text-primary-foreground hover:bg-primary/90\",\n  secondary: \"bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_6%)]\",\n  outline: \"border bg-card text-foreground hover:bg-accent hover:text-accent-foreground\",\n  ghost: \"text-foreground hover:bg-accent hover:text-accent-foreground\",\n  destructive: \"bg-destructive text-background hover:bg-destructive/90\",\n  link: \"text-primary-text underline-offset-4 hover:underline\",\n} as const;\n\nconst sizes = {\n  xs: \"h-7 gap-1.5 px-2.5 text-xs [&_svg]:size-3.5\",\n  sm: \"h-8 gap-1.5 px-3 text-sm [&_svg]:size-4\",\n  md: \"h-10 gap-2 px-4 text-sm [&_svg]:size-4\",\n  lg: \"h-12 gap-2 px-5 text-base [&_svg]:size-5\",\n} as const;\n\nconst square = { xs: \"w-7 px-0\", sm: \"w-8 px-0\", md: \"w-10 px-0\", lg: \"w-12 px-0\" } as const;\n\nexport type ButtonStyle = { variant?: keyof typeof variants; size?: keyof typeof sizes; className?: string };\n\n/** The classes of a Button, for links: <a className={buttonVariants({ variant: \"outline\" })}>. */\nexport function buttonVariants({ variant = \"primary\", size = \"md\", className }: ButtonStyle = {}) {\n  return cn(\n    \"inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg font-medium whitespace-nowrap transition-[background-color,color,scale] select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none active:scale-[0.98] motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:shrink-0\",\n    variants[variant],\n    sizes[size],\n    className,\n  );\n}\n\nexport type ButtonProps = React.ComponentProps<\"button\"> &\n  ButtonStyle & {\n    /** Shows a spinner and blocks the button while something runs. */\n    loading?: boolean;\n  };\n\n/** A button in six looks and four sizes. Put icons before or after the text as children. */\nexport function Button({ variant, size, loading = false, disabled, type = \"button\", className, children, ...props }: ButtonProps) {\n  return (\n    <button type={type} disabled={disabled || loading} aria-busy={loading || undefined} className={buttonVariants({ variant, size, className })} {...props}>\n      {loading ? <LoaderCircle aria-hidden className=\"animate-spin motion-reduce:animate-none\" /> : null}\n      {children}\n    </button>\n  );\n}\n\nexport type IconButtonProps = Omit<ButtonProps, \"children\"> & {\n  /** What the button does, for screen readers. */\n  label: string;\n  /** One icon. */\n  children: React.ReactNode;\n};\n\n/** A square button with only an icon. */\nexport function IconButton({ label, size = \"md\", variant = \"outline\", loading, className, children, ...props }: IconButtonProps) {\n  return (\n    <Button aria-label={label} size={size} variant={variant} loading={loading} className={cn(square[size], className)} {...props}>\n      {loading ? null : children}\n    </Button>\n  );\n}\n\nexport type ButtonGroupProps = React.ComponentProps<\"div\"> & {\n  /** What the buttons have in common, for screen readers. */\n  label: string;\n};\n\n/** Joins outline buttons into one bar. */\nexport function ButtonGroup({ label, className, ...props }: ButtonGroupProps) {\n  return (\n    <div\n      role=\"group\"\n      aria-label={label}\n      className={cn(\"inline-flex max-w-full [&>*]:rounded-none [&>*:first-child]:rounded-l-lg [&>*:focus-visible]:z-10 [&>*:last-child]:rounded-r-lg [&>*:not(:first-child)]:-ml-px\", className)}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-primary-text": "var(--primary-text)"
+    },
+    "light": {
+      "primary-text": "oklch(0.55 0.23 264)"
+    },
+    "dark": {
+      "primary-text": "#7ca3f5"
+    }
+  },
+  "type": "registry:ui"
+}

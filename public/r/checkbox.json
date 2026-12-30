@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "A real checkbox with a label, a description and the in-between state for select all.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/checkbox.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Check, Minus } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type CheckboxProps = Omit<React.ComponentProps<\"input\">, \"type\" | \"size\"> & {\n  /** Text next to the box. Without it, set an aria-label. */\n  label?: React.ReactNode;\n  /** Line under the label. */\n  description?: React.ReactNode;\n  size?: \"sm\" | \"md\";\n  /** Shows a dash, for \"some of the rows are selected\". */\n  indeterminate?: boolean;\n  onCheckedChange?: (checked: boolean) => void;\n};\n\n/** A real checkbox, so forms and the keyboard work without extra code. className goes to the wrapper. */\nexport function Checkbox({ label, description, size = \"md\", indeterminate = false, onCheckedChange, onChange, id, className, ...props }: CheckboxProps) {\n  const auto = React.useId();\n  const field = id ?? auto;\n  const input = React.useRef<HTMLInputElement>(null);\n  React.useEffect(() => {\n    if (input.current) input.current.indeterminate = indeterminate;\n  }, [indeterminate]);\n\n  const box = size === \"sm\" ? \"size-4\" : \"size-5\";\n  return (\n    <span className={cn(\"inline-flex min-w-0 items-start gap-2.5 has-disabled:opacity-50\", className)}>\n      <span className={cn(\"relative grid shrink-0 place-items-center\", box, label && size === \"sm\" && \"mt-0.5\")}>\n        <input\n          ref={input}\n          id={field}\n          type=\"checkbox\"\n          aria-describedby={description ? `${field}-text` : undefined}\n          onChange={(event) => {\n            onChange?.(event);\n            onCheckedChange?.(event.target.checked);\n          }}\n          className=\"peer absolute inset-0 size-full cursor-pointer appearance-none rounded-[5px] border border-muted-foreground/60 bg-card transition-colors checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary hover:border-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none disabled:cursor-not-allowed aria-invalid:border-destructive\"\n          {...props}\n        />\n        {indeterminate ? (\n          <Minus aria-hidden strokeWidth={3} className=\"pointer-events-none relative size-3 text-primary-foreground\" />\n        ) : (\n          <Check\n            aria-hidden\n            strokeWidth={3}\n            className=\"pointer-events-none relative size-3 scale-50 text-primary-foreground opacity-0 transition-[scale,opacity] duration-150 peer-checked:scale-100 peer-checked:opacity-100 motion-reduce:transition-none\"\n          />\n        )}\n      </span>\n      {label ? (\n        <span className=\"flex min-w-0 flex-col text-sm\">\n          <label htmlFor={field} className=\"cursor-pointer font-medium text-foreground\">\n            {label}\n          </label>\n          {description ? (\n            <span id={`${field}-text`} className=\"text-muted-foreground\">\n              {description}\n            </span>\n          ) : null}\n        </span>\n      ) : null}\n    </span>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

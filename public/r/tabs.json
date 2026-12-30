@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "Views in the same place, as pills, with an underline or in a column.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/tabs.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Tabs as Base } from \"@base-ui/react/tabs\";\nimport { cn } from \"@/lib/utils\";\n\nexport type TabItem = {\n  value: string;\n  label: React.ReactNode;\n  icon?: React.ReactNode;\n  /** Small number after the label. */\n  count?: number;\n  disabled?: boolean;\n  /** What the tab shows. */\n  content?: React.ReactNode;\n};\n\nexport type TabsProps = Omit<React.ComponentProps<\"div\">, \"children\" | \"defaultValue\" | \"onChange\"> & {\n  /** What the tabs are about, for screen readers. */\n  label: string;\n  items: TabItem[];\n  variant?: \"segmented\" | \"underline\" | \"vertical\";\n  /** Open tab when you control it. */\n  value?: string;\n  /** Tab that is open at the start. Defaults to the first one. */\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n};\n\nconst list = {\n  segmented: \"w-fit gap-1 rounded-full bg-muted p-1\",\n  underline: \"w-full gap-1 border-b\",\n  vertical: \"w-full flex-col gap-1 sm:w-48 sm:shrink-0\",\n} as const;\n\nconst tab = {\n  segmented: \"h-8 rounded-full px-3 data-active:text-foreground\",\n  underline: \"h-10 px-3 data-active:text-primary-text\",\n  vertical: \"h-9 w-full justify-start rounded-lg px-3 data-active:text-accent-foreground\",\n} as const;\n\nconst indicator = {\n  segmented: \"top-(--active-tab-top) h-(--active-tab-height) rounded-full border bg-card shadow-xs\",\n  underline: \"bottom-0 h-0.5 rounded-full bg-primary\",\n  vertical: \"top-(--active-tab-top) h-(--active-tab-height) rounded-lg bg-accent\",\n} as const;\n\n/** Switches between views in the same place. The marker slides to the open tab. */\nexport function Tabs({ label, items, variant = \"segmented\", value, defaultValue, onValueChange, className, ...props }: TabsProps) {\n  return (\n    <Base.Root\n      orientation={variant === \"vertical\" ? \"vertical\" : \"horizontal\"}\n      {...(value === undefined ? { defaultValue: defaultValue ?? items.find((i) => !i.disabled)?.value } : { value })}\n      onValueChange={(next) => onValueChange?.(next as string)}\n      className={cn(\"flex w-full min-w-0 flex-col gap-4\", variant === \"vertical\" && \"sm:flex-row sm:gap-8\", className)}\n      {...props}\n    >\n      <div className={cn(\"max-w-full min-w-0 overflow-x-auto\", variant === \"vertical\" && \"shrink-0\", variant === \"segmented\" && \"w-fit rounded-full\")}>\n        <Base.List aria-label={label} className={cn(\"relative z-0 flex min-w-max\", list[variant])}>\n          {items.map((i) => (\n            <Base.Tab\n              key={i.value}\n              value={i.value}\n              disabled={i.disabled}\n              className={cn(\n                \"relative z-10 inline-flex cursor-pointer items-center justify-center gap-2 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors select-none hover:text-foreground focus-visible:rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0\",\n                tab[variant],\n              )}\n            >\n              {i.icon ? (\n                <span aria-hidden className=\"contents\">\n                  {i.icon}\n                </span>\n              ) : null}\n              {i.label}\n              {i.count === undefined ? null : <span className=\"rounded-full bg-foreground/10 px-1.5 text-xs tabular-nums\">{i.count}</span>}\n            </Base.Tab>\n          ))}\n          <Base.Indicator\n            className={cn(\n              \"absolute left-(--active-tab-left) w-(--active-tab-width) transition-[left,top,width,height] duration-200 ease-out motion-reduce:transition-none\",\n              indicator[variant],\n            )}\n          />\n        </Base.List>\n      </div>\n      {items.map((i) =>\n        i.content ? (\n          <Base.Panel key={i.value} value={i.value} className=\"min-w-0 flex-1 rounded-lg text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none\">\n            {i.content}\n          </Base.Panel>\n        ) : null,\n      )}\n    </Base.Root>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-primary-text": "var(--primary-text)"
+    },
+    "light": {
+      "primary-text": "oklch(0.55 0.23 264)"
+    },
+    "dark": {
+      "primary-text": "#7ca3f5"
+    }
+  },
+  "type": "registry:ui"
+}

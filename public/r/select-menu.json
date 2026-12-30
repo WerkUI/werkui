@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-menu",
+  "title": "Select Menu",
+  "description": "A select with its own list, for options with icons.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/select-menu.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Select } from \"@base-ui/react/select\";\nimport { Check, ChevronDown } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nconst heights = { sm: \"h-8\", md: \"h-10\", lg: \"h-12\" } as const;\n\nexport type SelectMenuOption = {\n  value: string;\n  label: string;\n  /** Icon or avatar before the text. */\n  icon?: React.ReactNode;\n  disabled?: boolean;\n};\n\nexport type SelectMenuProps = {\n  label: string;\n  options: SelectMenuOption[];\n  /** Chosen value when you control it. */\n  value?: string | null;\n  defaultValue?: string | null;\n  onValueChange?: (value: string | null) => void;\n  placeholder?: string;\n  /** Help under the field. */\n  hint?: React.ReactNode;\n  /** Error under the field. Marks the field as invalid. */\n  error?: React.ReactNode;\n  size?: keyof typeof heights;\n  disabled?: boolean;\n  required?: boolean;\n  /** Name in a form. */\n  name?: string;\n  className?: string;\n};\n\n/** A select with its own list, for options with icons. For plain text on phones, use Select. */\nexport function SelectMenu({ label, options, value, defaultValue, onValueChange, placeholder = \"Choose\", hint, error, size = \"md\", disabled, required, name, className }: SelectMenuProps) {\n  const id = React.useId();\n  const note = error ?? hint;\n  return (\n    <div className={cn(\"flex min-w-0 flex-col gap-1.5\", className)}>\n      <Select.Root\n        items={options}\n        {...(value === undefined ? { defaultValue: defaultValue ?? null } : { value })}\n        onValueChange={(next) => onValueChange?.(next)}\n        disabled={disabled}\n        required={required}\n        name={name}\n        modal={false}\n      >\n        <Select.Label className=\"text-sm font-medium\">{label}</Select.Label>\n        <Select.Trigger\n          aria-invalid={error ? true : undefined}\n          aria-describedby={note ? id : undefined}\n          className={cn(\n            \"group flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-input bg-card px-3 text-left text-sm text-foreground transition-colors hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-invalid:border-destructive data-disabled:cursor-not-allowed data-disabled:opacity-60 data-popup-open:border-ring data-popup-open:ring-2 data-popup-open:ring-ring\",\n            heights[size],\n          )}\n        >\n          <Select.Value className=\"min-w-0 flex-1 truncate data-placeholder:text-muted-foreground\" placeholder={placeholder}>\n            {(chosen: string | null) => {\n              const option = options.find((o) => o.value === chosen);\n              if (!option) return placeholder;\n              return (\n                <span className=\"flex min-w-0 items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0\">\n                  {option.icon}\n                  <span className=\"truncate\">{option.label}</span>\n                </span>\n              );\n            }}\n          </Select.Value>\n          <Select.Icon className=\"shrink-0 text-muted-foreground transition-transform duration-200 group-data-popup-open:rotate-180 motion-reduce:transition-none\">\n            <ChevronDown className=\"size-4\" strokeWidth={1.5} aria-hidden />\n          </Select.Icon>\n        </Select.Trigger>\n        <Select.Portal>\n          <Select.Positioner alignItemWithTrigger={false} sideOffset={6} collisionPadding={16} className=\"z-50 outline-none\">\n            <Select.Popup className=\"w-(--anchor-width) min-w-40 origin-(--transform-origin) rounded-xl border bg-popover text-popover-foreground shadow-lg transition-[opacity,scale] duration-150 ease-out outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none\">\n              <Select.List className=\"max-h-[min(20rem,var(--available-height))] scroll-py-1.5 overflow-y-auto overscroll-contain p-1.5\">\n                {options.map((o) => (\n                  <Select.Item\n                    key={o.value}\n                    value={o.value}\n                    disabled={o.disabled}\n                    className=\"flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-sm outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-muted [&_svg]:size-4 [&_svg]:shrink-0\"\n                  >\n                    {o.icon}\n                    <Select.ItemText className=\"min-w-0 flex-1 truncate\">{o.label}</Select.ItemText>\n                    <Select.ItemIndicator className=\"text-primary-text\">\n                      <Check aria-hidden />\n                    </Select.ItemIndicator>\n                  </Select.Item>\n                ))}\n              </Select.List>\n            </Select.Popup>\n          </Select.Positioner>\n        </Select.Portal>\n      </Select.Root>\n      {note ? (\n        <p id={id} role={error ? \"alert\" : undefined} className={cn(\"text-xs\", error ? \"text-destructive\" : \"text-muted-foreground\")}>\n          {note}\n        </p>\n      ) : null}\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-primary-text": "var(--primary-text)"
+    },
+    "light": {
+      "primary-text": "oklch(0.55 0.23 264)"
+    },
+    "dark": {
+      "primary-text": "#7ca3f5"
+    }
+  },
+  "type": "registry:ui"
+}

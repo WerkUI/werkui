@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-steps",
+  "title": "Progress Steps",
+  "description": "The steps of a longer task: what is done, where you are and what is left.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/progress-steps.tsx",
+      "content": "import * as React from \"react\";\nimport { Check } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type ProgressStep = {\n  title: React.ReactNode;\n  /** Line under the title. */\n  description?: React.ReactNode;\n};\n\nexport type ProgressStepsProps = Omit<React.ComponentProps<\"ol\">, \"children\"> & {\n  steps: ProgressStep[];\n  /** Number of the step people are on, starting at 1. A higher number than there are steps means all are done. */\n  current: number;\n  /** Horizontal steps turn vertical on phones. */\n  orientation?: \"horizontal\" | \"vertical\";\n};\n\n/** The steps of a longer task, with the ones that are done, the current one and what is left. */\nexport function ProgressSteps({ steps, current, orientation = \"horizontal\", className, ...props }: ProgressStepsProps) {\n  const row = orientation === \"horizontal\";\n  return (\n    <ol className={cn(\"flex w-full min-w-0 flex-col\", row && \"sm:flex-row\", className)} {...props}>\n      {steps.map((step, i) => {\n        const done = i + 1 < current;\n        const active = i + 1 === current;\n        const last = i === steps.length - 1;\n        return (\n          <li key={i} aria-current={active ? \"step\" : undefined} className={cn(\"relative flex min-w-0 gap-3\", !last && \"pb-6\", row && \"sm:flex-1 sm:flex-col sm:items-center sm:px-2 sm:pb-0 sm:text-center\")}>\n            {last ? null : (\n              <span\n                aria-hidden\n                className={cn(\"absolute top-9 bottom-1 left-4 w-px -translate-x-1/2\", row && \"sm:top-4 sm:right-[calc(-50%+1.375rem)] sm:bottom-auto sm:left-[calc(50%+1.375rem)] sm:h-px sm:w-auto sm:translate-x-0\", done ? \"bg-primary\" : \"bg-border\")}\n              />\n            )}\n            <span\n              aria-hidden\n              className={cn(\n                \"grid size-8 shrink-0 place-items-center rounded-full border text-sm font-medium tabular-nums\",\n                done ? \"border-primary bg-primary text-primary-foreground\" : active ? \"border-primary bg-card text-primary-text ring-4 ring-primary/15\" : \"bg-card text-muted-foreground\",\n              )}\n            >\n              {done ? <Check className=\"size-4\" /> : i + 1}\n            </span>\n            <span className={cn(\"min-w-0 pt-1.5 text-sm\", row && \"sm:pt-0\")}>\n              <span className={cn(\"block font-medium\", !done && !active && \"text-muted-foreground\")}>\n                {step.title}\n                {done ? <span className=\"sr-only\"> (done)</span> : null}\n              </span>\n              {step.description ? <span className=\"mt-0.5 block text-pretty text-muted-foreground\">{step.description}</span> : null}\n            </span>\n          </li>\n        );\n      })}\n    </ol>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-primary-text": "var(--primary-text)"
+    },
+    "light": {
+      "primary-text": "oklch(0.55 0.23 264)"
+    },
+    "dark": {
+      "primary-text": "#7ca3f5"
+    }
+  },
+  "type": "registry:ui"
+}
