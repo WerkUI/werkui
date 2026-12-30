@@ -966,6 +966,7 @@ export const components: RegistryComponent[] = [
     dependencies: ["motion"],
     props: [
       { name: "cursorLabel", type: "string", description: "Name on the cursor flag." },
+      { name: "cursorAt", type: '"bottom" | "top"', default: '"bottom"', description: "Where the drag ends. Use top when a line of text follows below." },
       { name: "delay", type: "number", default: "0.5", description: "Seconds before the selection starts to draw." },
     ],
   },
