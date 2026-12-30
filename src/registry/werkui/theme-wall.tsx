@@ -33,7 +33,7 @@ export interface ThemeWallProps extends React.ComponentProps<"div"> {
   code?: boolean;
   /** Name of that file. */
   file?: string;
-  /** Values for --radius to choose from, e.g. { name: "Soft", value: "0.75rem" }. The first one is shown at the start. */
+  /** Values for --radius to choose from, e.g. { name: "Soft", value: "0.75rem" }. The first one is shown at the start. The name of the chosen one stands beside its curve. */
   radii?: Choice[];
   /** Values for --font-sans to choose from, e.g. { name: "Inter", value: "var(--font-inter)" }. Load the fonts yourself. */
   fonts?: Choice[];
@@ -267,7 +267,7 @@ const spectrum = `conic-gradient(${[25, 85, 150, 210, 264, 330, 25].map((hue) =>
 const Divider = ({ className }: { className?: string }) => <span aria-hidden className={cn("h-7 w-px shrink-0 bg-border", className)} />;
 
 /** Corners or fonts in the bar: one small round button for each choice. */
-function Choices({ label, options, value, onPick, children }: { label: string; options: Choice[]; value?: string; onPick: (value: string) => void; children: (choice: Choice) => React.ReactNode }) {
+function Choices({ label, options, value, onPick, named, children }: { label: string; options: Choice[]; value?: string; onPick: (value: string) => void; named?: boolean; children: (choice: Choice) => React.ReactNode }) {
   const id = React.useId();
   return (
     <div role="radiogroup" aria-label={label} className="flex gap-1">
@@ -275,10 +275,11 @@ function Choices({ label, options, value, onPick, children }: { label: string; o
         <label
           key={choice.name}
           title={choice.name}
-          className="relative grid h-9 w-10 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors duration-300 hover:text-foreground has-checked:bg-muted has-checked:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring sm:h-10 sm:w-11"
+          className="relative flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-full px-2.5 text-sm font-medium text-muted-foreground transition-colors duration-300 hover:text-foreground has-checked:bg-muted has-checked:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring sm:h-10 sm:min-w-10"
         >
           <input type="radio" name={id} aria-label={choice.name} checked={choice.value === value} onChange={() => onPick(choice.value)} className={input} />
           {children(choice)}
+          {named && <Name on={choice.value === value}>{choice.name}</Name>}
         </label>
       ))}
     </div>
@@ -334,7 +335,7 @@ export function ThemeWall({
           __html: revealCss + (current ? rules(wall, current.light) + rules(`.dark ${wall}`, current.dark) : ""),
         }}
       />
-      <div className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1.5 rounded-[1.75rem] border bg-card p-1.5 text-card-foreground shadow-lg shadow-foreground/5 md:rounded-full sm:p-2">
+      <div className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1.5 rounded-[1.75rem] border bg-card p-1.5 text-card-foreground shadow-lg shadow-foreground/5 sm:p-2 lg:rounded-full">
         <div className="flex max-w-full flex-wrap items-center justify-center sm:gap-1">
           <div role="radiogroup" aria-label={label} className="contents">
             {schemes.map((s) => {
@@ -382,16 +383,16 @@ export function ThemeWall({
           ) : null}
         </div>
         {options && (
-          <div className="flex items-center gap-2 max-md:w-full max-md:justify-center max-md:border-t max-md:pt-1.5">
-            <Divider className="max-md:hidden" />
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 max-lg:w-full max-lg:border-t max-lg:pt-1.5">
+            <Divider className="max-lg:hidden" />
             {radii.length > 1 && (
-              <Choices label="Corners" options={radii} value={radius} onPick={setRadius}>
+              <Choices named label="Corners" options={radii} value={radius} onPick={setRadius}>
                 {(choice) => (
-                  <span aria-hidden className="size-3.5 translate-0.5 border-t-2 border-l-2 border-current" style={{ borderTopLeftRadius: `calc(${choice.value} * 0.6)` }} />
+                  <span aria-hidden className="size-4 shrink-0 translate-0.5 border-t-2 border-l-2 border-current" style={{ borderTopLeftRadius: `calc(${choice.value} * 0.8)` }} />
                 )}
               </Choices>
             )}
-            {radii.length > 1 && fonts.length > 1 && <Divider />}
+            {radii.length > 1 && fonts.length > 1 && <Divider className="max-sm:hidden" />}
             {fonts.length > 1 && (
               <Choices label="Font" options={fonts} value={font} onPick={setFont}>
                 {(choice) => (

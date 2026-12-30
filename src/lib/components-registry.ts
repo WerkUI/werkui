@@ -1493,7 +1493,7 @@ export const components: RegistryComponent[] = [
       { name: "label", type: "string", default: '"Colour"', description: "Accessible name of the colour buttons." },
       { name: "code", type: "boolean", default: "false", description: "Shows the theme file beside the wall. Its lines change with the colour, and visitors can copy the theme." },
       { name: "file", type: "string", default: '"globals.css"', description: "Name of that file." },
-      { name: "radii", type: "{ name: string; value: string }[]", description: "Corner sizes for --radius to choose from, in the bar with the colours." },
+      { name: "radii", type: "{ name: string; value: string }[]", description: "Corner sizes for --radius to choose from, in the bar with the colours. The name of the chosen one stands beside its curve." },
       { name: "fonts", type: "{ name: string; value: string }[]", description: "Fonts for --font-sans to choose from, in the same bar. Load the fonts yourself." },
       { name: "children", type: "ReactNode", description: "The columns. They show your components as a picture, so visitors cannot focus or click them." },
       { name: "ThemeWallColumn", type: "component", description: "One column. The wall shows one to four next to each other, depending on its width." },

@@ -23,9 +23,13 @@ import { ThemeWall, ThemeWallColumn } from "@/registry/werkui/theme-wall";
 
 const themes = fullSchemes.filter((s) => ["blueprint", "nebula", "magma", "black", "teal"].includes(s.id));
 
+// Cards use --radius * 1.4. Fluent 2 (Microsoft) rounds large surfaces by 8px, Material 3 (Google) cards by 12px.
+// Apple publishes no number: about 26px is what iOS shows on cards.
 const radii = [
-  { name: "Soft", value: "0.75rem" },
-  { name: "Round", value: "1.125rem" },
+  { name: "WerkUI", value: "0.75rem" },
+  { name: "Microsoft", value: "0.36rem" },
+  { name: "Google", value: "0.54rem" },
+  { name: "Apple", value: "1.16rem" },
 ];
 
 // Downloaded only when this wall is on the page.
