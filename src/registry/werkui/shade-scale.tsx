@@ -32,6 +32,19 @@ const steps = [
   [900, 0.31, 0.55],
 ] as const;
 
+// Orange and yellow turn brown at the lightness of a blue, so warm hues get lighter steps.
+const shadeOf = (token: string, step: number, lightness: number, strength: number) => {
+  const lift = step < 400 ? step / 8000 : step < 600 ? 0.09 : 0.05;
+  return `oklch(from var(${token}) calc(${lightness} + ${lift} * max(0, cos((h - 55) * 1deg))) calc(c * ${strength}) h)`;
+};
+
+/** Black or white, whichever reads better on the colour. */
+function onColor(hex: string | undefined, lightness: number) {
+  if (!hex) return lightness > 0.6 ? "text-black" : "text-white";
+  const [r, g, b] = [1, 3, 5].map((at) => (parseInt(hex.slice(at, at + 2), 16) / 255) ** 2.2);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.2 ? "text-black" : "text-white";
+}
+
 /** What the browser paints for a CSS colour, as #rrggbb. */
 function toHex(color: string) {
   const context = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
@@ -97,9 +110,9 @@ export function ShadeScale({ colors = primary, className, ...props }: ShadeScale
                   }}
                   className={cn(
                     "group relative min-h-0 flex-1 cursor-pointer overflow-hidden rounded-lg ring-1 ring-foreground/5 outline-none ring-inset focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card",
-                    lightness > 0.65 ? "text-black" : "text-white",
+                    onColor(hex, lightness),
                   )}
-                  style={{ backgroundColor: `oklch(from var(${token}) ${lightness} calc(c * ${strength}) h)` }}
+                  style={{ backgroundColor: shadeOf(token, step, lightness, strength) }}
                 >
                   <span
                     aria-hidden

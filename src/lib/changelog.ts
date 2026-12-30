@@ -26,6 +26,7 @@ export const changelog: ChangelogEntry[] = [
       "AI Loader shows an AI at work: dots, a shining line of text, the steps of an agent or a skeleton.",
       "Flicker Grid has accent colours that come and go, CTA Section has a backdrop, and Spotlight Carousel fills its row with fewer than five items.",
       "Colour themes and light or dark are now two buttons in the header, and Theme Menu comes with the separate Theme Mode Button.",
+      "Number Ticker keeps the width of the final number while it counts, so the text beside it stands still.",
       "The home page and the footer are new, and the numbers on the home page are counted from the code.",
     ],
     components: ["token-playground", "prompt-to-ui", "terminal", "demo-cursor", "feature-cells", "shade-scale", "device-mockup", "ai-loader"],

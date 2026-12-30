@@ -38,11 +38,13 @@ import { StatsGrid } from "@/registry/werkui/stats-grid";
 import { TiltedShowcase } from "@/registry/werkui/tilted-showcase";
 import { WordRotate } from "@/registry/werkui/word-rotate";
 
+// The second and third colour stand opposite the first one. Themes with another main colour get their own pair.
+const tones =
+  "[--tone-2:oklch(0.7_0.2_48)] [--tone-3:oklch(0.6_0.12_195)] in-data-[scheme=nebula]:[--tone-2:var(--chart-2)] in-data-[scheme=nebula]:[--tone-3:var(--chart-3)] in-data-[scheme=magma]:[--tone-2:var(--chart-2)] in-data-[scheme=teal]:[--tone-3:var(--chart-3)]";
 const scales = [
   { name: "Primary", token: "--primary" },
-  { name: "Secondary", token: "--secondary-foreground" },
-  { name: "Success", token: "--success" },
-  { name: "Warning", token: "--warning" },
+  { name: "Secondary", token: "--tone-2" },
+  { name: "Accent", token: "--tone-3" },
 ];
 
 const shot = (slug: string) => (
@@ -180,7 +182,7 @@ export default function HomePage() {
               className: "lg:col-span-5",
               media: (
                 <div className="flex h-full items-end p-6 sm:p-8">
-                  <ShadeScale colors={scales} className="h-full min-h-64" />
+                  <ShadeScale colors={scales} className={`h-full min-h-60 ${tones}`} />
                 </div>
               ),
             },
