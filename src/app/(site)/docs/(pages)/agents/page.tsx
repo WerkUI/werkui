@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CodeBlock } from "@/components/site/code-block";
 import { InstallCommand } from "@/components/site/install-command";
+import { WerkuiLogo } from "@/components/site/werkui-logo";
 import { agentPrompt, agentRules, mcpConfig, registryConfig } from "@/lib/agents";
 import { site } from "@/lib/site";
+import { AntigravityLogo, ClaudeLogo, CodexLogo, GrokLogo } from "@/registry/werkui/brand-logos";
+import { LogoHub } from "@/registry/werkui/logo-hub";
 
 export const metadata: Metadata = {
   title: "AI agents",
@@ -23,6 +26,22 @@ export default function AgentsPage() {
       <p className="mt-3 text-lg text-muted-foreground">
         Claude Code, Cursor, Codex and other coding agents can find WerkUI components, install them and build pages with them.
       </p>
+
+      <div className="mt-10 rounded-3xl border bg-muted/40 px-4 py-6 sm:px-8">
+        <LogoHub
+          className="h-56 sm:h-60"
+          left={[
+            { name: "Claude", icon: <ClaudeLogo /> },
+            { name: "Codex", icon: <CodexLogo /> },
+          ]}
+          right={[
+            { name: "Antigravity", icon: <AntigravityLogo /> },
+            { name: "Grok", icon: <GrokLogo /> },
+          ]}
+        >
+          <WerkuiLogo className="h-6 sm:h-8" />
+        </LogoHub>
+      </div>
 
       <h2 className={heading}>Start with one prompt</h2>
       <p className={text}>Paste this into your agent and add what you want to build. It needs no setup beyond a React project with Tailwind CSS.</p>

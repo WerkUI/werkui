@@ -6,6 +6,7 @@ const file: string = "";
 
 /** Node of each component that has a Figma version. Add a line when a new one is drawn. */
 const nodes: Record<string, string> = {
+  "ai-loader": "155:188",
   "ai-prompt-hero": "164:791",
   "area-chart-card": "26:133",
   "auth-form": "126:298",

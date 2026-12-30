@@ -18,7 +18,7 @@ export interface SpotlightItem {
 }
 
 export interface SpotlightCarouselProps extends React.ComponentProps<"section"> {
-  /** Works best with five items or more. */
+  /** With fewer than five, they repeat in the side cards. */
   items: SpotlightItem[];
   /** Name of the carousel for screen readers. */
   label: string;
@@ -59,7 +59,10 @@ export function SpotlightCarousel({ items, label, interval = 7, className, ...pr
   const reduce = useReducedMotion();
   const [active, setActive] = React.useState(0);
   const [picked, setPicked] = React.useState(false);
-  const count = items.length;
+  // Five cards fill the row, so a short list is shown more than once.
+  const total = items.length;
+  const cards = total > 1 && total < 5 ? Array.from({ length: total * Math.ceil(5 / total) }, (_, i) => items[i % total]) : items;
+  const count = cards.length;
   const auto = interval > 0 && inView && !picked && !reduce;
 
   const pick = (i: number) => {
@@ -85,17 +88,17 @@ export function SpotlightCarousel({ items, label, interval = 7, className, ...pr
           if (Math.abs(moved) > 48) pick(active + (moved < 0 ? 1 : -1));
         }}
       >
-        {items.map((item, i) => {
+        {cards.map((item, i) => {
           const forward = (i - active + count) % count;
           const offset = forward > count / 2 ? forward - count : forward;
           const open = offset === 0;
           const shown = Math.abs(offset) <= 2;
           return (
             <div
-              key={item.title}
+              key={i}
               role="group"
               aria-roledescription="slide"
-              aria-label={`${i + 1} of ${count}`}
+              aria-label={`${(i % total) + 1} of ${total}`}
               inert={!shown}
               style={slot(Math.max(-2, Math.min(2, offset)))}
               className={cn(
@@ -161,19 +164,19 @@ export function SpotlightCarousel({ items, label, interval = 7, className, ...pr
             key={item.title}
             type="button"
             aria-label={`Show ${item.title}`}
-            aria-current={i === active}
-            onClick={() => pick(i)}
+            aria-current={i === active % total}
+            onClick={() => pick(active - (active % total) + i)}
             className="group/dot grid h-6 place-items-center px-1 outline-none"
           >
             <span
               className={cn(
                 "block h-2 overflow-hidden rounded-full bg-foreground/20 transition-[width,background-color] duration-300 group-hover/dot:bg-foreground/40 group-focus-visible/dot:ring-2 group-focus-visible/dot:ring-ring group-focus-visible/dot:ring-offset-2 motion-reduce:transition-none",
-                i === active ? "w-20" : "w-4",
+                i === active % total ? "w-20" : "w-4",
               )}
             >
-              {i === active && (
+              {i === active % total && (
                 <span
-                  key={String(auto)}
+                  key={`${active}-${auto}`}
                   style={auto ? { animationDuration: `${interval}s` } : undefined}
                   onAnimationEnd={() => setActive((active + 1) % count)}
                   className={cn(

@@ -70,6 +70,18 @@
       ]
     },
     {
+      "name": "device-mockup",
+      "type": "registry:ui",
+      "title": "Device Mockup",
+      "description": "A desktop screen with a phone in front, always filling its frame, for templates and product pages.",
+      "files": [
+        {
+          "path": "src/registry/werkui/device-mockup.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "replay",
       "type": "registry:ui",
       "title": "Replay",
@@ -885,7 +897,7 @@
       "name": "logo-cloud",
       "type": "registry:component",
       "title": "Logo Cloud",
-      "description": "A centered, wrapping row of muted logos under a short line of text.",
+      "description": "Logos under a short line of text, or in one bordered strip with a cell for each.",
       "files": [
         {
           "path": "src/registry/werkui/logo-cloud.tsx",
@@ -1132,6 +1144,21 @@
       ]
     },
     {
+      "name": "shade-scale",
+      "type": "registry:ui",
+      "title": "Shade Scale",
+      "description": "Your theme colours as scales from light to dark. The step under the pointer opens in every row and shows the values, and a click copies one.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/shade-scale.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "footer",
       "type": "registry:component",
       "title": "Footer",
@@ -1190,6 +1217,45 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "logo-hub",
+      "type": "registry:ui",
+      "title": "Logo Hub",
+      "description": "Your product in the middle and the tools it works with around it, joined by lines on which a light travels.",
+      "files": [
+        {
+          "path": "src/registry/werkui/logo-hub.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-loader",
+      "type": "registry:ui",
+      "title": "AI Loader",
+      "description": "Shows that an AI is working on an answer: three dots, a shining line of text, a list of steps or a skeleton.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/ai-loader.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "animate-gradient": "gradient 8s linear infinite"
+        }
+      },
+      "css": {
+        "@keyframes gradient": {
+          "to": {
+            "background-position": "var(--bg-size, 300%) 0"
+          }
+        }
+      }
     },
     {
       "name": "open-in-ai",
@@ -1258,7 +1324,7 @@
       "name": "theme-wall",
       "type": "registry:component",
       "title": "Theme Wall",
-      "description": "A wall of your components with colour buttons above it. One click changes the theme tokens and every component follows.",
+      "description": "A wall of your components with colour buttons above it and the theme file beside it. One click changes the theme tokens and everything follows.",
       "dependencies": [
         "lucide-react"
       ],

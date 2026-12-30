@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "device-mockup",
+  "title": "Device Mockup",
+  "description": "A desktop screen with a phone in front, always filling its frame, for templates and product pages.",
+  "files": [
+    {
+      "path": "src/registry/werkui/device-mockup.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DeviceMockupProps extends Omit<React.ComponentProps<\"div\">, \"children\"> {\n  /** Screenshot of the desktop screen. Give images \"h-full w-full object-cover object-left-top\". */\n  desktop: React.ReactNode;\n  /** Screenshot of the phone screen, with the same classes. Where the space is narrow it is shown alone. */\n  mobile?: React.ReactNode;\n}\n\n/**\n * A desktop screen with a phone in front. Both run out of the frame at the bottom, so it is always full,\n * whatever the size of the screenshots. It fills its parent: give that a height and a background.\n */\nexport function DeviceMockup({ desktop, mobile, className, ...props }: DeviceMockupProps) {\n  return (\n    <div className={cn(\"relative size-full [container-type:size] overflow-hidden\", className)} {...props}>\n      <div\n        className={cn(\n          \"absolute top-[9%] left-[7%] h-[95%] min-w-72 overflow-hidden rounded-tl-xl shadow-2xl ring-4 shadow-black/25 ring-white/25 @md:rounded-tl-2xl\",\n          mobile ? \"w-[108%] @max-2xs:hidden\" : \"w-full\",\n        )}\n      >\n        {desktop}\n      </div>\n      {mobile && (\n        <div className=\"absolute top-[9%] left-[14%] h-full w-44 overflow-hidden rounded-tl-2xl border-4 border-neutral-900 bg-neutral-900 shadow-2xl ring-1 shadow-black/60 ring-white/50 @2xs:top-auto @2xs:right-[6%] @2xs:bottom-[-8%] @2xs:left-auto @2xs:aspect-[9/19] @2xs:h-auto @2xs:w-[min(27cqw,38cqh)] @2xs:rounded-[1.4rem] @xl:rounded-[1.8rem] @xl:border-[5px]\">\n          <div className=\"size-full overflow-hidden rounded-tl-xl @2xs:rounded-[1.1rem] @xl:rounded-[1.45rem]\">{mobile}</div>\n        </div>\n      )}\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -98,6 +98,36 @@ const Dot = ({ color }: { color: string }) => (
   <span aria-hidden className="size-4 shrink-0 rounded-full dark:ring-1 dark:ring-foreground/25" style={{ background: color }} />
 );
 
+export interface ThemeModeButtonProps extends Omit<React.ComponentProps<"button">, "children"> {
+  /** Active mode, e.g. resolvedTheme from next-themes. */
+  mode?: string;
+  /** Called with the other mode, e.g. setTheme from next-themes. */
+  onModeChange: (mode: ThemeMenuMode) => void;
+}
+
+/** One click between light and dark, for a header where the themes have their own Theme Menu. */
+export function ThemeModeButton({ mode, onModeChange, className, onClick, ...props }: ThemeModeButtonProps) {
+  return (
+    <button
+      type="button"
+      aria-label="Switch between light and dark"
+      onClick={(event) => {
+        onClick?.(event);
+        const next = mode === "dark" ? "light" : "dark";
+        reveal(event.currentTarget, () => flushSync(() => onModeChange(next)));
+      }}
+      className={cn(
+        "relative grid size-9 cursor-pointer place-items-center rounded-[10px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+        className,
+      )}
+      {...props}
+    >
+      <Sun aria-hidden className="size-4 dark:hidden" />
+      <Moon aria-hidden className="hidden size-4 dark:block" />
+    </button>
+  );
+}
+
 /**
  * A button that changes the theme of the whole site. It writes the theme tokens as CSS, sets data-scheme on the
  * html element, remembers the choice and restores it before the first paint. The menu stays open after a choice,

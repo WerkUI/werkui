@@ -50,7 +50,7 @@ const nav: NavbarLink[] = [
       { label: "AI", href: "/docs/components#group-AI", description: "Prompts, models and logos", icon: <Sparkles /> },
       { label: "Text and motion", href: "/docs/components#group-Text", description: "Headlines and numbers", icon: <Type /> },
       { label: "Buttons", href: "/docs/components#group-Buttons", description: "Animated buttons and banners", icon: <MousePointerClick /> },
-      { label: "Foundations", href: "/#foundations", description: "Colour, type, shape and icons", icon: <Palette /> },
+      { label: "Foundations", href: "/#foundations", description: "The theme file, colours and corners", icon: <Palette /> },
       { label: "All components", href: "/docs/components", description: `Browse all ${partCount} with live previews`, icon: <Blocks /> },
     ],
     featured: {
@@ -139,7 +139,7 @@ const searchItems = [
   { title: "Installation", description: "Set up WerkUI in your project", href: "/docs/installation" },
   { title: "AI agents", description: "Use WerkUI with Claude Code, Cursor and other coding agents", href: "/docs/agents" },
   { title: "Changelog", description: "What is new in WerkUI", href: "/docs/changelog" },
-  { title: "Foundations", description: "Colour, type, shape, icons and light and dark", href: "/#foundations" },
+  { title: "Foundations", description: "The theme file, colours and corners, in light and dark", href: "/#foundations" },
   { title: "Free Figma files", description: "Dashboard kits and an agency page on Figma Community", href: "/templates#figma" },
   { title: "Templates", description: "Free dashboards in Figma and React", href: "/templates" },
   { title: "UI Blocks", description: "Ready sections and screens to copy", href: "/blocks" },

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useInView, useReducedMotion } from "motion/react";
+import { AiLoader } from "@/registry/werkui/ai-loader";
 import { DataTable, StatusBadge } from "@/registry/werkui/data-table";
 import { ModelSelector } from "@/registry/werkui/model-selector";
 import { PromptInput } from "@/registry/werkui/prompt-input";
@@ -110,6 +111,39 @@ export function LiveOrders() {
           { key: "total", header: "Total", align: "right", cell: (row) => <span className={enter(row)}>${row.total.toFixed(2)}</span> },
         ]}
       />
+    </div>
+  );
+}
+
+const work = ["Read 214 support tickets", "Group them by topic", "Compare with last week", "Write the summary"];
+
+/** An agent that works through its steps, answers and starts again. */
+export function LiveAgent() {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const inView = useInView(ref);
+  const reduce = useReducedMotion();
+  const [step, setStep] = React.useState(1);
+  const done = step >= work.length;
+
+  React.useEffect(() => {
+    if (!inView || reduce) return;
+    const id = window.setTimeout(() => setStep(done ? 0 : step + 1), done ? 4200 : 1500);
+    return () => window.clearTimeout(id);
+  }, [inView, reduce, step, done]);
+
+  return (
+    <div ref={ref} className="flex w-full flex-col gap-4 rounded-xl border bg-card p-5 text-card-foreground shadow-sm">
+      {done ? <p className="text-sm font-medium">Done in 6 seconds</p> : <AiLoader variant="thinking" label="Working on your summary…" />}
+      <AiLoader variant="steps" steps={work} current={step} />
+      <div className="h-[4.25rem] border-t pt-4">
+        {done ? (
+          <p className="text-sm text-pretty transition-[opacity,translate] duration-500 motion-reduce:transition-none starting:translate-y-1 starting:opacity-0">
+            Billing questions fell by a third. Most new tickets ask about invites.
+          </p>
+        ) : (
+          <AiLoader variant="skeleton" className="[&_span>span:last-child]:hidden" />
+        )}
+      </div>
     </div>
   );
 }

@@ -19,13 +19,7 @@ export default function TokenPlaygroundDemo() {
       ]}
       radii={[
         { name: "Soft", value: "0.75rem" },
-        { name: "Sharp", value: "0rem" },
-        { name: "Round", value: "1.25rem" },
-      ]}
-      fonts={[
-        { name: "Sans", value: "var(--font-geist-sans)" },
-        { name: "Mono", value: "var(--font-geist-mono)" },
-        { name: "Serif", value: "Georgia, serif" },
+        { name: "Round", value: "1.125rem" },
       ]}
       rest={[
         { name: "--background", value: "oklch(0.978 0.004 258)" },
