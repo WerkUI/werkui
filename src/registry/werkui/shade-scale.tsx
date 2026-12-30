@@ -60,7 +60,7 @@ function toHex(color: string) {
  */
 export function ShadeScale({ colors = primary, className, ...props }: ShadeScaleProps) {
   const ref = React.useRef<HTMLUListElement>(null);
-  const [open, setOpen] = React.useState(6);
+  const [open, setOpen] = React.useState(0);
   const [hexes, setHexes] = React.useState<Record<string, string>>({});
   const [copied, setCopied] = React.useState("");
 
