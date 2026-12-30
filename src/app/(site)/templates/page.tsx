@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, PenTool } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { outlineButton, primaryButton } from "@/components/site/buttons";
 import { TemplateScreen } from "@/components/site/template-shot";
 import { partCount } from "@/lib/components-registry";
-import { figmaFiles, figmaTemplates, figmaUsers, formatUsers } from "@/lib/figma-files";
+import { figmaTemplates } from "@/lib/figma-files";
 import { toFigmaGalleryItem } from "@/lib/template-items";
 import BuildFlowDemo from "@/registry/werkui/examples/build-flow-demo";
 import { ComparisonTable } from "@/registry/werkui/comparison-table";
 import { CtaSection } from "@/registry/werkui/cta-section";
 import { DeviceMockup } from "@/registry/werkui/device-mockup";
-import { FeatureCards } from "@/registry/werkui/feature-cards";
 import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
 import { SectionHeader } from "@/registry/werkui/section-header";
 import { SelectionText } from "@/registry/werkui/selection-text";
@@ -48,24 +47,6 @@ export default function TemplatesPage() {
       <GridFrameDivider />
       <GridFrame id="gallery" aria-label="Templates" className="scroll-mt-16">
         <TemplateGallery titleAs="h2" filters={false} columns={2} items={figmaTemplates.map(toFigmaGalleryItem)} />
-      </GridFrame>
-      <GridFrameDivider />
-      <GridFrame id="figma" className="scroll-mt-16 px-4 py-20 sm:px-10 sm:py-28">
-        <SectionHeader
-          title="Free Figma files"
-          description={`Earlier files by the designer of WerkUI, with ${figmaUsers} users on Figma Community. Most come from before this library, so they have their own look.`}
-        />
-        <FeatureCards
-          className="mt-12"
-          minCardWidth={15}
-          items={figmaFiles.map((file) => ({
-            icon: <PenTool />,
-            title: file.title,
-            description: `${file.description} ${formatUsers(file.users)} users.`,
-            href: file.template ? `/templates/${file.template.slug}` : file.href,
-            linkLabel: file.template ? "See the screens" : "Open in Figma",
-          }))}
-        />
       </GridFrame>
       <GridFrameDivider />
       <GridFrame className="px-4 py-20 sm:px-10 sm:py-28">

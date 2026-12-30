@@ -93,7 +93,6 @@ export function SiteFooter() {
           title: "Templates",
           links: [
             ...figmaTemplates.map(({ template }) => ({ label: template.title, href: `/templates/${template.slug}` })),
-            { label: "Figma files", href: "/templates#figma" },
             { label: "All templates", href: "/templates", highlight: true },
           ],
         },
