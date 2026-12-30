@@ -1,70 +1,74 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="public/brand/werkui-logo-dark.svg">
-  <img src="public/brand/werkui-logo.svg" alt="WerkUI" height="48">
-</picture>
+<p align="center">
+  <a href="https://www.werkui.com">
+    <img src="src/app/opengraph-image.png" alt="WerkUI: open source design system for SaaS and AI platforms" width="840">
+  </a>
+</p>
 
-# WerkUI
+<h1 align="center">WerkUI</h1>
 
-Open source design system for SaaS and AI platforms: theme tokens, copy-paste React components and templates. Built with Tailwind CSS v4, Motion and shadcn/ui. Free, MIT license.
+<p align="center">
+  116 React components, 30 ready-made blocks and 2 full dashboard templates for SaaS and AI products.<br>
+  Copy the code, own it, change anything. Free and MIT licensed.
+</p>
 
-Website: https://www.werkui.com
+<p align="center">
+  <a href="https://www.werkui.com/docs/components"><strong>Components</strong></a> ·
+  <a href="https://www.werkui.com/blocks"><strong>UI Blocks</strong></a> ·
+  <a href="https://www.werkui.com/templates"><strong>Templates</strong></a> ·
+  <a href="https://www.werkui.com/docs"><strong>Docs</strong></a> ·
+  <a href="https://www.figma.com/design/N9WyqKrW3tWkKZWKrutSTd/WerkUI-Free"><strong>Figma</strong></a>
+</p>
 
-## Use a component
+## Quick start
 
-WerkUI is distributed through the shadcn registry. In a project that already uses shadcn/ui:
+You need a React project with Tailwind CSS v4 and shadcn/ui (`npx shadcn@latest init`). Then add any component:
 
 ```bash
-npx shadcn@latest add https://www.werkui.com/r/shimmer-button.json
+npx shadcn@latest add https://www.werkui.com/r/kpi-card.json
 ```
 
-The source is copied into your project, so you own it and can edit anything.
+The source lands in your project, along with any npm packages and CSS animations it needs. There is no WerkUI package to install or keep up to date.
 
-## Components
+## Free templates
 
-Every component, with a live preview, the code and its props: https://www.werkui.com/docs/components
+<table>
+  <tr>
+    <td width="50%"><a href="https://www.werkui.com/templates/dark-admin"><img src="public/templates/dark-admin-mockup-dark-light.webp" alt="Dark Admin dashboard in dark and light mode"></a></td>
+    <td width="50%"><a href="https://www.werkui.com/templates/elegant"><img src="public/templates/elegant-mockup-dark-light.webp" alt="Elegant dashboard in light and dark mode"></a></td>
+  </tr>
+  <tr>
+    <td><strong>Dark Admin</strong><br>Analytics, sales, e-commerce and sign-in screens.<br><a href="https://www.werkui.com/live/dark-admin">Live preview</a> · <a href="https://github.com/WerkUI/dark-admin">Code</a></td>
+    <td><strong>Elegant</strong><br>Dashboard, sales, customers and sign-in screens.<br><a href="https://www.werkui.com/live/elegant">Live preview</a> · <a href="https://github.com/WerkUI/elegant">Code</a></td>
+  </tr>
+</table>
+
+## What you get
+
+- **Dashboards:** KPI cards, area, bar and donut charts, data tables, sidebars.
+- **AI interfaces:** prompt input, model selector, prompt suggestions, chat screens.
+- **Landing pages:** heroes, bento grids, pricing, testimonials, FAQs, footers.
+- **Base components:** buttons, selects, date pickers, drawers, file upload and more.
+
+Everything works in light and dark mode, adapts to phones, and takes its colours from your theme tokens.
 
 ## Use it with an AI agent
 
-WerkUI works with Claude Code, Cursor, Codex and any other agent that can read a web page or use the shadcn MCP server. Setup: https://www.werkui.com/docs/agents
+WerkUI works with Claude Code, Cursor, Codex and other coding agents. Paste this into yours:
 
-## Develop this repo
-
-```bash
-npm install
-npm run dev          # docs site at http://localhost:3000
-npm run registry:build   # regenerates public/r/*.json from registry.json
-npm run lint && npm run typecheck && npm run build   # what CI runs
+```text
+Build this page with WerkUI, a React and Tailwind CSS design system.
+Read https://www.werkui.com/llms.txt for the list of components.
+Install what you need with the shadcn CLI and use theme tokens only.
 ```
 
-### How it fits together
+For the MCP server and the `@werkui` registry, see the [agent setup](https://www.werkui.com/docs/agents).
 
-- `src/registry/werkui/` holds each component, with a demo in `examples/`.
-- `registry.json` lists the installable items. Run `npm run registry:build` after changing a component or its entry.
-- `src/lib/components-registry.ts` drives the docs pages (title, props, demo).
-- `src/app/` is the website: landing page and a docs area (`/docs`, `/docs/installation`, `/docs/agents`, `/docs/components`, `/docs/components/[slug]`).
+## Contributing
 
-### Add a component
+Bug reports, fixes and component ideas are welcome. [CONTRIBUTING.md](./CONTRIBUTING.md) explains how to run the project and add a component.
 
-1. Create `src/registry/werkui/<name>.tsx` and `examples/<name>-demo.tsx`.
-2. Add an entry to `registry.json` (include `dependencies` and any `css` keyframes).
-3. Add it to `src/lib/components-registry.ts`.
-4. Run `npm run registry:build`, `npm run lint` and `npm run build`.
-
-## Dependencies and licenses
-
-WerkUI is MIT. It builds on open-source projects, and the goal is to stay easy to move off any one of them.
-
-- **Users get very little.** A component needs React, Tailwind v4, the `cn()` helper that `shadcn init` creates, and sometimes `lucide-react` or `motion`. There is no WerkUI runtime package.
-- **The registry is ours.** The JSON files are hosted at `werkui.com/r/`, not on shadcn's servers. Every component can also be installed by copying its file from this repo.
-- **Versions are pinned.** `package-lock.json` is committed, and Dependabot opens a weekly pull request that must pass CI before an upgrade lands.
-- **Keep it small.** Adding a dependency to a component needs a reason. Prefer plain CSS and the tokens in `globals.css`.
-
-The full list with versions and licenses is in [THIRD-PARTY.md](./THIRD-PARTY.md). WerkUI is not affiliated with shadcn/ui, Vercel, Tailwind Labs or Magic UI.
-
-## Continuous integration
-
-`.github/workflows/ci.yml` runs on every push to `main` and every pull request: lint, type check, a check that `public/r` is up to date with `registry.json`, and a production build.
+If WerkUI saves you time, a star helps other people find it.
 
 ## License
 
-MIT. See [LICENSE](./LICENSE).
+[MIT](./LICENSE). Made by [Malik Ali](https://malikali.de). Dependencies and their licenses are listed in [THIRD-PARTY.md](./THIRD-PARTY.md). WerkUI is not affiliated with shadcn/ui, Vercel, Tailwind Labs or Magic UI.
