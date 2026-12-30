@@ -1219,6 +1219,18 @@
       ]
     },
     {
+      "name": "build-flow",
+      "type": "registry:ui",
+      "title": "Build Flow",
+      "description": "Small parts run along lines of light into your logo and come out as a finished product.",
+      "files": [
+        {
+          "path": "src/registry/werkui/build-flow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "logo-hub",
       "type": "registry:ui",
       "title": "Logo Hub",

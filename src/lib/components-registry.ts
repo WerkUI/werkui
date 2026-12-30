@@ -36,6 +36,7 @@ import TiltedShowcaseDemo from "@/registry/werkui/examples/tilted-showcase-demo"
 import StatsGridDemo from "@/registry/werkui/examples/stats-grid-demo";
 import FeatureCardsDemo from "@/registry/werkui/examples/feature-cards-demo";
 import LogoCloudDemo from "@/registry/werkui/examples/logo-cloud-demo";
+import BuildFlowDemo from "@/registry/werkui/examples/build-flow-demo";
 import LogoHubDemo from "@/registry/werkui/examples/logo-hub-demo";
 import FaqAccordionDemo from "@/registry/werkui/examples/faq-accordion-demo";
 import CtaSectionDemo from "@/registry/werkui/examples/cta-section-demo";
@@ -866,6 +867,7 @@ export const components: RegistryComponent[] = [
       { name: "actions", type: "ReactNode", description: "Buttons or links." },
       { name: "variant", type: '"plain" | "card" | "gradient"', default: '"plain"', description: "card puts it in a tinted, rounded panel, gradient on a brand gradient." },
       { name: "backdrop", type: "ReactNode", description: "Decoration behind the text, e.g. a Flicker Grid. It fills the section." },
+      { name: "media", type: "ReactNode", description: "A picture beside the text, e.g. a Device Mockup. It puts the section on a light gradient, so variant, backdrop and align have no effect." },
       { name: "align", type: '"center" | "left"', default: '"center"', description: "left puts the actions next to the text on large screens." },
     ],
   },
@@ -1065,6 +1067,21 @@ export const components: RegistryComponent[] = [
     props: [
       { name: "colors", type: "{ name, token }[]", default: "Primary", description: "One row for each colour. token is the CSS variable the ten steps are mixed from, e.g. --primary." },
       { name: "className", type: "string", description: 'Set the height here, e.g. "h-56".' },
+    ],
+  },
+  {
+    slug: "build-flow",
+    title: "Build Flow",
+    description: "Small parts run along lines of light into your logo and come out as a finished product. From left to right, in a narrow space from top to bottom. Plain SVG, no script.",
+    category: "Layout",
+    file: f("build-flow"),
+    Demo: BuildFlowDemo,
+    isNew: true,
+    props: [
+      { name: "parts", type: "ReactNode[]", description: "What everything is made from, e.g. small components. Three work best. They are only shown, not clickable." },
+      { name: "children", type: "ReactNode", description: "What brings the parts together, e.g. your logo." },
+      { name: "result", type: "ReactNode", description: "What comes out, e.g. a screenshot of the finished page." },
+      { name: "duration", type: "number", default: "5", description: "Seconds from the start of one round of lights to the next." },
     ],
   },
   {
