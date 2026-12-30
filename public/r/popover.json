@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "title": "Popover",
+  "description": "A small panel next to a button, for details, a short form or a last question before something is deleted.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/popover.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Popover as Base } from \"@base-ui/react/popover\";\nimport { cn } from \"@/lib/utils\";\n\nexport type PopoverProps = {\n  /** The button that opens it, e.g. <Button>. */\n  trigger: React.ReactElement;\n  title?: React.ReactNode;\n  description?: React.ReactNode;\n  children?: React.ReactNode;\n  /** Buttons at the bottom right. Wrap them in PopoverClose to close the popover. */\n  footer?: React.ReactNode;\n  open?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n  align?: \"start\" | \"center\" | \"end\";\n  /** Classes of the popover, e.g. a width. */\n  className?: string;\n};\n\n/** A small panel next to a button, for details, a short form or \"are you sure\". */\nexport function Popover({ trigger, title, description, children, footer, open, onOpenChange, side = \"bottom\", align = \"center\", className }: PopoverProps) {\n  return (\n    <Base.Root open={open} onOpenChange={(next) => onOpenChange?.(next)}>\n      <Base.Trigger render={trigger} />\n      <Base.Portal>\n        <Base.Positioner side={side} align={align} sideOffset={8} collisionPadding={16} className=\"z-50 outline-none\">\n          <Base.Popup\n            className={cn(\n              \"flex max-h-(--available-height) w-80 max-w-(--available-width) origin-(--transform-origin) flex-col gap-4 overflow-y-auto rounded-xl border bg-popover p-4 text-sm text-popover-foreground shadow-lg transition-[opacity,scale] duration-150 ease-out outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none\",\n              className,\n            )}\n          >\n            {title || description ? (\n              <div>\n                {title ? <Base.Title className=\"font-semibold\">{title}</Base.Title> : null}\n                {description ? <Base.Description className=\"mt-1 text-pretty text-muted-foreground\">{description}</Base.Description> : null}\n              </div>\n            ) : null}\n            {children}\n            {footer ? <div className=\"flex flex-wrap justify-end gap-2\">{footer}</div> : null}\n          </Base.Popup>\n        </Base.Positioner>\n      </Base.Portal>\n    </Base.Root>\n  );\n}\n\n/** Closes the popover when its button is pressed: <PopoverClose><Button>Cancel</Button></PopoverClose>. */\nexport function PopoverClose({ children }: { children: React.ReactElement }) {\n  return <Base.Close render={children} />;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

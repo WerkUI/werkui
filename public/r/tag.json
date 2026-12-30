@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag",
+  "title": "Tag",
+  "description": "A keyword or a picked value, with an optional icon and a remove button.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/tag.tsx",
+      "content": "import * as React from \"react\";\nimport { X } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nconst sizes = {\n  sm: \"h-6 gap-1 rounded-md px-2 text-xs [&_svg]:size-3\",\n  md: \"h-7 gap-1.5 rounded-lg px-2.5 text-sm [&_svg]:size-3.5\",\n} as const;\n\nexport type TagProps = React.ComponentProps<\"span\"> & {\n  size?: keyof typeof sizes;\n  /** Icon or small avatar before the text. */\n  icon?: React.ReactNode;\n  /** Adds a remove button and is called when it is pressed. */\n  onRemove?: () => void;\n  /** Name of the remove button for screen readers. */\n  removeLabel?: string;\n};\n\n/** A keyword or a picked value that people can take away again. */\nexport function Tag({ size = \"md\", icon, onRemove, removeLabel, className, children, ...props }: TagProps) {\n  return (\n    <span className={cn(\"inline-flex max-w-full min-w-0 items-center border bg-card font-medium text-foreground\", sizes[size], onRemove && \"pr-1\", className)} {...props}>\n      {icon ? <span aria-hidden className=\"contents\">{icon}</span> : null}\n      <span className=\"min-w-0 truncate\">{children}</span>\n      {onRemove ? (\n        <button\n          type=\"button\"\n          onClick={onRemove}\n          aria-label={removeLabel ?? (typeof children === \"string\" ? `Remove ${children}` : \"Remove\")}\n          className=\"relative grid size-4 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground transition-colors after:absolute after:-inset-1 hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none\"\n        >\n          <X aria-hidden />\n        </button>\n      ) : null}\n    </span>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -12,7 +12,7 @@ Components are copied into your code with the shadcn CLI. They depend on very li
 | Every component | `cn()` from `@/lib/utils` (created by `shadcn init`) | MIT |
 | Bento Grid, Announcement Banner | `lucide-react` icons | ISC |
 | Hero Section, Prompt Input, Model Selector, Prompt Suggestions | `motion` | MIT |
-| Model Selector, Open in AI | `@base-ui/react`: menu positioning, focus and keyboard behaviour (the default primitives of the shadcn CLI) | MIT |
+| Model Selector, Open in AI, Modal, Drawer, Popover, Tooltip, Dropdown Menu, Select Menu, Combobox, Date Picker, Number Input, Slider, Tabs | `@base-ui/react`: menu positioning, focus and keyboard behaviour (the default primitives of the shadcn CLI) | MIT |
 
 The letters "erk" in the WerkUI logo are outlines of EB Garamond (SIL Open Font License 1.1). The font itself is not shipped.
 

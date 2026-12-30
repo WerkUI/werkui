@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "title": "Separator",
+  "description": "A thin line between two groups, horizontal or vertical, with or without a word in the middle.",
+  "files": [
+    {
+      "path": "src/registry/werkui/separator.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type SeparatorProps = React.ComponentProps<\"div\"> & {\n  orientation?: \"horizontal\" | \"vertical\";\n  /** Text in the middle of a horizontal line, e.g. \"or continue with\". */\n  label?: React.ReactNode;\n};\n\n/** A thin line between two groups, with or without a word in the middle. */\nexport function Separator({ orientation = \"horizontal\", label, className, ...props }: SeparatorProps) {\n  if (label && orientation === \"horizontal\") {\n    return (\n      <div className={cn(\"flex w-full items-center gap-3 text-xs text-muted-foreground\", className)} {...props}>\n        <span aria-hidden className=\"h-px flex-1 bg-border\" />\n        {label}\n        <span aria-hidden className=\"h-px flex-1 bg-border\" />\n      </div>\n    );\n  }\n  return (\n    <div\n      role=\"separator\"\n      aria-orientation={orientation}\n      className={cn(\"shrink-0 bg-border\", orientation === \"horizontal\" ? \"h-px w-full\" : \"min-h-4 w-px self-stretch\", className)}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

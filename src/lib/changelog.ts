@@ -13,6 +13,18 @@ export type ChangelogEntry = {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-30",
+    title: "Base components",
+    summary: "26 new parts for forms, menus, dates and feedback.",
+    changes: [
+      "Buttons, badges, tags, checkboxes, radios, switches and every other part a screen starts with, each with its hover, focus, error and disabled state.",
+      "Calendar, Date Picker and Date Range Picker work without a date library and can be used with the keyboard alone.",
+      "Combobox and Multi Select filter long lists while you type. Popover, Tooltip, Dropdown Menu and Drawer keep the focus where it belongs.",
+      "Input has three sizes, an icon and text boxes before and after the field. Avatar has a smaller size and a version with a name.",
+    ],
+    components: ["badge", "button", "tag", "filter-chip", "separator", "spinner", "skeleton", "kbd", "textarea", "checkbox", "radio-group", "switch", "select-menu", "combobox", "dropdown-menu", "calendar", "date-picker", "slider", "number-input", "file-uploader", "tabs", "tooltip", "popover", "drawer", "progress", "progress-steps"],
+  },
+  {
+    date: "2026-12-30",
     title: "A new home page",
     summary: "Nine new components, and a landing page built with them.",
     changes: [

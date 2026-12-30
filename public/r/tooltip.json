@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "title": "Tooltip",
+  "description": "A short hint when people point at a button or reach it with the keyboard.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/tooltip.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Tooltip as Base } from \"@base-ui/react/tooltip\";\nimport { cn } from \"@/lib/utils\";\n\nexport type TooltipProps = {\n  /** Short text. Never the only place for something important: phones have no hover. */\n  content: React.ReactNode;\n  /** One button or link. */\n  children: React.ReactElement;\n  side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n  align?: \"start\" | \"center\" | \"end\";\n  /** Wait before it opens, in milliseconds. */\n  delay?: number;\n  className?: string;\n};\n\n/** A short hint when people point at a button or reach it with the keyboard. */\nexport function Tooltip({ content, children, side = \"top\", align = \"center\", delay = 300, className }: TooltipProps) {\n  return (\n    <Base.Root>\n      <Base.Trigger render={children} delay={delay} />\n      <Base.Portal>\n        <Base.Positioner side={side} align={align} sideOffset={8} collisionPadding={12} className=\"z-50\">\n          <Base.Popup\n            className={cn(\n              \"max-w-64 origin-(--transform-origin) rounded-lg bg-foreground px-2.5 py-1.5 text-xs text-pretty text-background shadow-md transition-[opacity,scale] duration-150 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-instant:duration-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none\",\n              className,\n            )}\n          >\n            {content}\n            <Base.Arrow className=\"size-2 rotate-45 rounded-[1px] bg-foreground data-[side=bottom]:-top-1 data-[side=left]:-right-1 data-[side=right]:-left-1 data-[side=top]:-bottom-1\" />\n          </Base.Popup>\n        </Base.Positioner>\n      </Base.Portal>\n    </Base.Root>\n  );\n}\n\n/** Put it around a toolbar: after the first tooltip the next ones open without a wait. */\nexport const TooltipProvider = Base.Provider;\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

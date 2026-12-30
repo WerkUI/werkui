@@ -14,6 +14,7 @@ import {
   LogIn,
   MessageSquare,
   MousePointerClick,
+  SquareMousePointer,
   Palette,
   PenTool,
   Sparkles,
@@ -44,10 +45,11 @@ const nav: NavbarLink[] = [
   {
     label: "Components",
     items: [
+      { label: "Base components", href: "/docs/components#group-Base", description: "Buttons, fields, menus and dates", icon: <SquareMousePointer /> },
       { label: "Dashboard", href: "/docs/components#group-Dashboard", description: "Charts, tables and navigation", icon: <ChartNoAxesColumn /> },
       { label: "AI", href: "/docs/components#group-AI", description: "Prompts, models and logos", icon: <Sparkles /> },
       { label: "Text and motion", href: "/docs/components#group-Text", description: "Headlines and numbers", icon: <Type /> },
-      { label: "Buttons", href: "/docs/components#group-Buttons", description: "Buttons, switches and banners", icon: <MousePointerClick /> },
+      { label: "Buttons", href: "/docs/components#group-Buttons", description: "Animated buttons and banners", icon: <MousePointerClick /> },
       { label: "Foundations", href: "/#foundations", description: "The theme file, colours and corners", icon: <Palette /> },
       { label: "All components", href: "/docs/components", description: `Browse all ${partCount} with live previews`, icon: <Blocks /> },
     ],

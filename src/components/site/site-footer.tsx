@@ -66,7 +66,7 @@ export function SiteFooter() {
         {
           title: "Components",
           links: [
-            { label: "Buttons", href: "/docs/components#group-Buttons" },
+            { label: "Base components", href: "/docs/components#group-Base" },
             { label: "AI", href: "/docs/components#group-AI" },
             { label: "Bar chart", href: componentHref("bar-chart-card") },
             { label: "Data table", href: componentHref("data-table") },

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-input",
+  "title": "Number Input",
+  "description": "A number with minus and plus buttons that can be written as a price or a percentage.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/number-input.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { NumberField } from \"@base-ui/react/number-field\";\nimport { Minus, Plus } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type NumberInputProps = {\n  label: string;\n  /** Help under the field. */\n  hint?: React.ReactNode;\n  /** Error under the field. Marks the field as invalid. */\n  error?: React.ReactNode;\n  value?: number | null;\n  defaultValue?: number;\n  onValueChange?: (value: number | null) => void;\n  min?: number;\n  max?: number;\n  step?: number;\n  /** How the number is written, e.g. { style: \"currency\", currency: \"EUR\" }. */\n  format?: Intl.NumberFormatOptions;\n  /** Language of the number, so it looks the same on the server and in the browser. */\n  locale?: string;\n  disabled?: boolean;\n  required?: boolean;\n  /** Name in a form. */\n  name?: string;\n  className?: string;\n};\n\nconst step =\n  \"grid w-10 shrink-0 cursor-pointer place-items-center text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-40\";\n\n/** A number with minus and plus buttons. Arrow keys work too, with Shift for bigger steps. */\nexport function NumberInput({ label, hint, error, locale = \"en-US\", className, onValueChange, step: by, ...props }: NumberInputProps) {\n  const id = React.useId();\n  const note = error ?? hint;\n  return (\n    <div className={cn(\"flex min-w-0 flex-col gap-1.5\", className)}>\n      <label htmlFor={id} className=\"w-fit text-sm font-medium\">\n        {label}\n      </label>\n      <NumberField.Root id={id} locale={locale} step={by} onValueChange={(next) => onValueChange?.(next)} {...props}>\n        <NumberField.Group className=\"flex h-10 w-full min-w-0 overflow-hidden rounded-lg border border-input bg-card transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-ring has-[input[aria-invalid]]:border-destructive data-disabled:opacity-60\">\n          <NumberField.Decrement aria-label=\"Less\" className={cn(step, \"border-r border-input\")}>\n            <Minus className=\"size-4\" aria-hidden />\n          </NumberField.Decrement>\n          <NumberField.Input\n            aria-invalid={error ? true : undefined}\n            aria-describedby={note ? `${id}-note` : undefined}\n            className=\"w-full min-w-0 bg-transparent px-2 text-center text-base text-foreground tabular-nums outline-none sm:text-sm\"\n          />\n          <NumberField.Increment aria-label=\"More\" className={cn(step, \"border-l border-input\")}>\n            <Plus className=\"size-4\" aria-hidden />\n          </NumberField.Increment>\n        </NumberField.Group>\n      </NumberField.Root>\n      {note ? (\n        <p id={`${id}-note`} role={error ? \"alert\" : undefined} className={cn(\"text-xs\", error ? \"text-destructive\" : \"text-muted-foreground\")}>\n          {note}\n        </p>\n      ) : null}\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

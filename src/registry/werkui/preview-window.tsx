@@ -46,7 +46,7 @@ function Fit({ width, children }: { width: number; children: React.ReactNode }) 
     <div ref={box} inert aria-hidden className={cn("relative h-full", !view && "invisible")}>
       <div
         ref={page}
-        className="absolute top-0 left-1/2 flex origin-top justify-center *:max-w-full"
+        className="absolute top-0 left-1/2 flex origin-top justify-center [&>:not([class*=max-w-])]:max-w-full"
         style={{ width, transform: `translate(-50%, ${view?.top ?? 0}px) scale(${view?.scale ?? 0.4})` }}
       >
         {children}
