@@ -1,9 +1,10 @@
-import { Avatar, AvatarGroup } from "@/registry/werkui/avatar";
+import { Avatar, AvatarGroup, AvatarLabel } from "@/registry/werkui/avatar";
 
 export default function AvatarDemo() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-8">
       <div className="flex items-center gap-3">
+        <Avatar name="Leo Brown" size="xs" />
         <Avatar name="Sam Lee" size="sm" />
         <Avatar name="Ava Chen" status="online" />
         <Avatar name="Noah Patel" size="lg" status="away" />
@@ -16,6 +17,7 @@ export default function AvatarDemo() {
         <Avatar name="Leo Brown" />
         <Avatar name="Zoe Kim" />
       </AvatarGroup>
+      <AvatarLabel name="Mia Lopez" description="mia@northwind.com" tone="neutral" status="online" />
     </div>
   );
 }

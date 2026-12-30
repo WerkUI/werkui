@@ -2,6 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const sizes = {
+  xs: "size-5 text-[8px]",
   sm: "size-6 text-[10px]",
   md: "size-8 text-xs",
   lg: "size-10 text-sm",
@@ -59,7 +60,7 @@ export function Avatar({ name, src, size = "md", tone = "brand", status, classNa
         <span
           aria-label={status}
           role="img"
-          className={cn("absolute right-0 bottom-0 size-2.5 rounded-full ring-2 ring-card", statusColor[status])}
+          className={cn("absolute right-0 bottom-0 rounded-full ring-2 ring-card", size === "xs" ? "size-1.5" : "size-2.5", statusColor[status])}
         />
       ) : null}
     </span>
@@ -95,5 +96,23 @@ export function AvatarGroup({ max = 4, size = "md", className, children, ...prop
         </span>
       ) : null}
     </div>
+  );
+}
+
+export type AvatarLabelProps = Omit<AvatarProps, "children"> & {
+  /** Line under the name, e.g. an email address or a role. */
+  description?: React.ReactNode;
+};
+
+/** An avatar with the name and one line next to it. */
+export function AvatarLabel({ name, description, size = "lg", src, tone, status, className, ...props }: AvatarLabelProps) {
+  return (
+    <span className={cn("flex min-w-0 items-center gap-3 text-left text-sm", className)} {...props}>
+      <Avatar name={name} src={src} size={size} tone={tone} status={status} />
+      <span className="min-w-0">
+        <span className="block truncate font-medium text-foreground">{name}</span>
+        {description ? <span className="block truncate text-muted-foreground">{description}</span> : null}
+      </span>
+    </span>
   );
 }

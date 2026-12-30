@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropdown-menu",
+  "title": "Dropdown Menu",
+  "description": "A list of actions behind a button, with icons, shortcuts, links and rows to switch on and off.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/dropdown-menu.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Menu } from \"@base-ui/react/menu\";\nimport { Check } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type DropdownMenuProps = {\n  /** The button that opens the menu, e.g. <Button>. */\n  trigger: React.ReactElement;\n  children: React.ReactNode;\n  align?: \"start\" | \"center\" | \"end\";\n  side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n  /** Classes of the menu, e.g. a width. */\n  className?: string;\n};\n\n/** A list of actions behind a button. */\nexport function DropdownMenu({ trigger, children, align = \"end\", side = \"bottom\", className }: DropdownMenuProps) {\n  return (\n    <Menu.Root modal={false}>\n      <Menu.Trigger render={trigger} />\n      <Menu.Portal>\n        <Menu.Positioner align={align} side={side} sideOffset={6} collisionPadding={16} className=\"z-50 outline-none\">\n          <Menu.Popup\n            className={cn(\n              \"max-h-(--available-height) w-56 max-w-(--available-width) origin-(--transform-origin) overflow-y-auto rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg transition-[opacity,scale] duration-150 ease-out outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none\",\n              className,\n            )}\n          >\n            {children}\n          </Menu.Popup>\n        </Menu.Positioner>\n      </Menu.Portal>\n    </Menu.Root>\n  );\n}\n\nconst row =\n  \"flex min-h-9 w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-muted [&_svg]:size-4 [&_svg]:shrink-0\";\n\nexport type DropdownMenuItemProps = {\n  children: React.ReactNode;\n  icon?: React.ReactNode;\n  /** Shortcut on the right, e.g. \"⌘D\". Only the text: you connect the keys. */\n  shortcut?: string;\n  /** Red text, for actions that delete something. */\n  destructive?: boolean;\n  disabled?: boolean;\n  /** Turns the row into a link. */\n  href?: string;\n  onSelect?: () => void;\n};\n\n/** One action, or a link when it has an href. */\nexport function DropdownMenuItem({ children, icon, shortcut, destructive = false, disabled, href, onSelect }: DropdownMenuItemProps) {\n  const className = cn(row, destructive && \"text-destructive data-highlighted:bg-destructive/10\");\n  const content = (\n    <>\n      {icon ? (\n        <span aria-hidden className={cn(\"contents\", !destructive && \"[&_svg]:text-muted-foreground\")}>\n          {icon}\n        </span>\n      ) : null}\n      <span className=\"min-w-0 flex-1 truncate\">{children}</span>\n      {shortcut ? <span className=\"shrink-0 text-xs tracking-wide text-muted-foreground\">{shortcut}</span> : null}\n    </>\n  );\n  if (href && !disabled) {\n    return (\n      <Menu.LinkItem href={href} closeOnClick onClick={onSelect} className={className}>\n        {content}\n      </Menu.LinkItem>\n    );\n  }\n  return (\n    <Menu.Item disabled={disabled} onClick={onSelect} className={className}>\n      {content}\n    </Menu.Item>\n  );\n}\n\nexport type DropdownMenuCheckboxItemProps = {\n  children: React.ReactNode;\n  checked?: boolean;\n  defaultChecked?: boolean;\n  onCheckedChange?: (checked: boolean) => void;\n  disabled?: boolean;\n};\n\n/** A row that is on or off. The menu stays open. */\nexport function DropdownMenuCheckboxItem({ children, onCheckedChange, ...props }: DropdownMenuCheckboxItemProps) {\n  return (\n    <Menu.CheckboxItem onCheckedChange={(next) => onCheckedChange?.(next)} className={row} {...props}>\n      <span className=\"min-w-0 flex-1 truncate\">{children}</span>\n      <Menu.CheckboxItemIndicator className=\"text-primary-text\">\n        <Check aria-hidden />\n      </Menu.CheckboxItemIndicator>\n    </Menu.CheckboxItem>\n  );\n}\n\n/** Rows that belong together, with an optional small heading. */\nexport function DropdownMenuGroup({ label, children }: { label?: React.ReactNode; children: React.ReactNode }) {\n  return (\n    <Menu.Group>\n      {label ? <Menu.GroupLabel className=\"px-2.5 py-1.5 text-xs font-medium text-muted-foreground\">{label}</Menu.GroupLabel> : null}\n      {children}\n    </Menu.Group>\n  );\n}\n\nexport function DropdownMenuSeparator() {\n  return <Menu.Separator className=\"my-1.5 h-px bg-border\" />;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-primary-text": "var(--primary-text)"
+    },
+    "light": {
+      "primary-text": "oklch(0.55 0.23 264)"
+    },
+    "dark": {
+      "primary-text": "#7ca3f5"
+    }
+  },
+  "type": "registry:ui"
+}

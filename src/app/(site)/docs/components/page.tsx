@@ -13,10 +13,11 @@ export const metadata: Metadata = {
 };
 
 const groupText: Record<string, { title: string; description: string }> = {
+  Base: { title: "Base components", description: "Buttons, fields, menus and dates. The parts every screen needs." },
   AI: { title: "AI", description: "Prompts, models and logos for AI products." },
   Dashboard: { title: "Dashboard", description: "Charts, tables and navigation for the app itself." },
   Text: { title: "Text and motion", description: "Headlines and numbers that move." },
-  Buttons: { title: "Buttons", description: "Buttons, switches and links." },
+  Buttons: { title: "Buttons", description: "Animated buttons, banners and links." },
   Layout: { title: "Layout", description: "Frames, panels and grids that hold a page together." },
 };
 

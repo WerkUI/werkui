@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "A text field for more than one line that grows with the text, with a label, a hint and an error.",
+  "files": [
+    {
+      "path": "src/registry/werkui/textarea.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type TextareaProps = React.ComponentProps<\"textarea\"> & {\n  label: string;\n  /** Help under the field. */\n  hint?: React.ReactNode;\n  /** Error under the field. Marks the field as invalid. */\n  error?: React.ReactNode;\n};\n\n/** A text field for more than one line. It grows with the text. className goes to the wrapper. */\nexport function Textarea({ label, hint, error, id, rows = 3, className, ...props }: TextareaProps) {\n  const auto = React.useId();\n  const field = id ?? auto;\n  const note = error ?? hint;\n  return (\n    <div className={cn(\"flex min-w-0 flex-col gap-1.5\", className)}>\n      <label htmlFor={field} className=\"text-sm font-medium\">\n        {label}\n      </label>\n      <textarea\n        id={field}\n        rows={rows}\n        aria-invalid={error ? true : undefined}\n        aria-describedby={note ? `${field}-note` : undefined}\n        className=\"field-sizing-content max-h-80 min-h-20 w-full min-w-0 resize-y rounded-lg border border-input bg-card px-3 py-2 text-base text-foreground transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-destructive sm:text-sm\"\n        {...props}\n      />\n      {note ? (\n        <p id={`${field}-note`} role={error ? \"alert\" : undefined} className={cn(\"text-xs\", error ? \"text-destructive\" : \"text-muted-foreground\")}>\n          {note}\n        </p>\n      ) : null}\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
