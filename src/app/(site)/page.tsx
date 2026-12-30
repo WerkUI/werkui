@@ -246,7 +246,7 @@ export default function HomePage() {
 
       <section className="border-t bg-muted/60 dark:bg-background">
         <div className="mx-auto max-w-(--page-width) px-4 py-24 sm:px-6 sm:py-32">
-          <SectionHeader title="From tokens to a finished page" description="Four steps, and every one of them leaves you with code you own." />
+          <SectionHeader align="left" title="From tokens to a finished page" description="Four steps, and every one of them leaves you with code you own." />
           <div className="mt-12 sm:mt-16">
             <ConnectedCardsDemo />
           </div>
@@ -268,23 +268,24 @@ export default function HomePage() {
       <GridFrameDivider />
       <GridFrame id="components" className="scroll-mt-16">
         <SectionHeader
-          className="px-6 py-20 sm:py-28"
-          title="Everything you need to ship"
-          description="Components that respond to every click, ready for people and for AI agents, with code you own."
+          align="left"
+          className="px-6 py-20 sm:px-10 sm:py-28"
+          title="Let your AI assistant build with WerkUI"
+          description="Write one prompt. It picks the components, installs them and builds the page in your project."
         />
         <FeatureCells className="border-t lg:grid-cols-2">
+          <FeatureCell
+            id="ai"
+            title="From prompt to dashboard."
+            description="Your assistant adds one component after the other, until the page is done."
+            className="scroll-mt-16 bg-card"
+            media={<div className="px-6 pb-10 sm:px-10 sm:pb-14 [&>*]:max-w-none"><PromptToUiDemo /></div>}
+          />
           <FeatureCell
             title="Small parts that respond."
             description="Buttons, tabs, cards and charts share one motion and one set of states."
             className="bg-card"
             media={<div className="px-6 pb-10 sm:px-10 sm:pb-14 [&>*]:max-w-none"><DemoCursorDemo /></div>}
-          />
-          <FeatureCell
-            id="ai"
-            title="Built for the AI era."
-            description="Give your assistant one prompt and let it build with WerkUI components."
-            className="scroll-mt-16 bg-card"
-            media={<div className="px-6 pb-10 sm:px-10 sm:pb-14 [&>*]:max-w-none"><PromptToUiDemo /></div>}
           />
           <FeatureCell
             title="Owned, not installed."

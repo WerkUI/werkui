@@ -38,7 +38,7 @@ export function CtaSection({
     >
       {backdrop && <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">{backdrop}</div>}
       <div className={cn("max-w-2xl", align === "center" && "mx-auto")}>
-        <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.08]">{title}</h2>
+        <h2 className="text-balance text-3xl font-[650] tracking-tight sm:text-5xl sm:leading-[1.08]">{title}</h2>
         {description && <p className={cn("mt-4 text-balance text-lg", variant === "gradient" ? "text-primary-foreground/90" : "text-muted-foreground")}>{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center justify-center gap-3">{actions}</div>}
