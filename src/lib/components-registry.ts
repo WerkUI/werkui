@@ -5,6 +5,11 @@ import AnnouncementBannerDemo from "@/registry/werkui/examples/announcement-bann
 import MarqueeDemo from "@/registry/werkui/examples/marquee-demo";
 import CookieConsentDemo from "@/registry/werkui/examples/cookie-consent-demo";
 import FlickerGridDemo from "@/registry/werkui/examples/flicker-grid-demo";
+import TerminalDemo from "@/registry/werkui/examples/terminal-demo";
+import DemoCursorDemo from "@/registry/werkui/examples/demo-cursor-demo";
+import PromptToUiDemo from "@/registry/werkui/examples/prompt-to-ui-demo";
+import FeatureCellsDemo from "@/registry/werkui/examples/feature-cells-demo";
+import TokenPlaygroundDemo from "@/registry/werkui/examples/token-playground-demo";
 import ReplayDemo from "@/registry/werkui/examples/replay-demo";
 import GradientTextDemo from "@/registry/werkui/examples/gradient-text-demo";
 import BentoGridDemo from "@/registry/werkui/examples/bento-grid-demo";
@@ -629,13 +634,94 @@ export const components: RegistryComponent[] = [
     ],
   },
   {
+    slug: "terminal",
+    title: "Terminal",
+    description: "A terminal window that types a command and prints its output when it scrolls into view.",
+    category: "Layout",
+    file: f("terminal"),
+    Demo: TerminalDemo,
+    isNew: true,
+    dependencies: ["motion"],
+    props: [
+      { name: "command", type: "string", description: "The command that is typed." },
+      { name: "output", type: "ReactNode[]", description: "Lines that appear one after another when the command has run." },
+      { name: "name", type: "string", default: '"Terminal"', description: "Name in the title bar." },
+      { name: "every", type: "number", description: "Seconds until it starts again. Without it the command runs once." },
+    ],
+  },
+  {
+    slug: "demo-cursor",
+    title: "Demo Cursor",
+    description: "A pointer that travels through the components inside it and really clicks them, so visitors see how they respond.",
+    category: "Layout",
+    file: f("demo-cursor"),
+    Demo: DemoCursorDemo,
+    isNew: true,
+    props: [
+      { name: "stops", type: "string", default: '"[data-stop]"', description: "CSS selector of the elements to click, in page order." },
+      { name: "interval", type: "number", default: "1.8", description: "Seconds between two clicks." },
+      { name: "label", type: "string", description: "Name on the flag next to the pointer." },
+    ],
+  },
+  {
+    slug: "prompt-to-ui",
+    title: "Prompt to UI",
+    description: "An assistant window: a request is typed, then the page is built piece by piece from your components.",
+    category: "AI",
+    file: f("prompt-to-ui"),
+    Demo: PromptToUiDemo,
+    isNew: true,
+    dependencies: ["motion", "lucide-react"],
+    props: [
+      { name: "prompt", type: "string", description: "The request that is typed." },
+      { name: "steps", type: "{ label: string; content: ReactNode; className?: string }[]", description: "The parts of the page, in the order they appear. className sets the place in a grid of two or four columns." },
+      { name: "icon", type: "ReactNode", description: "Icon of the assistant." },
+      { name: "thinking", type: "string", default: '"Reading the components"', description: "Text while the assistant works on the first step." },
+      { name: "hold", type: "number", default: "5", description: "Seconds the finished page stays before it starts again. 0 plays it once." },
+    ],
+  },
+  {
+    slug: "feature-cells",
+    title: "Feature Cells",
+    description: "Cells joined by thin lines, each with a title that runs on into its text and a live preview below. A cell can be one link.",
+    category: "Sections",
+    file: f("feature-cells"),
+    Demo: FeatureCellsDemo,
+    isNew: true,
+    dependencies: ["lucide-react"],
+    props: [
+      { name: "title", type: "ReactNode", description: "Start of the text, in bold." },
+      { name: "description", type: "ReactNode", description: "Runs on after the title in a quieter colour." },
+      { name: "media", type: "ReactNode", description: "Preview or picture under the text. It runs to the edges of the cell." },
+      { name: "href", type: "string", description: "Makes the whole cell one link." },
+      { name: "className", type: "string", description: "On FeatureCells it sets the columns, e.g. lg:grid-cols-2." },
+    ],
+  },
+  {
+    slug: "token-playground",
+    title: "Token Playground",
+    description: "A theme file next to your components. Changing a colour, corner or font rewrites its line and everything follows.",
+    category: "Sections",
+    file: f("token-playground"),
+    Demo: TokenPlaygroundDemo,
+    isNew: true,
+    dependencies: ["motion"],
+    props: [
+      { name: "colors", type: "{ name: string; value: string }[]", description: "Values for --primary, dark enough for white text." },
+      { name: "radii", type: "{ name: string; value: string }[]", description: "Values for --radius." },
+      { name: "fonts", type: "{ name: string; value: string }[]", description: "Values for --font-sans." },
+      { name: "rest", type: "{ name: string; value: string }[]", description: "Other lines of the file, which stay as they are." },
+      { name: "file", type: "string", default: '"globals.css"', description: "Name of the file in the title bar." },
+      { name: "interval", type: "number", default: "2.6", description: "Seconds between two automatic changes. They stop when the visitor picks a value. 0 turns them off." },
+    ],
+  },
+  {
     slug: "replay",
     title: "Replay",
     description: "Starts the entrance animations of the components inside it when they scroll into view, so nobody misses a chart being drawn. It can also repeat them, for a hero or a demo.",
     category: "Layout",
     file: f("replay"),
     Demo: ReplayDemo,
-    isNew: true,
     props: [
       { name: "every", type: "number", description: "Seconds between two runs. Without it the animations play once." },
       { name: "amount", type: "number", default: "0.2", description: "Part of the box that must be visible before the animations start, from 0 to 1." },
@@ -692,7 +778,8 @@ export const components: RegistryComponent[] = [
     Demo: StatsGridDemo,
     uses: ["number-ticker"],
     props: [
-      { name: "items", type: "{ value: number; prefix?: string; suffix?: string; format?: Intl.NumberFormatOptions; title: ReactNode; description?: ReactNode }[]", description: "One entry per stat. The grid wraps to fit, one column on phones." },
+      { name: "items", type: "{ value: number; prefix?: string; suffix?: string; format?: Intl.NumberFormatOptions; title: ReactNode; description?: ReactNode; media?: ReactNode; className?: string }[]", description: "One entry per stat. The grid wraps to fit, one column on phones. In cards, media is shown above the number and className can make one card wider." },
+      { name: "variant", type: '"plain" | "cards"', default: '"plain"', description: "cards puts every number in a bordered card with room for a picture or a small preview." },
     ],
   },
   {
@@ -718,6 +805,7 @@ export const components: RegistryComponent[] = [
     props: [
       { name: "title", type: "ReactNode", description: "Line above the logos." },
       { name: "logos", type: "ReactNode[]", description: "SVGs, images or wordmarks. Give each an accessible name." },
+      { name: "colored", type: "boolean", default: "false", description: "Shows the logos in their own colours instead of muted grey." },
     ],
   },
   {
@@ -764,6 +852,7 @@ export const components: RegistryComponent[] = [
       { name: "description", type: "ReactNode", description: "Supporting text." },
       { name: "align", type: '"center" | "left"', default: '"center"', description: "Text alignment." },
       { name: "as", type: '"h1" | "h2" | "h3"', default: '"h2"', description: "Heading element." },
+      { name: "layout", type: '"stacked" | "inline"', default: '"stacked"', description: "inline runs the description on after the title, in the same large type and a quieter colour." },
     ],
   },
   {
@@ -940,6 +1029,7 @@ export const components: RegistryComponent[] = [
     Demo: TokenSwatchesDemo,
     props: [
       { name: "swatches", type: "{ name: string; token: string }[]", description: "Label and CSS variable of each colour." },
+      { name: "compact", type: "boolean", default: "false", description: "Only the colours, as small tiles in close rows." },
     ],
   },
   {
@@ -952,7 +1042,7 @@ export const components: RegistryComponent[] = [
     props: [
       { name: "logo", type: "ReactNode", description: "Logo or brand." },
       { name: "description", type: "ReactNode", description: "Line under the logo." },
-      { name: "columns", type: "{ title, links, extra }[]", description: "Link columns. extra is an entry after the links, e.g. a button for the cookie settings." },
+      { name: "columns", type: "{ title, links, extra }[]", description: "Link columns. A link can have an icon and highlight, which shows it in the brand colour. extra is an entry after the links, e.g. a button for the cookie settings." },
       { name: "actions", type: "ReactNode", description: "Icon links or buttons." },
       { name: "bottom", type: "ReactNode", description: "Copyright and legal links." },
       { name: "wordmark", type: "ReactNode", description: "Brand name set very large at the bottom edge. Pass a logo to draw it instead of text." },
@@ -1077,12 +1167,12 @@ export const components: RegistryComponent[] = [
   {
     slug: "brand-logos",
     title: "Brand Logos",
-    description: "Logos of Claude, Codex, Antigravity, Grok, Figma and React in their own colours, and GitHub, Google, Apple, X and Product Hunt in one colour, for buttons and lists that link to them.",
+    description: "Logos of Claude, Codex, Antigravity, Grok, Figma, React, Tailwind CSS, TypeScript and Vite in their own colours, and ChatGPT, Perplexity, Next.js, shadcn, Motion, GitHub, Google, Apple, X and Product Hunt in one colour.",
     category: "AI",
     file: f("brand-logos"),
     Demo: BrandLogosDemo,
     props: [
-      { name: "ClaudeLogo / CodexLogo / AntigravityLogo / GrokLogo / FigmaLogo / ReactLogo / GitHubLogo / GoogleLogo / AppleLogo / XLogo / ProductHuntLogo", type: "component", description: "An svg that is as large as the text around it. Set another size with a class such as size-8." },
+      { name: "ClaudeLogo / CodexLogo / AntigravityLogo / GrokLogo / FigmaLogo / ReactLogo / TailwindLogo / TypeScriptLogo / ViteLogo / NextLogo / ShadcnLogo / MotionLogo / ChatGPTLogo / PerplexityLogo / GitHubLogo / GoogleLogo / AppleLogo / XLogo / ProductHuntLogo", type: "component", description: "An svg that is as large as the text around it. Set another size with a class such as size-8." },
     ],
   },
   {

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "terminal",
+  "title": "Terminal",
+  "description": "A terminal window that types a command and prints its output when it scrolls into view.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/terminal.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { useInView, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface TerminalProps extends React.ComponentProps<\"div\"> {\n  /** The command that is typed. */\n  command: string;\n  /** Lines that appear one after another when the command has run. */\n  output: React.ReactNode[];\n  /** Name in the title bar. */\n  name?: string;\n  /** Seconds until it starts again. Without it the command runs once. */\n  every?: number;\n}\n\n/** A terminal window that types a command and prints its output when it scrolls into view. The space for all lines is there from the start, so nothing jumps. */\nexport function Terminal({ command, output, name = \"Terminal\", every, className, ...props }: TerminalProps) {\n  const ref = React.useRef<HTMLDivElement>(null);\n  const inView = useInView(ref, { amount: 0.4 });\n  const reduce = useReducedMotion();\n  const end = command.length + output.length;\n  // One step for every letter, then one for every line.\n  const [step, setStep] = React.useState(0);\n  const at = reduce ? end : step;\n\n  React.useEffect(() => {\n    if (!inView || reduce || (step >= end && !every)) return;\n    const wait = step >= end ? every! * 1000 : step === 0 ? 500 : step < command.length ? 32 : step === command.length ? 600 : 320;\n    const id = window.setTimeout(() => setStep(step >= end ? 0 : step + 1), wait);\n    return () => window.clearTimeout(id);\n  }, [inView, reduce, step, end, every, command.length]);\n\n  const typing = at < command.length;\n  return (\n    <div ref={ref} className={cn(\"w-full overflow-hidden rounded-xl border bg-card text-card-foreground shadow-lg shadow-black/5\", className)} {...props}>\n      <div className=\"flex items-center gap-1.5 border-b px-4 py-3\">\n        {[0, 1, 2].map((dot) => (\n          <span key={dot} aria-hidden className=\"size-2.5 rounded-full bg-muted-foreground/30\" />\n        ))}\n        <span className=\"ml-2 truncate text-xs text-muted-foreground\">{name}</span>\n      </div>\n      <div className=\"p-4 font-mono text-[0.8125rem] leading-6 sm:p-5\">\n        <span className=\"sr-only\">{command}</span>\n        <p aria-hidden className=\"break-all\">\n          <span className=\"mr-2 text-primary-text\">$</span>\n          {command.slice(0, at)}\n          {typing && <span className=\"-mr-[1ch] inline-block h-[1.1em] w-[1ch] translate-y-[0.2em] bg-primary\" />}\n          <span className=\"opacity-0\">{command.slice(at)}</span>\n        </p>\n        <ul className=\"mt-2\">\n          {output.map((line, i) => (\n            <li\n              key={i}\n              className={cn(\n                \"transition-[opacity,translate] duration-300 motion-reduce:transition-none\",\n                at > command.length + i ? \"opacity-100\" : \"translate-y-1 opacity-0\",\n              )}\n            >\n              {line}\n            </li>\n          ))}\n        </ul>\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

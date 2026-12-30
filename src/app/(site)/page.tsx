@@ -1,37 +1,42 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Bot, Copy, Eye, Moon, Wand2 } from "lucide-react";
-import { glassButton, lightButton, outlineButton, primaryButton } from "@/components/site/buttons";
+import { ArrowRight } from "lucide-react";
+import { outlineButton, primaryButton } from "@/components/site/buttons";
 import { CodeBlock } from "@/components/site/code-block";
-import { CardPreview } from "@/components/site/card-preview";
 import { InstallCommand } from "@/components/site/install-command";
 import { ScaledDemo } from "@/components/site/scaled-demo";
 import { TemplateShot } from "@/components/site/template-shot";
 import { components, getComponent, partCount } from "@/lib/components-registry";
-import { figmaTemplates, figmaUsers } from "@/lib/figma-files";
-import { agentPrompt } from "@/lib/agents";
-import { installCommand } from "@/lib/site";
+import { blockPages, blocks } from "@/lib/blocks";
+import { colorTokens, tokenCount } from "@/lib/design-tokens";
+import { figmaFiles, figmaTemplates, figmaUsers } from "@/lib/figma-files";
+import { installCommand, site } from "@/lib/site";
 import { componentHref } from "@/lib/section-pages";
 import { AnnouncementBanner } from "@/registry/werkui/announcement-banner";
+import { FigmaLogo, MotionLogo, NextLogo, ReactLogo, ShadcnLogo, TailwindLogo, TypeScriptLogo, ViteLogo } from "@/registry/werkui/brand-logos";
 import { CtaSection } from "@/registry/werkui/cta-section";
-import BarChartCardDemo from "@/registry/werkui/examples/bar-chart-card-demo";
 import ConnectedCardsDemo from "@/registry/werkui/examples/connected-cards-demo";
-import FoundationGridDemo from "@/registry/werkui/examples/foundation-grid-demo";
-import GaugeChartCardDemo from "@/registry/werkui/examples/gauge-chart-card-demo";
-import PromptInputDemo from "@/registry/werkui/examples/prompt-input-demo";
-import ShimmerButtonDemo from "@/registry/werkui/examples/shimmer-button-demo";
+import DemoCursorDemo from "@/registry/werkui/examples/demo-cursor-demo";
+import PromptToUiDemo from "@/registry/werkui/examples/prompt-to-ui-demo";
 import SpotlightCarouselDemo from "@/registry/werkui/examples/spotlight-carousel-demo";
+import TerminalDemo from "@/registry/werkui/examples/terminal-demo";
 import ThemeWallDemo from "@/registry/werkui/examples/theme-wall-demo";
+import TokenPlaygroundDemo from "@/registry/werkui/examples/token-playground-demo";
 import { LiveOrders, LivePrompt } from "@/registry/werkui/examples/live-demos";
 import { FaqAccordion } from "@/registry/werkui/faq-accordion";
-import { FeatureSteps } from "@/registry/werkui/feature-steps";
-import { GradientPanel } from "@/registry/werkui/gradient-panel";
+import { FeatureCell, FeatureCells } from "@/registry/werkui/feature-cells";
+import { FlickerGrid } from "@/registry/werkui/flicker-grid";
+import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
 import { HeroSection } from "@/registry/werkui/hero-section";
 import { LogoCloud } from "@/registry/werkui/logo-cloud";
+import { PreviewMarquee } from "@/registry/werkui/preview-marquee";
 import { Replay } from "@/registry/werkui/replay";
 import { SectionHeader } from "@/registry/werkui/section-header";
+import { SparklineCard } from "@/registry/werkui/sparkline-card";
 import { SocialProof } from "@/registry/werkui/social-proof";
 import { StatsGrid } from "@/registry/werkui/stats-grid";
 import { TiltedShowcase } from "@/registry/werkui/tilted-showcase";
+import { TokenSwatches } from "@/registry/werkui/token-swatches";
 import { WordRotate } from "@/registry/werkui/word-rotate";
 
 const shot = (slug: string) => (
@@ -58,23 +63,49 @@ const showcase = [
   demo("comparison-table"),
 ];
 
-const tools = ["React", "Next.js", "Tailwind CSS", "TypeScript", "Motion", "shadcn CLI", "Vite"];
+const tools = [
+  { name: "React", Logo: ReactLogo },
+  { name: "Next.js", Logo: NextLogo },
+  { name: "Tailwind CSS", Logo: TailwindLogo },
+  { name: "TypeScript", Logo: TypeScriptLogo },
+  { name: "Motion", Logo: MotionLogo },
+  { name: "shadcn CLI", Logo: ShadcnLogo },
+  { name: "Vite", Logo: ViteLogo },
+];
+
+// Single components and ready blocks in turn.
+const parts = [
+  ...["metric-card", "bar-chart-card", "gauge-chart-card"].map((slug) => getComponent(slug)!).map((c) => ({ title: c.title, href: componentHref(c.slug), preview: <c.Demo /> })),
+  ...blockPages.flatMap((page) =>
+    page.blocks
+      .filter((block) => ["sign-in-card", "pricing-plans", "dashboard-kpis"].includes(block.slug))
+      .map((block) => ({ title: block.title, href: `/blocks/${page.slug}#${block.slug}`, preview: <block.Demo /> })),
+  ),
+].map((part, i, all) => all[(i % 2) * 3 + Math.floor(i / 2)]);
+
+const ownedCode = `import { Modal } from "@/components/ui/modal";
+
+// This file is yours now.
+<Modal title="Change anything" />`;
+
+const count = (category: string) => components.filter((c) => c.category === category).length;
+
+const links = [
+  { title: "Dashboard", description: `${count("Dashboard")} components`, href: "/docs/components#group-Dashboard" },
+  { title: "AI", description: `${count("AI")} components`, href: "/docs/components#group-AI" },
+  { title: "UI Blocks", description: `${blocks.length} sections and screens`, href: "/blocks" },
+  { title: "All components", description: `${partCount} with code`, href: "/docs/components" },
+];
 
 const faqs = [
   { question: "What is in the WerkUI design system?", answer: "Theme tokens for colour, type and radius, React components for landing pages and dashboards, and templates built only from those components. A free Figma file has the first of the same components." },
   { question: "Is WerkUI free?", answer: "Yes. Every component here is free and MIT licensed, for personal and commercial projects. Paid templates come later, built from these same components." },
   { question: "Do I need shadcn/ui?", answer: "You need the shadcn CLI to install with one command, and the cn helper it creates. You can also copy any file by hand: see the Manual tab on each component." },
   { question: "Does it work outside Next.js?", answer: "The components are plain React with Tailwind CSS v4. They work in Next.js, Vite and Remix. A few use the use client directive, which other frameworks ignore." },
-  { question: "Can my AI agent use it?", answer: "Yes. Claude Code, Cursor, Codex and other agents can search and install WerkUI through the shadcn MCP server, or read the component list at werkui.com/llms.txt." },
-  { question: "Will it match my brand?", answer: "Components only use theme tokens such as primary, card and muted-foreground, so they pick up your colours and your dark mode automatically." },
   { question: "Is there a Figma file?", answer: "Yes. The Figma button in the menu opens the free WerkUI file, with components, variables and light and dark modes. The full library is still being built. There are also four free Figma templates on the Templates page." },
 ];
 
 export default function HomePage() {
-  const featured = ["hero-section", "area-chart-card", "pricing-cards", "data-table", "bento-grid", "bar-chart-card"]
-    .map((slug) => getComponent(slug))
-    .filter((c) => c !== undefined);
-
   return (
     <>
       <div className="overflow-hidden border-b">
@@ -122,28 +153,80 @@ export default function HomePage() {
         />
       </div>
 
-      <section className="mx-auto max-w-(--page-width) px-6 py-24 sm:py-32">
-        <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">
-          One design system for any{" "}
-          <WordRotate className="text-primary-text" words={["SaaS site.", "AI platform.", "dashboard.", "startup.", "portfolio."]} />
-        </h2>
-        <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-          Tokens set the rules, components follow them, and templates put them together. You own all of the code.
-        </p>
+      <section className="mx-auto max-w-(--page-width) px-4 py-24 sm:px-6 sm:py-32">
+        <div className="grid items-end gap-6 max-sm:px-2 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+          <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">
+            One design system for any{" "}
+            <WordRotate className="text-primary-text" words={["SaaS site.", "AI platform.", "dashboard.", "startup.", "portfolio."]} />
+          </h2>
+          <p className="max-w-2xl text-lg text-pretty text-muted-foreground">
+            Tokens set the rules, components follow them, UI Blocks bring them together, and templates turn them into a finished product. You
+            own all of the code.
+          </p>
+        </div>
         <StatsGrid
-          className="mt-14 sm:mt-16"
+          variant="cards"
+          className="mt-12 grid-cols-1 sm:mt-16 lg:grid-cols-12"
           items={[
-            { value: 34, title: "Colour tokens", description: "Named by role, each with a light and a dark value." },
-            { value: components.length, title: "Components and sections", description: "From navbars and heroes to charts and data tables." },
-            { value: figmaTemplates.length, title: "Free templates", description: "Dashboards in Figma and React, made from the components." },
-            { value: 100, suffix: "%", title: "Free and open source", description: "MIT licensed for personal and commercial projects." },
+            {
+              value: tokenCount,
+              title: "Design tokens",
+              description: "Colour, corners, type and motion, in light and dark.",
+              className: "lg:col-span-5",
+              media: (
+                <div className="flex h-full items-center p-6 sm:p-8">
+                  <TokenSwatches compact className="grid-cols-7" swatches={colorTokens.map((name) => ({ name, token: `--${name}` }))} />
+                </div>
+              ),
+            },
+            {
+              value: components.length + blocks.length,
+              title: "Components and UI Blocks",
+              description: "From a single button to a full sign-in page or dashboard.",
+              className: "lg:col-span-7",
+              media: <PreviewMarquee className="py-5" rows={1} items={parts} />,
+            },
+            {
+              value: figmaFiles.length,
+              title: "Free templates",
+              description: `All in Figma. ${figmaTemplates.map((file) => file.template.title).join(" and ")} also come in React.`,
+              className: "lg:col-span-7",
+              media: (
+                <div className="grid h-72 grid-cols-2 gap-4 px-6 pt-8 sm:h-80 sm:gap-6 sm:px-8">
+                  {figmaTemplates.map(({ template }, i) => (
+                    <Link
+                      key={template.slug}
+                      href={`/templates/${template.slug}`}
+                      className={`overflow-hidden rounded-t-xl border border-b-0 shadow-lg shadow-black/10 transition-transform hover:-translate-y-2 focus-visible:-translate-y-2 motion-reduce:transition-none ${i % 2 ? "mt-8" : ""}`}
+                    >
+                      <Image {...template.card} alt={`${template.title} template`} sizes="(min-width: 1024px) 380px, 50vw" className="h-full w-full object-cover object-left-top" />
+                    </Link>
+                  ))}
+                </div>
+              ),
+            },
+            {
+              value: 100,
+              suffix: "%",
+              title: "Free and open source",
+              description: "MIT license, commercial use included.",
+              className: "lg:col-span-5",
+              media: (
+                <div className="flex h-full flex-col justify-center gap-4 p-6 sm:p-8">
+                  <InstallCommand command={installCommand("modal")} />
+                  <CodeBlock code={ownedCode} lang="tsx" />
+                </div>
+              ),
+            },
           ]}
         />
         <LogoCloud
-          className="mt-20 sm:mt-24"
+          colored
+          className="mt-16 sm:mt-20 [&_ul]:max-w-none"
           title="Works with the tools you already use"
-          logos={tools.map((name) => (
-            <span key={name} className="text-lg font-semibold tracking-tight">
+          logos={tools.map(({ name, Logo }) => (
+            <span key={name} className="flex h-6 items-center gap-2.5 text-lg font-semibold tracking-tight">
+              <Logo />
               {name}
             </span>
           ))}
@@ -159,19 +242,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="foundations" className="scroll-mt-16 border-y">
-        <div className="mx-auto max-w-(--page-width) px-4 py-24 sm:px-6 sm:py-32">
-          <SectionHeader
-            title="Change one token. Every page follows."
-            description="These are the foundations this site runs on, drawn from the live theme. Switch to dark mode and they change with it."
-          />
-          <div className="mt-12 sm:mt-16">
-            <FoundationGridDemo />
-          </div>
+      <GridFrameDivider />
+      <GridFrame id="foundations" className="scroll-mt-16">
+        <SectionHeader
+          align="left"
+          layout="inline"
+          className="max-w-4xl px-6 py-16 sm:px-10 sm:py-24"
+          title="Change one token. Every page follows."
+          description="Colour, corners and type live in one file. Pick a value and watch the components change with it."
+        />
+        <div className="border-t">
+          <TokenPlaygroundDemo />
         </div>
-      </section>
+      </GridFrame>
+      <GridFrameDivider />
 
-      <section id="colors" className="scroll-mt-16 border-b bg-muted/60 dark:bg-background">
+      <section id="colors" className="scroll-mt-16 bg-muted/60 dark:bg-background">
         <div className="mx-auto max-w-(--page-width) px-4 pt-24 sm:px-6 sm:pt-32">
           <SectionHeader
             title="See WerkUI in your colour"
@@ -183,163 +269,108 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-(--page-width) px-6 py-24 sm:py-32">
+      <GridFrameDivider />
+      <GridFrame id="components" className="scroll-mt-16">
         <SectionHeader
-          title="Components for the whole product"
-          description="From the hero to the data table, every component follows the same tokens. Each one has a live preview, the code and a one-line install."
+          align="left"
+          layout="inline"
+          className="max-w-4xl px-6 py-16 sm:px-10 sm:py-24"
+          title="Everything you need to ship."
+          description="Components that respond to every click, ready for people and for AI agents, with code you own."
         />
-        <div className="mt-12 grid gap-6 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((c) => (
-            <div key={c.slug} className="group relative overflow-hidden rounded-3xl border bg-card p-2 shadow-xs transition-colors hover:border-primary/40">
-              <CardPreview component={c} className="rounded-2xl" />
-              <div className="p-4">
-                <h3 className="font-semibold">
-                  <Link href={componentHref(c.slug)} className="after:absolute after:inset-0">
-                    {c.title}
-                  </Link>
-                </h3>
-                <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{c.description}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="mt-12 flex justify-center">
-          <Link href="/docs/components" className={outlineButton}>
-            See all {partCount} components <ArrowRight />
-          </Link>
-        </div>
-      </section>
-
-      <section id="ai" className="scroll-mt-16 border-t">
-        <div className="mx-auto max-w-(--page-width) px-4 py-24 sm:px-6 sm:py-32">
-          <SectionHeader
-            title="Start your AI product here"
-            description="A prompt box, a model selector and prompt suggestions that work together. This one is live: type, pick a model or tap a suggestion."
+        <FeatureCells className="border-t lg:grid-cols-2">
+          <FeatureCell
+            title="Small parts that respond."
+            description="Buttons, tabs, cards and charts share one motion and one set of states."
+            className="bg-card"
+            media={<div className="px-6 pb-10 sm:px-10 sm:pb-14 [&>*]:max-w-none"><DemoCursorDemo /></div>}
           />
-          <div className="mt-12 flex justify-center sm:mt-16">
-            <PromptInputDemo />
-          </div>
-          <div className="mt-8 flex justify-center">
-            <Link href="/docs/components#group-AI" className={outlineButton}>
-              See the AI components <ArrowRight />
-            </Link>
-          </div>
-        </div>
-      </section>
+          <FeatureCell
+            id="ai"
+            title="Built for the AI era."
+            description="Give your assistant one prompt and let it build with WerkUI components."
+            className="scroll-mt-16 bg-card"
+            media={<div className="px-6 pb-10 sm:px-10 sm:pb-14 [&>*]:max-w-none"><PromptToUiDemo /></div>}
+          />
+          <FeatureCell
+            title="Owned, not installed."
+            description="One command puts the source in your project. There is no package to depend on."
+            media={<div className="px-6 pb-10 sm:px-10 sm:pb-14 [&>*]:max-w-none"><TerminalDemo /></div>}
+          />
+          <FeatureCell
+            title="Alive, but light."
+            description="Charts draw themselves with plain CSS and stand still for people who prefer less motion."
+            media={
+              <Replay every={7} className="px-6 pb-10 sm:px-10 sm:pb-14">
+                <div inert className="grid gap-4 sm:grid-cols-2">
+                  <SparklineCard title="Messages" value="24.6K" variant="bar" data={[12, 18, 9, 22, 15, 26, 19, 30, 14, 24, 28, 21]} footer="Last 12 days" />
+                  <SparklineCard title="Replies" value="18.2K" variant="line" data={[8, 11, 10, 15, 13, 18, 17, 22, 19, 25, 24, 29]} footer="Last 12 days" />
+                </div>
+              </Replay>
+            }
+          />
+        </FeatureCells>
+        <FeatureCells className="border-t sm:grid-cols-2 lg:grid-cols-4">
+          {links.map((link) => (
+            <FeatureCell key={link.href} {...link} />
+          ))}
+        </FeatureCells>
+      </GridFrame>
+      <GridFrameDivider />
 
-      <GradientPanel tone="fade" className="rounded-none px-4 pb-16 pt-24 sm:px-6 sm:pb-20 sm:pt-32">
-        <SectionHeader
-          title="Templates built on the system"
-          description="Free dashboards in Figma and React, made only from WerkUI components."
-          className="[&_p]:text-primary-foreground/90"
+      <section className="relative isolate overflow-hidden px-4 py-24 sm:px-6 sm:py-32">
+        <FlickerGrid
+          size={5}
+          speed={0.3}
+          opacity={[0, 0.22]}
+          className="absolute inset-0 -z-10 size-full text-primary [mask-image:linear-gradient(transparent,black_30%,black_70%,transparent)]"
         />
-        <div className="mx-auto mt-12 max-w-(--page-width) text-foreground sm:mt-16">
+        <div className="relative isolate">
+          <div aria-hidden className="absolute inset-x-0 -inset-y-10 -z-10 mx-auto max-w-4xl bg-background blur-3xl" />
+          <SectionHeader title="Templates built on the system" description="Free dashboards in Figma and React, made only from WerkUI components." />
+        </div>
+        <div className="mx-auto mt-12 max-w-(--page-width) sm:mt-16">
           <SpotlightCarouselDemo />
         </div>
-        <div className="mt-8 flex justify-center text-foreground">
+        <div className="mt-8 flex justify-center">
           <Link href="/templates" className={outlineButton}>
             See the templates <ArrowRight />
           </Link>
         </div>
-      </GradientPanel>
+      </section>
 
-      <section className="border-y bg-card">
-        <div className="mx-auto max-w-(--page-width) px-6 py-24 sm:py-32">
+      <GridFrameDivider />
+      <GridFrame id="faq" className="grid scroll-mt-16 lg:grid-cols-2">
+        <div className="px-6 py-16 max-lg:pb-10 sm:px-10 sm:py-24">
           <SectionHeader
             align="left"
-            title="Built to be owned, not installed"
-            description="React 19, Tailwind CSS v4 and TypeScript. No package to depend on: the source lands in your project."
-          />
-          <FeatureSteps
-            className="mt-12 sm:mt-16"
-            items={[
-              {
-                icon: <Copy />,
-                title: "Copy, paste, own it",
-                description: "One command copies the source into your project. Change the markup, the tokens and the motion.",
-                media: (
-                  <div className="flex flex-col gap-4">
-                    <InstallCommand command={installCommand("bar-chart-card")} />
-                    <BarChartCardDemo />
-                  </div>
-                ),
-              },
-              {
-                icon: <Bot />,
-                title: "Ready for AI agents",
-                description: "Give Claude Code, Cursor or Codex one prompt. It finds the right component and installs it.",
-                tone: "dusk",
-                media: (
-                  <div className="flex flex-col items-center gap-4">
-                    <CodeBlock code={agentPrompt} lang="md" className="w-full [&_pre]:whitespace-pre-wrap [&_pre]:pr-10" />
-                    <Link href="/docs/agents" className={outlineButton}>
-                      Set up your agent <ArrowRight />
-                    </Link>
-                  </div>
-                ),
-              },
-              {
-                icon: <Moon />,
-                title: "Light and dark",
-                description: "Built on theme tokens, so every component follows your palette and your mode.",
-                tone: "dusk",
-                media: <GaugeChartCardDemo />,
-              },
-              {
-                icon: <Eye />,
-                title: "Accessible by default",
-                description: "Semantic markup, visible focus, keyboard-friendly menus and reduced-motion support.",
-                tone: "mint",
-                media: (
-                  <FaqAccordion
-                    className="rounded-2xl border bg-card px-6"
-                    defaultOpen={0}
-                    items={[
-                      { question: "Can I use it with a keyboard?", answer: "Yes. Menus, tabs and accordions all work without a mouse." },
-                      { question: "What about motion?", answer: "Animations stop when the visitor asks for reduced motion." },
-                    ]}
-                  />
-                ),
-              },
-              {
-                icon: <Wand2 />,
-                title: "Animated, not heavy",
-                description: "Most motion is plain CSS. Motion is only added where it earns its weight.",
-                tone: "sunset",
-                media: (
-                  <div className="flex justify-center">
-                    <ShimmerButtonDemo />
-                  </div>
-                ),
-              },
-            ]}
+            layout="inline"
+            className="lg:sticky lg:top-32"
+            title="Good to know."
+            description="Short answers about the license, the setup and Figma."
           />
         </div>
-      </section>
+        <FaqAccordion items={faqs} defaultOpen={0} className="border-b-0 px-6 sm:px-10 lg:border-t-0 lg:border-l" />
+      </GridFrame>
+      <GridFrameDivider />
 
-      <section id="faq" className="mx-auto grid max-w-(--page-width) scroll-mt-16 gap-12 px-6 py-24 sm:py-32 lg:grid-cols-[1fr_2fr]">
-        <SectionHeader align="left" title="Frequently asked questions" description="Everything you need to know about WerkUI." />
-        <FaqAccordion items={faqs} defaultOpen={0} />
-      </section>
-
-      <div className="px-2 pb-2 sm:px-4 sm:pb-4">
+      <GridFrame>
         <CtaSection
-          variant="gradient"
-          className="rounded-[2rem] sm:rounded-[3rem]"
-          title="Build your next product on one design system"
-          description="Start with one component and keep going. It is free."
+          className="px-6 py-24 sm:py-32"
+          title="Start in Figma or start in code"
+          description="Both share the same tokens, and both are free."
           actions={
             <>
-              <Link href="/docs/components" className={lightButton}>
-                Browse components
-              </Link>
-              <Link href="/docs" className={glassButton}>
-                Documentation
+              <a href={site.figma} target="_blank" rel="noreferrer" className={outlineButton}>
+                <FigmaLogo /> Open the Figma file
+              </a>
+              <Link href="/docs/installation" className={primaryButton}>
+                Install the first component <ArrowRight />
               </Link>
             </>
           }
         />
-      </div>
+      </GridFrame>
     </>
   );
 }

@@ -4,8 +4,8 @@
  */
 export const sectionPages: Record<string, string[]> = {
   hero: ["hero-section", "social-proof", "product-hero"],
-  features: ["feature-cards", "feature-steps", "feature-tabs", "bento-grid", "connected-cards"],
-  showcase: ["tilted-showcase", "spotlight-carousel", "template-gallery", "foundation-grid", "theme-wall", "preview-marquee", "block-gallery"],
+  features: ["feature-cards", "feature-steps", "feature-tabs", "bento-grid", "connected-cards", "feature-cells"],
+  showcase: ["tilted-showcase", "spotlight-carousel", "template-gallery", "foundation-grid", "theme-wall", "preview-marquee", "block-gallery", "token-playground"],
   pricing: ["pricing-cards", "comparison-table", "offer-card"],
   testimonials: ["testimonials-marquee", "logo-cloud"],
   stats: ["stats-grid"],

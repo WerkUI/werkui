@@ -1246,7 +1246,7 @@
       "name": "brand-logos",
       "type": "registry:ui",
       "title": "Brand Logos",
-      "description": "Logos of Claude, Codex, Antigravity, Grok, Figma, React and GitHub in their own colours.",
+      "description": "Logos of AI tools and of the web stack: Claude, Codex, Figma, React, Next.js, Tailwind CSS, TypeScript, Vite, GitHub and more.",
       "files": [
         {
           "path": "src/registry/werkui/brand-logos.tsx",
@@ -1405,6 +1405,79 @@
         {
           "path": "src/registry/werkui/input.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:ui",
+      "title": "Terminal",
+      "description": "A terminal window that types a command and prints its output when it scrolls into view.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/terminal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "demo-cursor",
+      "type": "registry:ui",
+      "title": "Demo Cursor",
+      "description": "A pointer that travels through the components inside it and really clicks them, so visitors see how they respond.",
+      "files": [
+        {
+          "path": "src/registry/werkui/demo-cursor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prompt-to-ui",
+      "type": "registry:ui",
+      "title": "Prompt to UI",
+      "description": "An assistant window: a request is typed, then the page is built piece by piece from your components.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/prompt-to-ui.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "feature-cells",
+      "type": "registry:component",
+      "title": "Feature Cells",
+      "description": "Cells joined by thin lines, each with a title that runs on into its text and a live preview below. A cell can be one link.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/feature-cells.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "token-playground",
+      "type": "registry:component",
+      "title": "Token Playground",
+      "description": "A theme file next to your components. Changing a colour, corner or font rewrites its line and everything follows.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/token-playground.tsx",
+          "type": "registry:component"
         }
       ]
     },
