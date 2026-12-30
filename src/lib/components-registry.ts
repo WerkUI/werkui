@@ -59,6 +59,8 @@ import BrandLogosDemo from "@/registry/werkui/examples/brand-logos-demo";
 import OpenInAiDemo from "@/registry/werkui/examples/open-in-ai-demo";
 import PreviewFrameDemo from "@/registry/werkui/examples/preview-frame-demo";
 import ThemeMenuDemo from "@/registry/werkui/examples/theme-menu-demo";
+import DeviceMockupDemo from "@/registry/werkui/examples/device-mockup-demo";
+import ShadeScaleDemo from "@/registry/werkui/examples/shade-scale-demo";
 import ThemeWallDemo from "@/registry/werkui/examples/theme-wall-demo";
 import InsightCardDemo from "@/registry/werkui/examples/insight-card-demo";
 import ListCardDemo from "@/registry/werkui/examples/list-card-demo";
@@ -626,6 +628,8 @@ export const components: RegistryComponent[] = [
     props: [
       { name: "rows", type: "string[]", description: 'Draws a shape instead of filling the box: one string per row, "." for an empty place, "X" or "1" to "9" for a square. The number picks a colour. The shape scales with its width.' },
       { name: "colors", type: "string[]", description: 'Text colour classes for the squares, e.g. "text-primary dark:text-white". By default they take the text colour.' },
+      { name: "accents", type: "string[]", description: 'Text colour classes that some squares fade to and back from, e.g. ["text-primary"].' },
+      { name: "accentShare", type: "number", default: "0.25", description: "How many of the squares have an accent colour at a time, from 0 to 1." },
       { name: "size", type: "number", default: "4", description: "Side of a square in pixels. Without rows only." },
       { name: "gap", type: "number", default: "0.5", description: "Space between two squares, as a part of the square." },
       { name: "radius", type: "number", default: "0.25", description: "Rounding of the squares: 0 is square and 0.5 is a circle." },
@@ -835,6 +839,7 @@ export const components: RegistryComponent[] = [
       { name: "description", type: "ReactNode", description: "Supporting line." },
       { name: "actions", type: "ReactNode", description: "Buttons or links." },
       { name: "variant", type: '"plain" | "card" | "gradient"', default: '"plain"', description: "card puts it in a tinted, rounded panel, gradient on a brand gradient." },
+      { name: "backdrop", type: "ReactNode", description: "Decoration behind the text, e.g. a Flicker Grid. It fills the section." },
       { name: "align", type: '"center" | "left"', default: '"center"', description: "left puts the actions next to the text on large screens." },
     ],
   },
@@ -943,7 +948,7 @@ export const components: RegistryComponent[] = [
     dependencies: ["motion"],
     uses: ["card-bridge"],
     props: [
-      { name: "items", type: "SpotlightItem[]", description: "title, description, media and optional tags and action. Five or more work best." },
+      { name: "items", type: "SpotlightItem[]", description: "title, description, media and optional tags and action. With fewer than five, they repeat in the side cards." },
       { name: "label", type: "string", description: "Name of the carousel for screen readers." },
       { name: "interval", type: "number", default: "7", description: "Seconds each card stays open. 0 turns off the automatic change." },
     ],
@@ -1018,6 +1023,34 @@ export const components: RegistryComponent[] = [
       { name: "oursLabel", type: "ReactNode", description: "Column heading of your product." },
       { name: "featureLabel", type: "ReactNode", default: "\"Feature\"", description: "Heading of the first column." },
       { name: "caption", type: "string", description: "Accessible name of the table." },
+    ],
+  },
+  {
+    slug: "shade-scale",
+    title: "Shade Scale",
+    description: "One theme colour as a scale from light to dark. The step under the pointer opens and shows its value, and a click copies it. Mixed from the live CSS variable, so it follows the theme.",
+    category: "Layout",
+    file: f("shade-scale"),
+    Demo: ShadeScaleDemo,
+    isNew: true,
+    dependencies: ["lucide-react"],
+    props: [
+      { name: "token", type: "string", default: '"--primary"', description: "CSS variable of the colour the ten steps are mixed from." },
+      { name: "name", type: "string", default: '"Primary"', description: "Name of the colour for screen readers." },
+      { name: "className", type: "string", description: 'Set the height here, e.g. "h-56".' },
+    ],
+  },
+  {
+    slug: "device-mockup",
+    title: "Device Mockup",
+    description: "A desktop screen with a phone in front. Both run out of the frame at the bottom, so it is always full, whatever the size of your screenshots. In a narrow space only the phone is left.",
+    category: "Layout",
+    file: f("device-mockup"),
+    Demo: DeviceMockupDemo,
+    isNew: true,
+    props: [
+      { name: "desktop", type: "ReactNode", description: 'The desktop screen. Give images "h-full w-full object-cover object-left-top".' },
+      { name: "mobile", type: "ReactNode", description: "The phone screen, with the same classes." },
     ],
   },
   {
@@ -1413,7 +1446,7 @@ export const components: RegistryComponent[] = [
   {
     slug: "theme-wall",
     title: "Theme Wall",
-    description: "A wall of your components with colour buttons above it. One click changes the theme tokens, the new colour opens in a circle, and every component follows. Visitors can also try their own brand colour.",
+    description: "A wall of your components with colour buttons above it and, if you like, the theme file beside it. One click changes the theme tokens, the new colour opens in a circle, and every component follows. Visitors can also try their own brand colour.",
     category: "Sections",
     file: f("theme-wall"),
     Demo: ThemeWallDemo,
@@ -1424,6 +1457,9 @@ export const components: RegistryComponent[] = [
       { name: "custom", type: "boolean", default: "false", description: "Adds a colour picker that builds a full scheme from one colour." },
       { name: "customLabel", type: "string", default: '"Your colour"', description: "Text on the colour picker." },
       { name: "label", type: "string", default: '"Colour"', description: "Accessible name of the colour buttons." },
+      { name: "code", type: "boolean", default: "false", description: "Shows the theme file beside the wall. Its lines change with the colour, and visitors can copy the theme." },
+      { name: "file", type: "string", default: '"globals.css"', description: "Name of that file." },
+      { name: "radii", type: "{ name: string; value: string }[]", description: "Corner sizes for --radius to choose from in the file." },
       { name: "children", type: "ReactNode", description: "The columns. They show your components as a picture, so visitors cannot focus or click them." },
       { name: "ThemeWallColumn", type: "component", description: "One column. The wall shows one to four next to each other, depending on its width." },
       { name: "schemeFromColor", type: "(hex: string) => { palette, light, dark }", description: "Builds a scheme from a #rrggbb colour, with readable text on it." },

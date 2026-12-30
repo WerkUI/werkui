@@ -11,6 +11,10 @@ export interface FlickerGridProps extends Omit<React.ComponentProps<"div">, "chi
   rows?: string[];
   /** Text colour classes for the squares, e.g. "text-primary dark:text-white". By default they take the text colour. */
   colors?: string[];
+  /** Text colour classes that some squares fade to and back from while they change, e.g. ["text-primary"]. */
+  accents?: string[];
+  /** How many of the squares have an accent colour at a time, from 0 to 1. */
+  accentShare?: number;
   /** Side of a square in pixels. Without `rows` only, as a shape scales with its width. */
   size?: number;
   /** Space between two squares, as a part of the square. */
@@ -24,13 +28,16 @@ export interface FlickerGridProps extends Omit<React.ComponentProps<"div">, "chi
 }
 
 const ownColor = ["text-inherit"];
+const noAccents: string[] = [];
 const frame = 1000 / 30;
 
 /** Small squares that keep changing their opacity, as a background or in the shape of a logo or a word. Decorative. */
-export function FlickerGrid({ rows, colors = ownColor, size = 4, gap = 0.5, radius = 0.25, speed = 0.4, opacity: [min, max] = [0.15, 1], className, style, ...props }: FlickerGridProps) {
+export function FlickerGrid({ rows, colors = ownColor, accents = noAccents, accentShare = 0.25, size = 4, gap = 0.5, radius = 0.25, speed = 0.4, opacity: [min, max] = [0.15, 1], className, style, ...props }: FlickerGridProps) {
   const ref = React.useRef<HTMLDivElement>(null);
   const shape = rows?.join("\n");
-  const palette = colors.join("\n");
+  const palette = [...colors, ...accents].join("\n");
+  const plain = colors.length;
+  const tinted = accents.length;
   // The gap after the last square is left out, so a shape touches both edges of its box.
   const last = gap / (1 + gap);
   const aspectRatio = rows ? (Math.max(...rows.map((row) => row.length)) - last) / (rows.length - last) : undefined;
@@ -44,7 +51,11 @@ export function FlickerGrid({ rows, colors = ownColor, size = 4, gap = 0.5, radi
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     const random = () => min + Math.random() * (max - min);
 
-    type Square = { x: number; y: number; color: number; now: number; next: number };
+    // An accent grows and fades with "tint", so a square never jumps from one colour to the other.
+    const accented = () => tinted > 0 && Math.random() < accentShare;
+    const pick = () => plain + Math.floor(Math.random() * tinted);
+
+    type Square = { x: number; y: number; color: number; now: number; next: number; accent: number; tint: number; goal: number };
     let squares: Square[] = [];
     let step = 0;
     let request = 0;
@@ -57,11 +68,19 @@ export function FlickerGrid({ rows, colors = ownColor, size = 4, gap = 0.5, radi
       const fills = swatches.map((swatch) => getComputedStyle(swatch).color);
       context.clearRect(0, 0, canvas.width, canvas.height);
       for (const square of squares) {
-        context.globalAlpha = square.now;
-        context.fillStyle = fills[square.color] ?? fills[0];
         context.beginPath();
         context.roundRect(square.x * step, square.y * step, side, side, side * radius);
-        context.fill();
+        if (square.tint < 0.99) {
+          context.globalAlpha = square.now * (1 - square.tint);
+          context.fillStyle = fills[square.color] ?? fills[0];
+          context.fill();
+        }
+        if (square.tint > 0.01) {
+          // Never as pale as the other squares, or the colour would not show.
+          context.globalAlpha = Math.max(square.now, max * 0.6) * square.tint;
+          context.fillStyle = fills[square.accent];
+          context.fill();
+        }
       }
     };
 
@@ -81,7 +100,8 @@ export function FlickerGrid({ rows, colors = ownColor, size = 4, gap = 0.5, radi
           const mark = lines ? (lines[y][x] ?? ".") : "X";
           if (mark === "." || mark === " ") continue;
           const now = still.matches && lines ? max : random();
-          squares.push(old.get(`${x},${y}`) ?? { x, y, color: Math.max(0, (Number(mark) || 1) - 1), now, next: now });
+          const tint = accented() ? 1 : 0;
+          squares.push(old.get(`${x},${y}`) ?? { x, y, color: Math.max(0, (Number(mark) || 1) - 1), now, next: now, accent: pick(), tint, goal: tint });
         }
       }
       draw();
@@ -94,8 +114,13 @@ export function FlickerGrid({ rows, colors = ownColor, size = 4, gap = 0.5, radi
       before = time;
       const seconds = Math.min(passed, 100) / 1000;
       for (const square of squares) {
-        if (Math.random() < speed * seconds) square.next = random();
+        if (Math.random() < speed * seconds) {
+          square.next = random();
+          square.goal = accented() ? 1 : 0;
+          if (square.goal && square.tint < 0.05) square.accent = pick();
+        }
         square.now += (square.next - square.now) * Math.min(1, seconds * 6);
+        square.tint += (square.goal - square.tint) * Math.min(1, seconds * 4);
       }
       draw();
     };
@@ -125,11 +150,11 @@ export function FlickerGrid({ rows, colors = ownColor, size = 4, gap = 0.5, radi
       theme.disconnect();
       still.removeEventListener("change", update);
     };
-  }, [shape, palette, size, gap, radius, speed, min, max]);
+  }, [shape, palette, plain, tinted, accentShare, size, gap, radius, speed, min, max]);
 
   return (
     <div ref={ref} aria-hidden className={cn("pointer-events-none relative overflow-hidden", rows ? "w-full" : "size-full", className)} style={{ aspectRatio, ...style }} {...props}>
-      {colors.map((color, i) => (
+      {[...colors, ...accents].map((color, i) => (
         <span key={i} hidden className={color} />
       ))}
       <canvas className="absolute inset-0 size-full" />

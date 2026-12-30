@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { flushSync } from "react-dom";
-import { Pipette } from "lucide-react";
+import { Check, Copy, Pipette } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Tokens = Record<string, string>;
@@ -28,6 +28,12 @@ export interface ThemeWallProps extends React.ComponentProps<"div"> {
   customLabel?: string;
   /** Accessible name of the colour buttons. */
   label?: string;
+  /** Shows the theme file beside the wall. Its lines change with the colour, and visitors can copy it. */
+  code?: boolean;
+  /** Name of that file. */
+  file?: string;
+  /** Values for --radius to choose from in the file, e.g. { name: "Soft", value: "0.75rem" }. The first one is shown at the start. */
+  radii?: { name: string; value: string }[];
 }
 
 /** Lightness in OKLCH (0 to 1) and WCAG luminance of a #rrggbb colour. */
@@ -115,6 +121,142 @@ function reveal(from: Element, update: () => void) {
   });
 }
 
+// The colours in the theme file, in this order.
+const shown = [
+  "--primary",
+  "--primary-foreground",
+  "--primary-text",
+  "--accent",
+  "--accent-foreground",
+  "--ring",
+  "--chart-1",
+  "--chart-2",
+  "--chart-3",
+  "--chart-4",
+  "--chart-5",
+  "--background",
+  "--foreground",
+  "--card",
+  "--muted",
+  "--border",
+];
+
+/** What the browser paints for a CSS colour, as #rrggbb or #rrggbbaa. */
+function toHex(context: CanvasRenderingContext2D, color: string) {
+  context.clearRect(0, 0, 1, 1);
+  context.fillStyle = color;
+  context.fillRect(0, 0, 1, 1);
+  const parts = [...context.getImageData(0, 0, 1, 1).data].map((part) => part.toString(16).padStart(2, "0"));
+  return `#${parts.slice(0, parts[3] === "ff" ? 3 : 4).join("")}`;
+}
+
+/** The theme file. It reads the colours from the wall, so it always shows what is really used. */
+function ThemeFile({ file, theme, radii, radius, onRadius }: { file: string; theme?: { light: Tokens; dark: Tokens }; radii: { name: string; value: string }[]; radius?: string; onRadius: (value: string) => void }) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const id = React.useId();
+  const [lines, setLines] = React.useState<{ values: string[]; changed: number[]; run: number }>({ values: [], changed: [], run: 0 });
+  const [copied, setCopied] = React.useState(false);
+
+  React.useLayoutEffect(() => {
+    const context = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+    if (!context) return;
+    const read = () => {
+      const values = [...(ref.current?.querySelectorAll("[data-swatch]") ?? [])].map((swatch) => toHex(context, getComputedStyle(swatch).backgroundColor));
+      if (radius) values.push(radius);
+      setLines((before) => {
+        const changed = before.values.length ? values.flatMap((value, i) => (value === before.values[i] ? [] : [i])) : [];
+        return before.values.length && !changed.length ? before : { values, changed, run: before.run + 1 };
+      });
+    };
+    read();
+    // Dark mode is switched on the root element.
+    const mode = new MutationObserver(() => requestAnimationFrame(read));
+    mode.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style"] });
+    return () => mode.disconnect();
+  }, [theme, radius]);
+
+  React.useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 1500);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+
+  const copy = () => {
+    const block = (selector: string, tokens: Tokens) => `${selector} {\n${Object.entries(tokens).map(([name, value]) => `  ${name}: ${value};\n`).join("")}}\n`;
+    const css = `${block(":root", { ...(radius ? { "--radius": radius } : {}), ...theme?.light })}\n${block(".dark", theme?.dark ?? {})}`;
+    navigator.clipboard?.writeText(css).then(() => setCopied(true), () => {});
+  };
+
+  const line = (name: string, i: number) => (
+    <li key={name} className="relative flex items-center gap-3 px-4 sm:px-5">
+      {lines.changed.includes(i) && (
+        <span key={lines.run} aria-hidden className="absolute inset-0 border-l-2 border-primary-text bg-primary/10 transition-opacity duration-700 motion-reduce:transition-none starting:opacity-0" />
+      )}
+      <span aria-hidden className="relative w-4 shrink-0 text-right text-muted-foreground/60 select-none">{i + 2}</span>
+      <code className="relative flex min-w-0 flex-1 items-center gap-2 pl-2 whitespace-nowrap">
+        <span className="truncate text-muted-foreground">{name}:</span>
+        <span className="ml-auto flex items-center gap-2">
+          {i < shown.length && <span data-swatch aria-hidden className="size-3.5 shrink-0 rounded-[4px] ring-1 ring-foreground/15" style={{ backgroundColor: `var(${name})` }} />}
+          <span className="w-[5.5em] text-primary-text">{lines.values[i] ?? ""}</span>
+        </span>
+      </code>
+    </li>
+  );
+
+  return (
+    <div ref={ref} className="flex min-w-0 flex-col border-b bg-card text-card-foreground lg:border-r lg:border-b-0">
+      <div className="flex h-12 shrink-0 items-center gap-1.5 border-b pr-2 pl-5">
+        {[0, 1, 2].map((dot) => (
+          <span key={dot} aria-hidden className="size-2.5 rounded-full bg-muted-foreground/30" />
+        ))}
+        <span className="ml-2 flex-1 truncate font-mono text-xs text-muted-foreground">{file}</span>
+        <button
+          type="button"
+          onClick={copy}
+          className="flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {copied ? <Check aria-hidden className="size-3.5" /> : <Copy aria-hidden className="size-3.5" />}
+          <span aria-live="polite">{copied ? "Copied" : "Copy theme"}</span>
+        </button>
+      </div>
+      {radii.length > 1 && (
+        <fieldset className="flex items-center gap-1 border-b px-5 py-2.5">
+          <legend className="sr-only">Corners</legend>
+          <span aria-hidden className="mr-auto text-xs font-medium text-muted-foreground">Corners</span>
+          {radii.map((choice) => (
+            <label
+              key={choice.name}
+              className="relative flex h-8 cursor-pointer items-center gap-2 rounded-lg px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground has-checked:bg-muted has-checked:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring"
+            >
+              <input
+                type="radio"
+                name={id}
+                checked={choice.value === radius}
+                onChange={() => onRadius(choice.value)}
+                className="absolute inset-0 cursor-pointer appearance-none opacity-0"
+              />
+              <span aria-hidden className="size-3 border-t-[1.5px] border-l-[1.5px] border-current" style={{ borderTopLeftRadius: `calc(${choice.value} * 0.55)` }} />
+              {choice.name}
+            </label>
+          ))}
+        </fieldset>
+      )}
+      <ol className="overflow-hidden py-4 font-mono max-lg:max-h-72 max-lg:[mask-image:linear-gradient(to_top,transparent,#000_5rem)] text-xs leading-7 sm:text-[0.8125rem] sm:leading-8">
+        {[":root {", ...shown, ...(radius ? ["--radius"] : []), "}"].map((name, i, all) =>
+          i === 0 || i === all.length - 1 ? (
+            <li key={name} className="flex gap-3 px-4 sm:px-5">
+              <span aria-hidden className="w-4 shrink-0 text-right text-muted-foreground/60 select-none">{i + 1}</span>
+              <code>{name}</code>
+            </li>
+          ) : (
+            line(name, i - 1)
+          ),
+        )}
+      </ol>
+    </div>
+  );
+}
+
 const option =
   "relative flex min-w-0 cursor-pointer flex-col gap-2 rounded-xl border border-transparent p-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring";
 const optionOn = "border-foreground bg-muted text-foreground";
@@ -140,6 +282,9 @@ export function ThemeWall({
   custom = false,
   customLabel = "Your colour",
   label = "Colour",
+  code = false,
+  file = "globals.css",
+  radii = [],
   className,
   children,
   ...props
@@ -149,10 +294,13 @@ export function ThemeWall({
   const [color, setColor] = React.useState<string>();
   const own = React.useMemo(() => (color ? schemeFromColor(color) : undefined), [color]);
   const base = schemes[0];
+  const [radius, setRadius] = React.useState(radii[0]?.value);
   // The visitor's colour changes the brand tokens. The rest comes from the first scheme.
-  const current = own
-    ? { light: { ...base?.light, ...own.light }, dark: { ...base?.dark, ...own.dark } }
-    : (schemes.find((s) => s.id === picked) ?? base);
+  const current = React.useMemo(
+    () =>
+      own ? { light: { ...base?.light, ...own.light }, dark: { ...base?.dark, ...own.dark } } : (schemes.find((s) => s.id === picked) ?? base),
+    [own, base, schemes, picked],
+  );
   const wall = `[data-theme-wall="${id}"]`;
 
   return (
@@ -210,10 +358,17 @@ export function ThemeWall({
 
       <div
         data-theme-wall={id}
-        inert
-        className="@container mt-8 h-[42rem] overflow-hidden rounded-2xl bg-background p-3 text-foreground transition-colors sm:p-4 [mask-image:linear-gradient(#000_75%,transparent)] sm:mt-10 sm:h-[48rem]"
+        style={radius ? ({ "--radius": radius } as React.CSSProperties) : undefined}
+        className={cn(
+          "mt-8 overflow-hidden rounded-2xl bg-background text-foreground transition-colors sm:mt-10",
+          "[mask-image:linear-gradient(to_top,transparent,#000_12rem)]",
+          code && "border lg:grid lg:grid-cols-[22rem_minmax(0,1fr)]",
+        )}
       >
-        <div className="grid grid-cols-1 items-start gap-4 @2xl:grid-cols-2 @5xl:grid-cols-3 @7xl:grid-cols-4">{children}</div>
+        {code && <ThemeFile file={file} theme={current} radii={radii} radius={radius} onRadius={setRadius} />}
+        <div inert className="@container h-[42rem] min-w-0 overflow-hidden p-3 sm:h-[48rem] sm:p-4 [&_*]:transition-[border-radius] [&_*]:duration-500 motion-reduce:[&_*]:transition-none">
+          <div className="grid grid-cols-1 items-start gap-4 @xl:grid-cols-2 @4xl:grid-cols-3 @7xl:grid-cols-4">{children}</div>
+        </div>
       </div>
     </div>
   );

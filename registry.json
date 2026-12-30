@@ -70,6 +70,18 @@
       ]
     },
     {
+      "name": "device-mockup",
+      "type": "registry:ui",
+      "title": "Device Mockup",
+      "description": "A desktop screen with a phone in front, always filling its frame, for templates and product pages.",
+      "files": [
+        {
+          "path": "src/registry/werkui/device-mockup.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "replay",
       "type": "registry:ui",
       "title": "Replay",
@@ -1132,6 +1144,21 @@
       ]
     },
     {
+      "name": "shade-scale",
+      "type": "registry:ui",
+      "title": "Shade Scale",
+      "description": "One theme colour as a scale from light to dark. The step under the pointer opens, shows its value and copies it.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/shade-scale.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "footer",
       "type": "registry:component",
       "title": "Footer",
@@ -1258,7 +1285,7 @@
       "name": "theme-wall",
       "type": "registry:component",
       "title": "Theme Wall",
-      "description": "A wall of your components with colour buttons above it. One click changes the theme tokens and every component follows.",
+      "description": "A wall of your components with colour buttons above it and the theme file beside it. One click changes the theme tokens and everything follows.",
       "dependencies": [
         "lucide-react"
       ],

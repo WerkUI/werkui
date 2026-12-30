@@ -22,6 +22,8 @@ export type FigmaFile = {
     count: number;
     /** The tall screenshot on the gallery card. */
     card: { src: string; width: number; height: number };
+    /** First view of the live template on a desktop and a phone, for mockups. */
+    mockup: Record<"desktop" | "mobile", { src: string; width: number; height: number }>;
     /** CSS gradient in the colours of the design, behind that screenshot. */
     background: string;
     /** Pictures on the page. The first one is large. */
@@ -32,6 +34,11 @@ export type FigmaFile = {
     uses: string[];
   };
 };
+
+const mockup = (slug: string) => ({
+  desktop: { src: `/templates/${slug}-screen-desktop.webp`, width: 2160, height: 1620 },
+  mobile: { src: `/templates/${slug}-screen-mobile.webp`, width: 780, height: 1688 },
+});
 
 // Counts as shown on Figma Community on 2026-12-26. Update them by hand now and then.
 export const figmaFiles: FigmaFile[] = [
@@ -45,6 +52,7 @@ export const figmaFiles: FigmaFile[] = [
       title: "Dark Admin",
       count: 15,
       card: { src: "/templates/dark-admin-analytics.webp", width: 1920, height: 2113 },
+      mockup: mockup("dark-admin"),
       background: nebulaMesh,
       screens: [
         { title: "Analytics", description: "Visitors, traffic sources, busiest hours and a monthly goal.", src: "/templates/dark-admin-mockup-analytics.webp", width: 1920, height: 1080 },
@@ -75,6 +83,7 @@ export const figmaFiles: FigmaFile[] = [
       title: "Elegant",
       count: 18,
       card: { src: "/templates/elegant-dashboard.webp", width: 1920, height: 1528 },
+      mockup: mockup("elegant"),
       background: magmaMesh,
       screens: [
         { title: "Dashboard", description: "Sales, orders, revenue, visitors and best sellers.", src: "/templates/elegant-mockup-dashboard.webp", width: 1920, height: 1080 },

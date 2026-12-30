@@ -45,6 +45,8 @@ const width = start + 9 * step - 2.6;
 /** The "k" is three small rows taller than "UI". */
 const top = (3 * step) / 4;
 const percent = (part: number) => `${((part / width) * 100).toFixed(3)}%`;
+// Blue pixels that come and go in "werk", like the ones of "UI" (owner, 2026-12-30).
+const blues = ["text-primary", logoShades[1]];
 const squares = { gap: 2.6 / 12, radius: 0.28 };
 
 /** The WerkUI logo for the large line at the end of the footer: "werk" in small squares, "UI" in the large ones of the logo (owner, 2026-12-29). The squares flicker. */
@@ -52,7 +54,7 @@ export function PixelWordmark() {
   return (
     // The footer cuts the last rows, so the word looks as if it goes on below the page (owner, 2026-12-29).
     <div className="flex items-start justify-between pb-[0.75%]">
-      <FlickerGrid rows={letters} {...squares} opacity={[0.2, 1]} style={{ width: percent((89 * step) / 4 - 0.65) }} />
+      <FlickerGrid rows={letters} accents={blues} accentShare={0.3} {...squares} opacity={[0.2, 1]} style={{ width: percent((89 * step) / 4 - 0.65) }} />
       <FlickerGrid rows={large} colors={logoShades} {...squares} opacity={[0.35, 1]} style={{ width: percent(9 * step - 2.6), marginTop: percent(top) }} />
     </div>
   );

@@ -22,6 +22,11 @@ import { ThemeWall, ThemeWallColumn } from "@/registry/werkui/theme-wall";
 
 const themes = fullSchemes.filter((s) => ["blueprint", "nebula", "magma", "black", "teal"].includes(s.id));
 
+const radii = [
+  { name: "Soft", value: "0.75rem" },
+  { name: "Round", value: "1.125rem" },
+];
+
 const card = "rounded-xl border bg-card text-card-foreground shadow-sm";
 
 const whole = { maximumFractionDigits: 0 };
@@ -40,7 +45,7 @@ export default function ThemeWallDemo() {
   const scheme = useScheme();
   return (
     <Replay>
-    <ThemeWall key={scheme} schemes={themes} defaultScheme={scheme || undefined} custom>
+    <ThemeWall key={scheme} schemes={themes} defaultScheme={scheme || undefined} custom code radii={radii}>
       <ThemeWallColumn>
         <LivePrompt suggestions={false} />
         <PromptSuggestions

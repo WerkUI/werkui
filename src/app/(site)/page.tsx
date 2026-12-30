@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { outlineButton, primaryButton } from "@/components/site/buttons";
+import { glassButton, lightButton, outlineButton, primaryButton } from "@/components/site/buttons";
 import { CodeBlock } from "@/components/site/code-block";
 import { InstallCommand } from "@/components/site/install-command";
 import { ScaledDemo } from "@/components/site/scaled-demo";
 import { TemplateShot } from "@/components/site/template-shot";
 import { components, getComponent, partCount } from "@/lib/components-registry";
 import { blockPages, blocks } from "@/lib/blocks";
-import { colorTokens, tokenCount } from "@/lib/design-tokens";
+import { tokenCount } from "@/lib/design-tokens";
 import { figmaFiles, figmaTemplates, figmaUsers } from "@/lib/figma-files";
 import { installCommand, site } from "@/lib/site";
 import { componentHref } from "@/lib/section-pages";
@@ -21,11 +21,11 @@ import PromptToUiDemo from "@/registry/werkui/examples/prompt-to-ui-demo";
 import SpotlightCarouselDemo from "@/registry/werkui/examples/spotlight-carousel-demo";
 import TerminalDemo from "@/registry/werkui/examples/terminal-demo";
 import ThemeWallDemo from "@/registry/werkui/examples/theme-wall-demo";
-import TokenPlaygroundDemo from "@/registry/werkui/examples/token-playground-demo";
 import { LiveOrders, LivePrompt } from "@/registry/werkui/examples/live-demos";
 import { FaqAccordion } from "@/registry/werkui/faq-accordion";
 import { FeatureCell, FeatureCells } from "@/registry/werkui/feature-cells";
 import { FlickerGrid } from "@/registry/werkui/flicker-grid";
+import { GradientPanel } from "@/registry/werkui/gradient-panel";
 import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
 import { HeroSection } from "@/registry/werkui/hero-section";
 import { LogoCloud } from "@/registry/werkui/logo-cloud";
@@ -33,10 +33,10 @@ import { PreviewMarquee } from "@/registry/werkui/preview-marquee";
 import { Replay } from "@/registry/werkui/replay";
 import { SectionHeader } from "@/registry/werkui/section-header";
 import { SparklineCard } from "@/registry/werkui/sparkline-card";
+import { ShadeScale } from "@/registry/werkui/shade-scale";
 import { SocialProof } from "@/registry/werkui/social-proof";
 import { StatsGrid } from "@/registry/werkui/stats-grid";
 import { TiltedShowcase } from "@/registry/werkui/tilted-showcase";
-import { TokenSwatches } from "@/registry/werkui/token-swatches";
 import { WordRotate } from "@/registry/werkui/word-rotate";
 
 const shot = (slug: string) => (
@@ -154,16 +154,15 @@ export default function HomePage() {
       </div>
 
       <section className="mx-auto max-w-(--page-width) px-4 py-24 sm:px-6 sm:py-32">
-        <div className="grid items-end gap-6 max-sm:px-2 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-          <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">
-            One design system for any{" "}
-            <WordRotate className="text-primary-text" words={["SaaS site.", "AI platform.", "dashboard.", "startup.", "portfolio."]} />
-          </h2>
-          <p className="max-w-2xl text-lg text-pretty text-muted-foreground">
-            Tokens set the rules, components follow them, UI Blocks bring them together, and templates turn them into a finished product. You
-            own all of the code.
-          </p>
-        </div>
+        <SectionHeader
+          title={
+            <>
+              One design system for any{" "}
+              <WordRotate className="text-primary-text" words={["SaaS site.", "AI platform.", "dashboard.", "startup.", "portfolio."]} />
+            </>
+          }
+          description="Tokens set the rules, components follow them, UI Blocks bring them together, and templates turn them into a finished product."
+        />
         <StatsGrid
           variant="cards"
           className="mt-12 grid-cols-1 sm:mt-16 lg:grid-cols-12"
@@ -174,8 +173,8 @@ export default function HomePage() {
               description: "Colour, corners, type and motion, in light and dark.",
               className: "lg:col-span-5",
               media: (
-                <div className="flex h-full items-center p-6 sm:p-8">
-                  <TokenSwatches compact className="grid-cols-7" swatches={colorTokens.map((name) => ({ name, token: `--${name}` }))} />
+                <div className="flex h-full items-end p-6 sm:p-8">
+                  <ShadeScale className="h-full min-h-56" />
                 </div>
               ),
             },
@@ -242,26 +241,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <GridFrameDivider />
-      <GridFrame id="foundations" className="scroll-mt-16">
-        <SectionHeader
-          align="left"
-          layout="inline"
-          className="max-w-4xl px-6 py-16 sm:px-10 sm:py-24"
-          title="Change one token. Every page follows."
-          description="Colour, corners and type live in one file. Pick a value and watch the components change with it."
-        />
-        <div className="border-t">
-          <TokenPlaygroundDemo />
-        </div>
-      </GridFrame>
-      <GridFrameDivider />
-
-      <section id="colors" className="scroll-mt-16 bg-muted/60 dark:bg-background">
+      <section id="foundations" className="scroll-mt-16 border-t">
         <div className="mx-auto max-w-(--page-width) px-4 pt-24 sm:px-6 sm:pt-32">
           <SectionHeader
             title="See WerkUI in your colour"
-            description="Pick a colour, or bring your own. Every component below follows, in light and in dark."
+            description="Pick a colour, or bring your own. The theme file rewrites itself, and every component follows, in light and in dark."
           />
           <div className="mt-12 sm:mt-16">
             <ThemeWallDemo />
@@ -272,10 +256,8 @@ export default function HomePage() {
       <GridFrameDivider />
       <GridFrame id="components" className="scroll-mt-16">
         <SectionHeader
-          align="left"
-          layout="inline"
-          className="max-w-4xl px-6 py-16 sm:px-10 sm:py-24"
-          title="Everything you need to ship."
+          className="px-6 py-20 sm:py-28"
+          title="Everything you need to ship"
           description="Components that respond to every click, ready for people and for AI agents, with code you own."
         />
         <FeatureCells className="border-t lg:grid-cols-2">
@@ -319,16 +301,8 @@ export default function HomePage() {
       <GridFrameDivider />
 
       <section className="relative isolate overflow-hidden px-4 py-24 sm:px-6 sm:py-32">
-        <FlickerGrid
-          size={5}
-          speed={0.3}
-          opacity={[0, 0.22]}
-          className="absolute inset-0 -z-10 size-full text-primary [mask-image:linear-gradient(transparent,black_30%,black_70%,transparent)]"
-        />
-        <div className="relative isolate">
-          <div aria-hidden className="absolute inset-x-0 -inset-y-10 -z-10 mx-auto max-w-4xl bg-background blur-3xl" />
-          <SectionHeader title="Templates built on the system" description="Free dashboards in Figma and React, made only from WerkUI components." />
-        </div>
+        <GradientPanel soft tone="sky" className="absolute inset-0 -z-10 rounded-none [mask-image:linear-gradient(transparent,#000_35%,#000_65%,transparent)]" />
+        <SectionHeader title="Templates built on the system" description="Free dashboards in Figma and React, made only from WerkUI components." />
         <div className="mx-auto mt-12 max-w-(--page-width) sm:mt-16">
           <SpotlightCarouselDemo />
         </div>
@@ -340,32 +314,34 @@ export default function HomePage() {
       </section>
 
       <GridFrameDivider />
-      <GridFrame id="faq" className="grid scroll-mt-16 lg:grid-cols-2">
-        <div className="px-6 py-16 max-lg:pb-10 sm:px-10 sm:py-24">
-          <SectionHeader
-            align="left"
-            layout="inline"
-            className="lg:sticky lg:top-32"
-            title="Good to know."
-            description="Short answers about the license, the setup and Figma."
-          />
-        </div>
-        <FaqAccordion items={faqs} defaultOpen={0} className="border-b-0 px-6 sm:px-10 lg:border-t-0 lg:border-l" />
+      <GridFrame id="faq" className="scroll-mt-16 px-6 py-20 sm:py-28">
+        <SectionHeader title="Good to know" description="Short answers about the license, the setup and Figma." />
+        <FaqAccordion items={faqs} defaultOpen={0} className="mx-auto mt-10 max-w-3xl border-b-0 sm:mt-14" />
       </GridFrame>
       <GridFrameDivider />
 
-      <GridFrame>
+      <GridFrame className="p-3 sm:p-4">
         <CtaSection
-          className="px-6 py-24 sm:py-32"
-          title="Start in Figma or start in code"
-          description="Both share the same tokens, and both are free."
+          variant="gradient"
+          // The gradient in shades of the brand colour only.
+          className="[--chart-2:color-mix(in_oklab,var(--primary)_70%,white)] [--chart-3:color-mix(in_oklab,var(--primary)_55%,white)] [--chart-4:color-mix(in_oklab,var(--primary)_75%,white)] sm:[&>section]:py-32 [&>section]:py-24"
+          title="Design it in Figma. Ship it in React."
+          description="One set of tokens and components in both. Free, open source and yours to change."
+          backdrop={
+            <FlickerGrid
+              size={6}
+              speed={0.3}
+              opacity={[0, 0.4]}
+              className="text-primary-foreground [mask-image:radial-gradient(ellipse_at_center,transparent_35%,#000)]"
+            />
+          }
           actions={
             <>
-              <a href={site.figma} target="_blank" rel="noreferrer" className={outlineButton}>
-                <FigmaLogo /> Open the Figma file
+              <a href={site.figma} target="_blank" rel="noreferrer" className={glassButton}>
+                <FigmaLogo /> Start in Figma
               </a>
-              <Link href="/docs/installation" className={primaryButton}>
-                Install the first component <ArrowRight />
+              <Link href="/docs/installation" className={lightButton}>
+                Start in code <ArrowRight />
               </Link>
             </>
           }
