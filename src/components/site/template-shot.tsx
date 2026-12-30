@@ -21,3 +21,23 @@ export function TemplateShot({ slug, title, sizes, mode, className }: { slug: st
     />
   ));
 }
+
+const sizeOf = { desktop: [2160, 1620], mobile: [780, 1688] } as const;
+
+/** First view of a coded template in the visitor's theme, light and dark, for mockups. Files: npm run templates:shots -- --mockups */
+export function TemplateScreen({ slug, device, alt, sizes, className }: { slug: string; device: "desktop" | "mobile"; alt: string; sizes: string; className?: string }) {
+  const scheme = useScheme();
+  const id = siteSchemes.find((s) => s.id === scheme)?.id ?? siteSchemes[0].id;
+  const [width, height] = sizeOf[device];
+  return (["light", "dark"] as const).map((theme) => (
+    <Image
+      key={theme}
+      src={`/templates/${slug}-screen-${device}-${id}-${theme}.webp`}
+      alt={alt}
+      width={width}
+      height={height}
+      sizes={sizes}
+      className={cn(theme === "light" ? "dark:hidden" : "hidden dark:block", className)}
+    />
+  ));
+}

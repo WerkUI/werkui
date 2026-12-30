@@ -57,7 +57,7 @@ scripts/export-template.mjs               writes a coded template as a full Next
 src/app/live/                             full-page live previews of the coded templates, without the site header and footer; `[slug]` serves the templates of src/lib/templates.ts, a coded Figma template has its own folder
 src/components/site/werkui-logo.tsx       the WerkUI logo (owner, 2026-12-28); its shades come from the primary colour, so it follows the theme. SVG files are in public/brand
 scripts/share-images.mjs                  favicon, share image and template share images; run `npm run share:images` after the hero, logo or a template screenshot changes
-public/templates/                         their light and dark screenshots; rebuild with `npm run templates:shots` after a template changes
+public/templates/                         their light and dark screenshots; rebuild with `npm run templates:shots` after a template changes. `npm run templates:shots -- --mockups` makes the first view of Elegant in every site theme, for mockups that follow the theme (`TemplateScreen`; owner, 2026-12-30)
 ```
 
 ## Where code lives (decided 2026-12-28)

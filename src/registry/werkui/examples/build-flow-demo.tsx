@@ -1,13 +1,10 @@
-import Image from "next/image";
 import { DollarSign, Users } from "lucide-react";
+import { TemplateScreen } from "@/components/site/template-shot";
 import { WerkuiLogo } from "@/components/site/werkui-logo";
-import { figmaTemplates } from "@/lib/figma-files";
 import { BuildFlow } from "@/registry/werkui/build-flow";
 import { Button } from "@/registry/werkui/button";
 import { MetricCard } from "@/registry/werkui/metric-card";
 import { Switch } from "@/registry/werkui/switch";
-
-const template = figmaTemplates.find((file) => file.template.slug === "elegant")!.template;
 
 // Sample numbers.
 export default function BuildFlowDemo() {
@@ -28,7 +25,7 @@ export default function BuildFlowDemo() {
       ]}
       result={
         <div className="overflow-hidden rounded-2xl border bg-card shadow-2xl shadow-primary/15">
-          <Image {...template.mockup.desktop} alt={`The ${template.title} template`} sizes="(min-width: 640px) 576px, 90vw" className="h-auto w-full" />
+          <TemplateScreen slug="elegant" device="desktop" alt="The Elegant template" sizes="(min-width: 640px) 576px, 90vw" className="h-auto w-full" />
         </div>
       }
     >

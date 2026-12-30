@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, PenTool } from "lucide-react";
 import { outlineButton, primaryButton } from "@/components/site/buttons";
+import { TemplateScreen } from "@/components/site/template-shot";
 import { partCount } from "@/lib/components-registry";
 import { figmaFiles, figmaTemplates, figmaUsers, formatUsers } from "@/lib/figma-files";
 import { toFigmaGalleryItem } from "@/lib/template-items";
@@ -21,7 +21,6 @@ export const metadata: Metadata = {
   description: "Free dashboard templates in Figma and React, built from WerkUI components.",
 };
 
-const closing = figmaTemplates.find((file) => file.template.slug === "elegant")!.template.mockup;
 const screen = "h-full w-full object-cover object-left-top";
 
 export default function TemplatesPage() {
@@ -117,8 +116,8 @@ export default function TemplatesPage() {
           }
           media={
             <DeviceMockup
-              desktop={<Image {...closing.desktop} alt="" sizes="(min-width: 1024px) 760px, 100vw" className={screen} />}
-              mobile={<Image {...closing.mobile} alt="" sizes="200px" className={screen} />}
+              desktop={<TemplateScreen slug="elegant" device="desktop" alt="" sizes="(min-width: 1024px) 760px, 100vw" className={screen} />}
+              mobile={<TemplateScreen slug="elegant" device="mobile" alt="" sizes="200px" className={screen} />}
             />
           }
         />
