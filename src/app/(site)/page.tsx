@@ -144,7 +144,7 @@ export default function HomePage() {
                 description={
                   <>
                     use our{" "}
-                    <Link href="/templates#figma" className="underline underline-offset-4 transition-colors hover:text-foreground">
+                    <Link href="/templates" className="underline underline-offset-4 transition-colors hover:text-foreground">
                       Figma designs
                     </Link>
                   </>
