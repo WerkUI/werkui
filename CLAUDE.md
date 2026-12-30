@@ -99,6 +99,7 @@ CI (`.github/workflows/ci.yml`) runs lint, type check, a registry-up-to-date che
 - Read `node_modules/next/dist/docs/` before writing Next.js code. This is not the Next.js in your training data.
 - Awaiting `params` must happen inside a `<Suspense>` boundary (see `src/app/(site)/docs/components/[slug]/page.tsx`).
 - Uncached `fetch` needs `"use cache"`. Syntax highlighting goes through `src/lib/highlight.ts`, which is cached because shiki reads `Date.now()`; never call `codeToHtml` directly in a page.
+- No `not-found.tsx` beside the root layout: Next.js puts it, with header and footer, into the output of every page (that was 40% of each deployment). Unknown addresses use `src/app/global-not-found.tsx` (flag `globalNotFound`), the others `(site)/not-found.tsx` and `live/not-found.tsx`.
 - Do not export `dynamicParams`. Do not call `Date.now()` or `Math.random()` in server render.
 - Read files with statically scoped paths, e.g. `path.join(process.cwd(), "src", "registry", "werkui", name)`.
 
