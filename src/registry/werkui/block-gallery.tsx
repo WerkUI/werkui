@@ -97,7 +97,7 @@ export function BlockGallery({ groups, searchLabel = "Search blocks", framed = t
               <ul className="-mr-px -mb-px grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                 {group.items.map((item) => (
                   // Previews are live, so cards outside the screen are not laid out or painted.
-                  <li key={item.href} className="min-w-0 border-r border-b p-3 [contain-intrinsic-size:auto_26rem] [content-visibility:auto] sm:p-4">
+                  <li key={item.href} className="min-w-0 border-r border-b bg-card p-3 [contain-intrinsic-size:auto_26rem] [content-visibility:auto] sm:p-4">
                     <article className="group relative">
                       <PreviewWindow framed={framed}>{item.preview}</PreviewWindow>
                       <div className="flex items-center justify-between gap-4 px-1 pt-4 pb-1">
