@@ -26,7 +26,7 @@ export default function ComponentsIndexPage() {
       <GridFrame className="flex flex-col items-center px-6 py-16 text-center sm:py-20">
         <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-6xl">
           Small parts, <br className="hidden sm:block" />
-          one design <SelectionText cursorLabel="WerkUI">system</SelectionText>
+          one <SelectionText cursorLabel="WerkUI">design system</SelectionText>
         </h1>
         <p className="mt-12 max-w-xl text-lg text-balance text-muted-foreground">
           {partCount} free components for SaaS and AI products. Copy the code or install one with a command.

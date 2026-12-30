@@ -113,8 +113,8 @@ export function BlockGallery({ groups, searchLabel = "Search blocks", framed = t
                             {item.badge && <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium tracking-normal text-primary-text">{item.badge}</span>}
                           </h3>
                         </div>
-                        <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-foreground text-background">
-                          <ArrowUpRight className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
+                        <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors group-focus-within:bg-foreground group-focus-within:text-background group-hover:bg-foreground group-hover:text-background motion-reduce:transition-none">
+                          <ArrowUpRight className="size-5" />
                         </span>
                       </div>
                     </article>
