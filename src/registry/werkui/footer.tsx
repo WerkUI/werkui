@@ -84,7 +84,7 @@ export function Footer({ logo, description, columns, actions, bottom, wordmark, 
         </p>
       )}
       {wordmark && typeof wordmark !== "string" && (
-        <div aria-hidden className={cn("mx-auto -mb-[3cqw] w-[88cqw] select-none opacity-50 [mask-image:linear-gradient(black,transparent_125%)]", bottom ? "mt-6" : "mt-16")}>
+        <div aria-hidden className={cn("mx-auto -mb-[3cqw] w-[88cqw] select-none opacity-70 [mask-image:linear-gradient(black,transparent_125%)]", bottom ? "mt-6" : "mt-16")}>
           {wordmark}
         </div>
       )}

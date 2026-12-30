@@ -36,6 +36,7 @@ import TiltedShowcaseDemo from "@/registry/werkui/examples/tilted-showcase-demo"
 import StatsGridDemo from "@/registry/werkui/examples/stats-grid-demo";
 import FeatureCardsDemo from "@/registry/werkui/examples/feature-cards-demo";
 import LogoCloudDemo from "@/registry/werkui/examples/logo-cloud-demo";
+import LogoHubDemo from "@/registry/werkui/examples/logo-hub-demo";
 import FaqAccordionDemo from "@/registry/werkui/examples/faq-accordion-demo";
 import CtaSectionDemo from "@/registry/werkui/examples/cta-section-demo";
 import GradientPanelDemo from "@/registry/werkui/examples/gradient-panel-demo";
@@ -59,6 +60,9 @@ import BrandLogosDemo from "@/registry/werkui/examples/brand-logos-demo";
 import OpenInAiDemo from "@/registry/werkui/examples/open-in-ai-demo";
 import PreviewFrameDemo from "@/registry/werkui/examples/preview-frame-demo";
 import ThemeMenuDemo from "@/registry/werkui/examples/theme-menu-demo";
+import AiLoaderDemo from "@/registry/werkui/examples/ai-loader-demo";
+import DeviceMockupDemo from "@/registry/werkui/examples/device-mockup-demo";
+import ShadeScaleDemo from "@/registry/werkui/examples/shade-scale-demo";
 import ThemeWallDemo from "@/registry/werkui/examples/theme-wall-demo";
 import InsightCardDemo from "@/registry/werkui/examples/insight-card-demo";
 import ListCardDemo from "@/registry/werkui/examples/list-card-demo";
@@ -626,6 +630,8 @@ export const components: RegistryComponent[] = [
     props: [
       { name: "rows", type: "string[]", description: 'Draws a shape instead of filling the box: one string per row, "." for an empty place, "X" or "1" to "9" for a square. The number picks a colour. The shape scales with its width.' },
       { name: "colors", type: "string[]", description: 'Text colour classes for the squares, e.g. "text-primary dark:text-white". By default they take the text colour.' },
+      { name: "accents", type: "string[]", description: 'Text colour classes that some squares fade to and back from, e.g. ["text-primary"].' },
+      { name: "accentShare", type: "number", default: "0.25", description: "How many of the squares have an accent colour at a time, from 0 to 1." },
       { name: "size", type: "number", default: "4", description: "Side of a square in pixels. Without rows only." },
       { name: "gap", type: "number", default: "0.5", description: "Space between two squares, as a part of the square." },
       { name: "radius", type: "number", default: "0.25", description: "Rounding of the squares: 0 is square and 0.5 is a circle." },
@@ -798,7 +804,7 @@ export const components: RegistryComponent[] = [
   {
     slug: "logo-cloud",
     title: "Logo Cloud",
-    description: "A centered, wrapping row of muted logos under a short line of text.",
+    description: "Logos under a short line of text, or in one bordered strip with a cell for each. Muted, or in their own colours.",
     category: "Sections",
     file: f("logo-cloud"),
     Demo: LogoCloudDemo,
@@ -806,6 +812,7 @@ export const components: RegistryComponent[] = [
       { name: "title", type: "ReactNode", description: "Line above the logos." },
       { name: "logos", type: "ReactNode[]", description: "SVGs, images or wordmarks. Give each an accessible name." },
       { name: "colored", type: "boolean", default: "false", description: "Shows the logos in their own colours instead of muted grey." },
+      { name: "variant", type: '"plain" | "strip"', default: '"plain"', description: "strip puts the title and every logo into its own cell of one bordered strip." },
     ],
   },
   {
@@ -835,6 +842,7 @@ export const components: RegistryComponent[] = [
       { name: "description", type: "ReactNode", description: "Supporting line." },
       { name: "actions", type: "ReactNode", description: "Buttons or links." },
       { name: "variant", type: '"plain" | "card" | "gradient"', default: '"plain"', description: "card puts it in a tinted, rounded panel, gradient on a brand gradient." },
+      { name: "backdrop", type: "ReactNode", description: "Decoration behind the text, e.g. a Flicker Grid. It fills the section." },
       { name: "align", type: '"center" | "left"', default: '"center"', description: "left puts the actions next to the text on large screens." },
     ],
   },
@@ -943,7 +951,7 @@ export const components: RegistryComponent[] = [
     dependencies: ["motion"],
     uses: ["card-bridge"],
     props: [
-      { name: "items", type: "SpotlightItem[]", description: "title, description, media and optional tags and action. Five or more work best." },
+      { name: "items", type: "SpotlightItem[]", description: "title, description, media and optional tags and action. With fewer than five, they repeat in the side cards." },
       { name: "label", type: "string", description: "Name of the carousel for screen readers." },
       { name: "interval", type: "number", default: "7", description: "Seconds each card stays open. 0 turns off the automatic change." },
     ],
@@ -1018,6 +1026,49 @@ export const components: RegistryComponent[] = [
       { name: "oursLabel", type: "ReactNode", description: "Column heading of your product." },
       { name: "featureLabel", type: "ReactNode", default: "\"Feature\"", description: "Heading of the first column." },
       { name: "caption", type: "string", description: "Accessible name of the table." },
+    ],
+  },
+  {
+    slug: "shade-scale",
+    title: "Shade Scale",
+    description: "Your theme colours as scales from light to dark. The step under the pointer opens in every row and shows the values, and a click copies one. Mixed from the live CSS variables, so they follow the theme.",
+    category: "Layout",
+    file: f("shade-scale"),
+    Demo: ShadeScaleDemo,
+    isNew: true,
+    dependencies: ["lucide-react"],
+    props: [
+      { name: "colors", type: "{ name, token }[]", default: "Primary", description: "One row for each colour. token is the CSS variable the ten steps are mixed from, e.g. --primary." },
+      { name: "className", type: "string", description: 'Set the height here, e.g. "h-56".' },
+    ],
+  },
+  {
+    slug: "logo-hub",
+    title: "Logo Hub",
+    description: "Your product in the middle and the tools it works with around it, joined by lines on which a light travels. Plain SVG, no script.",
+    category: "Layout",
+    file: f("logo-hub"),
+    Demo: LogoHubDemo,
+    isNew: true,
+    props: [
+      { name: "left", type: "{ name, icon }[]", description: "Logos on the left, from top to bottom. Two or three work best. In a narrow space only the icons show." },
+      { name: "right", type: "{ name, icon }[]", description: "Logos on the right." },
+      { name: "children", type: "ReactNode", description: "What everything is connected to, e.g. your logo." },
+      { name: "duration", type: "number", default: "4", description: "Seconds one light needs for its way to the middle, the pause after it included." },
+      { name: "className", type: "string", description: 'Set the height here, e.g. "h-80".' },
+    ],
+  },
+  {
+    slug: "device-mockup",
+    title: "Device Mockup",
+    description: "A desktop screen with a phone in front. Both run out of the frame at the bottom, so it is always full, whatever the size of your screenshots. In a narrow space only the phone is left.",
+    category: "Layout",
+    file: f("device-mockup"),
+    Demo: DeviceMockupDemo,
+    isNew: true,
+    props: [
+      { name: "desktop", type: "ReactNode", description: 'The desktop screen. Give images "h-full w-full object-cover object-left-top".' },
+      { name: "mobile", type: "ReactNode", description: "The phone screen, with the same classes." },
     ],
   },
   {
@@ -1145,6 +1196,22 @@ export const components: RegistryComponent[] = [
       { name: "suggestions", type: "{ label, prompt?, icon? }[]", description: "The starters. prompt is the text to send; it defaults to the label." },
       { name: "onSelect", type: "(prompt: string, suggestion) => void", description: "Called with the prompt of the chosen suggestion." },
       { name: "variant", type: '"chip" | "row"', default: '"chip"', description: "Pills that wrap, or full-width rows." },
+    ],
+  },
+  {
+    slug: "ai-loader",
+    title: "AI Loader",
+    description: "Shows that an AI is working on an answer. Three dots for a short wait, a shining line of text, the steps of an agent, or a skeleton where the answer will appear.",
+    category: "AI",
+    file: f("ai-loader"),
+    Demo: AiLoaderDemo,
+    isNew: true,
+    dependencies: ["lucide-react"],
+    props: [
+      { name: "variant", type: '"dots" | "thinking" | "steps" | "skeleton"', default: '"dots"', description: "How it shows the work." },
+      { name: "label", type: "string", default: '"Thinking…"', description: "Text of thinking, and what screen readers hear in the others." },
+      { name: "steps", type: "ReactNode[]", description: "What the agent does, in order. For steps." },
+      { name: "current", type: "number", default: "0", description: "Index of the step it is working on. The ones before it are done." },
     ],
   },
   {
@@ -1413,17 +1480,21 @@ export const components: RegistryComponent[] = [
   {
     slug: "theme-wall",
     title: "Theme Wall",
-    description: "A wall of your components with colour buttons above it. One click changes the theme tokens, the new colour opens in a circle, and every component follows. Visitors can also try their own brand colour.",
+    description: "A wall of your components with colour buttons above it and, if you like, the theme file beside it. One click changes the theme tokens, the new colour opens in a circle, and every component follows. Visitors can also try their own brand colour.",
     category: "Sections",
     file: f("theme-wall"),
     Demo: ThemeWallDemo,
     dependencies: ["lucide-react"],
     props: [
-      { name: "schemes", type: "{ id, name, palette, light, dark }[]", description: "Colours to choose from. light and dark hold the theme tokens to change, e.g. --primary. Leave both empty for your own theme. palette is the strip on the button." },
+      { name: "schemes", type: "{ id, name, palette, light, dark }[]", description: "Colours to choose from. light and dark hold the theme tokens to change, e.g. --primary. Leave both empty for your own theme. palette holds the colours of the round button, the main one last." },
       { name: "defaultScheme", type: "string", description: "Id of the colour shown first. Defaults to the first scheme." },
       { name: "custom", type: "boolean", default: "false", description: "Adds a colour picker that builds a full scheme from one colour." },
       { name: "customLabel", type: "string", default: '"Your colour"', description: "Text on the colour picker." },
       { name: "label", type: "string", default: '"Colour"', description: "Accessible name of the colour buttons." },
+      { name: "code", type: "boolean", default: "false", description: "Shows the theme file beside the wall. Its lines change with the colour, and visitors can copy the theme." },
+      { name: "file", type: "string", default: '"globals.css"', description: "Name of that file." },
+      { name: "radii", type: "{ name: string; value: string }[]", description: "Corner sizes for --radius to choose from, in the bar with the colours. The name of the chosen one stands beside its curve." },
+      { name: "fonts", type: "{ name: string; value: string }[]", description: "Fonts for --font-sans to choose from, in the same bar. Load the fonts yourself." },
       { name: "children", type: "ReactNode", description: "The columns. They show your components as a picture, so visitors cannot focus or click them." },
       { name: "ThemeWallColumn", type: "component", description: "One column. The wall shows one to four next to each other, depending on its width." },
       { name: "schemeFromColor", type: "(hex: string) => { palette, light, dark }", description: "Builds a scheme from a #rrggbb colour, with readable text on it." },
@@ -1444,6 +1515,7 @@ export const components: RegistryComponent[] = [
       { name: "icon", type: "ReactNode", description: "Icon for a small square button. Without it the button shows the colour and the name of the theme." },
       { name: "mode", type: "string", description: "Active mode, light or dark, e.g. resolvedTheme from next-themes. Used together with onModeChange." },
       { name: "onModeChange", type: '(mode: "light" | "dark") => void', description: "Adds a light and dark switch to the menu. Pass e.g. setTheme from next-themes." },
+      { name: "ThemeModeButton", type: "component", description: "A separate light and dark button with the same reveal, for when the menu should hold only the themes. Takes mode and onModeChange." },
       { name: "useScheme", type: "() => string", description: "Hook with the id of the chosen theme, for parts that need more than colours, such as screenshots." },
       { name: "suppressHydrationWarning", type: "on <html>", description: "Set it on your html element, because the choice is restored there before React starts." },
     ],

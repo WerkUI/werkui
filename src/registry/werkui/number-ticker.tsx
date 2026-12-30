@@ -24,8 +24,8 @@ export interface NumberTickerProps extends Omit<React.ComponentProps<"span">, "c
 }
 
 /**
- * Counts a number up when it scrolls into view. Plays once, uses tabular
- * figures so digits do not jump, and shows the final value at once when the
+ * Counts a number up when it scrolls into view. Plays once, keeps the width of the
+ * final number from the start so nothing beside it moves, and shows the final value at once when the
  * user prefers reduced motion. Screen readers only hear the final value.
  */
 export function NumberTicker({
@@ -57,12 +57,14 @@ export function NumberTicker({
       return;
     }
     if (!inView) return;
+    // No more decimals on the way than the final number has.
+    const unit = 10 ** (String(value).split(".")[1]?.length ?? 0);
     const controls = animate(from, value, {
       duration,
       delay,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (latest) => {
-        el.textContent = formatter.format(latest);
+        el.textContent = formatter.format(Math.round(latest * unit) / unit);
       },
     });
     return () => controls.stop();
@@ -72,7 +74,12 @@ export function NumberTicker({
     <span className={cn("inline-flex items-baseline tabular-nums", className)} {...props}>
       <span aria-hidden="true">
         {prefix}
-        <span ref={ref}>{formatter.format(from)}</span>
+        <span className="inline-grid">
+          <span ref={ref} className="col-start-1 row-start-1">
+            {formatter.format(from)}
+          </span>
+          <span className="invisible col-start-1 row-start-1">{formatter.format(value)}</span>
+        </span>
         {suffix}
       </span>
       <span className="sr-only">

@@ -1,6 +1,6 @@
 import { SocialProof } from "@/registry/werkui/social-proof";
 
-const avatars = [1, 2, 3, 4, 5].map((n) => `/avatars/${n}.svg`);
+const avatars = [1, 2, 3, 4, 5].map((n) => `/avatars/${n}.webp`);
 
 export default function SocialProofDemo() {
   return (

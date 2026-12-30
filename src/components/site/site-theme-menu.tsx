@@ -1,24 +1,17 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { Palette } from "lucide-react";
 import { useTheme } from "next-themes";
 import { siteSchemes } from "@/lib/color-schemes";
-import { ThemeMenu } from "@/registry/werkui/theme-menu";
+import { ThemeMenu, ThemeModeButton } from "@/registry/werkui/theme-menu";
 
-/** Theme Menu with the light and dark mode of the site. */
+/** The colour themes and the light and dark switch, as two buttons so nobody takes one for the other. */
 export function SiteThemeMenu() {
   const { resolvedTheme, setTheme } = useTheme();
   return (
-    <ThemeMenu
-      schemes={siteSchemes}
-      mode={resolvedTheme}
-      onModeChange={setTheme}
-      icon={
-        <>
-          <Sun aria-hidden className="dark:hidden" />
-          <Moon aria-hidden className="hidden dark:block" />
-        </>
-      }
-    />
+    <>
+      <ThemeMenu schemes={siteSchemes} label="Colour theme" title="Colour theme" icon={<Palette aria-hidden className="text-primary-text" />} />
+      <ThemeModeButton mode={resolvedTheme} onModeChange={setTheme} title="Light or dark" />
+    </>
   );
 }
