@@ -7,8 +7,7 @@ const figma = { name: "Figma", icon: <FigmaLogo /> };
 const react = { name: "React", icon: <ReactLogo /> };
 export const platforms = { figma, react };
 
-// Wider than the card: a dashboard screenshot fills its height and is cut off at the side.
-const sizes = "(min-width: 1024px) 700px, (min-width: 640px) 80vw, 150vw";
+const sizes = "(min-width: 1024px) 640px, (min-width: 640px) 45vw, 90vw";
 
 export const toFigmaGalleryItem = ({ template }: FigmaTemplate): TemplateItem => ({
   title: template.title,
@@ -20,10 +19,10 @@ export const toFigmaGalleryItem = ({ template }: FigmaTemplate): TemplateItem =>
   background: template.background,
   preview: (
     <Image
-      src={template.card.src}
+      src={template.tour.src}
       alt={`${template.title} template`}
-      width={template.card.width}
-      height={template.card.height}
+      width={template.tour.width}
+      height={template.tour.height}
       sizes={sizes}
     />
   ),

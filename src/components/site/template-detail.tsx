@@ -84,7 +84,7 @@ const blank = { target: "_blank", rel: "noreferrer" };
 export function TemplateDetail({ template }: { template: FigmaTemplate }) {
   const d = figmaDetail(template);
   const parts = d.uses.map((slug) => getComponent(slug)).filter((c) => c !== undefined);
-  const more = galleryItems.filter((g) => g.slug !== d.slug).slice(0, 3);
+  const more = galleryItems.filter((g) => g.slug !== d.slug).slice(0, 2);
   const code = d.repo ?? (d.block ? "#code" : undefined);
   const codeProps = d.repo ? { href: d.repo, ...blank } : { href: code };
   const livePreview = (className: string) => (
@@ -183,14 +183,14 @@ export function TemplateDetail({ template }: { template: FigmaTemplate }) {
         <PreviewMarquee className="mt-12" items={parts.map((c) => ({ title: c.title, href: componentHref(c.slug), preview: <c.Demo /> }))} />
       </GridFrame>
       <GridFrameDivider />
-      <GridFrame aria-label="More templates" className={more.length === 1 ? "lg:grid lg:grid-cols-2" : undefined}>
-        <div className="flex flex-col items-start justify-center gap-6 px-6 pt-16 pb-6 sm:px-10 lg:border-r lg:py-16">
+      <GridFrame aria-label="More templates">
+        <div className="flex flex-col items-start justify-center gap-6 px-6 pt-16 pb-6 sm:px-10 lg:py-16">
           <SectionHeader align="left" title="More templates" description="Free as well, in Figma and React." />
           <Link href="/templates" className={outlineButton}>
             See all templates
           </Link>
         </div>
-        <TemplateGallery filters={false} columns={more.length === 1 ? 1 : 3} items={more.map((g) => g.item)} />
+        <TemplateGallery filters={false} columns={2} items={more.map((g) => g.item)} />
       </GridFrame>
     </>
   );

@@ -24,8 +24,10 @@ export type FigmaFile = {
     title: string;
     /** How many different screens the file has, counting each screen size but not the light copies. */
     count: number;
-    /** The tall screenshot on the gallery card. */
+    /** The start page, in the hero of the template page and on the home page. */
     card: { src: string; width: number; height: number };
+    /** Three pages below each other, the picture that scrolls on the gallery card (npm run templates:shots -- --tours). */
+    tour: { src: string; width: number; height: number };
     /** First view of the live template on a desktop and a phone, for mockups. */
     mockup: Record<"desktop" | "mobile", { src: string; width: number; height: number }>;
     /** CSS gradient in the colours of the design, behind that screenshot. */
@@ -56,6 +58,7 @@ export const figmaFiles: FigmaFile[] = [
       title: "Dark Admin",
       count: 15,
       card: { src: "/templates/dark-admin-analytics.webp", width: 1920, height: 2113 },
+      tour: { src: "/templates/dark-admin-tour.webp", width: 1440, height: 4294 },
       mockup: mockup("dark-admin"),
       background: nebulaMesh,
       screens: [
@@ -81,6 +84,7 @@ export const figmaFiles: FigmaFile[] = [
       title: "Mint",
       count: 21,
       card: { src: "/templates/mint-dashboard.webp", width: 1920, height: 1440 },
+      tour: { src: "/templates/mint-tour.webp", width: 1440, height: 2843 },
       mockup: mockup("mint"),
       background: irisMesh,
       screens: [
@@ -106,6 +110,7 @@ export const figmaFiles: FigmaFile[] = [
       title: "Elegant",
       count: 18,
       card: { src: "/templates/elegant-dashboard.webp", width: 1920, height: 1528 },
+      tour: { src: "/templates/elegant-tour.webp", width: 1440, height: 3323 },
       mockup: mockup("elegant"),
       background: magmaMesh,
       screens: [

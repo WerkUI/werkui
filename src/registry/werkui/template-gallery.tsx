@@ -16,7 +16,7 @@ export interface TemplateItem {
   /** Used by the category filter and shown above the title. */
   category: string;
   href: string;
-  /** Screenshot of the template, usually an image taller than the card. It pans to the far end on hover. */
+  /** Screenshot of the template, an image taller than the card. It scrolls from top to bottom on hover. */
   preview: React.ReactNode;
   /** Price next to the title, e.g. "Free" or "$49". */
   label?: React.ReactNode;
@@ -106,7 +106,7 @@ export function TemplateGallery({ items, filters = true, cards = false, columns 
                 >
                   <GradientPanel soft tone={item.tone ?? "sky"} className={cn("aspect-[4/5] rounded-2xl px-5 pt-5 sm:px-6 sm:pt-6", columns < 3 && "lg:aspect-[4/3]", columns === 1 && "sm:aspect-[4/3]")}>
                     {item.background && <div aria-hidden className="absolute inset-0 -z-10" style={{ background: `${softWash}, ${item.background}` }} />}
-                    <div className="size-full overflow-hidden rounded-t-xl border border-b-0 bg-background shadow-2xl shadow-black/20 [&_img]:size-full [&_img]:object-cover [&_img]:object-[0%_0%] [&_img]:transition-[object-position] [&_img]:duration-[3s] [&_img]:ease-in-out group-focus-within:[&_img]:object-[100%_100%] group-hover:[&_img]:object-[100%_100%] motion-reduce:[&_img]:transition-none">
+                    <div className="size-full overflow-hidden rounded-t-xl border border-b-0 bg-background shadow-2xl shadow-black/20 [&_img]:size-full [&_img]:object-cover [&_img]:object-[0%_0%] [&_img]:transition-[object-position] [&_img]:duration-[1.5s] [&_img]:ease-in-out group-focus-within:[&_img]:object-[0%_100%] group-focus-within:[&_img]:duration-[8s] group-hover:[&_img]:object-[0%_100%] group-hover:[&_img]:duration-[8s] motion-reduce:[&_img]:transition-none">
                       {item.preview}
                     </div>
                   </GradientPanel>
