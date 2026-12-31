@@ -78,6 +78,8 @@ export const iris = {
     "--sidebar-accent-foreground": "#e6d9fe",
     "--sidebar-border": "#3d3748",
     "--sidebar-ring": "#a877fd",
+    "--success": "oklch(0.72 0.17 152)",
+    "--warning": "oklch(0.8 0.15 75)",
     "--highlight-image": irisGlow,
   },
 } satisfies ThemeMenuScheme;
