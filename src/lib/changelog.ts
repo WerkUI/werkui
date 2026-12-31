@@ -12,6 +12,17 @@ export type ChangelogEntry = {
 // Newest first. The first entry is the featured card in the Resources menu.
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-31",
+    title: "Mint, a free admin dashboard",
+    summary: "Seven pages in light and dark, for Figma and React.",
+    changes: [
+      "Mint has a dashboard, orders, a task board, a calendar and three account pages. Take the Figma file, the full Next.js project or one install command.",
+      "Kanban Board holds cards in columns. Drag them, or move them with a button on phones and with the keyboard.",
+      "Event Calendar shows a month with events that can take several days.",
+    ],
+    components: ["kanban-board", "event-calendar"],
+  },
+  {
     date: "2026-12-30",
     title: "Base components",
     summary: "26 new parts for forms, menus, dates and feedback.",

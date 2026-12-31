@@ -199,17 +199,17 @@ export default function HomePage() {
             {
               value: figmaFiles.length,
               title: "Free templates",
-              description: `All in Figma. ${figmaTemplates.map((file) => file.template.title).join(" and ")} also come in React.`,
+              description: `All in Figma. ${new Intl.ListFormat("en").format(figmaTemplates.map((file) => file.template.title))} also come in React.`,
               className: "lg:col-span-7",
               media: (
-                <div className="grid h-72 grid-cols-2 gap-4 px-6 pt-8 sm:h-80 sm:gap-6 sm:px-8">
+                <div className="grid h-72 grid-cols-2 gap-4 px-6 pt-8 sm:h-80 sm:grid-cols-3 sm:gap-6 sm:px-8 max-sm:*:nth-3:hidden">
                   {figmaTemplates.map(({ template }, i) => (
                     <Link
                       key={template.slug}
                       href={`/templates/${template.slug}`}
                       className={`overflow-hidden rounded-t-xl border border-b-0 shadow-lg shadow-black/10 transition-transform hover:-translate-y-2 focus-visible:-translate-y-2 motion-reduce:transition-none ${i % 2 ? "mt-8" : ""}`}
                     >
-                      <Image {...template.card} alt={`${template.title} template`} sizes="(min-width: 1024px) 380px, 50vw" className="h-full w-full object-cover object-left-top" />
+                      <Image {...template.card} alt={`${template.title} template`} sizes="(min-width: 1024px) 280px, 50vw" className="h-full w-full object-cover object-left-top" />
                     </Link>
                   ))}
                 </div>

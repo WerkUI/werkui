@@ -1,11 +1,15 @@
 import { nebula } from "@/templates/dark-admin/theme";
 import { magma } from "@/templates/elegant/theme";
+import { iris } from "@/templates/mint/theme";
 
 const { "--chart-1": purple, "--chart-2": cyan, "--chart-4": violet } = nebula.dark;
 const nebulaMesh = `radial-gradient(ellipse at 0% 100%, ${cyan}, transparent 62%), radial-gradient(ellipse at 100% 0%, ${purple}, transparent 60%), linear-gradient(color-mix(in oklab, ${violet} 55%, var(--card)), ${violet})`;
 
 const { "--chart-1": orange, "--chart-4": peach } = magma.light;
 const magmaMesh = `radial-gradient(ellipse at 0% 100%, ${orange}, transparent 62%), radial-gradient(ellipse at 100% 0%, ${peach}, transparent 60%), linear-gradient(color-mix(in oklab, ${peach} 55%, var(--card)), ${peach})`;
+
+const { "--chart-3": indigo, "--chart-4": lilac, "--primary": irisViolet } = iris.light;
+const irisMesh = `radial-gradient(ellipse at 0% 100%, ${indigo}, transparent 62%), radial-gradient(ellipse at 100% 0%, ${lilac}, transparent 60%), linear-gradient(color-mix(in oklab, ${irisViolet} 55%, var(--card)), ${irisViolet})`;
 
 export type FigmaScreen = { title: string; description: string; src: string; width: number; height: number };
 
@@ -69,9 +73,28 @@ export const figmaFiles: FigmaFile[] = [
   },
   {
     title: "Free Admin Dashboard UI Kit",
-    description: "Pre-made admin screens and the components behind them.",
+    description: "Dashboard, orders, board and calendar in light and dark, for desktop, tablet and mobile.",
     href: "https://www.figma.com/community/file/1244293267600418871/free-admin-dashboard-ui-kit",
     users: 18200,
+    template: {
+      slug: "mint",
+      title: "Mint",
+      count: 21,
+      card: { src: "/templates/mint-dashboard.webp", width: 1920, height: 1440 },
+      mockup: mockup("mint"),
+      background: irisMesh,
+      screens: [
+        { title: "Dashboard", description: "Active users by hour, earnings, four key numbers and sales against a goal.", src: "/templates/mint-mockup-dashboard.webp", width: 1920, height: 1080 },
+        { title: "Orders", description: "An order list with the delivery steps and the customer beside it.", src: "/templates/mint-mockup-orders.webp", width: 1920, height: 1080 },
+        { title: "Board", description: "Tasks in four columns that you move by dragging.", src: "/templates/mint-mockup-board.webp", width: 1920, height: 1080 },
+        { title: "Calendar", description: "A month with events and a list of what comes next.", src: "/templates/mint-mockup-calendar.webp", width: 1920, height: 1080 },
+        { title: "Sign in, sign up and reset", description: "A form next to three steps that explain the product.", src: "/templates/mint-mockup-sign-in.webp", width: 1920, height: 1080 },
+        { title: "Desktop, tablet and mobile", description: "Every screen has its own layout for 1440, 768 and 375 px.", src: "/templates/mint-mockup-responsive.webp", width: 1920, height: 1080 },
+        { title: "Light and dark", description: "The same components and layout in both modes.", src: "/templates/mint-mockup-dark-light.webp", width: 1920, height: 1080 },
+      ],
+      coded: { live: "/live/mint", block: "mint", look: { scheme: "iris", dark: false }, repo: "https://github.com/WerkUI/mint" },
+      uses: ["area-chart-card", "auth-form", "avatar", "balance-card", "brand-logos", "button", "data-table", "event-calendar", "gradient-panel", "highlight-bar-chart-card", "input", "kanban-board", "kpi-card", "list-card", "modal", "pagination", "profile-card", "progress-steps", "segmented-control", "select", "sidebar", "theme-menu", "topbar"],
+    },
   },
   {
     title: "Free Admin Dashboard",

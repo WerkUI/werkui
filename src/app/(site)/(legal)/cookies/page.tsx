@@ -38,7 +38,7 @@ const sections: LegalSection[] = [
           <li><code>cookie-consent</code>: your answer in the cookie banner, so we do not ask on every visit</li>
           <li><code>theme</code>: light, dark or the setting of your system</li>
           <li><code>color-scheme</code>: the colour theme you picked in the menu</li>
-          <li><code>dark-admin-mode</code>, <code>dark-admin-scheme</code>, <code>elegant-mode</code>, <code>elegant-scheme</code>: the same two choices in the live previews of these templates</li>
+          <li><code>dark-admin-mode</code>, <code>dark-admin-scheme</code>, <code>elegant-mode</code>, <code>elegant-scheme</code>, <code>mint-mode</code>, <code>mint-scheme</code>: the same two choices in the live previews of these templates</li>
         </ul>
         <p>They are only there to respect your choices and to show the website the way you asked for, so no consent is needed (section 25 (2) no. 2 of the German TDDDG).</p>
       </>

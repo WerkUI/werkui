@@ -40,6 +40,10 @@ The source lands in your project, along with any npm packages and CSS animations
     <td><strong>Dark Admin</strong><br>Analytics, sales, e-commerce and sign-in screens.<br><a href="https://www.werkui.com/live/dark-admin">Live preview</a> · <a href="https://github.com/WerkUI/dark-admin">Code</a></td>
     <td><strong>Elegant</strong><br>Dashboard, sales, customers and sign-in screens.<br><a href="https://www.werkui.com/live/elegant">Live preview</a> · <a href="https://github.com/WerkUI/elegant">Code</a></td>
   </tr>
+  <tr>
+    <td><a href="https://www.werkui.com/templates/mint"><img src="public/templates/mint-mockup-dark-light.webp" alt="Mint dashboard in light and dark mode"></a></td>
+    <td><strong>Mint</strong><br>Dashboard, orders, task board, calendar and sign-in screens.<br><a href="https://www.werkui.com/live/mint">Live preview</a> · <a href="https://github.com/WerkUI/mint">Code</a></td>
+  </tr>
 </table>
 
 ## What you get

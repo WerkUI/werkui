@@ -1453,6 +1453,56 @@
       ]
     },
     {
+      "name": "kanban-board",
+      "type": "registry:ui",
+      "title": "Kanban Board",
+      "description": "Cards in columns that people move by dragging, by touch or with the keyboard.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/kanban-board.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar",
+      "type": "registry:ui",
+      "title": "Event Calendar",
+      "description": "A month with events that can take several days, and a list of what is on the chosen day.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "success": "#15803d",
+          "warning": "#b45309",
+          "info": "#0369a1"
+        },
+        "dark": {
+          "success": "oklch(0.72 0.17 152)",
+          "warning": "oklch(0.8 0.15 75)",
+          "info": "oklch(0.76 0.13 235)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/event-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "auth-panel",
       "type": "registry:ui",
       "title": "Auth Panel",
@@ -1832,6 +1882,132 @@
           "path": "src/app/live/elegant/forgot-password/page.tsx",
           "type": "registry:page",
           "target": "app/elegant/forgot-password/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mint",
+      "type": "registry:block",
+      "title": "Mint",
+      "description": "An admin dashboard template for Next.js: dashboard, orders, board, calendar, sign in, sign up and reset password, in light and dark.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/area-chart-card.json",
+        "https://www.werkui.com/r/auth-form.json",
+        "https://www.werkui.com/r/avatar.json",
+        "https://www.werkui.com/r/balance-card.json",
+        "https://www.werkui.com/r/brand-logos.json",
+        "https://www.werkui.com/r/button.json",
+        "https://www.werkui.com/r/data-table.json",
+        "https://www.werkui.com/r/event-calendar.json",
+        "https://www.werkui.com/r/gradient-panel.json",
+        "https://www.werkui.com/r/highlight-bar-chart-card.json",
+        "https://www.werkui.com/r/input.json",
+        "https://www.werkui.com/r/kanban-board.json",
+        "https://www.werkui.com/r/kpi-card.json",
+        "https://www.werkui.com/r/list-card.json",
+        "https://www.werkui.com/r/modal.json",
+        "https://www.werkui.com/r/pagination.json",
+        "https://www.werkui.com/r/profile-card.json",
+        "https://www.werkui.com/r/progress-steps.json",
+        "https://www.werkui.com/r/segmented-control.json",
+        "https://www.werkui.com/r/select.json",
+        "https://www.werkui.com/r/sidebar.json",
+        "https://www.werkui.com/r/theme-menu.json",
+        "https://www.werkui.com/r/topbar.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/mint/layout.tsx",
+          "type": "registry:component",
+          "target": "components/mint/layout.tsx"
+        },
+        {
+          "path": "src/templates/mint/auth-shell.tsx",
+          "type": "registry:component",
+          "target": "components/mint/auth-shell.tsx"
+        },
+        {
+          "path": "src/templates/mint/dashboard.tsx",
+          "type": "registry:component",
+          "target": "components/mint/dashboard.tsx"
+        },
+        {
+          "path": "src/templates/mint/orders.tsx",
+          "type": "registry:component",
+          "target": "components/mint/orders.tsx"
+        },
+        {
+          "path": "src/templates/mint/board.tsx",
+          "type": "registry:component",
+          "target": "components/mint/board.tsx"
+        },
+        {
+          "path": "src/templates/mint/calendar.tsx",
+          "type": "registry:component",
+          "target": "components/mint/calendar.tsx"
+        },
+        {
+          "path": "src/templates/mint/auth.tsx",
+          "type": "registry:component",
+          "target": "components/mint/auth.tsx"
+        },
+        {
+          "path": "src/templates/mint/ui.tsx",
+          "type": "registry:component",
+          "target": "components/mint/ui.tsx"
+        },
+        {
+          "path": "src/templates/mint/data.ts",
+          "type": "registry:component",
+          "target": "components/mint/data.ts"
+        },
+        {
+          "path": "src/templates/mint/theme.ts",
+          "type": "registry:component",
+          "target": "components/mint/theme.ts"
+        },
+        {
+          "path": "src/app/live/mint/layout.tsx",
+          "type": "registry:page",
+          "target": "app/mint/layout.tsx"
+        },
+        {
+          "path": "src/app/live/mint/page.tsx",
+          "type": "registry:page",
+          "target": "app/mint/page.tsx"
+        },
+        {
+          "path": "src/app/live/mint/orders/page.tsx",
+          "type": "registry:page",
+          "target": "app/mint/orders/page.tsx"
+        },
+        {
+          "path": "src/app/live/mint/board/page.tsx",
+          "type": "registry:page",
+          "target": "app/mint/board/page.tsx"
+        },
+        {
+          "path": "src/app/live/mint/calendar/page.tsx",
+          "type": "registry:page",
+          "target": "app/mint/calendar/page.tsx"
+        },
+        {
+          "path": "src/app/live/mint/sign-in/page.tsx",
+          "type": "registry:page",
+          "target": "app/mint/sign-in/page.tsx"
+        },
+        {
+          "path": "src/app/live/mint/sign-up/page.tsx",
+          "type": "registry:page",
+          "target": "app/mint/sign-up/page.tsx"
+        },
+        {
+          "path": "src/app/live/mint/forgot-password/page.tsx",
+          "type": "registry:page",
+          "target": "app/mint/forgot-password/page.tsx"
         }
       ]
     },

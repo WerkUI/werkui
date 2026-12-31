@@ -9,7 +9,7 @@ import sharp from "sharp";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const mockupsOnly = process.argv.includes("--mockups");
 const base = process.argv.slice(2).find((a) => !a.startsWith("--")) ?? "http://localhost:3000";
-const mockupSlugs = ["elegant"];
+const mockupSlugs = ["elegant", "mint"];
 const screens = [
   { name: "desktop", viewport: { width: 1440, height: 1080 }, deviceScaleFactor: 1.5 },
   { name: "mobile", viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 },
