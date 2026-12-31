@@ -42,6 +42,8 @@ export const iris = {
     "--sidebar-accent-foreground": "#5a2bb0",
     "--sidebar-border": "#e3e2ea",
     "--sidebar-ring": "#a877fd",
+    "--success": "#126b33",
+    "--warning": "#9a4607",
     "--highlight-image": irisGlow,
   },
   dark: {
