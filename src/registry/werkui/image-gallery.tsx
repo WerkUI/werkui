@@ -121,7 +121,7 @@ function Slider({ items, interval, className, onKeyDown, ...props }: Omit<ImageG
               aria-label={item.title}
               aria-current={i === index}
               onClick={() => show(i)}
-              className="relative aspect-video w-28 max-w-48 shrink-0 cursor-pointer overflow-hidden rounded-xl border bg-muted opacity-60 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-[current=true]:opacity-100 aria-[current=true]:ring-2 aria-[current=true]:ring-foreground motion-reduce:transition-none sm:w-auto sm:min-w-0 sm:flex-1"
+              className="relative aspect-video w-28 shrink-0 cursor-pointer overflow-hidden rounded-xl border bg-muted opacity-60 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-[current=true]:opacity-100 aria-[current=true]:ring-2 aria-[current=true]:ring-foreground motion-reduce:transition-none sm:w-auto sm:min-w-0 sm:flex-1"
             >
               <span aria-hidden className="absolute inset-0 block [&>img]:size-full [&>img]:object-cover">
                 {item.content}

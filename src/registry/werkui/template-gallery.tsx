@@ -22,7 +22,7 @@ export interface TemplateItem {
   label?: React.ReactNode;
   /** What the template is available for, shown as round icons. */
   platforms?: TemplatePlatform[];
-  /** Address of the live template. Adds a round "Live preview" button that opens it in a new tab. */
+  /** Address of the live template. The round button then opens it in a new tab, otherwise it says "See details". */
   liveHref?: string;
   /** Backdrop behind the screenshot, shown as a soft version of the tone. */
   tone?: GradientTone;
@@ -40,6 +40,27 @@ export interface TemplateGalleryProps extends React.ComponentProps<"div"> {
   columns?: 1 | 2 | 3;
   /** Heading element of the card titles. */
   titleAs?: "h2" | "h3";
+}
+
+const pill = "group/live ml-auto inline-flex h-11 items-center rounded-full bg-foreground text-sm font-semibold text-background";
+
+/** The text opens when the card is pointed at. Without a mouse it is always there. */
+function PillContent({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-out group-focus-within:grid-cols-[1fr] group-hover:grid-cols-[1fr] motion-reduce:transition-none [@media(hover:none)]:grid-cols-[1fr]">
+        <span className="overflow-hidden whitespace-nowrap">
+          <span className="pl-4">{children}</span>
+        </span>
+      </span>
+      <span className="grid size-11 place-items-center">
+        <ArrowUpRight
+          aria-hidden
+          className="size-5 transition-transform group-hover/live:-translate-y-0.5 group-hover/live:translate-x-0.5 motion-reduce:transition-none"
+        />
+      </span>
+    </>
+  );
 }
 
 /** Template cards on a lined grid, with search, a category filter and screenshots that scroll on hover. */
@@ -139,27 +160,21 @@ export function TemplateGallery({ items, filters = true, cards = false, columns 
                             ))}
                           </ul>
                         )}
-                        {item.liveHref && (
+                        {item.liveHref ? (
                           <a
                             href={item.liveHref}
                             target="_blank"
                             rel="noreferrer"
                             aria-label={`Live preview of ${item.title}, opens in a new tab`}
-                            className="group/live relative z-10 ml-auto inline-flex h-11 items-center rounded-full bg-foreground text-sm font-semibold text-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none"
+                            className={cn(pill, "relative z-10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none")}
                           >
-                            {/* The text opens when the card is pointed at. Without a mouse it is always there. */}
-                            <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-out group-focus-within:grid-cols-[1fr] group-hover:grid-cols-[1fr] motion-reduce:transition-none [@media(hover:none)]:grid-cols-[1fr]">
-                              <span className="overflow-hidden whitespace-nowrap">
-                                <span className="pl-4">Live preview</span>
-                              </span>
-                            </span>
-                            <span className="grid size-11 place-items-center">
-                              <ArrowUpRight
-                                aria-hidden
-                                className="size-5 transition-transform group-hover/live:-translate-y-0.5 group-hover/live:translate-x-0.5 motion-reduce:transition-none"
-                              />
-                            </span>
+                            <PillContent>Live preview</PillContent>
                           </a>
+                        ) : (
+                          // The whole card is already the link, so this is only its visible sign.
+                          <span aria-hidden className={pill}>
+                            <PillContent>See details</PillContent>
+                          </span>
                         )}
                       </div>
                     )}

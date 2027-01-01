@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Badge } from "@/registry/werkui/badge";
 import { FigmaLogo, ReactLogo } from "@/registry/werkui/brand-logos";
 import type { TemplateItem } from "@/registry/werkui/template-gallery";
 import { prices, proTemplates, type FigmaTemplate } from "./figma-files";
@@ -33,11 +32,7 @@ export const toProGalleryItem = ({ slug, pro, template }: (typeof proTemplates)[
   title: pro.title,
   category: "Dashboard",
   href: `/templates/${slug}`,
-  label: (
-    <span className="inline-flex items-baseline gap-2.5">
-      <Badge className="-my-1">Pro</Badge> ${prices.dashboard}
-    </span>
-  ),
+  label: `$${prices.dashboard}`,
   platforms: [figma],
   background: template.template.background,
   preview: <Image {...pro.tour} alt={`${pro.title} template`} sizes={sizes} />,

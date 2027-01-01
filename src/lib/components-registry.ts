@@ -1006,7 +1006,7 @@ export const components: RegistryComponent[] = [
     Demo: TemplateGalleryDemo,
     uses: ["gradient-panel"],
     props: [
-      { name: "items", type: "TemplateItem[]", description: "title, category, href, preview (a tall picture scrolls from top to bottom on hover) and optional label (the price), platforms ({ name, icon }[]), liveHref for the Live preview button, tone, or background for any CSS gradient." },
+      { name: "items", type: "TemplateItem[]", description: "title, category, href, preview (a tall picture scrolls from top to bottom on hover) and optional label (the price), platforms ({ name, icon }[]), liveHref for the Live preview button (without it the button says See details), tone, or background for any CSS gradient." },
       { name: "filters", type: "boolean", default: "true", description: "Show the search field and the category filter." },
       { name: "cards", type: "boolean", default: "false", description: "Put each template on a card of its own. By default the picture and the text sit straight on the grid." },
       { name: "columns", type: "1 | 2 | 3", default: "3", description: "Cards beside each other on a wide screen. With fewer than three the pictures are wider than tall." },
