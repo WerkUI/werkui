@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
     return [
       { source: "/components", destination: "/docs/components", permanent: true },
       { source: "/components/:slug", destination: "/docs/components/:slug", permanent: true },
+      // Dark Admin got the name Orion on 2027-01-01.
+      { source: "/templates/dark-admin", destination: "/templates/orion", permanent: true },
+      { source: "/live/dark-admin/:path*", destination: "/live/orion/:path*", permanent: true },
+      { source: "/r/dark-admin.json", destination: "/r/orion.json", permanent: true },
       // Drafts that were in the gallery until 2026-12-29. Not permanent, they can come back.
       { source: "/templates/:slug(saas-landing|agency-landing|pricing-page|admin-dashboard|analytics-dashboard|store-dashboard)", destination: "/templates", permanent: false },
       ...Object.values(sectionPages)

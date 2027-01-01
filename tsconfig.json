@@ -19,7 +19,7 @@
       }
     ],
     "paths": {
-      "@/components/dark-admin/*": ["./src/templates/dark-admin/*"],
+      "@/components/orion/*": ["./src/templates/orion/*"],
       "@/components/elegant/*": ["./src/templates/elegant/*"],
       "@/components/ui/*": ["./src/components/ui/*", "./src/registry/werkui/*"],
       "@/components/*": ["./src/components/*", "./src/registry/werkui/*"],

@@ -99,7 +99,7 @@ const nav: NavbarLink[] = [
       media: <Image src="/templates/mint-mockup-dashboard.webp" alt="" width={1920} height={1080} sizes="240px" className="size-full object-cover" />,
     },
     items: [
-      { label: "Dark Admin", href: "/templates/dark-admin", description: "Free dashboards, Figma and React", icon: <PenTool /> },
+      { label: "Orion", href: "/templates/orion", description: "Free dashboards, Figma and React", icon: <PenTool /> },
       { label: "Mint", href: "/templates/mint", description: "Free SaaS dashboard in Figma", icon: <LayoutDashboard /> },
       { label: "Elegant", href: "/templates/elegant", description: "Free shop dashboard, Figma and React", icon: <ShoppingBag /> },
       { label: "All templates", href: "/templates", description: "See them side by side", icon: <GalleryVerticalEnd /> },

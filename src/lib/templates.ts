@@ -20,7 +20,7 @@ export type Template = {
 };
 
 /**
- * Drafts, not offered on the site (owner, 2026-12-29: only Dark Admin and Elegant are final). /live/<slug> still serves them for the screenshots,
+ * Drafts, not offered on the site (owner, 2026-12-29: only Orion and Elegant are final). /live/<slug> still serves them for the screenshots,
  * which the hero of the home page uses. A finished template gets its own entry in figma-files.ts.
  * Screenshots live in public/templates. Rebuild them with `npm run templates:shots` after changing a template.
  */
