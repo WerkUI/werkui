@@ -23,6 +23,12 @@ export function ProTemplateDetail({ slug, pro, template }: (typeof proTemplates)
   const t = template.template;
   const free = `/templates/${t.slug}`;
   const parts = t.uses.map((name) => getComponent(name)).filter((c) => c !== undefined);
+  const pictures = pro.screens.map((s) => ({
+    title: s.title,
+    content: <Image src={s.src} alt={`${pro.title} template: ${s.title}`} width={s.width} height={s.height} sizes={sizes} />,
+  }));
+  // The slider has the first three or four, the rows of two below it have the others.
+  const listed = Math.min(6, Math.floor((pictures.length - 2) / 2) * 2);
   const more = proTemplates.filter((p) => p.slug !== slug).slice(0, 2);
 
   return (
@@ -46,13 +52,10 @@ export function ProTemplateDetail({ slug, pro, template }: (typeof proTemplates)
       <GridFrame id="screens" className="scroll-mt-16 px-4 py-16 sm:px-6 sm:py-20">
         <SectionHeader align="left" title="A look inside" className="mb-8 sm:mb-10" />
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
-          <ImageGallery
-            aria-label={`Pictures of ${pro.title}`}
-            items={pro.screens.map((s) => ({
-              title: s.title,
-              content: <Image src={s.src} alt={`${pro.title} template: ${s.title}`} width={s.width} height={s.height} sizes={sizes} />,
-            }))}
-          />
+          <div className="flex min-w-0 flex-col gap-10">
+            <ImageGallery aria-label={`Pictures of ${pro.title}`} items={pictures.slice(0, -listed)} />
+            <ImageGallery layout="grid" items={pictures.slice(-listed)} />
+          </div>
           <OfferCard
             title={`$${prices.dashboard}`}
             note="One payment for this template. Not on sale yet."

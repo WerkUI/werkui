@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { Lock } from "lucide-react";
+import { Badge } from "@/registry/werkui/badge";
 import { FigmaLogo, ReactLogo } from "@/registry/werkui/brand-logos";
 import type { TemplateItem } from "@/registry/werkui/template-gallery";
-import { proTemplates, type FigmaTemplate } from "./figma-files";
+import { prices, proTemplates, type FigmaTemplate } from "./figma-files";
 
 const figma = { name: "Figma", icon: <FigmaLogo /> };
 const react = { name: "React", icon: <ReactLogo /> };
@@ -34,8 +34,8 @@ export const toProGalleryItem = ({ slug, pro, template }: (typeof proTemplates)[
   category: "Dashboard",
   href: `/templates/${slug}`,
   label: (
-    <span className="inline-flex items-center gap-1.5">
-      <Lock className="size-4" aria-hidden /> Pro
+    <span className="inline-flex items-baseline gap-2.5">
+      <Badge className="-my-1">Pro</Badge> ${prices.dashboard}
     </span>
   ),
   platforms: [figma],

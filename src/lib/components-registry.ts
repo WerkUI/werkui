@@ -1464,6 +1464,8 @@ export const components: RegistryComponent[] = [
     dependencies: ["lucide-react"],
     props: [
       { name: "items", type: "{ title, content }[]", description: "content is an image or anything else that fills the frame. title names its thumbnail for screen readers." },
+      { name: "layout", type: "\"slider\" | \"grid\"", default: "\"slider\"", description: "One picture at a time, or all of them in two columns with their names." },
+      { name: "interval", type: "number", default: "5", description: "Seconds each picture of the slider stays. It waits on hover, has a pause button and stays still with reduced motion. 0 turns it off." },
     ],
   },
   {
@@ -1498,6 +1500,7 @@ export const components: RegistryComponent[] = [
       { name: "note", type: "ReactNode", description: "One line under the price." },
       { name: "platforms", type: "{ name, icon }[]", description: "What it is available for, as round icons." },
       { name: "actions", type: "ReactNode", description: "Buttons, stacked at full width." },
+      { name: "highlight", type: "{ title, label?, description?, action, background? }", description: "A bigger offer under a line, on a soft gradient. background is any CSS background." },
       { name: "features", type: "{ icon, title, description? }[]", description: "What you get." },
     ],
   },

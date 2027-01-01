@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Component, Layers, MonitorSmartphone, SunMoon } from "lucide-react";
 import { getComponent } from "@/lib/components-registry";
-import { figmaTemplates, formatUsers, type FigmaTemplate } from "@/lib/figma-files";
+import { figmaTemplates, formatUsers, prices, type FigmaTemplate } from "@/lib/figma-files";
 import { componentHref } from "@/lib/section-pages";
 import { installCommand } from "@/lib/site";
 import { platforms, toFigmaGalleryItem } from "@/lib/template-items";
@@ -171,12 +171,20 @@ export function TemplateDetail({ template }: { template: FigmaTemplate }) {
                     See the components
                   </a>
                 )}
-                {pro && (
-                  <Link href={proHref(d.slug)} className={outlineButton}>
+              </>
+            }
+            highlight={
+              pro && {
+                title: pro.title,
+                label: `$${prices.dashboard}`,
+                description: `${pro.count} more screens. ${pro.covers[1].replace(" as well", "")}.`,
+                background: d.backdrop.background,
+                action: (
+                  <Link href={proHref(d.slug)} className={neutralButton}>
                     See {pro.title} <ArrowRight aria-hidden />
                   </Link>
-                )}
-              </>
+                ),
+              }
             }
           />
         </div>
