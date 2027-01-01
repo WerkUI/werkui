@@ -53,6 +53,8 @@ src/lib/figma-files.ts                    free Figma Community files; one with a
 src/components/site/template-detail.tsx   the page at /templates/<slug>, one layout for every template (owner, 2026-12-28): hero, live preview, screens beside the buttons, code, components
 src/templates/dark-admin/                 coded version of the Dark Admin Figma file (owner, 2026-12-28); its routes are in src/app/live/dark-admin and the `dark-admin` block in registry.json installs both, so import components from `@/components/ui/*` there and nothing from the site
 src/templates/elegant/                    the same for the Elegant Figma file, with routes in src/app/live/elegant and the `elegant` block
+src/templates/mint/theme.ts               the Iris colours of the Mint Figma file. Mint has no code yet (owner, 2027-01-01: Figma first)
+public/templates/*-pro-*.webp             pictures of the paid templates, shown from the `pro` field in figma-files.ts; their code and Figma links never go in this repo
 scripts/export-template.mjs               writes a coded template as a full Next.js project for its own public repo; see "Where code lives"
 src/app/live/                             full-page live previews of the coded templates, without the site header and footer; `[slug]` serves the templates of src/lib/templates.ts, a coded Figma template has its own folder
 src/components/site/werkui-logo.tsx       the WerkUI logo (owner, 2026-12-28); its shades come from the primary colour, so it follows the theme. SVG files are in public/brand

@@ -5,7 +5,7 @@ import { outlineButton, primaryButton } from "@/components/site/buttons";
 import { TemplateScreen } from "@/components/site/template-shot";
 import { partCount } from "@/lib/components-registry";
 import { figmaTemplates } from "@/lib/figma-files";
-import { toFigmaGalleryItem } from "@/lib/template-items";
+import { toGalleryItems } from "@/lib/template-items";
 import BuildFlowDemo from "@/registry/werkui/examples/build-flow-demo";
 import { ComparisonTable } from "@/registry/werkui/comparison-table";
 import { CtaSection } from "@/registry/werkui/cta-section";
@@ -17,7 +17,7 @@ import { TemplateGallery } from "@/registry/werkui/template-gallery";
 
 export const metadata: Metadata = {
   title: "Templates",
-  description: "Free dashboard templates in Figma and React, built from WerkUI components.",
+  description: "Free and Pro dashboard templates, built on the WerkUI design system.",
 };
 
 const screen = "h-full w-full object-cover object-left-top";
@@ -33,7 +33,7 @@ export default function TemplatesPage() {
           design system
         </h1>
         <p className="mt-6 max-w-2xl text-balance text-lg text-muted-foreground">
-          Free dashboards for SaaS teams, in Figma and React. Preview one live, change the colours and build on it.
+          Free dashboards for SaaS teams in Figma, two of them in React as well. The Pro versions with more screens are on their way.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a href="#gallery" className={primaryButton}>
@@ -46,7 +46,7 @@ export default function TemplatesPage() {
       </GridFrame>
       <GridFrameDivider />
       <GridFrame id="gallery" aria-label="Templates" className="scroll-mt-16">
-        <TemplateGallery titleAs="h2" filters={false} columns={2} items={figmaTemplates.map(toFigmaGalleryItem)} />
+        <TemplateGallery titleAs="h2" filters={false} columns={2} items={figmaTemplates.flatMap(toGalleryItems)} />
       </GridFrame>
       <GridFrameDivider />
       <GridFrame className="px-4 py-20 sm:px-10 sm:py-28">
@@ -84,7 +84,7 @@ export default function TemplatesPage() {
       <GridFrame className="p-3">
         <CtaSection
           title="Start with a template, keep the system"
-          description="Open one live, take the code or the Figma file, and build on it. Free and open source."
+          description="Take the free Figma file or the code and build on it. Every component comes from the same design system."
           actions={
             <>
               <a href="#gallery" className={primaryButton}>

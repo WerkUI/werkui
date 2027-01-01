@@ -1453,6 +1453,56 @@
       ]
     },
     {
+      "name": "kanban-board",
+      "type": "registry:ui",
+      "title": "Kanban Board",
+      "description": "Cards in columns that people move by dragging, by touch or with the keyboard.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/kanban-board.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar",
+      "type": "registry:ui",
+      "title": "Event Calendar",
+      "description": "A month with events that can take several days, and a list of what is on the chosen day.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "success": "#15803d",
+          "warning": "#b45309",
+          "info": "#0369a1"
+        },
+        "dark": {
+          "success": "oklch(0.72 0.17 152)",
+          "warning": "oklch(0.8 0.15 75)",
+          "info": "oklch(0.76 0.13 235)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/event-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "auth-panel",
       "type": "registry:ui",
       "title": "Auth Panel",

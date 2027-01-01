@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Component, Layers, MonitorSmartphone, SunMoon } from "lucide-react";
+import { ArrowUpRight, Component, Layers, Lock, MonitorSmartphone, SunMoon } from "lucide-react";
 import { getComponent } from "@/lib/components-registry";
-import { figmaTemplates, formatUsers, type FigmaTemplate } from "@/lib/figma-files";
+import { figmaTemplates, formatUsers, type FigmaTemplate, type ProTemplate } from "@/lib/figma-files";
 import { componentHref } from "@/lib/section-pages";
 import { installCommand } from "@/lib/site";
 import { platforms, toFigmaGalleryItem } from "@/lib/template-items";
@@ -39,6 +39,7 @@ type Detail = {
   /** Set when it keeps its own colours and does not follow the theme of the site. */
   look?: { scheme: string; dark: boolean };
   uses: string[];
+  pro?: ProTemplate;
 };
 
 const heroSizes = "(min-width: 1024px) 1000px, 100vw";
@@ -54,7 +55,7 @@ function figmaDetail({ template: t, description, href, users }: FigmaTemplate): 
     live: t.coded?.live,
     backdrop: { background: t.background },
     media: <Image src={t.card.src} alt={`${t.title} template`} width={t.card.width} height={t.card.height} sizes={heroSizes} priority />,
-    screensTitle: "All the screens",
+    screensTitle: t.pro ? "The free screens" : "All the screens",
     screens: t.screens.map((s) => ({
       title: s.title,
       content: <Image src={s.src} alt={`${t.title} template: ${s.title}`} width={s.width} height={s.height} sizes={gallerySizes} />,
@@ -64,7 +65,7 @@ function figmaDetail({ template: t, description, href, users }: FigmaTemplate): 
       note: `${formatUsers(users)} users on Figma Community`,
       platforms: t.coded ? [platforms.figma, platforms.react] : [platforms.figma],
       features: [
-        { icon: <Layers />, title: `${t.count} screens`, description: "Every screen size counted on its own" },
+        { icon: <Layers />, title: `${t.count} screens`, description: t.countNote ?? "Every screen size counted on its own" },
         { icon: <MonitorSmartphone />, title: "Desktop, tablet, mobile", description: "A layout of its own for 1440, 768 and 375 px" },
         { icon: <SunMoon />, title: "Dark and light", description: "Every screen in both modes" },
         { icon: <Component />, title: `${t.uses.length} React components`, description: "The parts of the design, free in code" },
@@ -75,6 +76,7 @@ function figmaDetail({ template: t, description, href, users }: FigmaTemplate): 
     block: t.coded?.block,
     look: t.coded?.look,
     uses: t.uses,
+    pro: t.pro,
   };
 }
 
@@ -84,7 +86,7 @@ const blank = { target: "_blank", rel: "noreferrer" };
 export function TemplateDetail({ template }: { template: FigmaTemplate }) {
   const d = figmaDetail(template);
   const parts = d.uses.map((slug) => getComponent(slug)).filter((c) => c !== undefined);
-  const more = galleryItems.filter((g) => g.slug !== d.slug).slice(0, 3);
+  const more = galleryItems.filter((g) => g.slug !== d.slug).slice(0, 2);
   const code = d.repo ?? (d.block ? "#code" : undefined);
   const codeProps = d.repo ? { href: d.repo, ...blank } : { href: code };
   const livePreview = (className: string) => (
@@ -173,24 +175,57 @@ export function TemplateDetail({ template }: { template: FigmaTemplate }) {
           />
         </div>
       </GridFrame>
+      {d.pro && (
+        <>
+          <GridFrameDivider />
+          <GridFrame id="pro" className="scroll-mt-16 px-4 py-16 sm:px-6 sm:py-20">
+            <SectionHeader align="left" title={`${d.pro.count} more screens in ${d.pro.title}`} description={d.pro.description} className="mb-8 sm:mb-10" />
+            <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+              <ImageGallery
+                aria-label={`Pictures of ${d.pro.title}`}
+                items={d.pro.screens.map((s) => ({
+                  title: s.title,
+                  content: <Image src={s.src} alt={`${d.pro!.title} template: ${s.title}`} width={s.width} height={s.height} sizes={gallerySizes} />,
+                }))}
+              />
+              <OfferCard
+                title={
+                  <span className="flex items-center gap-2.5">
+                    <Lock className="size-6" aria-hidden /> Pro
+                  </span>
+                }
+                note="Not on sale yet"
+                platforms={[platforms.figma]}
+                features={d.pro.features.map(({ icon: Icon, ...feature }) => ({ ...feature, icon: <Icon /> }))}
+                className="lg:sticky lg:top-24"
+                actions={
+                  <Link href="/pricing" className={neutralButton}>
+                    Coming soon, see pricing
+                  </Link>
+                }
+              />
+            </div>
+          </GridFrame>
+        </>
+      )}
       <GridFrameDivider />
       <GridFrame id="components" className="scroll-mt-16 overflow-hidden py-16 sm:py-20">
         <SectionHeader
-          title={`Built from ${parts.length} components`}
+          title={d.block ? `Built from ${parts.length} components` : `${parts.length} of its parts in React`}
           description="Each one is free, with a live preview, the props and a one-line install."
           className="px-4"
         />
         <PreviewMarquee className="mt-12" items={parts.map((c) => ({ title: c.title, href: componentHref(c.slug), preview: <c.Demo /> }))} />
       </GridFrame>
       <GridFrameDivider />
-      <GridFrame aria-label="More templates" className={more.length === 1 ? "lg:grid lg:grid-cols-2" : undefined}>
-        <div className="flex flex-col items-start justify-center gap-6 px-6 pt-16 pb-6 sm:px-10 lg:border-r lg:py-16">
-          <SectionHeader align="left" title="More templates" description="Free as well, in Figma and React." />
+      <GridFrame aria-label="More templates">
+        <div className="flex flex-col items-start justify-center gap-6 px-6 pt-16 pb-6 sm:px-10 lg:py-16">
+          <SectionHeader align="left" title="More templates" description="Free as well, built on the same design system." />
           <Link href="/templates" className={outlineButton}>
             See all templates
           </Link>
         </div>
-        <TemplateGallery filters={false} columns={more.length === 1 ? 1 : 3} items={more.map((g) => g.item)} />
+        <TemplateGallery filters={false} columns={2} items={more.map((g) => g.item)} />
       </GridFrame>
     </>
   );

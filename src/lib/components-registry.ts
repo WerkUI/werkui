@@ -87,6 +87,8 @@ import TabLinksDemo from "@/registry/werkui/examples/tab-links-demo";
 import PreviewMarqueeDemo from "@/registry/werkui/examples/preview-marquee-demo";
 import TopbarDemo from "@/registry/werkui/examples/topbar-demo";
 import PaginationDemo from "@/registry/werkui/examples/pagination-demo";
+import KanbanBoardDemo from "@/registry/werkui/examples/kanban-board-demo";
+import EventCalendarDemo from "@/registry/werkui/examples/event-calendar-demo";
 import ProfileCardDemo from "@/registry/werkui/examples/profile-card-demo";
 import AuthPanelDemo from "@/registry/werkui/examples/auth-panel-demo";
 import ModalDemo from "@/registry/werkui/examples/modal-demo";
@@ -1004,7 +1006,7 @@ export const components: RegistryComponent[] = [
     Demo: TemplateGalleryDemo,
     uses: ["gradient-panel"],
     props: [
-      { name: "items", type: "TemplateItem[]", description: "title, category, href, preview and optional label (the price), platforms ({ name, icon }[]), liveHref for the Live preview button, tone, or background for any CSS gradient." },
+      { name: "items", type: "TemplateItem[]", description: "title, category, href, preview (a tall picture scrolls from top to bottom on hover) and optional label (the price), platforms ({ name, icon }[]), liveHref for the Live preview button, tone, or background for any CSS gradient." },
       { name: "filters", type: "boolean", default: "true", description: "Show the search field and the category filter." },
       { name: "cards", type: "boolean", default: "false", description: "Put each template on a card of its own. By default the picture and the text sit straight on the grid." },
       { name: "columns", type: "1 | 2 | 3", default: "3", description: "Cards beside each other on a wide screen. With fewer than three the pictures are wider than tall." },
@@ -1355,6 +1357,41 @@ export const components: RegistryComponent[] = [
       { name: "links", type: "ReactNode", description: "Quick links under the name. Use ProfileCardLink." },
       { name: "details", type: "{ label: string; value: ReactNode }[]", description: "Facts, one per line." },
       { name: "action", type: "ReactNode", description: "Button at the bottom, full width." },
+    ],
+  },
+  {
+    slug: "kanban-board",
+    title: "Kanban Board",
+    description: "Cards in columns, e.g. tasks by status. Drag a card to another place, or use the button on the card on phones and with the keyboard.",
+    category: "Dashboard",
+    file: f("kanban-board"),
+    Demo: KanbanBoardDemo,
+    isNew: true,
+    dependencies: ["lucide-react"],
+    uses: ["avatar"],
+    props: [
+      { name: "columns", type: "KanbanColumn[]", description: "Columns with an id, a title and the colour of the line on top (tone)." },
+      { name: "cards", type: "KanbanCard[]", description: "All cards: id, column, title, and if you like label, due, files, comments and people. Their order is their order in the column." },
+      { name: "onCardsChange", type: "(cards: KanbanCard[]) => void", description: "Called with the new list after a card was moved." },
+      { name: "columnFooter", type: "(column: KanbanColumn) => ReactNode", description: "Shown at the end of every column, e.g. a button that adds a card." },
+      { name: "empty", type: "ReactNode", default: "\"Nothing here yet.\"", description: "Shown in a column without cards." },
+    ],
+  },
+  {
+    slug: "event-calendar",
+    title: "Event Calendar",
+    description: "A month with its events. Events can take several days, and a click on a day lists what is on it. On phones the events turn into dots.",
+    category: "Dashboard",
+    file: f("event-calendar"),
+    Demo: EventCalendarDemo,
+    isNew: true,
+    dependencies: ["lucide-react"],
+    props: [
+      { name: "events", type: "CalendarEvent[]", description: "Events with an id, a title, a start day like \"2027-01-05\", and if you like end, detail and tone." },
+      { name: "defaultMonth", type: "string", description: "Month at the start, e.g. \"2027-01\"." },
+      { name: "today", type: "string", description: "Marks a day as today and shows the Today button." },
+      { name: "weekStartsOn", type: "0 | 1", default: "1", description: "Day the week starts with: 0 is Sunday, 1 is Monday." },
+      { name: "action", type: "ReactNode", description: "Slot next to the month buttons, e.g. a button that adds an event." },
     ],
   },
   {
