@@ -50,6 +50,7 @@ src/components/site/                      site-only chrome (never imported by re
 src/templates/                            template pages shown at /templates/<slug>, built only from registry components (metadata: src/lib/templates.ts)
 src/lib/templates.ts                      drafts since 2026-12-29 (owner: only Orion and Elegant are final): not listed anywhere, served at /live/<slug> with noindex, their screenshots fill the home page hero
 src/lib/figma-files.ts                    free Figma Community files; one with a `template` field gets a gallery card and a page at /templates/<slug>
+src/components/site/pro-template-detail.tsx   the page of a paid template at /templates/<slug>-pro (owner, 2027-01-01: Free and Pro are two products with two pages, joined by a Free | Pro switch and a table in template-versions.tsx). Prices are `prices` in figma-files.ts
 src/components/site/template-detail.tsx   the page at /templates/<slug>, one layout for every template (owner, 2026-12-28): hero, live preview, screens beside the buttons, code, components
 src/templates/orion/                 coded version of the Orion Figma file (owner, 2026-12-28; called Dark Admin until 2027-01-01, its Community page and repo WerkUI/dark-admin keep that name); its routes are in src/app/live/orion and the `orion` block in registry.json installs both, so import components from `@/components/ui/*` there and nothing from the site
 src/templates/elegant/                    the same for the Elegant Figma file, with routes in src/app/live/elegant and the `elegant` block

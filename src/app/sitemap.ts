@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { blockPages } from "@/lib/blocks";
 import { components } from "@/lib/components-registry";
-import { figmaTemplates } from "@/lib/figma-files";
+import { figmaTemplates, proTemplates } from "@/lib/figma-files";
 import { legalPages } from "@/lib/legal";
 import { site } from "@/lib/site";
 import { componentHref } from "@/lib/section-pages";
@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/templates",
     ...figmaTemplates.map((f) => `/templates/${f.template.slug}`),
+    ...proTemplates.map((p) => `/templates/${p.slug}`),
     "/blocks",
     ...blockPages.map((page) => `/blocks/${page.slug}`),
     "/pricing",

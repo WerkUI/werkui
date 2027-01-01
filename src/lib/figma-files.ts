@@ -14,12 +14,19 @@ const irisMesh = `radial-gradient(ellipse at 0% 100%, ${indigo}, transparent 62%
 
 export type FigmaScreen = { title: string; description: string; src: string; width: number; height: number };
 
+/** Planned prices in dollars, each a single payment. Nothing is on sale yet. */
+export const prices = { dashboard: 79, allAccess: 149 };
+
 /** The paid version of a template. Only pictures of it live here, never its code. */
 export type ProTemplate = {
   title: string;
   /** Screens that the free file does not have. */
   count: number;
+  /** All its screens, with the free ones. */
+  total: number;
   description: string;
+  /** What the free and the paid version cover, for the comparison table. */
+  covers: [free: string, pro: string];
   tour: { src: string; width: number; height: number };
   screens: Omit<FigmaScreen, "description">[];
   features: { icon: LucideIcon; title: string; description: string }[];
@@ -52,7 +59,7 @@ export type FigmaFile = {
     coded?: { live: string; block: string; look: { scheme: string; dark: boolean }; repo?: string };
     /** Slugs of the library components that also exist in code. */
     uses: string[];
-    /** The paid version: a second card in the gallery and a section on the page of the template. */
+    /** The paid version: a second card in the gallery and its own page at /templates/<slug>-pro. */
     pro?: ProTemplate;
   };
 };
@@ -98,6 +105,8 @@ export const figmaFiles: FigmaFile[] = [
       pro: {
         title: "Orion Pro",
         count: 13,
+        total: 18,
+        covers: ["Analytics, sales, e-commerce and sign-in", "Agents, tests, customers, usage and team as well"],
         description: "A whole admin for an AI product: agents, tests, customers and usage.",
         tour: { src: "/templates/orion-pro-tour.webp", width: 1296, height: 3031 },
         screens: proScreens("orion", [["Home", "home"], ["Assistant", "assistant"], ["Agent run", "run"], ["Agent builder", "builder"], ["Tests", "tests"], ["Customers", "customers"], ["Usage and team", "usage"], ["Sign in", "sign-in"]]),
@@ -139,6 +148,8 @@ export const figmaFiles: FigmaFile[] = [
       pro: {
         title: "Mint Pro",
         count: 27,
+        total: 37,
+        covers: ["Dashboard, analytics, assistant, orders and calendar", "Agents, subscriptions, billing and developer screens as well"],
         description: "The same components and variables, for a whole SaaS and AI product.",
         tour: { src: "/templates/mint-pro-tour.webp", width: 1152, height: 2428 },
         screens: proScreens("mint", [["AI agents", "agents"], ["Compare models", "models"], ["Subscriptions", "subscriptions"], ["Customers", "customers"], ["API keys", "api"]]),
@@ -178,6 +189,8 @@ export const figmaFiles: FigmaFile[] = [
       pro: {
         title: "Elegant Pro",
         count: 13,
+        total: 19,
+        covers: ["Dashboard, sales, customers and sign-in", "Orders, stock, campaigns, shop design and payouts as well"],
         description: "Everything a small online shop needs, from the first order to the payout.",
         tour: { src: "/templates/elegant-pro-tour.webp", width: 1296, height: 2647 },
         screens: proScreens("elegant", [["Today", "today"], ["Best month", "overview"], ["What sold", "sales"], ["Stock", "stock"], ["Customers", "customers"], ["Shop design", "shop-design"], ["Payouts", "payouts"]]),
@@ -204,6 +217,11 @@ export type FigmaTemplate = FigmaFile & { template: NonNullable<FigmaFile["templ
 export const figmaTemplates = figmaFiles.filter((file): file is FigmaTemplate => file.template !== undefined);
 
 export const getFigmaTemplate = (slug: string) => figmaTemplates.find((file) => file.template.slug === slug);
+
+/** The paid versions, each with the free template it belongs to. */
+export const proTemplates = figmaTemplates.flatMap((file) => (file.template.pro ? [{ slug: `${file.template.slug}-pro`, pro: file.template.pro, template: file }] : []));
+
+export const getProTemplate = (slug: string) => proTemplates.find((item) => item.slug === slug);
 
 /** For example "65.7k". */
 export const formatUsers = (users: number) => `${(users / 1000).toFixed(1)}k`;

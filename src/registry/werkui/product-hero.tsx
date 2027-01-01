@@ -8,6 +8,8 @@ export interface ProductHeroProps extends Omit<React.ComponentProps<"div">, "tit
   description?: React.ReactNode;
   /** Path to this page. The last one is the page itself and needs no href. */
   breadcrumb?: { label: string; href?: string }[];
+  /** Something small above the title, e.g. a switch between two versions of the product. */
+  eyebrow?: React.ReactNode;
   /** Buttons and links under the text. One main button works best. */
   actions?: React.ReactNode;
   /** Screenshot of the product. It fills the frame from its top left corner. */
@@ -19,7 +21,7 @@ export interface ProductHeroProps extends Omit<React.ComponentProps<"div">, "tit
 }
 
 /** Opens the page of one product: name, text and buttons on a soft gradient, with a screenshot that runs off the edge. */
-export function ProductHero({ title, description, breadcrumb, actions, media, tone = "sky", background, className, ...props }: ProductHeroProps) {
+export function ProductHero({ title, description, breadcrumb, eyebrow, actions, media, tone = "sky", background, className, ...props }: ProductHeroProps) {
   return (
     <GradientPanel
       soft
@@ -50,6 +52,7 @@ export function ProductHero({ title, description, breadcrumb, actions, media, to
             </ol>
           </nav>
         )}
+        {eyebrow && <div className="mb-5">{eyebrow}</div>}
         <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">{title}</h1>
         {description && <p className="mt-5 max-w-md text-lg text-muted-foreground">{description}</p>}
         {actions && <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3">{actions}</div>}

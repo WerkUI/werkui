@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Lock } from "lucide-react";
 import { FigmaLogo, ReactLogo } from "@/registry/werkui/brand-logos";
 import type { TemplateItem } from "@/registry/werkui/template-gallery";
-import type { FigmaTemplate } from "./figma-files";
+import { proTemplates, type FigmaTemplate } from "./figma-files";
 
 const figma = { name: "Figma", icon: <FigmaLogo /> };
 const react = { name: "React", icon: <ReactLogo /> };
@@ -29,25 +29,22 @@ export const toFigmaGalleryItem = ({ template }: FigmaTemplate): TemplateItem =>
   ),
 });
 
+export const toProGalleryItem = ({ slug, pro, template }: (typeof proTemplates)[number]): TemplateItem => ({
+  title: pro.title,
+  category: "Dashboard",
+  href: `/templates/${slug}`,
+  label: (
+    <span className="inline-flex items-center gap-1.5">
+      <Lock className="size-4" aria-hidden /> Pro
+    </span>
+  ),
+  platforms: [figma],
+  background: template.template.background,
+  preview: <Image {...pro.tour} alt={`${pro.title} template`} sizes={sizes} />,
+});
+
 /** The free card of a template and, when there is one, the card of its paid version beside it. */
-export const toGalleryItems = (file: FigmaTemplate): TemplateItem[] => {
-  const free = toFigmaGalleryItem(file);
-  const { slug, pro, background } = file.template;
-  if (!pro) return [free];
-  return [
-    free,
-    {
-      title: pro.title,
-      category: free.category,
-      href: `/templates/${slug}#pro`,
-      label: (
-        <span className="inline-flex items-center gap-1.5">
-          <Lock className="size-4" aria-hidden /> Pro
-        </span>
-      ),
-      platforms: [figma],
-      background,
-      preview: <Image {...pro.tour} alt={`${pro.title} template`} sizes={sizes} />,
-    },
-  ];
-};
+export const toGalleryItems = (file: FigmaTemplate): TemplateItem[] => [
+  toFigmaGalleryItem(file),
+  ...proTemplates.filter((p) => p.template === file).map(toProGalleryItem),
+];

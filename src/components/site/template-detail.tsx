@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Component, Layers, Lock, MonitorSmartphone, SunMoon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Component, Layers, MonitorSmartphone, SunMoon } from "lucide-react";
 import { getComponent } from "@/lib/components-registry";
-import { figmaTemplates, formatUsers, type FigmaTemplate, type ProTemplate } from "@/lib/figma-files";
+import { figmaTemplates, formatUsers, type FigmaTemplate } from "@/lib/figma-files";
 import { componentHref } from "@/lib/section-pages";
 import { installCommand } from "@/lib/site";
 import { platforms, toFigmaGalleryItem } from "@/lib/template-items";
@@ -19,6 +19,7 @@ import { TemplateGallery } from "@/registry/werkui/template-gallery";
 import { neutralButton, outlineButton } from "./buttons";
 import { InstallCommand } from "./install-command";
 import { LivePreview } from "./live-preview";
+import { proHref, VersionComparison, VersionSwitch } from "./template-versions";
 
 type Detail = {
   slug: string;
@@ -39,7 +40,6 @@ type Detail = {
   /** Set when it keeps its own colours and does not follow the theme of the site. */
   look?: { scheme: string; dark: boolean };
   uses: string[];
-  pro?: ProTemplate;
 };
 
 const heroSizes = "(min-width: 1024px) 1000px, 100vw";
@@ -76,15 +76,15 @@ function figmaDetail({ template: t, description, href, users }: FigmaTemplate): 
     block: t.coded?.block,
     look: t.coded?.look,
     uses: t.uses,
-    pro: t.pro,
   };
 }
 
 const blank = { target: "_blank", rel: "noreferrer" };
 
-/** Page of one template: the pitch, the live preview, its screens beside the buttons, the code and the components it is built from. */
+/** Page of one template: the pitch, the live preview, its screens beside the buttons, the code, how the paid version differs and the components it is built from. */
 export function TemplateDetail({ template }: { template: FigmaTemplate }) {
   const d = figmaDetail(template);
+  const { pro } = template.template;
   const parts = d.uses.map((slug) => getComponent(slug)).filter((c) => c !== undefined);
   const more = galleryItems.filter((g) => g.slug !== d.slug).slice(0, 2);
   const code = d.repo ?? (d.block ? "#code" : undefined);
@@ -101,6 +101,7 @@ export function TemplateDetail({ template }: { template: FigmaTemplate }) {
         <ProductHero
           {...d.backdrop}
           breadcrumb={[{ label: "Templates", href: "/templates" }, { label: d.title }]}
+          eyebrow={pro && <VersionSwitch slug={d.slug} current="free" title={d.title} />}
           title={d.title}
           description={d.description}
           media={d.media}
@@ -170,42 +171,31 @@ export function TemplateDetail({ template }: { template: FigmaTemplate }) {
                     See the components
                   </a>
                 )}
+                {pro && (
+                  <Link href={proHref(d.slug)} className={outlineButton}>
+                    See {pro.title} <ArrowRight aria-hidden />
+                  </Link>
+                )}
               </>
             }
           />
         </div>
       </GridFrame>
-      {d.pro && (
+      {pro && (
         <>
           <GridFrameDivider />
-          <GridFrame id="pro" className="scroll-mt-16 px-4 py-16 sm:px-6 sm:py-20">
-            <SectionHeader align="left" title={`${d.pro.count} more screens in ${d.pro.title}`} description={d.pro.description} className="mb-8 sm:mb-10" />
-            <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
-              <ImageGallery
-                aria-label={`Pictures of ${d.pro.title}`}
-                items={d.pro.screens.map((s) => ({
-                  title: s.title,
-                  content: <Image src={s.src} alt={`${d.pro!.title} template: ${s.title}`} width={s.width} height={s.height} sizes={gallerySizes} />,
-                }))}
-              />
-              <OfferCard
-                title={
-                  <span className="flex items-center gap-2.5">
-                    <Lock className="size-6" aria-hidden /> Pro
-                  </span>
-                }
-                note="Not on sale yet"
-                platforms={[platforms.figma]}
-                features={d.pro.features.map(({ icon: Icon, ...feature }) => ({ ...feature, icon: <Icon /> }))}
-                className="lg:sticky lg:top-24"
-                actions={
-                  <Link href="/pricing" className={neutralButton}>
-                    Coming soon, see pricing
-                  </Link>
-                }
-              />
-            </div>
-          </GridFrame>
+          <VersionComparison
+            id="pro"
+            template={template}
+            pro={pro}
+            title="Need more than the free screens?"
+            description={`${pro.title} adds ${pro.count} screens. ${pro.description}`}
+            action={
+              <Link href={proHref(d.slug)} className={neutralButton}>
+                See {pro.title} <ArrowRight aria-hidden />
+              </Link>
+            }
+          />
         </>
       )}
       <GridFrameDivider />
