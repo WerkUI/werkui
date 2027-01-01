@@ -1,6 +1,6 @@
 import { nebula } from "@/components/dark-admin/theme";
 import { magma } from "@/components/elegant/theme";
-import { iris } from "@/components/mint/theme";
+import { iris } from "@/templates/mint/theme";
 
 type Tokens = Record<string, string>;
 

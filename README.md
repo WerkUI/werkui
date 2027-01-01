@@ -42,7 +42,7 @@ The source lands in your project, along with any npm packages and CSS animations
   </tr>
   <tr>
     <td><a href="https://www.werkui.com/templates/mint"><img src="public/templates/mint-mockup-dark-light.webp" alt="Mint dashboard in light and dark mode"></a></td>
-    <td><strong>Mint</strong><br>Dashboard, orders, task board, calendar and sign-in screens.<br><a href="https://www.werkui.com/live/mint">Live preview</a> · <a href="https://github.com/WerkUI/mint">Code</a></td>
+    <td><strong>Mint</strong><br>Dashboard, analytics, AI assistant, orders, task board and calendar, in Figma.<br><a href="https://www.werkui.com/templates/mint">See the screens</a></td>
   </tr>
 </table>
 

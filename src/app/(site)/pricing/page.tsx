@@ -29,7 +29,7 @@ const plans: PricingPlan[] = [
     cta: { label: "Browse components", href: "/docs/components" },
     features: [
       `All ${components.length} components and sections, with source code`,
-      `${figmaTemplates.length} dashboard templates, in Figma and React`,
+      `${figmaTemplates.length} dashboard templates in Figma, ${figmaTemplates.filter((f) => f.template.coded).length} of them in React as well`,
       "Light and dark theme tokens",
       "Setup for Claude Code, Cursor and Codex",
       `${figmaFiles.length} free Figma files from the same designer`,

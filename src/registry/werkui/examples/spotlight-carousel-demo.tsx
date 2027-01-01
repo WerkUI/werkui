@@ -14,7 +14,7 @@ export default function SpotlightCarouselDemo() {
       items={figmaTemplates.map(({ template, description }) => ({
         title: template.title,
         description,
-        tags: ["Free", "Figma and React", `${template.uses.length} components`],
+        tags: ["Free", template.coded ? "Figma and React" : "Figma", `${template.uses.length} components`],
         action: (
           <Link href={`/templates/${template.slug}`} className={primaryButton}>
             Open template

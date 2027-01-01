@@ -199,7 +199,7 @@ export default function HomePage() {
             {
               value: figmaFiles.length,
               title: "Free templates",
-              description: `All in Figma. ${new Intl.ListFormat("en").format(figmaTemplates.map((file) => file.template.title))} also come in React.`,
+              description: `All in Figma. ${new Intl.ListFormat("en").format(figmaTemplates.filter((file) => file.template.coded).map((file) => file.template.title))} also come in React.`,
               className: "lg:col-span-7",
               media: (
                 <div className="grid h-72 grid-cols-2 gap-4 px-6 pt-8 sm:h-80 sm:grid-cols-3 sm:gap-6 sm:px-8 max-sm:*:nth-3:hidden">
@@ -315,7 +315,7 @@ export default function HomePage() {
 
       <section className="relative isolate overflow-hidden px-4 py-24 sm:px-6 sm:py-32">
         <GradientPanel soft tone="sky" className="absolute inset-0 -z-10 rounded-none [mask-image:linear-gradient(transparent,#000_35%,#000_65%,transparent)]" />
-        <SectionHeader title="Templates built on the WerkUI design system" description="Free dashboards in Figma and React, made only from WerkUI components." />
+        <SectionHeader title="Templates built on the WerkUI design system" description="Free dashboards in Figma, most of them in React as well, built on the same components." />
         <div className="mx-auto mt-12 max-w-(--page-width) sm:mt-16">
           <SpotlightCarouselDemo />
         </div>

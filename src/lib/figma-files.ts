@@ -1,3 +1,4 @@
+import { Bot, Building2, Coins, FlaskConical, KeyRound, Layers, Megaphone, Package, Palette, Users, Wallet, Workflow, type LucideIcon } from "lucide-react";
 import { nebula } from "@/templates/dark-admin/theme";
 import { magma } from "@/templates/elegant/theme";
 import { iris } from "@/templates/mint/theme";
@@ -13,6 +14,17 @@ const irisMesh = `radial-gradient(ellipse at 0% 100%, ${indigo}, transparent 62%
 
 export type FigmaScreen = { title: string; description: string; src: string; width: number; height: number };
 
+/** The paid version of a template. Only pictures of it live here, never its code. */
+export type ProTemplate = {
+  title: string;
+  /** Screens that the free file does not have. */
+  count: number;
+  description: string;
+  tour: { src: string; width: number; height: number };
+  screens: Omit<FigmaScreen, "description">[];
+  features: { icon: LucideIcon; title: string; description: string }[];
+};
+
 export type FigmaFile = {
   title: string;
   description: string;
@@ -24,6 +36,8 @@ export type FigmaFile = {
     title: string;
     /** How many different screens the file has, counting each screen size but not the light copies. */
     count: number;
+    /** Said under the number of screens when sizes are not counted on their own. */
+    countNote?: string;
     /** The start page, in the hero of the template page and on the home page. */
     card: { src: string; width: number; height: number };
     /** Three pages below each other, the picture that scrolls on the gallery card (npm run templates:shots -- --tours). */
@@ -38,6 +52,8 @@ export type FigmaFile = {
     coded?: { live: string; block: string; look: { scheme: string; dark: boolean }; repo?: string };
     /** Slugs of the library components that also exist in code. */
     uses: string[];
+    /** The paid version: a second card in the gallery and a section on the page of the template. */
+    pro?: ProTemplate;
   };
 };
 
@@ -45,6 +61,9 @@ const mockup = (slug: string) => ({
   desktop: { src: `/templates/${slug}-screen-desktop.webp`, width: 2160, height: 1620 },
   mobile: { src: `/templates/${slug}-screen-mobile.webp`, width: 780, height: 1688 },
 });
+
+const proScreens = (slug: string, screens: [title: string, file: string][]) =>
+  screens.map(([title, file]) => ({ title, src: `/templates/${slug}-pro-${file}.webp`, width: 1920, height: 1080 }));
 
 // Counts as shown on Figma Community on 2026-12-26. Update them by hand now and then.
 export const figmaFiles: FigmaFile[] = [
@@ -72,32 +91,60 @@ export const figmaFiles: FigmaFile[] = [
       ],
       coded: { live: "/live/dark-admin", block: "dark-admin", look: { scheme: "nebula", dark: true }, repo: "https://github.com/WerkUI/dark-admin" },
       uses: ["sidebar", "page-header", "segmented-control", "kpi-card", "insight-card", "area-chart-card", "donut-chart-card", "highlight-bar-chart-card", "goal-gauge-card", "progress-list", "list-card", "metric-card", "range-chart-card", "data-table", "gauge-chart-card", "balance-card", "stat-card", "bar-chart-card", "auth-form"],
+      pro: {
+        title: "Dark Admin Pro",
+        count: 13,
+        description: "A whole admin for an AI product: agents, tests, customers and usage.",
+        tour: { src: "/templates/dark-admin-pro-tour.webp", width: 1296, height: 3031 },
+        screens: proScreens("dark-admin", [["Home", "home"], ["Agent run", "run"], ["Agent builder", "builder"], ["Tests", "tests"], ["Customers", "customers"], ["Sign in", "sign-in"]]),
+        features: [
+          { icon: Workflow, title: "Agents", description: "Builder, every step of a run, and what an agent may do" },
+          { icon: FlaskConical, title: "Tests", description: "Compare versions before one goes live" },
+          { icon: Coins, title: "Usage", description: "Spend by model, team and budget" },
+          { icon: Users, title: "Customers and team", description: "Health, renewals, requests and roles" },
+          { icon: Layers, title: "Everything in Free", description: "The free screens are included" },
+        ],
+      },
     },
   },
   {
     title: "Free Admin Dashboard UI Kit",
-    description: "Dashboard, orders, board and calendar in light and dark, for desktop, tablet and mobile.",
+    description: "Ten screens for a SaaS product in light and dark: dashboard, analytics, AI assistant, orders, board and calendar.",
     href: "https://www.figma.com/community/file/1244293267600418871/free-admin-dashboard-ui-kit",
     users: 18200,
     template: {
       slug: "mint",
       title: "Mint",
-      count: 21,
-      card: { src: "/templates/mint-dashboard.webp", width: 1920, height: 1440 },
-      tour: { src: "/templates/mint-tour.webp", width: 1440, height: 2843 },
+      count: 10,
+      countNote: "Dashboard, analytics, assistant, orders and more",
+      card: { src: "/templates/mint-dashboard.webp", width: 1296, height: 980 },
+      tour: { src: "/templates/mint-tour.webp", width: 1296, height: 2764 },
       mockup: mockup("mint"),
       background: irisMesh,
       screens: [
         { title: "Dashboard", description: "Active users by hour, earnings, four key numbers and sales against a goal.", src: "/templates/mint-mockup-dashboard.webp", width: 1920, height: 1080 },
-        { title: "Orders", description: "An order list with the delivery steps and the customer beside it.", src: "/templates/mint-mockup-orders.webp", width: 1920, height: 1080 },
-        { title: "Board", description: "Tasks in four columns that you move by dragging.", src: "/templates/mint-mockup-board.webp", width: 1920, height: 1080 },
-        { title: "Calendar", description: "A month with events and a list of what comes next.", src: "/templates/mint-mockup-calendar.webp", width: 1920, height: 1080 },
-        { title: "Sign in, sign up and reset", description: "A form next to three steps that explain the product.", src: "/templates/mint-mockup-sign-in.webp", width: 1920, height: 1080 },
+        { title: "Assistant", description: "Ask about your numbers and get a chart back.", src: "/templates/mint-mockup-assistant.webp", width: 1920, height: 1080 },
+        { title: "Analytics", description: "Where visitors come from and what they do.", src: "/templates/mint-mockup-analytics.webp", width: 1920, height: 1080 },
+        { title: "Board", description: "Tasks in columns, with the people who work on them.", src: "/templates/mint-mockup-board.webp", width: 1920, height: 1080 },
+        { title: "Orders and calendar", description: "The same components in light and dark.", src: "/templates/mint-mockup-dark-light.webp", width: 1920, height: 1080 },
         { title: "Desktop, tablet and mobile", description: "Every screen has its own layout for 1440, 768 and 375 px.", src: "/templates/mint-mockup-responsive.webp", width: 1920, height: 1080 },
-        { title: "Light and dark", description: "The same components and layout in both modes.", src: "/templates/mint-mockup-dark-light.webp", width: 1920, height: 1080 },
+        { title: "Dark mode", description: "Every screen also comes in dark, switched by one variable mode.", src: "/templates/mint-mockup-dark-mode.webp", width: 1920, height: 1080 },
+        { title: "Sign in", description: "A form next to a picture of the product.", src: "/templates/mint-mockup-sign-in.webp", width: 1920, height: 1080 },
       ],
-      coded: { live: "/live/mint", block: "mint", look: { scheme: "iris", dark: false }, repo: "https://github.com/WerkUI/mint" },
       uses: ["area-chart-card", "auth-form", "avatar", "balance-card", "brand-logos", "button", "data-table", "event-calendar", "gradient-panel", "highlight-bar-chart-card", "input", "kanban-board", "kpi-card", "list-card", "modal", "pagination", "profile-card", "progress-steps", "segmented-control", "select", "sidebar", "theme-menu", "topbar"],
+      pro: {
+        title: "Mint Pro",
+        count: 27,
+        description: "The same components and variables, for a whole SaaS and AI product.",
+        tour: { src: "/templates/mint-pro-tour.webp", width: 1152, height: 2428 },
+        screens: proScreens("mint", [["AI agents", "agents"], ["Compare models", "models"], ["Subscriptions", "subscriptions"], ["Customers", "customers"], ["API keys", "api"]]),
+        features: [
+          { icon: Bot, title: "AI screens", description: "Agents, knowledge, model comparison and usage" },
+          { icon: Building2, title: "Customers and billing", description: "Customers, subscriptions, billing and pricing" },
+          { icon: KeyRound, title: "Developers", description: "API keys, webhooks and integrations" },
+          { icon: Layers, title: "Everything in Free", description: "The free screens are included" },
+        ],
+      },
     },
   },
   {
@@ -124,6 +171,20 @@ export const figmaFiles: FigmaFile[] = [
       ],
       coded: { live: "/live/elegant", block: "elegant", look: { scheme: "magma", dark: false }, repo: "https://github.com/WerkUI/elegant" },
       uses: ["area-chart-card", "auth-form", "auth-panel", "avatar", "balance-card", "brand-logos", "data-table", "donut-chart-card", "goal-gauge-card", "input", "insight-card", "list-card", "metric-card", "modal", "pagination", "profile-card", "progress-list", "range-chart-card", "segmented-control", "select", "sidebar", "theme-menu", "topbar", "world-map-card"],
+      pro: {
+        title: "Elegant Pro",
+        count: 11,
+        description: "Everything a small online shop needs, from the first order to the payout.",
+        tour: { src: "/templates/elegant-pro-tour.webp", width: 1296, height: 2647 },
+        screens: proScreens("elegant", [["Today", "today"], ["Stock", "stock"], ["Customers", "customers"], ["Shop design", "shop-design"], ["Payouts", "payouts"]]),
+        features: [
+          { icon: Package, title: "Orders and stock", description: "Orders, products and shelves that show what runs out" },
+          { icon: Megaphone, title: "Campaigns and reviews", description: "Write to a group and answer what people say" },
+          { icon: Palette, title: "Shop design", description: "Change the front page of the shop" },
+          { icon: Wallet, title: "Payouts", description: "From sales to the money in the bank" },
+          { icon: Layers, title: "Everything in Free", description: "The free screens are included" },
+        ],
+      },
     },
   },
   {

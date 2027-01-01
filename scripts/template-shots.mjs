@@ -11,11 +11,10 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const mockupsOnly = process.argv.includes("--mockups");
 const base = process.argv.slice(2).find((a) => !a.startsWith("--")) ?? "http://localhost:3000";
 const toursOnly = process.argv.includes("--tours");
-const mockupSlugs = ["elegant", "mint"];
+const mockupSlugs = ["elegant"];
 // The pages on the gallery card of each coded template, from top to bottom.
 const tours = {
   "dark-admin": ["", "/sales", "/ecommerce"],
-  mint: ["", "/orders", "/board"],
   elegant: ["", "/sales", "/customers"],
 };
 const screens = [
