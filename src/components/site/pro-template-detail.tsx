@@ -36,14 +36,9 @@ export function ProTemplateDetail({ slug, pro, template }: (typeof proTemplates)
           description={`${pro.description} ${pro.total} screens, with everything in Free.`}
           media={<Image {...pro.tour} alt={`${pro.title} template`} sizes={sizes} priority />}
           actions={
-            <>
-              <a href="#screens" className={neutralButton}>
-                See the screens
-              </a>
-              <a href="#compare" className={outlineButton}>
-                Free or Pro?
-              </a>
-            </>
+            <a href="#screens" className={neutralButton}>
+              See the screens
+            </a>
           }
         />
       </GridFrame>
