@@ -1,5 +1,5 @@
 import { Bot, Building2, Coins, FlaskConical, KeyRound, Layers, Megaphone, Package, Palette, Users, Wallet, Workflow, type LucideIcon } from "lucide-react";
-import { nebula } from "@/templates/dark-admin/theme";
+import { nebula } from "@/templates/orion/theme";
 import { magma } from "@/templates/elegant/theme";
 import { iris } from "@/templates/mint/theme";
 
@@ -77,30 +77,30 @@ export const figmaFiles: FigmaFile[] = [
     href: "https://www.figma.com/community/file/1325597018063319916/free-dark-admin-dashboards",
     users: 65700,
     template: {
-      slug: "dark-admin",
-      title: "Dark Admin",
+      slug: "orion",
+      title: "Orion",
       count: 15,
-      card: { src: "/templates/dark-admin-analytics.webp", width: 1920, height: 2113 },
-      tour: { src: "/templates/dark-admin-tour.webp", width: 1440, height: 4294 },
-      mockup: mockup("dark-admin"),
+      card: { src: "/templates/orion-analytics.webp", width: 1920, height: 2113 },
+      tour: { src: "/templates/orion-tour.webp", width: 1440, height: 4294 },
+      mockup: mockup("orion"),
       background: nebulaMesh,
       screens: [
-        { title: "Analytics", description: "Visitors, traffic sources, busiest hours and a monthly goal.", src: "/templates/dark-admin-mockup-analytics.webp", width: 1920, height: 1080 },
-        { title: "Sales", description: "Bookings, transactions, recent orders and earnings.", src: "/templates/dark-admin-mockup-sales.webp", width: 1920, height: 1080 },
-        { title: "E-commerce", description: "Revenue, customers, stock and best sellers.", src: "/templates/dark-admin-mockup-ecommerce.webp", width: 1920, height: 1080 },
-        { title: "Sign up and sign in", description: "A form with social sign-in next to a preview of the product.", src: "/templates/dark-admin-mockup-sign-up.webp", width: 1920, height: 1080 },
-        { title: "Desktop, tablet and mobile", description: "Every screen has its own layout for 1440, 768 and 375 px.", src: "/templates/dark-admin-mockup-responsive.webp", width: 1920, height: 1080 },
-        { title: "Light mode", description: "Every screen also comes in light, switched by one variable mode.", src: "/templates/dark-admin-mockup-light.webp", width: 1920, height: 1080 },
-        { title: "Dark and light", description: "The same components and layout in both modes.", src: "/templates/dark-admin-mockup-dark-light.webp", width: 1920, height: 1080 },
+        { title: "Analytics", description: "Visitors, traffic sources, busiest hours and a monthly goal.", src: "/templates/orion-mockup-analytics.webp", width: 1920, height: 1080 },
+        { title: "Sales", description: "Bookings, transactions, recent orders and earnings.", src: "/templates/orion-mockup-sales.webp", width: 1920, height: 1080 },
+        { title: "E-commerce", description: "Revenue, customers, stock and best sellers.", src: "/templates/orion-mockup-ecommerce.webp", width: 1920, height: 1080 },
+        { title: "Sign up and sign in", description: "A form with social sign-in next to a preview of the product.", src: "/templates/orion-mockup-sign-up.webp", width: 1920, height: 1080 },
+        { title: "Desktop, tablet and mobile", description: "Every screen has its own layout for 1440, 768 and 375 px.", src: "/templates/orion-mockup-responsive.webp", width: 1920, height: 1080 },
+        { title: "Light mode", description: "Every screen also comes in light, switched by one variable mode.", src: "/templates/orion-mockup-light.webp", width: 1920, height: 1080 },
+        { title: "Dark and light", description: "The same components and layout in both modes.", src: "/templates/orion-mockup-dark-light.webp", width: 1920, height: 1080 },
       ],
-      coded: { live: "/live/dark-admin", block: "dark-admin", look: { scheme: "nebula", dark: true }, repo: "https://github.com/WerkUI/dark-admin" },
+      coded: { live: "/live/orion", block: "orion", look: { scheme: "nebula", dark: true }, repo: "https://github.com/WerkUI/dark-admin" },
       uses: ["sidebar", "page-header", "segmented-control", "kpi-card", "insight-card", "area-chart-card", "donut-chart-card", "highlight-bar-chart-card", "goal-gauge-card", "progress-list", "list-card", "metric-card", "range-chart-card", "data-table", "gauge-chart-card", "balance-card", "stat-card", "bar-chart-card", "auth-form"],
       pro: {
-        title: "Dark Admin Pro",
+        title: "Orion Pro",
         count: 13,
         description: "A whole admin for an AI product: agents, tests, customers and usage.",
-        tour: { src: "/templates/dark-admin-pro-tour.webp", width: 1296, height: 3031 },
-        screens: proScreens("dark-admin", [["Home", "home"], ["Agent run", "run"], ["Agent builder", "builder"], ["Tests", "tests"], ["Customers", "customers"], ["Sign in", "sign-in"]]),
+        tour: { src: "/templates/orion-pro-tour.webp", width: 1296, height: 3031 },
+        screens: proScreens("orion", [["Home", "home"], ["Assistant", "assistant"], ["Agent run", "run"], ["Agent builder", "builder"], ["Tests", "tests"], ["Customers", "customers"], ["Usage and team", "usage"], ["Sign in", "sign-in"]]),
         features: [
           { icon: Workflow, title: "Agents", description: "Builder, every step of a run, and what an agent may do" },
           { icon: FlaskConical, title: "Tests", description: "Compare versions before one goes live" },

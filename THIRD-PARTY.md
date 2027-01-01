@@ -44,7 +44,7 @@ The logos in Brand Logos come from Lobe Icons (MIT), and those of Google, Apple,
 
 The people in `public/avatars` are generated 3D characters made for WerkUI and show nobody real.
 
-The flags in `public/flags`, used by the Dark Admin template, come from [circle-flags](https://github.com/HatScripts/circle-flags) (MIT).
+The flags in `public/flags`, used by the Orion template, come from [circle-flags](https://github.com/HatScripts/circle-flags) (MIT).
 
 Fonts: Geist and Geist Mono (SIL Open Font License 1.1), loaded through `next/font`.
 

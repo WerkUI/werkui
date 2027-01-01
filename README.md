@@ -33,11 +33,11 @@ The source lands in your project, along with any npm packages and CSS animations
 
 <table>
   <tr>
-    <td width="50%"><a href="https://www.werkui.com/templates/dark-admin"><img src="public/templates/dark-admin-mockup-dark-light.webp" alt="Dark Admin dashboard in dark and light mode"></a></td>
+    <td width="50%"><a href="https://www.werkui.com/templates/orion"><img src="public/templates/orion-mockup-dark-light.webp" alt="Orion dashboard in dark and light mode"></a></td>
     <td width="50%"><a href="https://www.werkui.com/templates/elegant"><img src="public/templates/elegant-mockup-dark-light.webp" alt="Elegant dashboard in light and dark mode"></a></td>
   </tr>
   <tr>
-    <td><strong>Dark Admin</strong><br>Analytics, sales, e-commerce and sign-in screens.<br><a href="https://www.werkui.com/live/dark-admin">Live preview</a> · <a href="https://github.com/WerkUI/dark-admin">Code</a></td>
+    <td><strong>Orion</strong><br>Analytics, sales, e-commerce and sign-in screens.<br><a href="https://www.werkui.com/live/orion">Live preview</a> · <a href="https://github.com/WerkUI/dark-admin">Code</a></td>
     <td><strong>Elegant</strong><br>Dashboard, sales, customers and sign-in screens.<br><a href="https://www.werkui.com/live/elegant">Live preview</a> · <a href="https://github.com/WerkUI/elegant">Code</a></td>
   </tr>
   <tr>

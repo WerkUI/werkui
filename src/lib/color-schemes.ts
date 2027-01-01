@@ -1,4 +1,4 @@
-import { nebula } from "@/components/dark-admin/theme";
+import { nebula } from "@/components/orion/theme";
 import { magma } from "@/components/elegant/theme";
 import { iris } from "@/templates/mint/theme";
 

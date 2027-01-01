@@ -17,7 +17,8 @@ export const changelog: ChangelogEntry[] = [
     summary: "Ten free SaaS screens, and three Pro templates on their way.",
     changes: [
       "Mint is designed again from the ground up: dashboard, analytics, an AI assistant, orders, a board and a calendar, in light and dark.",
-      "Dark Admin Pro, Mint Pro and Elegant Pro can be seen on the page of each template, with every screen on desktop, tablet and phone. They are not on sale yet.",
+      "Orion Pro, Mint Pro and Elegant Pro can be seen on the page of each template, with every screen on desktop, tablet and phone. They are not on sale yet.",
+      "Dark Admin is now called Orion and has its own logo, in Figma and in the code. Old links still work.",
       "Kanban Board holds cards in columns. Drag them, or move them with a button on phones and with the keyboard.",
       "Event Calendar shows a month with events that can take several days.",
     ],

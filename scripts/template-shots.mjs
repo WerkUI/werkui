@@ -14,7 +14,7 @@ const toursOnly = process.argv.includes("--tours");
 const mockupSlugs = ["elegant"];
 // The pages on the gallery card of each coded template, from top to bottom.
 const tours = {
-  "dark-admin": ["", "/sales", "/ecommerce"],
+  orion: ["", "/sales", "/ecommerce"],
   elegant: ["", "/sales", "/customers"],
 };
 const screens = [

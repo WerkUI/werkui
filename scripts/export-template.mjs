@@ -1,5 +1,5 @@
 // Writes a coded template as a complete Next.js project, for its own public repository.
-// Usage: npm run template:export -- dark-admin ../dark-admin
+// Usage: npm run template:export -- orion ../orion
 // The folder is emptied first, except for .git and node_modules, so the template repository always equals this one.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";

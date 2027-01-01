@@ -1628,10 +1628,10 @@
       ]
     },
     {
-      "name": "dark-admin",
+      "name": "orion",
       "type": "registry:block",
-      "title": "Dark Admin",
-      "description": "A dashboard template for Next.js: analytics, sales, e-commerce, sign in, sign up and forgot password, in dark and light.",
+      "title": "Orion",
+      "description": "A free dark admin dashboard template for Next.js: analytics, sales, e-commerce, sign in, sign up and forgot password, in dark and light.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1662,84 +1662,84 @@
       ],
       "files": [
         {
-          "path": "src/templates/dark-admin/layout.tsx",
+          "path": "src/templates/orion/layout.tsx",
           "type": "registry:component",
-          "target": "components/dark-admin/layout.tsx"
+          "target": "components/orion/layout.tsx"
         },
         {
-          "path": "src/templates/dark-admin/auth-shell.tsx",
+          "path": "src/templates/orion/auth-shell.tsx",
           "type": "registry:component",
-          "target": "components/dark-admin/auth-shell.tsx"
+          "target": "components/orion/auth-shell.tsx"
         },
         {
-          "path": "src/templates/dark-admin/analytics.tsx",
+          "path": "src/templates/orion/analytics.tsx",
           "type": "registry:component",
-          "target": "components/dark-admin/analytics.tsx"
+          "target": "components/orion/analytics.tsx"
         },
         {
-          "path": "src/templates/dark-admin/sales.tsx",
+          "path": "src/templates/orion/sales.tsx",
           "type": "registry:component",
-          "target": "components/dark-admin/sales.tsx"
+          "target": "components/orion/sales.tsx"
         },
         {
-          "path": "src/templates/dark-admin/ecommerce.tsx",
+          "path": "src/templates/orion/ecommerce.tsx",
           "type": "registry:component",
-          "target": "components/dark-admin/ecommerce.tsx"
+          "target": "components/orion/ecommerce.tsx"
         },
         {
-          "path": "src/templates/dark-admin/auth.tsx",
+          "path": "src/templates/orion/auth.tsx",
           "type": "registry:component",
-          "target": "components/dark-admin/auth.tsx"
+          "target": "components/orion/auth.tsx"
         },
         {
-          "path": "src/templates/dark-admin/ui.tsx",
+          "path": "src/templates/orion/ui.tsx",
           "type": "registry:component",
-          "target": "components/dark-admin/ui.tsx"
+          "target": "components/orion/ui.tsx"
         },
         {
-          "path": "src/templates/dark-admin/data.ts",
+          "path": "src/templates/orion/data.ts",
           "type": "registry:component",
-          "target": "components/dark-admin/data.ts"
+          "target": "components/orion/data.ts"
         },
         {
-          "path": "src/templates/dark-admin/theme.ts",
+          "path": "src/templates/orion/theme.ts",
           "type": "registry:component",
-          "target": "components/dark-admin/theme.ts"
+          "target": "components/orion/theme.ts"
         },
         {
-          "path": "src/app/live/dark-admin/layout.tsx",
+          "path": "src/app/live/orion/layout.tsx",
           "type": "registry:page",
-          "target": "app/dark-admin/layout.tsx"
+          "target": "app/orion/layout.tsx"
         },
         {
-          "path": "src/app/live/dark-admin/page.tsx",
+          "path": "src/app/live/orion/page.tsx",
           "type": "registry:page",
-          "target": "app/dark-admin/page.tsx"
+          "target": "app/orion/page.tsx"
         },
         {
-          "path": "src/app/live/dark-admin/sales/page.tsx",
+          "path": "src/app/live/orion/sales/page.tsx",
           "type": "registry:page",
-          "target": "app/dark-admin/sales/page.tsx"
+          "target": "app/orion/sales/page.tsx"
         },
         {
-          "path": "src/app/live/dark-admin/ecommerce/page.tsx",
+          "path": "src/app/live/orion/ecommerce/page.tsx",
           "type": "registry:page",
-          "target": "app/dark-admin/ecommerce/page.tsx"
+          "target": "app/orion/ecommerce/page.tsx"
         },
         {
-          "path": "src/app/live/dark-admin/sign-in/page.tsx",
+          "path": "src/app/live/orion/sign-in/page.tsx",
           "type": "registry:page",
-          "target": "app/dark-admin/sign-in/page.tsx"
+          "target": "app/orion/sign-in/page.tsx"
         },
         {
-          "path": "src/app/live/dark-admin/sign-up/page.tsx",
+          "path": "src/app/live/orion/sign-up/page.tsx",
           "type": "registry:page",
-          "target": "app/dark-admin/sign-up/page.tsx"
+          "target": "app/orion/sign-up/page.tsx"
         },
         {
-          "path": "src/app/live/dark-admin/forgot-password/page.tsx",
+          "path": "src/app/live/orion/forgot-password/page.tsx",
           "type": "registry:page",
-          "target": "app/dark-admin/forgot-password/page.tsx"
+          "target": "app/orion/forgot-password/page.tsx"
         },
         {
           "path": "public/flags/us.svg",
