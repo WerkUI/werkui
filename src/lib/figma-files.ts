@@ -29,6 +29,8 @@ export type ProTemplate = {
   covers: [free: string, pro: string];
   tour: { src: string; width: number; height: number };
   screens: Omit<FigmaScreen, "description">[];
+  /** Large 4:3 pictures with a headline in them, in two columns under the slider. */
+  mockups?: Omit<FigmaScreen, "description">[];
   features: { icon: LucideIcon; title: string; description: string }[];
 };
 
@@ -76,6 +78,9 @@ const proScreens = (slug: string, screens: [title: string, file: string][]) => [
   ...screens.map(([title, file]) => ({ title, src: `/templates/${slug}-pro-${file}.webp`, width: 1920, height: 1080 })),
 ];
 
+const proMockups = (slug: string, mockups: [title: string, file: string][]) =>
+  mockups.map(([title, file]) => ({ title, src: `/templates/${slug}-pro-mockup-${file}.webp`, width: 1600, height: 1200 }));
+
 // Counts as shown on Figma Community on 2026-12-26. Update them by hand now and then.
 export const figmaFiles: FigmaFile[] = [
   {
@@ -110,6 +115,7 @@ export const figmaFiles: FigmaFile[] = [
         description: "A whole admin for an AI product: agents, tests, customers and usage.",
         tour: { src: "/templates/orion-pro-tour.webp", width: 1296, height: 3031 },
         screens: proScreens("orion", [["Home", "home"], ["Assistant", "assistant"], ["Agent run", "run"], ["Agent builder", "builder"], ["Tests", "tests"], ["Customers", "customers"], ["Usage and team", "usage"], ["Sign in", "sign-in"]]),
+        mockups: proMockups("orion", [["AI admin dashboard UI kit", "cover"], ["Everything in one file", "file"], ["Assistant", "assistant"], ["Every step of a run", "run"], ["Agent builder", "builder"], ["Tests", "tests"], ["Customers", "customers"], ["Dark and light", "modes"], ["On the phone", "phone"], ["18 screens", "screens"]]),
         features: [
           { icon: Workflow, title: "Agents", description: "Builder, every step of a run, and what an agent may do" },
           { icon: FlaskConical, title: "Tests", description: "Compare versions before one goes live" },

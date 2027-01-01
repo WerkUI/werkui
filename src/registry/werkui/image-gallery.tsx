@@ -13,8 +13,8 @@ export interface ImageGalleryItem {
 
 export interface ImageGalleryProps extends Omit<React.ComponentProps<"div">, "children"> {
   items: ImageGalleryItem[];
-  /** "slider" shows one picture at a time. "grid" shows all of them in two columns, with their names. */
-  layout?: "slider" | "grid";
+  /** "slider" shows one picture at a time. "grid" shows all of them in two columns, with their names. "showcase" is a larger grid for 4:3 pictures that say their own name. */
+  layout?: "slider" | "grid" | "showcase";
   /** Seconds each picture of the slider stays. 0 turns off the automatic change. */
   interval?: number;
 }
@@ -27,7 +27,9 @@ const arrow =
  * It moves on by itself while it is on screen, and waits on hover and keyboard focus.
  */
 export function ImageGallery({ layout = "slider", interval = 5, ...props }: ImageGalleryProps) {
-  return layout === "grid" ? <Grid {...props} /> : <Slider interval={interval} {...props} />;
+  if (layout === "grid") return <Grid {...props} />;
+  if (layout === "showcase") return <Showcase {...props} />;
+  return <Slider interval={interval} {...props} />;
 }
 
 function Grid({ items, className, ...props }: Omit<ImageGalleryProps, "layout" | "interval">) {
@@ -38,6 +40,18 @@ function Grid({ items, className, ...props }: Omit<ImageGalleryProps, "layout" |
           <div className="aspect-video overflow-hidden rounded-2xl border bg-muted [&>img]:size-full [&>img]:object-cover">{item.content}</div>
           <figcaption className="mt-3 text-sm font-semibold">{item.title}</figcaption>
         </figure>
+      ))}
+    </div>
+  );
+}
+
+function Showcase({ items, className, ...props }: Omit<ImageGalleryProps, "layout" | "interval">) {
+  return (
+    <div className={cn("grid w-full min-w-0 gap-4 sm:grid-cols-2 lg:gap-6", className)} {...props}>
+      {items.map((item, i) => (
+        <div key={i} className="aspect-4/3 min-w-0 overflow-hidden rounded-2xl border bg-muted lg:rounded-3xl [&>img]:size-full [&>img]:object-cover">
+          {item.content}
+        </div>
       ))}
     </div>
   );

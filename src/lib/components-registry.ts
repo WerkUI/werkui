@@ -1464,7 +1464,7 @@ export const components: RegistryComponent[] = [
     dependencies: ["lucide-react"],
     props: [
       { name: "items", type: "{ title, content }[]", description: "content is an image or anything else that fills the frame. title names its thumbnail for screen readers." },
-      { name: "layout", type: "\"slider\" | \"grid\"", default: "\"slider\"", description: "One picture at a time, or all of them in two columns with their names." },
+      { name: "layout", type: "\"slider\" | \"grid\" | \"showcase\"", default: "\"slider\"", description: "One picture at a time, all of them in two columns with their names, or a larger grid for 4:3 pictures that have their text in them." },
       { name: "interval", type: "number", default: "5", description: "Seconds each picture of the slider stays. It waits on hover, has a pause button and stays still with reduced motion. 0 turns it off." },
     ],
   },

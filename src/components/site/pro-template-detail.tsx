@@ -27,8 +27,12 @@ export function ProTemplateDetail({ slug, pro, template }: (typeof proTemplates)
     title: s.title,
     content: <Image src={s.src} alt={`${pro.title} template: ${s.title}`} width={s.width} height={s.height} sizes={sizes} />,
   }));
-  // The slider has the first three or four, the rows of two below it have the others.
-  const listed = Math.min(6, Math.floor((pictures.length - 2) / 2) * 2);
+  const mockups = pro.mockups?.map((m) => ({
+    title: m.title,
+    content: <Image src={m.src} alt={`${pro.title} template: ${m.title}`} width={m.width} height={m.height} sizes="(min-width: 640px) 50vw, 100vw" />,
+  }));
+  // Without mockups the slider has the first three or four, the rows of two below it have the others.
+  const listed = mockups ? 0 : Math.min(6, Math.floor((pictures.length - 2) / 2) * 2);
   const more = proTemplates.filter((p) => p.slug !== slug).slice(0, 2);
 
   return (
@@ -53,8 +57,8 @@ export function ProTemplateDetail({ slug, pro, template }: (typeof proTemplates)
         <SectionHeader align="left" title="A look inside" className="mb-8 sm:mb-10" />
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="flex min-w-0 flex-col gap-10">
-            <ImageGallery aria-label={`Pictures of ${pro.title}`} items={pictures.slice(0, -listed)} />
-            <ImageGallery layout="grid" items={pictures.slice(-listed)} />
+            <ImageGallery aria-label={`Pictures of ${pro.title}`} items={pictures.slice(0, pictures.length - listed)} className={mockups && "xl:*:first:aspect-[8/5]"} />
+            {listed > 0 && <ImageGallery layout="grid" items={pictures.slice(-listed)} />}
           </div>
           <OfferCard
             title={`$${prices.dashboard}`}
@@ -75,6 +79,7 @@ export function ProTemplateDetail({ slug, pro, template }: (typeof proTemplates)
             }
           />
         </div>
+        {mockups && <ImageGallery layout="showcase" items={mockups} className="mt-10 lg:mt-14" />}
       </GridFrame>
       <GridFrameDivider />
       <VersionComparison
