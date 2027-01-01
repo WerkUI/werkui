@@ -114,7 +114,7 @@ export const figmaFiles: FigmaFile[] = [
         covers: ["Analytics, sales, e-commerce and sign-in", "Agents, tests, customers, usage and team as well"],
         description: "A whole admin for an AI product: agents, tests, customers and usage.",
         tour: { src: "/templates/orion-pro-tour.webp", width: 1296, height: 3031 },
-        screens: proScreens("orion", [["Home", "home"], ["Assistant", "assistant"], ["Agent run", "run"], ["Agent builder", "builder"], ["Tests", "tests"], ["Customers", "customers"], ["Usage and team", "usage"], ["Sign in", "sign-in"]]),
+        screens: proScreens("orion", [["Home", "home"], ["Usage and team", "usage"], ["Sign in", "sign-in"], ["Assistant", "assistant"], ["Agent run", "run"], ["Agent builder", "builder"], ["Tests", "tests"], ["Customers", "customers"]]),
         mockups: proMockups("orion", [["AI admin dashboard UI kit", "cover"], ["Everything in one file", "file"], ["Assistant", "assistant"], ["Every step of a run", "run"], ["Agent builder", "builder"], ["Tests", "tests"], ["Customers", "customers"], ["Dark and light", "modes"], ["On the phone", "phone"], ["18 screens", "screens"]]),
         features: [
           { icon: Workflow, title: "Agents", description: "Builder, every step of a run, and what an agent may do" },
