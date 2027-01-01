@@ -62,8 +62,12 @@ const mockup = (slug: string) => ({
   mobile: { src: `/templates/${slug}-screen-mobile.webp`, width: 780, height: 1688 },
 });
 
-const proScreens = (slug: string, screens: [title: string, file: string][]) =>
-  screens.map(([title, file]) => ({ title, src: `/templates/${slug}-pro-${file}.webp`, width: 1920, height: 1080 }));
+/** The pictures of a Pro template: its two mockups, then the screens. */
+const proScreens = (slug: string, screens: [title: string, file: string][]) => [
+  { title: "Every screen size", src: `/templates/${slug}-pro-sizes.webp`, width: 1600, height: 900 },
+  { title: "On the phone", src: `/templates/${slug}-pro-phones.webp`, width: 1600, height: 900 },
+  ...screens.map(([title, file]) => ({ title, src: `/templates/${slug}-pro-${file}.webp`, width: 1920, height: 1080 })),
+];
 
 // Counts as shown on Figma Community on 2026-12-26. Update them by hand now and then.
 export const figmaFiles: FigmaFile[] = [
@@ -102,7 +106,7 @@ export const figmaFiles: FigmaFile[] = [
           { icon: FlaskConical, title: "Tests", description: "Compare versions before one goes live" },
           { icon: Coins, title: "Usage", description: "Spend by model, team and budget" },
           { icon: Users, title: "Customers and team", description: "Health, renewals, requests and roles" },
-          { icon: Layers, title: "Everything in Free", description: "The free screens are included" },
+          { icon: Layers, title: "Everything in Free", description: "18 screens in all, each on desktop, tablet and phone" },
         ],
       },
     },
@@ -142,7 +146,7 @@ export const figmaFiles: FigmaFile[] = [
           { icon: Bot, title: "AI screens", description: "Agents, knowledge, model comparison and usage" },
           { icon: Building2, title: "Customers and billing", description: "Customers, subscriptions, billing and pricing" },
           { icon: KeyRound, title: "Developers", description: "API keys, webhooks and integrations" },
-          { icon: Layers, title: "Everything in Free", description: "The free screens are included" },
+          { icon: Layers, title: "Everything in Free", description: "37 screens in all, each on desktop, tablet and phone" },
         ],
       },
     },
@@ -182,7 +186,7 @@ export const figmaFiles: FigmaFile[] = [
           { icon: Megaphone, title: "Campaigns and reviews", description: "Write to a group and answer what people say" },
           { icon: Palette, title: "Shop design", description: "Change the front page of the shop" },
           { icon: Wallet, title: "Payouts", description: "From sales to the money in the bank" },
-          { icon: Layers, title: "Everything in Free", description: "The free screens are included" },
+          { icon: Layers, title: "Everything in Free", description: "17 screens in all, each on desktop, tablet and phone" },
         ],
       },
     },
