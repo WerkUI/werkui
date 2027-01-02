@@ -121,9 +121,9 @@ export const figmaFiles: FigmaFile[] = [
         covers: ["Analytics, sales, e-commerce and sign-in", "Agents, tests, customers, usage and team as well"],
         description: "A whole admin for an AI product: agents, tests, customers and usage.",
         tour: { src: "/templates/orion-pro-tour.webp", width: 1296, height: 3031 },
-        cover: { src: "/templates/orion-pro-mockup-front.webp", width: 1600, height: 1200 },
+        cover: { src: "/templates/orion-pro-mockup-hero.webp", width: 1600, height: 1200 },
         screens: proScreens("orion", [["Home", "home"], ["Usage and team", "usage"], ["Sign in", "welcome-back"], ["Assistant", "assistant"], ["Agent run", "run"], ["Agent builder", "builder"], ["Tests", "tests"], ["Customers", "customers"]]),
-        mockups: proMockups("orion", [["AI admin dashboard UI kit", "front"], ["Everything in one file", "in-the-file"], ["Tests", "test-scores"], ["Assistant", "assistant"], ["Every step of a run", "run"], ["Customers", "customers"], ["Dark and light", "dark-light"], ["Agent builder", "builder"], ["On the phone", "phone"], ["Every screen you need", "every-screen"]]),
+        mockups: proMockups("orion", [["AI admin dashboard UI kit", "hero"], ["Everything in one file", "in-the-file"], ["Tests", "test-scores"], ["Assistant", "assistant"], ["Every step of a run", "run"], ["Customers", "customers"], ["Dark and light", "dark-light"], ["Agent builder", "builder"], ["On the phone", "phone"], ["Every screen you need", "every-screen"]]),
         features: [
           { icon: Workflow, title: "Agents", description: "Builder, every step of a run, and what an agent may do" },
           { icon: FlaskConical, title: "Tests", description: "Compare versions before one goes live" },
