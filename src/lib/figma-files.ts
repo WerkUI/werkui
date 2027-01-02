@@ -169,6 +169,7 @@ export const figmaFiles: FigmaFile[] = [
         tour: { src: "/templates/mint-pro-tour.webp", width: 1152, height: 2428 },
         cover: cover("mint-pro-kit"),
         screens: proScreens("mint", [["AI agents", "agents"], ["Compare models", "models"], ["Subscriptions", "subscriptions"], ["Customers", "customers"], ["API keys", "api"]]),
+        mockups: [{ title: "SaaS and AI UI kit", ...cover("mint-pro-kit") }, ...proMockups("mint", [["Everything in one file", "in-the-file"], ["Subscriptions", "subscriptions"], ["Compare models", "compare"], ["Agent builder", "agent"], ["Assistant", "assistant"], ["AI usage", "usage"], ["Dark and light", "dark-light"], ["On the phone", "phone"], ["Every screen you need", "every-screen"]])],
         features: [
           { icon: Bot, title: "AI screens", description: "Agents, knowledge, model comparison and usage" },
           { icon: Building2, title: "Customers and billing", description: "Customers, subscriptions, billing and pricing" },
@@ -212,6 +213,7 @@ export const figmaFiles: FigmaFile[] = [
         tour: { src: "/templates/elegant-pro-tour.webp", width: 1296, height: 2647 },
         cover: cover("elegant-pro-kit"),
         screens: proScreens("elegant", [["Today", "today"], ["Best month", "overview"], ["What sold", "sales"], ["Stock", "stock"], ["Customers", "customers"], ["Shop design", "shop-design"], ["Payouts", "payouts"]]),
+        mockups: [{ title: "Online shop UI kit", ...cover("elegant-pro-kit") }, ...proMockups("elegant", [["Everything in one file", "in-the-file"], ["Sales", "sales"], ["Stock", "stock"], ["Customers", "customers"], ["Payouts", "payouts"], ["Orders", "orders"], ["Dark and light", "dark-light"], ["On the phone", "phone"], ["Every screen you need", "every-screen"]])],
         features: [
           { icon: Package, title: "Orders and stock", description: "Orders, products and shelves that show what runs out" },
           { icon: Megaphone, title: "Campaigns and reviews", description: "Write to a group and answer what people say" },
