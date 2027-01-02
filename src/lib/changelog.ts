@@ -16,10 +16,12 @@ export const changelog: ChangelogEntry[] = [
     title: "One page for WerkUI Pro",
     summary: "Components stay free, Pro is the finished pages.",
     changes: [
-      "The Get Pro button opens a new page with the first WerkUI Pro pages, a table of Free and Pro, and the planned prices. Pro is not on sale yet.",
+      "The Get Pro button opens a page with a look of its own: everything in the kit, the planned price, and the option to have it done for you. Pro is not on sale yet.",
       "All components and UI Blocks are free. WerkUI Pro is one kit of finished pages, with Orion Pro, Mint Pro and Elegant Pro included. Each of the three can also be bought alone.",
+      "Card Fan is a hand of cards that opens when it comes into view. Offer Stack lists a bundle with single prices and one price for all of it.",
       "Orion Pro, Mint Pro and Elegant Pro show larger pictures of their screens.",
     ],
+    components: ["card-fan", "offer-stack"],
   },
   {
     date: "2027-01-01",

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-fan",
+  "title": "Card Fan",
+  "description": "A hand of cards that opens when it comes into view. The card under the pointer rises out of it.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/card-fan.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { motion, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface CardFanItem {\n  /** Name of the card, read by screen readers. */\n  title: string;\n  /** An image or anything else that fills the card. */\n  content: React.ReactNode;\n  /** Makes the card a link. */\n  href?: string;\n}\n\nexport interface CardFanProps extends Omit<React.ComponentProps<\"ul\">, \"children\"> {\n  /** Three to five cards. The middle one lies on top. */\n  items: CardFanItem[];\n  /** Degrees between two cards. */\n  angle?: number;\n}\n\n/** A hand of cards. It opens when it comes into view, and the card under the pointer or keyboard focus rises out of it. */\nexport function CardFan({ items, angle = 6, className, ...props }: CardFanProps) {\n  const reduce = useReducedMotion();\n  const [active, setActive] = React.useState<number | null>(null);\n  const middle = (items.length - 1) / 2;\n  // Narrower cards when there are more of them, so the open fan always fits its box.\n  const width = 100 / (1 + middle * 0.72);\n\n  return (\n    <motion.ul\n      className={cn(\"relative mx-auto w-full\", className)}\n      style={{ paddingBottom: `${width * 0.75 + middle * 3.5}%` }}\n      initial={reduce ? \"open\" : \"closed\"}\n      whileInView=\"open\"\n      viewport={{ once: true, amount: 0.3 }}\n      {...(props as React.ComponentProps<typeof motion.ul>)}\n    >\n      {items.map((item, i) => {\n        const offset = i - middle;\n        const up = active === i;\n        const Tag = item.href ? \"a\" : \"div\";\n        return (\n          <motion.li\n            key={item.title}\n            className=\"absolute top-[4%] left-1/2 aspect-4/3\"\n            style={{ width: `${width}%`, marginLeft: `${-width / 2}%`, zIndex: up ? 20 : 10 - Math.round(Math.abs(offset) * 2) }}\n            variants={{\n              closed: { x: \"0%\", y: \"8%\", rotate: 0, opacity: 0 },\n              open: { x: `${offset * 34}%`, y: `${Math.abs(offset) * 7 - (up ? 6 : 0)}%`, rotate: up ? 0 : offset * angle, opacity: 1 },\n            }}\n            transition={reduce ? { duration: 0 } : { type: \"spring\", stiffness: 140, damping: 20 }}\n            onPointerEnter={(e) => e.pointerType === \"mouse\" && setActive(i)}\n            onPointerLeave={() => setActive(null)}\n            onFocus={() => setActive(i)}\n            onBlur={() => setActive(null)}\n          >\n            <Tag\n              href={item.href}\n              className={cn(\n                \"block size-full overflow-hidden rounded-xl border bg-card shadow-2xl shadow-black/30 sm:rounded-2xl lg:rounded-3xl [&>img]:size-full [&>img]:object-cover\",\n                item.href && \"outline-none focus-visible:ring-4 focus-visible:ring-ring\",\n              )}\n            >\n              {item.content}\n              <span className=\"sr-only\">{item.title}</span>\n            </Tag>\n          </motion.li>\n        );\n      })}\n    </motion.ul>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

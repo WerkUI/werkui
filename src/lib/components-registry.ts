@@ -80,6 +80,8 @@ import AuthFormDemo from "@/registry/werkui/examples/auth-form-demo";
 import IconLinkDemo from "@/registry/werkui/examples/icon-link-demo";
 import ImageGalleryDemo from "@/registry/werkui/examples/image-gallery-demo";
 import ProductHeroDemo from "@/registry/werkui/examples/product-hero-demo";
+import OfferStackDemo from "@/registry/werkui/examples/offer-stack-demo";
+import CardFanDemo from "@/registry/werkui/examples/card-fan-demo";
 import OfferCardDemo from "@/registry/werkui/examples/offer-card-demo";
 import BlockGalleryDemo from "@/registry/werkui/examples/block-gallery-demo";
 import PreviewWindowDemo from "@/registry/werkui/examples/preview-window-demo";
@@ -1486,6 +1488,38 @@ export const components: RegistryComponent[] = [
       { name: "media", type: "ReactNode", description: "Screenshot that fills the frame from its top left corner." },
       { name: "tone", type: "GradientTone", default: "\"sky\"", description: "Tone of the soft gradient behind it all." },
       { name: "background", type: "string", description: "Any CSS background to use instead of a tone." },
+    ],
+  },
+  {
+    slug: "card-fan",
+    title: "Card Fan",
+    description: "A hand of cards that opens when it comes into view. The card under the pointer rises out of it.",
+    category: "Sections",
+    file: f("card-fan"),
+    Demo: CardFanDemo,
+    dependencies: ["motion"],
+    isNew: true,
+    props: [
+      { name: "items", type: "{ title, content, href? }[]", description: "Three to five cards in 4:3. The middle one lies on top. title is read by screen readers, and href makes the card a link." },
+      { name: "angle", type: "number", default: "6", description: "Degrees between two cards." },
+    ],
+  },
+  {
+    slug: "offer-stack",
+    title: "Offer Stack",
+    description: "Everything in a bundle as a list with single prices, and the price for all of it beside the list.",
+    category: "Sections",
+    file: f("offer-stack"),
+    Demo: OfferStackDemo,
+    dependencies: ["lucide-react"],
+    isNew: true,
+    props: [
+      { name: "items", type: "{ title, description?, value, media? }[]", description: "The parts of the bundle. value is the price of a part alone, or a word such as Included." },
+      { name: "total", type: "{ label, value }", description: "Sum of the single prices, struck through above the price." },
+      { name: "price", type: "ReactNode", description: "What all of it costs together." },
+      { name: "priceLabel", type: "ReactNode", description: "Name of the bundle, above the price." },
+      { name: "note", type: "ReactNode", description: "One line under the price." },
+      { name: "actions", type: "ReactNode", description: "Buttons under the price." },
     ],
   },
   {

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "offer-stack",
+  "title": "Offer Stack",
+  "description": "Everything in a bundle as a list with single prices, and the price for all of it beside the list.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/offer-stack.tsx",
+      "content": "import * as React from \"react\";\nimport { Plus } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface OfferStackItem {\n  title: React.ReactNode;\n  description?: React.ReactNode;\n  /** What this part costs alone, or a word such as \"Included\". */\n  value: React.ReactNode;\n  /** Small picture or icon before the title. */\n  media?: React.ReactNode;\n}\n\nexport interface OfferStackProps extends React.ComponentProps<\"div\"> {\n  items: OfferStackItem[];\n  /** Label and sum of the single prices, struck through above the price. */\n  total?: { label: React.ReactNode; value: React.ReactNode };\n  /** What all of it costs together. */\n  price: React.ReactNode;\n  priceLabel?: React.ReactNode;\n  note?: React.ReactNode;\n  /** Buttons under the price. */\n  actions?: React.ReactNode;\n}\n\n/** Everything in a bundle as a list with single prices, and the price for all of it beside the list. */\nexport function OfferStack({ items, total, price, priceLabel, note, actions, className, ...props }: OfferStackProps) {\n  return (\n    <div className={cn(\"@container w-full\", className)} {...props}>\n      <div className=\"grid overflow-hidden rounded-3xl border bg-card text-card-foreground @4xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]\">\n        <ul className=\"divide-y px-5 @lg:px-8\">\n          {items.map((item, i) => (\n            <li key={i} className=\"flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 py-5 @lg:flex-nowrap @lg:py-6\">\n              <span aria-hidden={!item.media} className=\"grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl border bg-muted @lg:h-14 @lg:w-[4.75rem] [&_img]:size-full [&_img]:object-cover [&_svg]:size-5\">\n                {item.media ?? <Plus />}\n              </span>\n              <div className=\"min-w-0 flex-1 basis-40\">\n                <p className=\"font-semibold @lg:text-lg\">{item.title}</p>\n                {item.description && <p className=\"mt-0.5 text-sm text-pretty text-muted-foreground\">{item.description}</p>}\n              </div>\n              <p className=\"ml-auto shrink-0 font-semibold tabular-nums @lg:text-lg\">{item.value}</p>\n            </li>\n          ))}\n        </ul>\n        <div className=\"relative isolate flex flex-col justify-center gap-6 border-t bg-muted/40 p-6 @lg:p-10 @4xl:border-t-0 @4xl:border-l\">\n          {total && (\n            <p className=\"flex items-baseline justify-between gap-4 border-b pb-6 text-muted-foreground\">\n              <span>{total.label}</span>\n              <s className=\"text-xl font-semibold tabular-nums\">{total.value}</s>\n            </p>\n          )}\n          <div>\n            {priceLabel && <p className=\"font-semibold\">{priceLabel}</p>}\n            <p className=\"mt-1 text-6xl font-[650] tracking-tight tabular-nums @lg:text-7xl\">{price}</p>\n            {note && <p className=\"mt-3 text-sm text-pretty text-muted-foreground\">{note}</p>}\n          </div>\n          {actions && <div className=\"flex flex-col gap-3\">{actions}</div>}\n        </div>\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -2504,6 +2504,36 @@
       ]
     },
     {
+      "name": "card-fan",
+      "type": "registry:component",
+      "title": "Card Fan",
+      "description": "A hand of cards that opens when it comes into view. The card under the pointer rises out of it.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/card-fan.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "offer-stack",
+      "type": "registry:component",
+      "title": "Offer Stack",
+      "description": "Everything in a bundle as a list with single prices, and the price for all of it beside the list.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/offer-stack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "preview-marquee",
       "type": "registry:component",
       "title": "Preview Marquee",
