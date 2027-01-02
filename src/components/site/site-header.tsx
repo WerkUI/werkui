@@ -28,7 +28,7 @@ import { blockPages, blocks } from "@/lib/blocks";
 import { components, partCount } from "@/lib/components-registry";
 import { changelog, formatDate } from "@/lib/changelog";
 import { site } from "@/lib/site";
-import { figmaTemplates } from "@/lib/figma-files";
+import { figmaTemplates, proTemplates } from "@/lib/figma-files";
 import { cn } from "@/lib/utils";
 import { componentHref } from "@/lib/section-pages";
 import { AntigravityLogo, ClaudeLogo, CodexLogo, FigmaLogo, GitHubLogo } from "@/registry/werkui/brand-logos";
@@ -144,6 +144,7 @@ const searchItems = [
   { title: "UI Blocks", description: "Ready sections and screens to copy", href: "/blocks" },
   { title: "Pricing", description: "What is free, what comes later, and how WerkUI compares", href: "/pricing" },
   ...figmaTemplates.map((f) => ({ title: `${f.template.title} template`, description: `${f.description} Free Figma file.`, href: `/templates/${f.template.slug}` })),
+  ...proTemplates.map((p) => ({ title: `${p.pro.title} template`, description: p.pro.description, href: `/templates/${p.slug}` })),
   ...blockPages.map((page) => ({ title: `${page.title} UI blocks`, description: page.description, href: `/blocks/${page.slug}` })),
   ...components.map((c) => ({ title: c.title, description: c.description, href: componentHref(c.slug) })),
 ];

@@ -14,14 +14,25 @@ const irisMesh = `radial-gradient(ellipse at 0% 100%, ${indigo}, transparent 62%
 
 export type FigmaScreen = { title: string; description: string; src: string; width: number; height: number };
 
+/** Planned prices in dollars, each a single payment. Nothing is on sale yet. */
+export const prices = { dashboard: 79, allAccess: 149 };
+
 /** The paid version of a template. Only pictures of it live here, never its code. */
 export type ProTemplate = {
   title: string;
   /** Screens that the free file does not have. */
   count: number;
+  /** All its screens, with the free ones. */
+  total: number;
   description: string;
+  /** What the free and the paid version cover, for the comparison table. */
+  covers: [free: string, pro: string];
   tour: { src: string; width: number; height: number };
+  /** 4:3 picture on the gallery card. Light and dark covers take turns in the gallery. */
+  cover: { src: string; width: number; height: number };
   screens: Omit<FigmaScreen, "description">[];
+  /** Large 4:3 pictures with a headline in them, in two columns under the slider, light and dark like a chessboard. */
+  mockups?: Omit<FigmaScreen, "description">[];
   features: { icon: LucideIcon; title: string; description: string }[];
 };
 
@@ -40,8 +51,10 @@ export type FigmaFile = {
     countNote?: string;
     /** The start page, in the hero of the template page and on the home page. */
     card: { src: string; width: number; height: number };
-    /** Three pages below each other, the picture that scrolls on the gallery card (npm run templates:shots -- --tours). */
+    /** Three pages below each other, in the live preview and on other pages (npm run templates:shots -- --tours). */
     tour: { src: string; width: number; height: number };
+    /** 4:3 picture on the gallery card, light where the one of the paid version is dark. */
+    cover: { src: string; width: number; height: number };
     /** First view of the live template on a desktop and a phone, for mockups. */
     mockup: Record<"desktop" | "mobile", { src: string; width: number; height: number }>;
     /** CSS gradient in the colours of the design, behind that screenshot. */
@@ -52,10 +65,12 @@ export type FigmaFile = {
     coded?: { live: string; block: string; look: { scheme: string; dark: boolean }; repo?: string };
     /** Slugs of the library components that also exist in code. */
     uses: string[];
-    /** The paid version: a second card in the gallery and a section on the page of the template. */
+    /** The paid version: a second card in the gallery and its own page at /templates/<slug>-pro. */
     pro?: ProTemplate;
   };
 };
+
+const cover = (slug: string) => ({ src: `/templates/${slug}-cover.webp`, width: 1600, height: 1200 });
 
 const mockup = (slug: string) => ({
   desktop: { src: `/templates/${slug}-screen-desktop.webp`, width: 2160, height: 1620 },
@@ -65,9 +80,12 @@ const mockup = (slug: string) => ({
 /** The pictures of a Pro template: its two mockups, then the screens. */
 const proScreens = (slug: string, screens: [title: string, file: string][]) => [
   { title: "Every screen size", src: `/templates/${slug}-pro-sizes.webp`, width: 1600, height: 900 },
-  { title: "On the phone", src: `/templates/${slug}-pro-phones.webp`, width: 1600, height: 900 },
+  { title: "On the phone", src: `/templates/${slug}-pro-three-phones.webp`, width: 1600, height: 900 },
   ...screens.map(([title, file]) => ({ title, src: `/templates/${slug}-pro-${file}.webp`, width: 1920, height: 1080 })),
 ];
+
+const proMockups = (slug: string, mockups: [title: string, file: string][]) =>
+  mockups.map(([title, file]) => ({ title, src: `/templates/${slug}-pro-mockup-${file}.webp`, width: 1600, height: 1200 }));
 
 // Counts as shown on Figma Community on 2026-12-26. Update them by hand now and then.
 export const figmaFiles: FigmaFile[] = [
@@ -83,6 +101,7 @@ export const figmaFiles: FigmaFile[] = [
       card: { src: "/templates/orion-analytics.webp", width: 1920, height: 2113 },
       tour: { src: "/templates/orion-tour.webp", width: 1440, height: 4294 },
       mockup: mockup("orion"),
+      cover: cover("orion"),
       background: nebulaMesh,
       screens: [
         { title: "Analytics", description: "Visitors, traffic sources, busiest hours and a monthly goal.", src: "/templates/orion-mockup-analytics.webp", width: 1920, height: 1080 },
@@ -98,9 +117,13 @@ export const figmaFiles: FigmaFile[] = [
       pro: {
         title: "Orion Pro",
         count: 13,
+        total: 18,
+        covers: ["Analytics, sales, e-commerce and sign-in", "Agents, tests, customers, usage and team as well"],
         description: "A whole admin for an AI product: agents, tests, customers and usage.",
         tour: { src: "/templates/orion-pro-tour.webp", width: 1296, height: 3031 },
-        screens: proScreens("orion", [["Home", "home"], ["Assistant", "assistant"], ["Agent run", "run"], ["Agent builder", "builder"], ["Tests", "tests"], ["Customers", "customers"], ["Usage and team", "usage"], ["Sign in", "sign-in"]]),
+        cover: { src: "/templates/orion-pro-mockup-hero.webp", width: 1600, height: 1200 },
+        screens: proScreens("orion", [["Home", "home"], ["Usage and team", "usage"], ["Sign in", "welcome-back"], ["Assistant", "assistant"], ["Agent run", "run"], ["Agent builder", "builder"], ["Tests", "tests"], ["Customers", "customers"]]),
+        mockups: proMockups("orion", [["AI admin dashboard UI kit", "hero"], ["Everything in one file", "in-the-file"], ["Tests", "test-scores"], ["Assistant", "assistant"], ["Every step of a run", "run"], ["Customers", "customers"], ["Dark and light", "dark-light"], ["Agent builder", "builder"], ["On the phone", "phone"], ["Every screen you need", "every-screen"]]),
         features: [
           { icon: Workflow, title: "Agents", description: "Builder, every step of a run, and what an agent may do" },
           { icon: FlaskConical, title: "Tests", description: "Compare versions before one goes live" },
@@ -124,6 +147,7 @@ export const figmaFiles: FigmaFile[] = [
       card: { src: "/templates/mint-dashboard.webp", width: 1296, height: 980 },
       tour: { src: "/templates/mint-tour.webp", width: 1296, height: 2764 },
       mockup: mockup("mint"),
+      cover: cover("mint-free"),
       background: irisMesh,
       screens: [
         { title: "Dashboard", description: "Active users by hour, earnings, four key numbers and sales against a goal.", src: "/templates/mint-mockup-dashboard.webp", width: 1920, height: 1080 },
@@ -139,8 +163,11 @@ export const figmaFiles: FigmaFile[] = [
       pro: {
         title: "Mint Pro",
         count: 27,
+        total: 37,
+        covers: ["Dashboard, analytics, assistant, orders and calendar", "Agents, subscriptions, billing and developer screens as well"],
         description: "The same components and variables, for a whole SaaS and AI product.",
         tour: { src: "/templates/mint-pro-tour.webp", width: 1152, height: 2428 },
+        cover: cover("mint-pro-kit"),
         screens: proScreens("mint", [["AI agents", "agents"], ["Compare models", "models"], ["Subscriptions", "subscriptions"], ["Customers", "customers"], ["API keys", "api"]]),
         features: [
           { icon: Bot, title: "AI screens", description: "Agents, knowledge, model comparison and usage" },
@@ -163,6 +190,7 @@ export const figmaFiles: FigmaFile[] = [
       card: { src: "/templates/elegant-dashboard.webp", width: 1920, height: 1528 },
       tour: { src: "/templates/elegant-tour.webp", width: 1440, height: 3323 },
       mockup: mockup("elegant"),
+      cover: cover("elegant"),
       background: magmaMesh,
       screens: [
         { title: "Dashboard", description: "Sales, orders, revenue, visitors and best sellers.", src: "/templates/elegant-mockup-dashboard.webp", width: 1920, height: 1080 },
@@ -178,8 +206,11 @@ export const figmaFiles: FigmaFile[] = [
       pro: {
         title: "Elegant Pro",
         count: 13,
+        total: 19,
+        covers: ["Dashboard, sales, customers and sign-in", "Orders, stock, campaigns, shop design and payouts as well"],
         description: "Everything a small online shop needs, from the first order to the payout.",
         tour: { src: "/templates/elegant-pro-tour.webp", width: 1296, height: 2647 },
+        cover: cover("elegant-pro-kit"),
         screens: proScreens("elegant", [["Today", "today"], ["Best month", "overview"], ["What sold", "sales"], ["Stock", "stock"], ["Customers", "customers"], ["Shop design", "shop-design"], ["Payouts", "payouts"]]),
         features: [
           { icon: Package, title: "Orders and stock", description: "Orders, products and shelves that show what runs out" },
@@ -204,6 +235,11 @@ export type FigmaTemplate = FigmaFile & { template: NonNullable<FigmaFile["templ
 export const figmaTemplates = figmaFiles.filter((file): file is FigmaTemplate => file.template !== undefined);
 
 export const getFigmaTemplate = (slug: string) => figmaTemplates.find((file) => file.template.slug === slug);
+
+/** The paid versions, each with the free template it belongs to. */
+export const proTemplates = figmaTemplates.flatMap((file) => (file.template.pro ? [{ slug: `${file.template.slug}-pro`, pro: file.template.pro, template: file }] : []));
+
+export const getProTemplate = (slug: string) => proTemplates.find((item) => item.slug === slug);
 
 /** For example "65.7k". */
 export const formatUsers = (users: number) => `${(users / 1000).toFixed(1)}k`;

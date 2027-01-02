@@ -17,12 +17,14 @@ export interface TemplateItem {
   category: string;
   href: string;
   /** Screenshot of the template, an image taller than the card. It scrolls from top to bottom on hover. */
-  preview: React.ReactNode;
+  preview?: React.ReactNode;
+  /** A finished 4:3 cover that fills the whole frame. It replaces the screenshot and the backdrop. */
+  cover?: React.ReactNode;
   /** Price next to the title, e.g. "Free" or "$49". */
   label?: React.ReactNode;
   /** What the template is available for, shown as round icons. */
   platforms?: TemplatePlatform[];
-  /** Address of the live template. Adds a round "Live preview" button that opens it in a new tab. */
+  /** Address of the live template. The round button then opens it in a new tab, otherwise it says "See details". */
   liveHref?: string;
   /** Backdrop behind the screenshot, shown as a soft version of the tone. */
   tone?: GradientTone;
@@ -40,6 +42,27 @@ export interface TemplateGalleryProps extends React.ComponentProps<"div"> {
   columns?: 1 | 2 | 3;
   /** Heading element of the card titles. */
   titleAs?: "h2" | "h3";
+}
+
+const pill = "group/live ml-auto inline-flex h-11 items-center rounded-full bg-foreground text-sm font-semibold text-background";
+
+/** The text opens when the card is pointed at. Without a mouse it is always there. */
+function PillContent({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-out group-focus-within:grid-cols-[1fr] group-hover:grid-cols-[1fr] motion-reduce:transition-none [@media(hover:none)]:grid-cols-[1fr]">
+        <span className="overflow-hidden whitespace-nowrap">
+          <span className="pl-4">{children}</span>
+        </span>
+      </span>
+      <span className="grid size-11 place-items-center">
+        <ArrowUpRight
+          aria-hidden
+          className="size-5 transition-transform group-hover/live:-translate-y-0.5 group-hover/live:translate-x-0.5 motion-reduce:transition-none"
+        />
+      </span>
+    </>
+  );
 }
 
 /** Template cards on a lined grid, with search, a category filter and screenshots that scroll on hover. */
@@ -104,12 +127,18 @@ export function TemplateGallery({ items, filters = true, cards = false, columns 
                       "rounded-3xl border bg-card p-2 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-foreground/10 motion-reduce:transition-none",
                   )}
                 >
-                  <GradientPanel soft tone={item.tone ?? "sky"} className={cn("aspect-[4/5] rounded-2xl px-5 pt-5 sm:px-6 sm:pt-6", columns < 3 && "lg:aspect-[4/3]", columns === 1 && "sm:aspect-[4/3]")}>
-                    {item.background && <div aria-hidden className="absolute inset-0 -z-10" style={{ background: `${softWash}, ${item.background}` }} />}
-                    <div className="size-full overflow-hidden rounded-t-xl border border-b-0 bg-background shadow-2xl shadow-black/20 [&_img]:size-full [&_img]:object-cover [&_img]:object-[0%_0%] [&_img]:transition-[object-position] [&_img]:duration-[1.5s] [&_img]:ease-in-out group-focus-within:[&_img]:object-[0%_100%] group-focus-within:[&_img]:duration-[8s] group-hover:[&_img]:object-[0%_100%] group-hover:[&_img]:duration-[8s] motion-reduce:[&_img]:transition-none">
-                      {item.preview}
+                  {item.cover ? (
+                    <div className="aspect-[4/3] overflow-hidden rounded-2xl border bg-muted [&_img]:size-full [&_img]:object-cover [&_img]:transition-transform [&_img]:duration-500 [&_img]:ease-out group-hover:[&_img]:scale-[1.03] motion-reduce:[&_img]:transform-none motion-reduce:[&_img]:transition-none">
+                      {item.cover}
                     </div>
-                  </GradientPanel>
+                  ) : (
+                    <GradientPanel soft tone={item.tone ?? "sky"} className={cn("aspect-[4/5] rounded-2xl px-5 pt-5 sm:px-6 sm:pt-6", columns < 3 && "lg:aspect-[4/3]", columns === 1 && "sm:aspect-[4/3]")}>
+                      {item.background && <div aria-hidden className="absolute inset-0 -z-10" style={{ background: `${softWash}, ${item.background}` }} />}
+                      <div className="size-full overflow-hidden rounded-t-xl border border-b-0 bg-background shadow-2xl shadow-black/20 [&_img]:size-full [&_img]:object-cover [&_img]:object-[0%_0%] [&_img]:transition-[object-position] [&_img]:duration-[1.5s] [&_img]:ease-in-out group-focus-within:[&_img]:object-[0%_100%] group-focus-within:[&_img]:duration-[8s] group-hover:[&_img]:object-[0%_100%] group-hover:[&_img]:duration-[8s] motion-reduce:[&_img]:transition-none">
+                        {item.preview}
+                      </div>
+                    </GradientPanel>
+                  )}
                   <div className={cn("flex flex-1 flex-col", cards ? "px-3 pb-2 pt-4" : "px-1 pt-5")}>
                     <p className="text-sm font-medium text-muted-foreground">{item.category}</p>
                     <div className="mt-1 flex items-baseline justify-between gap-4">
@@ -139,27 +168,21 @@ export function TemplateGallery({ items, filters = true, cards = false, columns 
                             ))}
                           </ul>
                         )}
-                        {item.liveHref && (
+                        {item.liveHref ? (
                           <a
                             href={item.liveHref}
                             target="_blank"
                             rel="noreferrer"
                             aria-label={`Live preview of ${item.title}, opens in a new tab`}
-                            className="group/live relative z-10 ml-auto inline-flex h-11 items-center rounded-full bg-foreground text-sm font-semibold text-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none"
+                            className={cn(pill, "relative z-10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none")}
                           >
-                            {/* The text opens when the card is pointed at. Without a mouse it is always there. */}
-                            <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-out group-focus-within:grid-cols-[1fr] group-hover:grid-cols-[1fr] motion-reduce:transition-none [@media(hover:none)]:grid-cols-[1fr]">
-                              <span className="overflow-hidden whitespace-nowrap">
-                                <span className="pl-4">Live preview</span>
-                              </span>
-                            </span>
-                            <span className="grid size-11 place-items-center">
-                              <ArrowUpRight
-                                aria-hidden
-                                className="size-5 transition-transform group-hover/live:-translate-y-0.5 group-hover/live:translate-x-0.5 motion-reduce:transition-none"
-                              />
-                            </span>
+                            <PillContent>Live preview</PillContent>
                           </a>
+                        ) : (
+                          // The whole card is already the link, so this is only its visible sign.
+                          <span aria-hidden className={pill}>
+                            <PillContent>See details</PillContent>
+                          </span>
                         )}
                       </div>
                     )}

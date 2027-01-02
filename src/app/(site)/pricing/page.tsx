@@ -4,7 +4,7 @@ import { glassButton, lightButton } from "@/components/site/buttons";
 import { ScaledDemo } from "@/components/site/scaled-demo";
 import { comparedOn, compareSources } from "@/lib/compare";
 import { components } from "@/lib/components-registry";
-import { figmaFiles, figmaTemplates, figmaUsers } from "@/lib/figma-files";
+import { figmaFiles, figmaTemplates, figmaUsers, prices } from "@/lib/figma-files";
 import { site } from "@/lib/site";
 import { CtaSection } from "@/registry/werkui/cta-section";
 import { FaqAccordion } from "@/registry/werkui/faq-accordion";
@@ -44,14 +44,14 @@ const plans: PricingPlan[] = [
     features: [
       "Landing page: $59 for one tool",
       "Planned tools: React, Framer and Webflow",
-      "Dashboard: $79, Figma and React together",
+      `Dashboard: $${prices.dashboard}, Figma and React together`,
       "Built from the same components",
     ],
   },
   {
     name: "All-access",
     description: "Every paid template and component.",
-    price: 149,
+    price: prices.allAccess,
     priceNote: "One payment. Opens with three paid templates",
     cta: { label: "Follow on GitHub", href: site.github },
     features: [

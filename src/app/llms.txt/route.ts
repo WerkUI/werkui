@@ -1,7 +1,7 @@
 import { blockPages } from "@/lib/blocks";
 import { componentGroups } from "@/lib/components-registry";
 import { site } from "@/lib/site";
-import { figmaTemplates } from "@/lib/figma-files";
+import { figmaTemplates, proTemplates } from "@/lib/figma-files";
 import { componentHref } from "@/lib/section-pages";
 
 /** The site as plain Markdown for AI agents. See https://llmstxt.org */
@@ -40,6 +40,7 @@ export function GET() {
     "## Templates",
     "",
     ...figmaTemplates.map((f) => `- [${f.template.title}](${site.url}/templates/${f.template.slug}): ${f.description} Free Figma file${f.template.coded ? ` and a coded Next.js version, live at ${site.url}${f.template.coded.live}, installed with \`npx shadcn@latest add ${site.url}/r/${f.template.coded.block}.json\`${f.template.coded.repo ? `, or as a full project at ${f.template.coded.repo}` : ""}` : ", no code"}.`),
+    ...proTemplates.map((p) => `- [${p.pro.title}](${site.url}/templates/${p.slug}): ${p.pro.description} ${p.pro.total} screens. Paid, not on sale yet.`),
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

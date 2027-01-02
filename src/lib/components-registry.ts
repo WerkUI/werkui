@@ -1006,7 +1006,7 @@ export const components: RegistryComponent[] = [
     Demo: TemplateGalleryDemo,
     uses: ["gradient-panel"],
     props: [
-      { name: "items", type: "TemplateItem[]", description: "title, category, href, preview (a tall picture scrolls from top to bottom on hover) and optional label (the price), platforms ({ name, icon }[]), liveHref for the Live preview button, tone, or background for any CSS gradient." },
+      { name: "items", type: "TemplateItem[]", description: "title, category, href, preview (a tall picture scrolls from top to bottom on hover) or cover (a 4:3 picture that fills the frame) and optional label (the price), platforms ({ name, icon }[]), liveHref for the Live preview button (without it the button says See details), tone, or background for any CSS gradient." },
       { name: "filters", type: "boolean", default: "true", description: "Show the search field and the category filter." },
       { name: "cards", type: "boolean", default: "false", description: "Put each template on a card of its own. By default the picture and the text sit straight on the grid." },
       { name: "columns", type: "1 | 2 | 3", default: "3", description: "Cards beside each other on a wide screen. With fewer than three the pictures are wider than tall." },
@@ -1050,7 +1050,7 @@ export const components: RegistryComponent[] = [
     Demo: ComparisonTableDemo,
     props: [
       { name: "variant", type: '"solid" | "raised"', default: '"solid"', description: "solid fills your column with the brand colour. raised is an open table with your column on a card in front." },
-      { name: "rows", type: "{ feature, other, ours }[]", description: "One entry per compared feature." },
+      { name: "rows", type: "{ feature, other, ours, otherIncluded? }[]", description: "One entry per compared feature. otherIncluded gives the alternative a check instead of a cross." },
       { name: "otherLabel", type: "ReactNode", description: "Column heading of the alternative." },
       { name: "oursLabel", type: "ReactNode", description: "Column heading of your product." },
       { name: "featureLabel", type: "ReactNode", default: "\"Feature\"", description: "Heading of the first column." },
@@ -1464,6 +1464,8 @@ export const components: RegistryComponent[] = [
     dependencies: ["lucide-react"],
     props: [
       { name: "items", type: "{ title, content }[]", description: "content is an image or anything else that fills the frame. title names its thumbnail for screen readers." },
+      { name: "layout", type: "\"slider\" | \"grid\" | \"showcase\"", default: "\"slider\"", description: "One picture at a time, all of them in two columns with their names, or a larger grid for 4:3 pictures that have their text in them." },
+      { name: "interval", type: "number", default: "5", description: "Seconds each picture of the slider stays. It waits on hover, has a pause button and stays still with reduced motion. 0 turns it off." },
     ],
   },
   {
@@ -1479,6 +1481,7 @@ export const components: RegistryComponent[] = [
       { name: "title", type: "ReactNode", description: "Name of the product, as the h1 of the page." },
       { name: "description", type: "ReactNode", description: "Text under the title." },
       { name: "breadcrumb", type: "{ label, href? }[]", description: "Path to this page. The last one needs no href." },
+      { name: "eyebrow", type: "ReactNode", description: "Something small above the title, e.g. a switch between two versions of the product." },
       { name: "actions", type: "ReactNode", description: "Buttons and links under the text. One main button works best." },
       { name: "media", type: "ReactNode", description: "Screenshot that fills the frame from its top left corner." },
       { name: "tone", type: "GradientTone", default: "\"sky\"", description: "Tone of the soft gradient behind it all." },
@@ -1497,6 +1500,7 @@ export const components: RegistryComponent[] = [
       { name: "note", type: "ReactNode", description: "One line under the price." },
       { name: "platforms", type: "{ name, icon }[]", description: "What it is available for, as round icons." },
       { name: "actions", type: "ReactNode", description: "Buttons, stacked at full width." },
+      { name: "highlight", type: "{ title, label?, description?, action, background? }", description: "A bigger offer under a line, on a soft gradient. background is any CSS background." },
       { name: "features", type: "{ icon, title, description? }[]", description: "What you get." },
     ],
   },
@@ -1542,6 +1546,7 @@ export const components: RegistryComponent[] = [
       { name: "label", type: "string", description: "Name of the navigation, for screen readers." },
       { name: "groups", type: "{ label, href }[][]", description: "Links in groups. A thin line stands between two groups." },
       { name: "current", type: "string", description: "Address of the page that is open. Its tab is underlined and scrolled into view." },
+      { name: "variant", type: '"line" | "pill"', default: '"line"', description: "line underlines the open page. pill is a small switch between a few pages." },
       { name: "linkAs", type: "ElementType", default: '"a"', description: "Element used for the links, e.g. next/link." },
     ],
   },

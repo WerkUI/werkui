@@ -10,12 +10,14 @@ export interface OfferCardProps extends Omit<React.ComponentProps<"aside">, "tit
   platforms?: { name: string; icon: React.ReactNode }[];
   /** Buttons, stacked at full width. */
   actions?: React.ReactNode;
+  /** A bigger offer, set apart from the buttons by a line, on a soft gradient. `background` is any CSS background. */
+  highlight?: { title: React.ReactNode; label?: React.ReactNode; description?: React.ReactNode; action: React.ReactNode; background?: string };
   /** What you get. */
   features?: { icon: React.ReactNode; title: React.ReactNode; description?: React.ReactNode }[];
 }
 
 /** Price, buttons and what is included, in one card beside the pictures of a product. Add lg:sticky lg:top-24 to keep it in view. */
-export function OfferCard({ title, note, platforms, actions, features, className, children, ...props }: OfferCardProps) {
+export function OfferCard({ title, note, platforms, actions, highlight, features, className, children, ...props }: OfferCardProps) {
   return (
     <aside className={cn("w-full min-w-0 rounded-3xl border bg-card p-6 text-card-foreground", className)} {...props}>
       <div className="flex items-center justify-between gap-4">
@@ -33,6 +35,21 @@ export function OfferCard({ title, note, platforms, actions, features, className
       </div>
       {note && <p className="mt-2 text-sm text-muted-foreground">{note}</p>}
       {actions && <div className="mt-6 flex flex-col gap-3">{actions}</div>}
+      {highlight && (
+        <div className="mt-6 border-t pt-6">
+          <div className="relative isolate overflow-hidden rounded-2xl border bg-primary/10 p-5">
+            {highlight.background && (
+              <div aria-hidden className="absolute inset-0 -z-10 opacity-45 dark:opacity-35" style={{ background: highlight.background }} />
+            )}
+            <div className="flex items-center justify-between gap-3">
+              <p className="min-w-0 text-lg font-semibold tracking-tight">{highlight.title}</p>
+              {highlight.label && <span className="shrink-0 text-lg font-semibold">{highlight.label}</span>}
+            </div>
+            {highlight.description && <p className="mt-1 text-sm text-pretty text-foreground/80">{highlight.description}</p>}
+            <div className="mt-4 flex flex-col gap-3">{highlight.action}</div>
+          </div>
+        </div>
+      )}
       {features && (
         <ul className="mt-6 grid gap-5 border-t pt-6">
           {features.map((feature, i) => (

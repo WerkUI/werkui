@@ -9,6 +9,8 @@ export interface ComparisonRow {
   other: React.ReactNode;
   /** The answer for your product. */
   ours: React.ReactNode;
+  /** The alternative has this as well: a check instead of a cross. */
+  otherIncluded?: boolean;
 }
 
 export interface ComparisonTableProps extends React.ComponentProps<"div"> {
@@ -23,6 +25,11 @@ export interface ComparisonTableProps extends React.ComponentProps<"div"> {
   /** "solid" fills your column with the brand colour. "raised" is an open table with your column on a card in front. */
   variant?: "solid" | "raised";
 }
+
+const OtherIcon = ({ included, className }: { included?: boolean; className: string }) => {
+  const Icon = included ? Check : X;
+  return <Icon aria-hidden className={className} />;
+};
 
 const cell = "border-b px-4 py-4 text-left align-top group-last/row:border-b-0 sm:px-6";
 
@@ -55,7 +62,7 @@ function RaisedTable({ rows, otherLabel, oursLabel, featureLabel, caption, class
               </th>
               <td role="cell" className={cn(line, "align-top text-muted-foreground sm:pr-6")}>
                 <span className="flex items-start gap-3">
-                  <X aria-hidden className="size-6 shrink-0 rounded-full bg-foreground/7 p-1.5 [stroke-width:2.5]" />
+                  <OtherIcon included={row.otherIncluded} className="size-6 shrink-0 rounded-full bg-foreground/7 p-1.5 [stroke-width:2.5]" />
                   <span className="min-w-0">
                     <span aria-hidden className="block text-sm sm:hidden">{otherLabel}</span>
                     {row.other}
@@ -118,7 +125,7 @@ export function ComparisonTable({
               </th>
               <td role="cell" className={cn(cell, "bg-muted text-muted-foreground")}>
                 <span className="flex items-start gap-2.5">
-                  <X aria-hidden className="mt-0.5 size-4 shrink-0 sm:mt-1" />
+                  <OtherIcon included={row.otherIncluded} className="mt-0.5 size-4 shrink-0 sm:mt-1" />
                   <span className="min-w-0">{row.other}</span>
                 </span>
               </td>
