@@ -72,9 +72,9 @@ export function ProTemplateDetail({ slug, pro, template }: (typeof proTemplates)
                   Buy {pro.title} <Badge color="neutral">Soon</Badge>
                 </Link>
                 <Link href="/pro" className={outlineButton}>
-                  Get All-access, ${prices.allAccess} <Badge color="neutral">Soon</Badge>
+                  Get WerkUI Pro, ${prices.allAccess} <Badge color="neutral">Soon</Badge>
                 </Link>
-                <p className="text-center text-sm text-muted-foreground">All-access has every Pro template, in one payment.</p>
+                <p className="text-center text-sm text-muted-foreground">{pro.title} is included in WerkUI Pro, with all other Pro products and pages.</p>
               </>
             }
           />
@@ -102,7 +102,7 @@ export function ProTemplateDetail({ slug, pro, template }: (typeof proTemplates)
       <GridFrameDivider />
       <GridFrame aria-label="More Pro templates">
         <div className="flex flex-col items-start justify-center gap-6 px-6 pt-16 pb-6 sm:px-10 lg:py-16">
-          <SectionHeader align="left" title="More Pro templates" description="Built on the same design system, and all of them in All-access." />
+          <SectionHeader align="left" title="More Pro templates" description="Built on the same design system, and all of them included in WerkUI Pro." />
           <Link href="/templates" className={outlineButton}>
             See all templates
           </Link>

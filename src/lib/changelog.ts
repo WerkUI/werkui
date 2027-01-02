@@ -14,10 +14,10 @@ export const changelog: ChangelogEntry[] = [
   {
     date: "2027-01-02",
     title: "One page for WerkUI Pro",
-    summary: "Components stay free, Pro is the finished templates.",
+    summary: "Components stay free, Pro is the finished pages.",
     changes: [
-      "The Get Pro button opens a new page with the three Pro templates, a table of Free and Pro, and the planned prices. Pro is not on sale yet.",
-      "All components and UI Blocks are free. Only the finished Pro templates will cost money.",
+      "The Get Pro button opens a new page with the first WerkUI Pro pages, a table of Free and Pro, and the planned prices. Pro is not on sale yet.",
+      "All components and UI Blocks are free. WerkUI Pro is one kit of finished pages, with Orion Pro, Mint Pro and Elegant Pro included. Each of the three can also be bought alone.",
       "Orion Pro, Mint Pro and Elegant Pro show larger pictures of their screens.",
     ],
   },

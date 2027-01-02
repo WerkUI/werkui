@@ -21,7 +21,7 @@ import { LibraryComparison } from "./library-comparison";
 
 export const metadata: Metadata = {
   title: "WerkUI Pro",
-  description: "Every WerkUI component is free. Pro is the finished templates built from them: one payment for one template, or for all of them.",
+  description: "Every WerkUI component is free. WerkUI Pro is the finished work: pages in the WerkUI design, with Orion Pro, Mint Pro and Elegant Pro in the same price.",
 };
 
 const list = new Intl.ListFormat("en", { type: "conjunction" });
@@ -30,17 +30,13 @@ const proNames = list.format(proTemplates.map((p) => p.pro.title));
 const inReact = list.format(figmaTemplates.filter((f) => f.template.coded).map((f) => f.template.title));
 const sizes = "Desktop, tablet and phone, in light and dark";
 
-// One strong picture of each kind, from different templates.
-const pictures = [
-  ["orion-pro", "assistant"],
-  ["elegant-pro", "sales"],
-  ["mint-pro", "compare"],
-  ["elegant-pro", "phone"],
-].flatMap(([slug, file]) => {
-  const pro = proTemplates.find((p) => p.slug === slug)?.pro;
-  const picture = pro?.mockups?.find((m) => m.src.endsWith(`-mockup-${file}.webp`));
-  return pro && picture ? [{ ...picture, title: `${pro.title}: ${picture.title}` }] : [];
-});
+// First designs of the WerkUI Pro pages, drawn in the WerkUI library in Figma (pages WerkUI Dashboard, Chat and Auth).
+const pages = [
+  { file: "analytics", title: "Analytics dashboard" },
+  { file: "chat", title: "AI chat with a model menu" },
+  { file: "sign-up", title: "Sign up page" },
+  { file: "store", title: "Online shop dashboard" },
+];
 
 const plans: PricingPlan[] = [
   {
@@ -58,13 +54,13 @@ const plans: PricingPlan[] = [
     ],
   },
   {
-    name: "One template",
-    description: "You need one finished product.",
+    name: "One product",
+    description: "You need one finished product in its own style.",
     price: prices.dashboard,
     priceNote: "One payment. Not on sale yet",
-    cta: { label: "Choose a template", href: "#templates" },
+    cta: { label: "Choose a product", href: "#products" },
     features: [
-      "One Pro template of your choice",
+      `${new Intl.ListFormat("en", { type: "disjunction" }).format(proTemplates.map((p) => p.pro.title))}`,
       "Every screen of its free version too",
       sizes,
       "The Figma file",
@@ -72,27 +68,29 @@ const plans: PricingPlan[] = [
     ],
   },
   {
-    name: "All-access",
-    description: "You build more than one product.",
+    name: "WerkUI Pro",
+    description: "Everything we make, in one purchase.",
     price: prices.allAccess,
     priceNote: "One payment. Not on sale yet",
     featured: true,
-    badge: `${proTemplates.length} templates for less than two`,
+    badge: `${proTemplates.length} products included`,
     cta: { label: "Follow on GitHub", href: site.github },
     features: [
+      "All Pro pages in the WerkUI design",
       proNames,
-      "Every later Pro template",
-      "Everything in One template",
+      "Every later page and product",
+      "Planned: the React code, in the same price",
       "Team of up to 10 people: $399",
     ],
   },
 ];
 
 const faqs = [
-  { question: "Will free components become paid?", answer: "No. The components and UI Blocks are MIT licensed and stay free. Pro is the finished templates built from them." },
-  { question: "Can I build a Pro template myself from the free components?", answer: "Yes, and you are welcome to. With Pro you pay for the finished work: the screens, the order they come in, the texts and the sizes for tablet and phone." },
-  { question: "When can I buy?", answer: "Not yet. The designs are ready to look at on each template page. The prices here are the ones we plan to start with, each as a single payment and not a subscription." },
-  { question: "I start with one template. Can I move to All-access later?", answer: "You can always start with the free version and take Pro later. How an upgrade from one template to All-access works will be on this page before sales open." },
+  { question: "Will free components become paid?", answer: "No. The components and UI Blocks are MIT licensed and stay free. Pro is the finished pages and products built from them." },
+  { question: `What is the difference between WerkUI Pro and ${proTemplates[0].pro.title}?`, answer: `WerkUI Pro is the big one: many pages in the WerkUI design, and ${proNames} on top. ${proTemplates[0].pro.title} is one product with its own style and screens, and you can also buy it alone.` },
+  { question: "Can I build a Pro page myself from the free components?", answer: "Yes, and you are welcome to. With Pro you pay for the finished work: the screens, the order they come in, the texts and the sizes for tablet and phone." },
+  { question: "When can I buy?", answer: `Not yet. ${proNames} are ready to look at on their own pages. The WerkUI pages are still being designed, and the pictures here are the first ones. The prices are the ones we plan to start with, each as a single payment and not a subscription.` },
+  { question: "I start with one product. Can I move to WerkUI Pro later?", answer: "You can always start with the free version and take Pro later. How an upgrade from one product to WerkUI Pro works will be on this page before sales open." },
   { question: "Can I use the free version for client work?", answer: "Yes. The MIT license covers personal, commercial and client projects. Keep the license notice with the code." },
 ];
 
@@ -102,8 +100,8 @@ export default function ProPage() {
       <GridFrame className="px-6 pb-14 pt-16 sm:pb-16 sm:pt-24">
         <SectionHeader
           as="h1"
-          title="The components are free. The finished product is Pro."
-          description="Build with the whole design system for free. Take a Pro template when you want every screen ready from the first day."
+          title="The components are free. The finished pages are Pro."
+          description={`WerkUI Pro is one big kit of pages for SaaS and AI products, with ${proNames} included.`}
         />
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a href="#plans" className={primaryButton}>
@@ -115,8 +113,34 @@ export default function ProPage() {
         </div>
       </GridFrame>
       <GridFrameDivider />
-      <GridFrame id="templates" aria-label="Pro templates" className="scroll-mt-16">
-        <TemplateGallery titleAs="h2" filters={false} items={proTemplates.map((p) => toProGalleryItem(p))} />
+      <GridFrame id="pages" className="scroll-mt-16 px-4 py-20 sm:px-6 sm:py-28">
+        <SectionHeader
+          title="One kit, one design"
+          description="Dashboards, AI chat, sign in and landing pages that belong together. These are the first designs, more are on the way."
+          className="mb-12 sm:mb-14"
+        />
+        <ImageGallery
+          layout="showcase"
+          aria-label="First pages of WerkUI Pro"
+          items={pages.map(({ file, title }) => ({
+            title,
+            content: (
+              <>
+                <Image src={`/templates/werkui-pro-${file}-light.webp`} alt={title} width={1440} height={1080} sizes="(min-width: 640px) 50vw, 100vw" className="dark:hidden" />
+                <Image src={`/templates/werkui-pro-${file}-dark.webp`} alt={title} width={1440} height={1080} sizes="(min-width: 640px) 50vw, 100vw" className="hidden dark:block" />
+              </>
+            ),
+          }))}
+        />
+      </GridFrame>
+      <GridFrameDivider />
+      <GridFrame id="products" className="scroll-mt-16">
+        <SectionHeader
+          title="Three products, included"
+          description="Each has its own style, its own screens and its own story. They come with WerkUI Pro, and you can buy each one alone."
+          className="px-4 pt-20 pb-12 sm:pt-28 sm:pb-14"
+        />
+        <TemplateGallery titleAs="h3" filters={false} items={proTemplates.map((p) => toProGalleryItem(p))} className="border-t" />
       </GridFrame>
       <GridFrameDivider />
       <GridFrame id="compare" className="scroll-mt-16 px-4 py-20 sm:px-10 sm:py-28">
@@ -130,25 +154,13 @@ export default function ProPage() {
           rows={[
             { feature: "Components", other: `All ${partCount}, with source code`, ours: "The same ones, put together for you", otherIncluded: true },
             { feature: "UI Blocks", other: `All of them, on ${blockPages.length} pages`, ours: "The same ones", otherIncluded: true },
-            { feature: "Templates", other: freeNames, ours: `${proNames}, with every free screen in them`, otherIncluded: true },
+            { feature: "Finished WerkUI pages", other: "Not included", ours: "Dashboards, AI chat, sign in and landing pages, in the making" },
+            { feature: "Products", other: freeNames, ours: `${proNames}, with every free screen in them`, otherIncluded: true },
             { feature: "AI product screens", other: "An assistant in Mint", ours: "Agents, runs, tests, model comparison and AI costs", otherIncluded: true },
-            { feature: "Sizes and modes", other: sizes, ours: sizes, otherIncluded: true },
-            { feature: "Figma", other: "Files on Figma Community", ours: "The full file of each template", otherIncluded: true },
+            { feature: "Figma", other: "Files on Figma Community", ours: "The full files", otherIncluded: true },
             { feature: "React code", other: `${inReact}, on GitHub`, ours: "Planned, in the same price", otherIncluded: true },
-            { feature: "New templates", other: "Now and then", ours: "All later ones with All-access", otherIncluded: true },
+            { feature: "New work", other: "Now and then", ours: "Every later page and product", otherIncluded: true },
           ]}
-        />
-      </GridFrame>
-      <GridFrameDivider />
-      <GridFrame className="px-4 py-20 sm:px-6 sm:py-28">
-        <SectionHeader title="What the finished product looks like" description="Real screens from the three Pro templates, each with its own layout and story." className="mb-12 sm:mb-14" />
-        <ImageGallery
-          layout="showcase"
-          aria-label="Screens from the Pro templates"
-          items={pictures.map((p) => ({
-            title: p.title,
-            content: <Image src={p.src} alt={p.title} width={p.width} height={p.height} sizes="(min-width: 640px) 50vw, 100vw" />,
-          }))}
         />
       </GridFrame>
       <GridFrameDivider />
