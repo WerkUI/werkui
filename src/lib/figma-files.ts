@@ -121,9 +121,9 @@ export const figmaFiles: FigmaFile[] = [
         covers: ["Analytics, sales, e-commerce and sign-in", "Agents, tests, customers, usage and team as well"],
         description: "A whole admin for an AI product: agents, tests, customers and usage.",
         tour: { src: "/templates/orion-pro-tour.webp", width: 1296, height: 3031 },
-        cover: { src: "/templates/orion-pro-mockup-cover.webp", width: 1600, height: 1200 },
+        cover: { src: "/templates/orion-pro-mockup-front.webp", width: 1600, height: 1200 },
         screens: proScreens("orion", [["Home", "home"], ["Usage and team", "usage"], ["Sign in", "welcome-back"], ["Assistant", "assistant"], ["Agent run", "run"], ["Agent builder", "builder"], ["Tests", "tests"], ["Customers", "customers"]]),
-        mockups: proMockups("orion", [["AI admin dashboard UI kit", "cover"], ["Everything in one file", "contents"], ["Tests", "test-scores"], ["Assistant", "assistant"], ["Every step of a run", "run"], ["Customers", "customers"], ["Dark and light", "dark-light"], ["Agent builder", "builder"], ["On the phone", "phone"], ["18 screens", "all-screens"]]),
+        mockups: proMockups("orion", [["AI admin dashboard UI kit", "front"], ["Everything in one file", "in-the-file"], ["Tests", "test-scores"], ["Assistant", "assistant"], ["Every step of a run", "run"], ["Customers", "customers"], ["Dark and light", "dark-light"], ["Agent builder", "builder"], ["On the phone", "phone"], ["Every screen you need", "every-screen"]]),
         features: [
           { icon: Workflow, title: "Agents", description: "Builder, every step of a run, and what an agent may do" },
           { icon: FlaskConical, title: "Tests", description: "Compare versions before one goes live" },
@@ -147,7 +147,7 @@ export const figmaFiles: FigmaFile[] = [
       card: { src: "/templates/mint-dashboard.webp", width: 1296, height: 980 },
       tour: { src: "/templates/mint-tour.webp", width: 1296, height: 2764 },
       mockup: mockup("mint"),
-      cover: cover("mint"),
+      cover: cover("mint-free"),
       background: irisMesh,
       screens: [
         { title: "Dashboard", description: "Active users by hour, earnings, four key numbers and sales against a goal.", src: "/templates/mint-mockup-dashboard.webp", width: 1920, height: 1080 },
@@ -167,7 +167,7 @@ export const figmaFiles: FigmaFile[] = [
         covers: ["Dashboard, analytics, assistant, orders and calendar", "Agents, subscriptions, billing and developer screens as well"],
         description: "The same components and variables, for a whole SaaS and AI product.",
         tour: { src: "/templates/mint-pro-tour.webp", width: 1152, height: 2428 },
-        cover: cover("mint-pro"),
+        cover: cover("mint-pro-kit"),
         screens: proScreens("mint", [["AI agents", "agents"], ["Compare models", "models"], ["Subscriptions", "subscriptions"], ["Customers", "customers"], ["API keys", "api"]]),
         features: [
           { icon: Bot, title: "AI screens", description: "Agents, knowledge, model comparison and usage" },
@@ -210,7 +210,7 @@ export const figmaFiles: FigmaFile[] = [
         covers: ["Dashboard, sales, customers and sign-in", "Orders, stock, campaigns, shop design and payouts as well"],
         description: "Everything a small online shop needs, from the first order to the payout.",
         tour: { src: "/templates/elegant-pro-tour.webp", width: 1296, height: 2647 },
-        cover: cover("elegant-pro"),
+        cover: cover("elegant-pro-kit"),
         screens: proScreens("elegant", [["Today", "today"], ["Best month", "overview"], ["What sold", "sales"], ["Stock", "stock"], ["Customers", "customers"], ["Shop design", "shop-design"], ["Payouts", "payouts"]]),
         features: [
           { icon: Package, title: "Orders and stock", description: "Orders, products and shelves that show what runs out" },
