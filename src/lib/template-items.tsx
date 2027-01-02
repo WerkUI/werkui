@@ -16,26 +16,16 @@ export const toFigmaGalleryItem = ({ template }: FigmaTemplate): TemplateItem =>
   label: "Free",
   liveHref: template.coded?.live,
   platforms: template.coded ? [figma, react] : [figma],
-  background: template.background,
-  preview: (
-    <Image
-      src={template.tour.src}
-      alt={`${template.title} template`}
-      width={template.tour.width}
-      height={template.tour.height}
-      sizes={sizes}
-    />
-  ),
+  cover: <Image {...template.cover} alt={`${template.title} template`} sizes={sizes} />,
 });
 
-export const toProGalleryItem = ({ slug, pro, template }: (typeof proTemplates)[number]): TemplateItem => ({
+export const toProGalleryItem = ({ slug, pro }: (typeof proTemplates)[number]): TemplateItem => ({
   title: pro.title,
   category: "Dashboard",
   href: `/templates/${slug}`,
   label: `$${prices.dashboard}`,
   platforms: [figma],
-  background: template.template.background,
-  preview: <Image {...pro.tour} alt={`${pro.title} template`} sizes={sizes} />,
+  cover: <Image {...pro.cover} alt={`${pro.title} template`} sizes={sizes} />,
 });
 
 /** The free card of a template and, when there is one, the card of its paid version beside it. */

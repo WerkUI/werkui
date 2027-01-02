@@ -17,7 +17,9 @@ export interface TemplateItem {
   category: string;
   href: string;
   /** Screenshot of the template, an image taller than the card. It scrolls from top to bottom on hover. */
-  preview: React.ReactNode;
+  preview?: React.ReactNode;
+  /** A finished 4:3 cover that fills the whole frame. It replaces the screenshot and the backdrop. */
+  cover?: React.ReactNode;
   /** Price next to the title, e.g. "Free" or "$49". */
   label?: React.ReactNode;
   /** What the template is available for, shown as round icons. */
@@ -125,12 +127,18 @@ export function TemplateGallery({ items, filters = true, cards = false, columns 
                       "rounded-3xl border bg-card p-2 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-foreground/10 motion-reduce:transition-none",
                   )}
                 >
-                  <GradientPanel soft tone={item.tone ?? "sky"} className={cn("aspect-[4/5] rounded-2xl px-5 pt-5 sm:px-6 sm:pt-6", columns < 3 && "lg:aspect-[4/3]", columns === 1 && "sm:aspect-[4/3]")}>
-                    {item.background && <div aria-hidden className="absolute inset-0 -z-10" style={{ background: `${softWash}, ${item.background}` }} />}
-                    <div className="size-full overflow-hidden rounded-t-xl border border-b-0 bg-background shadow-2xl shadow-black/20 [&_img]:size-full [&_img]:object-cover [&_img]:object-[0%_0%] [&_img]:transition-[object-position] [&_img]:duration-[1.5s] [&_img]:ease-in-out group-focus-within:[&_img]:object-[0%_100%] group-focus-within:[&_img]:duration-[8s] group-hover:[&_img]:object-[0%_100%] group-hover:[&_img]:duration-[8s] motion-reduce:[&_img]:transition-none">
-                      {item.preview}
+                  {item.cover ? (
+                    <div className="aspect-[4/3] overflow-hidden rounded-2xl border bg-muted [&_img]:size-full [&_img]:object-cover [&_img]:transition-transform [&_img]:duration-500 [&_img]:ease-out group-hover:[&_img]:scale-[1.03] motion-reduce:[&_img]:transform-none motion-reduce:[&_img]:transition-none">
+                      {item.cover}
                     </div>
-                  </GradientPanel>
+                  ) : (
+                    <GradientPanel soft tone={item.tone ?? "sky"} className={cn("aspect-[4/5] rounded-2xl px-5 pt-5 sm:px-6 sm:pt-6", columns < 3 && "lg:aspect-[4/3]", columns === 1 && "sm:aspect-[4/3]")}>
+                      {item.background && <div aria-hidden className="absolute inset-0 -z-10" style={{ background: `${softWash}, ${item.background}` }} />}
+                      <div className="size-full overflow-hidden rounded-t-xl border border-b-0 bg-background shadow-2xl shadow-black/20 [&_img]:size-full [&_img]:object-cover [&_img]:object-[0%_0%] [&_img]:transition-[object-position] [&_img]:duration-[1.5s] [&_img]:ease-in-out group-focus-within:[&_img]:object-[0%_100%] group-focus-within:[&_img]:duration-[8s] group-hover:[&_img]:object-[0%_100%] group-hover:[&_img]:duration-[8s] motion-reduce:[&_img]:transition-none">
+                        {item.preview}
+                      </div>
+                    </GradientPanel>
+                  )}
                   <div className={cn("flex flex-1 flex-col", cards ? "px-3 pb-2 pt-4" : "px-1 pt-5")}>
                     <p className="text-sm font-medium text-muted-foreground">{item.category}</p>
                     <div className="mt-1 flex items-baseline justify-between gap-4">
