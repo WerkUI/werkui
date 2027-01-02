@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
       { source: "/templates/dark-admin", destination: "/templates/orion", permanent: true },
       { source: "/live/dark-admin/:path*", destination: "/live/orion/:path*", permanent: true },
       { source: "/r/dark-admin.json", destination: "/r/orion.json", permanent: true },
+      // The pricing page became the Pro page on 2027-01-02.
+      { source: "/pricing", destination: "/pro", permanent: false },
       // Drafts that were in the gallery until 2026-12-29. Not permanent, they can come back.
       { source: "/templates/:slug(saas-landing|agency-landing|pricing-page|admin-dashboard|analytics-dashboard|store-dashboard)", destination: "/templates", permanent: false },
       ...Object.values(sectionPages)

@@ -23,7 +23,7 @@ export function GET() {
     `- [Installation](${site.url}/docs/installation): Set up a Next.js, Vite or Remix project`,
     `- [AI agents](${site.url}/docs/agents): Registry, MCP and rules file setup`,
     `- [Changelog](${site.url}/docs/changelog): What is new in WerkUI`,
-    `- [Pricing](${site.url}/pricing): What is free and how WerkUI compares`,
+    `- [WerkUI Pro](${site.url}/pro): What is free and how WerkUI compares`,
     ...componentGroups.flatMap((group) => [
       "",
       `## Components: ${group.category}`,

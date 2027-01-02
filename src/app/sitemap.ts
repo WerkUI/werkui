@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...proTemplates.map((p) => `/templates/${p.slug}`),
     "/blocks",
     ...blockPages.map((page) => `/blocks/${page.slug}`),
-    "/pricing",
+    "/pro",
     "/docs",
     "/docs/installation",
     "/docs/agents",

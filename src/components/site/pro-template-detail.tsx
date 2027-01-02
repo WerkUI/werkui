@@ -68,13 +68,13 @@ export function ProTemplateDetail({ slug, pro, template }: (typeof proTemplates)
             className="lg:sticky lg:top-24"
             actions={
               <>
-                <Link href="/pricing" className={neutralButton}>
+                <Link href="/pro" className={neutralButton}>
                   Buy {pro.title} <Badge color="neutral">Soon</Badge>
                 </Link>
-                <Link href="/pricing" className={outlineButton}>
+                <Link href="/pro" className={outlineButton}>
                   Get All-access, ${prices.allAccess} <Badge color="neutral">Soon</Badge>
                 </Link>
-                <p className="text-center text-sm text-muted-foreground">All-access has every paid template and component, in one payment.</p>
+                <p className="text-center text-sm text-muted-foreground">All-access has every Pro template, in one payment.</p>
               </>
             }
           />

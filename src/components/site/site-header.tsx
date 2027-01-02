@@ -142,7 +142,7 @@ const searchItems = [
   { title: "Foundations", description: "The theme file, colours and corners, in light and dark", href: "/#foundations" },
   { title: "Templates", description: "Free dashboards in Figma and React", href: "/templates" },
   { title: "UI Blocks", description: "Ready sections and screens to copy", href: "/blocks" },
-  { title: "Pricing", description: "What is free, what comes later, and how WerkUI compares", href: "/pricing" },
+  { title: "WerkUI Pro", description: "Free and Pro side by side, the plans and the prices", href: "/pro" },
   ...figmaTemplates.map((f) => ({ title: `${f.template.title} template`, description: `${f.description} Free Figma file.`, href: `/templates/${f.template.slug}` })),
   ...proTemplates.map((p) => ({ title: `${p.pro.title} template`, description: p.pro.description, href: `/templates/${p.slug}` })),
   ...blockPages.map((page) => ({ title: `${page.title} UI blocks`, description: page.description, href: `/blocks/${page.slug}` })),
@@ -176,7 +176,7 @@ export function SiteHeader() {
               {name}
             </a>
           ))}
-          <Link href="/pricing" className={cn(buttonVariants(), "h-9 rounded-full px-4 font-semibold")}>
+          <Link href="/pro" className={cn(buttonVariants(), "h-9 rounded-full px-4 font-semibold")}>
             Get Pro
           </Link>
         </>

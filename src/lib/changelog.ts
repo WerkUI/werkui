@@ -12,6 +12,16 @@ export type ChangelogEntry = {
 // Newest first. The first entry is the featured card in the Resources menu.
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2027-01-02",
+    title: "One page for WerkUI Pro",
+    summary: "Components stay free, Pro is the finished templates.",
+    changes: [
+      "The Get Pro button opens a new page with the three Pro templates, a table of Free and Pro, and the planned prices. Pro is not on sale yet.",
+      "All components and UI Blocks are free. Only the finished Pro templates will cost money.",
+      "Orion Pro, Mint Pro and Elegant Pro show larger pictures of their screens.",
+    ],
+  },
+  {
     date: "2027-01-01",
     title: "Mint is new, and a first look at Pro",
     summary: "Ten free SaaS screens, and three Pro templates on their way.",
